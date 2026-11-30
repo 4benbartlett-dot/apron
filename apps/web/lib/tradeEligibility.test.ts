@@ -128,16 +128,21 @@ describe("today versus the deadline", () => {
   // $60.2M is an 8.1% raise, past the 5% an extend-and-trade allows). Brooks,
   // signed Aug 8, is free Feb 8, before it, as the Phoenix reporting says.
   //
-  // Two more joined them in November, signed too late for three months to run
-  // out by Feb. 11: Orlando Robinson (Chicago, Nov. 13, free Feb. 13) and Gabe
-  // Vincent (Sacramento, Nov. 23, free Feb. 23). Anyone signed after Nov. 11
-  // joins this list.
+  // The rest signed in November, too late for three months to run out by
+  // Feb. 11: Gabe Vincent (Sacramento, Nov. 23, free Feb. 23) and Kevin Porter
+  // Jr. (Orlando, Nov. 25, free Feb. 25). Anyone signed after Nov. 11 joins
+  // this list. (Orlando Robinson was on it for a week: Chicago signed him
+  // Nov. 13 and waived him on the 23rd.)
   it("by the deadline every summer free agent is eligible, and only the long freezes and the November signings are left", () => {
-    const left = active.filter((c) => c.restriction && !tradeableOn(c, TRADE_DEADLINE)).map((c) => c.playerName).sort();
-    // (Blake Wesley was one more while his Oct 29 10-day ran: a 10-day can't be
-    // traded at all. It expired Nov 7 and he is off the Clippers' roster.)
-    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Orlando Robinson", "Gabe Vincent"].sort());
-    for (const name of ["Orlando Robinson", "Gabe Vincent"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
+    // A 10-day can't be traded at all, so whoever is on one today is set
+    // aside: Lawson Lovering's with Memphis runs Nov. 27 to Dec. 6.
+    const left = active
+      .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !tradeableOn(c, TRADE_DEADLINE))
+      .map((c) => c.playerName)
+      .sort();
+    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr."].sort());
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr."]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
+    for (const c of active.filter((x) => x.restriction && /^10-day/.test(x.restriction))) expect(tradeableOn(c, TRADE_DEADLINE), c.playerName).toBe(false);
     expect(tradeableOn(named("Dillon Brooks"), TRADE_DEADLINE)).toBe(true);
   });
 

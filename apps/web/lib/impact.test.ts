@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { BASE_CONTRACTS, impactScoreOf, impactMeterOf, impactComponents, positionOf, teamStrengthOf, teamProjection, TEAM_IDS, ageOf, allocateRotation, eligiblePositions, secondaryPositionsOf, teamFit, teamDimensions, playerDims, injuryOf, currentSalary, adjustedAv } from "@/lib/league";
-import { IMPACT_2026, PLAYER_BIO_2026, SECONDARY_POSITIONS_2026, PLAYER_DIMENSIONS_2026, PLAYER_INJURIES_2026, PLAYER_PEDIGREE_2026 } from "@apron/data";
+import { IMPACT_2026, PLAYER_BIO_2026, SECONDARY_POSITIONS_2026, PLAYER_DIMENSIONS_2026, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, PLAYER_PEDIGREE_2026 } from "@apron/data";
 
 // Player value = "Apron Value" from the hardened impact model: box score
 // blended 50/50 with real stint-level RAPM, on a 0-100 scale (50 = replacement,
@@ -417,8 +417,19 @@ describe("real injury facts (not injury-prone tags)", () => {
   it("a tear from LAST season still eats into next season", () => {
     // Butler tore an ACL on Jan 20, 2026 and Moody a patellar tendon on Mar 23 —
     // both are rehabbing well past opening night, so neither gets a full year.
-    expect(minutesOf("Jimmy Butler")).toBeLessThan(1800);
-    expect(minutesOf("Moses Moody")).toBeLessThan(1200);
+    //
+    // In season the projection is for the games left, and it rises as a
+    // return gets closer: Moody passed the fixed 1,200 this test once named
+    // on Nov 30, with 26 of 62 games left to miss. So each is held to the
+    // share of the games left that the report has him playing, of a full
+    // season at a starter's minutes (34 a game for Butler, 28 for Moody).
+    const share = (name: string) => {
+      const c = BASE_CONTRACTS.find((x) => x.playerName === name && !x.deadMoney)!;
+      const out = PLAYER_INJURIES_2026[c.playerId]?.gamesOut ?? 0;
+      return 1 - Math.min(1, out / Math.max(1, PLAYER_INJURIES_GAMES_LEFT));
+    };
+    expect(minutesOf("Jimmy Butler")).toBeLessThan(82 * 34 * share("Jimmy Butler"));
+    expect(minutesOf("Moses Moody")).toBeLessThan(82 * 28 * share("Moses Moody"));
   });
 
   it("a tear far enough in the past does NOT", () => {

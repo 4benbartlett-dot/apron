@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-11-23",
+  "asOf": "2026-11-30",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
@@ -1343,18 +1343,6 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Orlando Robinson",
-          "pos": "C",
-          "type": "ROS",
-          "cap": 2263472,
-          "base": 2263472,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
           "name": "Jaylin Sellers",
           "pos": "G",
           "type": "2W",
@@ -1397,6 +1385,11 @@
           "name": "Kam Jones",
           "flag": "WAIVED",
           "cap": 1075459
+        },
+        {
+          "name": "Orlando Robinson",
+          "flag": "WAIVED",
+          "cap": 211257
         }
       ],
       "holds": [],
@@ -1412,10 +1405,10 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 166958096,
-        "deadMoney": 1075459,
-        "capTotal": 168033555,
-        "apronTotal": 170348672
+        "activeRoster": 164694624,
+        "deadMoney": 1286716,
+        "capTotal": 165981340,
+        "apronTotal": 168296457
       }
     },
     "CLE": {
@@ -4022,6 +4015,18 @@
           "nonGuaranteed": false
         },
         {
+          "name": "Lawson Lovering",
+          "pos": "C",
+          "type": "10D",
+          "cap": 125581,
+          "base": 125581,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 125581,
+          "nonGuaranteed": false
+        },
+        {
           "name": "Javon Small",
           "pos": "G",
           "type": "2W",
@@ -4133,10 +4138,10 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 120551052,
+        "activeRoster": 120676633,
         "deadMoney": 40562721,
-        "capTotal": 161113773,
-        "apronTotal": 163723946
+        "capTotal": 161239354,
+        "apronTotal": 163864717
       }
     },
     "MIA": {
@@ -4294,7 +4299,7 @@
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 250000,
+          "guaranteed": 500000,
           "nonGuaranteed": false
         },
         {
@@ -5713,6 +5718,18 @@
           "nonGuaranteed": false
         },
         {
+          "name": "Kevin Porter Jr.",
+          "pos": "PG",
+          "type": "ROS",
+          "cap": 2431769,
+          "base": 2431769,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 0,
+          "nonGuaranteed": true
+        },
+        {
           "name": "Noah Penda",
           "pos": "SF",
           "type": "RK-2ND",
@@ -5807,11 +5824,11 @@
       ],
       "summary": {
         "hardCap": null,
-        "activeRoster": 209865321,
+        "activeRoster": 212297090,
         "deadMoney": 8000000,
         "capHold": 4634537,
-        "capTotal": 222499858,
-        "apronTotal": 219189751
+        "capTotal": 224931627,
+        "apronTotal": 221621520
       }
     },
     "PHI": {

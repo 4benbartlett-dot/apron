@@ -95,6 +95,29 @@
       "type": "Signing",
       "detail": "Signed a 2 year Rest-of-Season contract with Chicago Bulls (CHI)",
       "why": "Spotrac's row gives no term. It is two seasons: Michael Scotto (HoopsHype, Nov 18) reported two years and $5.25 million, non-guaranteed for 2026-27 with a team option for 2027-28, and Hoops Rumors confirmed a $2,263,472 cap hit this season and $2,988,178 for the option. The arithmetic agrees. A minimum deal of more than one season counts at the player's own scale, not the two-year veteran figure (Art. VII §3(f) reaches one-year contracts only): his four-year minimum of $2,625,627 times 150 days left of 174 is $2,263,472, and 150 days is a Nov 13 signing. The two seasons sum to $5,251,650."
+    },
+    {
+      "date": "Nov 26, 2026",
+      "player": "Kevin Porter Jr.",
+      "type": "Signing",
+      "detail": "Signed a 2 year Rest-of-Season contract with Orlando Magic (ORL) - includes 2027-28 Team Option",
+      "newDate": "Nov 25, 2026",
+      "why": "Spotrac dates the row Nov 26 and misspells \"includes\". The Magic announced the signing on Wednesday, Nov 25 (Hoops Rumors, Nov 25, 10:08 pm; the team option per Jason Beede, Orlando Sentinel). The cap hit says the same: Hoops Rumors and Spotrac both print $2,431,769, which is his six-year minimum of $3,066,143 times 138 days left of 174 (Art. I §1(kk)(ii)), and 138 days are left on Nov 25. On Nov 26 it would be 137 and $2,414,147. Two seasons, so it counts at his own scale (Art. VII §3(f) reaches one-year contracts only)."
+    },
+    {
+      "date": "Oct 19, 2026",
+      "player": "Kevin Porter Jr.",
+      "type": "Release",
+      "detail": "Waived by Milwaukee Bucks (MIL) - leaves behind $5.3907 million in dead cap",
+      "why": "He exercised his $5,390,700 player option on Jun 25, which guaranteed the season, and Milwaukee waived him Oct 19. Until he signed with Orlando on Nov 25 the sheet charged Milwaukee the whole amount as a released contract; a player who signs again is no longer read as released, and the charge went with him. The row states it so it stays: \"His guaranteed $5.4MM salary remained on Milwaukee’s cap after he cleared waivers\" (Hoops Rumors, Nov 25), and Spotrac’s Bucks page carries $5,390,700 as dead money. Milwaukee’s right of set-off against what Orlando pays him (Art. XXVII) is not applied here."
+    },
+    {
+      "date": "Nov 23, 2026",
+      "player": "Orlando Robinson",
+      "type": "Release",
+      "detail": "Waived by Chicago Bulls (CHI) ($2,052,215 cap savings)",
+      "newDate": "Nov 24, 2026",
+      "why": "The Bulls announced it the night of Monday, Nov 23, after the 5 p.m. ET cutoff, so the waiver ran from Nov 24 and he was paid through Nov 26: 14 days from his Nov 13 signing. Hoops Rumors (Nov 23): unclaimed, he earns $211,257, which is 14 days of his four-year minimum ($2,625,627 / 174 a day). Spotrac’s own cap savings, $2,052,215, is his $2,263,472 hit less that same $211,257. Dated Nov 23 the sheet paid him 13 days, $196,167."
     }
   ]
 }

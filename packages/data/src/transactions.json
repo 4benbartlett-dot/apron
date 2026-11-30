@@ -2,11 +2,53 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Adam Caporn",
+      "pos": "COA",
+      "date": "Nov 29, 2026",
+      "type": "Signing",
+      "detail": "Signed a contract with Washington Wizards (WAS) as interim head coach"
+    },
+    {
+      "player": "Brian Keefe",
+      "pos": "COA",
+      "date": "Nov 28, 2026",
+      "type": "Other",
+      "detail": "Fired by Washington Wizards (WAS)"
+    },
+    {
+      "player": "Lawson Lovering",
+      "pos": "C",
+      "date": "Nov 27, 2026",
+      "type": "Signing",
+      "detail": "Signed a 10-day contract with Memphis Grizzlies (MEM) via Hardship Provision"
+    },
+    {
+      "player": "Kevin Porter Jr.",
+      "pos": "PG",
+      "date": "Nov 25, 2026",
+      "type": "Signing",
+      "detail": "Signed a 2 year Rest-of-Season contract with Orlando Magic (ORL) - includes 2027-28 Team Option"
+    },
+    {
+      "player": "Jordi Fernandez",
+      "pos": "COA",
+      "date": "Nov 25, 2026",
+      "type": "Signing",
+      "detail": "Signed a 2 year contract with Brooklyn Nets (BKN) as head coach"
+    },
+    {
       "player": "Gabe Vincent",
       "pos": "PG",
       "date": "Nov 23, 2026",
       "type": "Signing",
       "detail": "Signed a Rest-of-Season contract with Sacramento Kings (SAC)"
+    },
+    {
+      "player": "Orlando Robinson",
+      "pos": "C",
+      "date": "Nov 24, 2026",
+      "type": "Release",
+      "detail": "Waived by Chicago Bulls (CHI) ($2,052,215 cap savings)"
     },
     {
       "player": "Zack Austin",
@@ -790,7 +832,7 @@
       "pos": "PG",
       "date": "Oct 19, 2026",
       "type": "Release",
-      "detail": "Waived by Milwaukee Bucks (MIL)"
+      "detail": "Waived by Milwaukee Bucks (MIL) - leaves behind $5.3907 million in dead cap"
     },
     {
       "player": "Micah Peavy",

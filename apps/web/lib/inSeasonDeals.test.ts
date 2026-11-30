@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { salaryForYear, tradeableOn, validateTrade, leaguePhaseOn } from "@apron/cba-engine";
+import { apronSalaryForYear, salaryForYear, tradeableOn, validateTrade, leaguePhaseOn } from "@apron/cba-engine";
 import {
   BASE_CONTRACTS,
   C,
@@ -186,23 +186,27 @@ describe("a rest-of-season signing with no term on the row", () => {
   });
 
   // Robinson's row had no term either, and was first booked as one season at
-  // the two-year veteran figure, $2,111,570. It is two seasons (Michael Scotto,
-  // HoopsHype, Nov 18: two years, $5.25 million, a team option on the second),
-  // and a minimum deal longer than one season counts at the player's own
-  // scale: his four-year minimum of $2,625,627 times 150 days of 174 is the
-  // $2,263,472 Hoops Rumors and Spotrac both print. The row is corrected in
-  // feed-corrections.json. The second season is carried as not guaranteed,
-  // which counts the same as the option it is.
-  it("books Robinson in Chicago two days later: two seasons, at his own minimum", () => {
-    const robinson = signed("Orlando Robinson")!;
-    expect(robinson.teamId).toBe("CHI");
-    expect(robinson.paidDays).toBe(150);
-    expect(thisYear("Orlando Robinson")).toMatchObject({ salary: 2_263_472, guarantee: "non_guaranteed" });
-    expect(thisYear("Orlando Robinson")!.salary).toBe(Math.round((C.minimumSalaries[4]! / 174) * 150));
-    const later = robinson.years.filter((y) => y.leagueYear > YEAR);
-    expect(later.map((y) => y.leagueYear)).toEqual(["2027-28"]);
-    expect(Math.abs(later[0]!.salary - 2_988_178)).toBeLessThanOrEqual(1);
-    expect(rosterOf(BASE_CONTRACTS, "CHI").some((c) => c.playerName === "Orlando Robinson")).toBe(true);
+  // the two-year veteran figure, $2,111,570. It was two seasons (Michael
+  // Scotto, HoopsHype, Nov 18: two years, $5.25 million, a team option on the
+  // second), and a minimum deal longer than one season counts at the player's
+  // own scale: his four-year minimum of $2,625,627 times 150 days of 174 is
+  // the $2,263,472 Hoops Rumors and Spotrac both printed.
+  //
+  // Chicago waived him ten days later. The Bulls announced it the night of
+  // Monday, Nov 23, after the 5 p.m. cutoff, so the waiver ran from Nov 24
+  // and he was paid through Nov 26: 14 days, $211,257 (Hoops Rumors, Nov 23).
+  // The feed row is re-dated to Nov 24 in feed-corrections.json; dated Nov 23
+  // the sheet paid him 13 days and was $15,090 under Spotrac's Bulls page.
+  it("Robinson's two-year minimum paid him 14 days before Chicago waived him", () => {
+    expect(signed("Orlando Robinson")).toBeUndefined();
+    const robinson = dead("CHI", "Orlando Robinson")!;
+    expect(robinson).toBeDefined();
+    expect(salaryForYear(robinson, YEAR)).toBe(Math.round((C.minimumSalaries[4]! * 14) / 174));
+    expect(salaryForYear(robinson, YEAR)).toBe(211_257);
+    // Spotrac's row for the waiver: $2,052,215 saved of a $2,263,472 hit.
+    expect(Math.round((C.minimumSalaries[4]! / 174) * 150) - salaryForYear(robinson, YEAR)).toBe(2_052_215);
+    expect(salaryForYear(robinson, "2027-28")).toBe(0);
+    expect(rosterOf(BASE_CONTRACTS, "CHI").some((c) => c.playerName === "Orlando Robinson")).toBe(false);
   });
 
   // Sacramento filled its last roster spot with Gabe Vincent on Nov. 23: one
@@ -219,20 +223,60 @@ describe("a rest-of-season signing with no term on the row", () => {
     expect(vincent.years.filter((y) => y.leagueYear > YEAR)).toEqual([]);
   });
 
+  // Orlando signed Kevin Porter Jr. on Wednesday, Nov. 25 (Hoops Rumors,
+  // 10:08 pm; Spotrac's row says Nov. 26): two seasons, a team option on the
+  // second. Two seasons count at his own scale, the six-year minimum, and
+  // 138 days were left: $2,431,769, the figure Hoops Rumors and Spotrac both
+  // print. A day later it would be $2,414,147.
+  it("books Porter in Orlando on Nov. 25: two seasons, 138 days of his own minimum", () => {
+    const porter = signed("Kevin Porter Jr.")!;
+    expect(porter.teamId).toBe("ORL");
+    expect(porter.paidDays).toBe(138);
+    expect(thisYear("Kevin Porter Jr.")).toMatchObject({ salary: 2_431_769, guarantee: "non_guaranteed" });
+    expect(thisYear("Kevin Porter Jr.")!.salary).toBe(Math.round((C.minimumSalaries[6]! / 174) * 138));
+    const next = porter.years.filter((y) => y.leagueYear > YEAR);
+    expect(next.map((y) => y.leagueYear)).toEqual(["2027-28"]);
+    // Hoops Rumors: $3,450,720 for 2027-28.
+    expect(Math.abs(next[0]!.salary - 3_450_720)).toBeLessThanOrEqual(1);
+  });
+
+  // Milwaukee waived Porter on Oct. 19 with his $5,390,700 option year
+  // guaranteed. A player who signs again stops reading as released, and the
+  // whole charge left Milwaukee's sheet the day he signed with Orlando;
+  // dataIntegrity.test.ts caught it. The waiver row states the dead cap now.
+  // "His guaranteed $5.4MM salary remained on Milwaukee's cap after he
+  // cleared waivers" (Hoops Rumors, Nov 25). Milwaukee's set-off against
+  // what Orlando pays him (Art. XXVII) is not modeled.
+  it("signing with Orlando does not take Porter's $5,390,700 off Milwaukee's books", () => {
+    const owed = dead("MIL", "Kevin Porter Jr.")!;
+    expect(owed).toBeDefined();
+    expect(salaryForYear(owed, YEAR)).toBe(5_390_700);
+  });
+
   // Three months from the signing, and the deadline is Feb. 11. Plumlee,
-  // signed Nov. 11, is free on deadline day. Robinson and Vincent are not
-  // free until after it and cannot be traded this season.
-  //
-  // Robinson read Dec. 25 until Nov 23. He signed an Exhibit 10 with Chicago
-  // on Sep. 25, the feed has no release between that and his Nov. 13 deal,
-  // and the freeze was dated from the first signing with the team. It is
-  // dated from the last: the contract he is on.
+  // signed Nov. 11, is free on deadline day. Vincent and Porter are not free
+  // until after it and cannot be traded this season.
   it("each waits three months from the day he signed, which keeps two of them out of the deadline", () => {
     expect(signed("Mason Plumlee")!.tradeableFrom).toBe("2027-02-11");
-    expect(signed("Orlando Robinson")!.tradeableFrom).toBe("2027-02-13");
     expect(signed("Gabe Vincent")!.tradeableFrom).toBe("2027-02-23");
+    expect(signed("Kevin Porter Jr.")!.tradeableFrom).toBe("2027-02-25");
     expect(signed("Mason Plumlee")!.tradeableFrom! <= TRADE_DEADLINE).toBe(true);
-    for (const name of ["Orlando Robinson", "Gabe Vincent"]) expect(signed(name)!.tradeableFrom! > TRADE_DEADLINE, name).toBe(true);
-    for (const name of ["Mason Plumlee", "Orlando Robinson", "Gabe Vincent"]) expect(signed(name)!.tradeableFrom! > SIM_DATE, name).toBe(true);
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr."]) expect(signed(name)!.tradeableFrom! > TRADE_DEADLINE, name).toBe(true);
+    for (const name of ["Mason Plumlee", "Gabe Vincent", "Kevin Porter Jr."]) expect(signed(name)!.tradeableFrom! > SIM_DATE, name).toBe(true);
+  });
+
+  // Memphis signed Lawson Lovering to a 10-day on Nov. 27. He has one year
+  // of service: ten days of the one-year minimum is $125,581, and toward the
+  // apron a 0/1-year free agent counts at the two-year figure for the same
+  // ten days, $140,771 (Art. VII §2(d)(1)(i)(F); Art. I §1(kk)(iii)). The
+  // engine added the two-year figure for all 174 days and read Memphis $2.3M
+  // high against the apron. Spotrac's apron for Memphis rose $140,771.
+  it("a 10-day for a one-year player counts ten days of the two-year minimum toward the apron", () => {
+    const lovering = BASE_CONTRACTS.find((c) => c.playerName === "Lawson Lovering" && c.teamId === "MEM")!;
+    expect(lovering).toBeDefined();
+    expect(salaryForYear(lovering, YEAR)).toBe(125_581);
+    expect(lovering.paidDays).toBe(10);
+    expect(apronSalaryForYear(lovering, C)).toBe(140_771);
+    expect(apronSalaryForYear(lovering, C)).toBe(Math.round((C.minimumSalaries[2]! / 174) * 10));
   });
 });

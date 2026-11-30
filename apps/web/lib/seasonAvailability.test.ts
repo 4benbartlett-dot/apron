@@ -121,13 +121,21 @@ describe("what it changes in the simulation", () => {
     }
   });
 
+  // The first form of this held each contender with no April adjustment to
+  // half a point of its averaged title odds. At 2,000 runs a 6% chance has a
+  // standard error of half a point by itself: on Nov 30 Detroit read 5.9%
+  // one way and 6.8% the other, and 6.2% and 6.1% at 5,000 runs. The claim
+  // that holds is about the group: what Oklahoma City gains, the contenders
+  // with nobody coming back give up between them.
   it("a team's change in title odds follows its April adjustment", () => {
-    // The team with the largest April adjustment among real contenders gains;
-    // the contenders with none give it up between them.
     const contenders = TEAM_IDS.filter((t) => AVERAGED[t]!.title > 0.04);
     const up = contenders.filter((t) => AVAIL[t]!.playoffAdj > 1);
     const flat = contenders.filter((t) => AVAIL[t]!.playoffAdj < 0.25);
     for (const t of up) expect(DATED[t]!.title, t).toBeGreaterThan(AVERAGED[t]!.title);
-    if (up.length) for (const t of flat) expect(DATED[t]!.title, t).toBeLessThan(AVERAGED[t]!.title + 0.005);
+    if (!up.length) return;
+    const change = (ts: string[]) => ts.reduce((s, t) => s + DATED[t]!.title - AVERAGED[t]!.title, 0);
+    expect(change(flat)).toBeLessThan(0);
+    // No one of them gains more than sampling can explain: two points.
+    for (const t of flat) expect(DATED[t]!.title - AVERAGED[t]!.title, t).toBeLessThan(0.02);
   });
 });

@@ -1172,6 +1172,9 @@ function applyInSeasonDeals(contracts: Contract[]): Contract[] {
         ...cloneContract(c),
         teamId: ten.team,
         years: [...past, { leagueYear: YEAR, salary: Math.round(capDaily * 10), guarantee: "full" as const }],
+        // Ten days of the season: what the apron addback for a 0/1-YOS free
+        // agent is measured against (Art. I §1(kk)(iii)).
+        paidDays: 10,
         signedUsing: "10-Day",
         restriction: `10-day contract, expires ${expires}`,
         deadMoney: over ? true : undefined,
@@ -1199,6 +1202,10 @@ function applyInSeasonDeals(contracts: Contract[]): Contract[] {
           ...cloneContract(c),
           teamId: ros.team,
           years: [...past, ...(owed > 0 ? [{ leagueYear: YEAR, salary: owed, guarantee: "full" as const }] : [])],
+          // The days he was paid for: a terminated contract's addback is
+          // "reduced pro rata to reflect the player's post-termination
+          // Salary" (Art. VII §2(d)(1)(i)(F)).
+          paidDays: served,
           signedUsing: "Rest of season",
           restriction: undefined,
           deadMoney: true,

@@ -5,6 +5,7 @@ import type {
   LeagueConstants,
   LeagueData,
 } from "./types";
+import { isLeagueCalendar, regularSeasonDays } from "./constants/calendar";
 
 /** Salary/cap hit for a contract in a given league year (0 if no year row). */
 export function salaryForYear(contract: Contract, leagueYear: string): number {
@@ -60,7 +61,15 @@ export function apronSalaryForYear(
     !contract.twoWay &&
     contract.signedUsing?.toLowerCase() !== "two-way";
   if (isStandardFreeAgent && yos != null && yos <= 1) {
-    salary += Math.max(0, (c.minimumSalaries[2] ?? 0) - row.salary);
+    // (x) is the "Minimum Player Salary" for two Years of Service, and that
+    // term is prorated: by the days left when a contract is signed during
+    // the season, and to the days covered for a 10-Day Contract (Art. I
+    // §1(kk)(ii) and (iii)). Memphis signed Lawson Lovering to a 10-day on
+    // Nov 27, 2026: $125,581, and the apron counts ten days of the two-year
+    // minimum, $140,771, not all 174.
+    const share =
+      contract.paidDays != null && isLeagueCalendar(c.calendar) ? Math.min(1, contract.paidDays / regularSeasonDays(c.calendar)) : 1;
+    salary += Math.max(0, Math.round((c.minimumSalaries[2] ?? 0) * share) - row.salary);
   }
   return salary;
 }

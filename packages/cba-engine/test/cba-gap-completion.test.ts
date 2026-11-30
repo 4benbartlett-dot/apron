@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  apronSalaryForYear,
   apronTeamSalary,
   capSheet,
   designatedVeteranMaxPct,
@@ -37,6 +38,39 @@ describe("Art. VII §2(e) Apron Team Salary", () => {
 
     expect(apronTeamSalary(data, "AAA", C26)).toBe(expected);
     expect(capSheet(data, "AAA", C26).apronSalary).toBe(expected);
+  });
+
+  // Memphis signed Lawson Lovering, one year of service, to a 10-day on
+  // Nov 27, 2026. The addback's ceiling is the "Minimum Player Salary" for
+  // two years of service, which Art. I §1(kk)(iii) makes ten days of the
+  // scale for a 10-Day Contract. The engine added the whole season's figure
+  // and read Memphis $2.3M high against the apron; Spotrac's apron for
+  // Memphis rose by $140,771 that day, ten days of $2,449,421.
+  it("prorates the addback for a contract that covers part of the season", () => {
+    const day = (yos: number) => (C26.minimumSalaries[yos] ?? 0) / 174;
+    const tenDay: Contract = {
+      ...contract("ten-day", "AAA", Math.round(day(1) * 10), "2026-27"),
+      yearsOfService: 1,
+      signedAsFreeAgent: true,
+      paidDays: 10,
+    };
+    expect(tenDay.years[0]!.salary).toBe(125_581);
+    expect(apronSalaryForYear(tenDay, C26)).toBe(140_771);
+    expect(apronSalaryForYear(tenDay, C26)).toBe(Math.round(day(2) * 10));
+
+    // (kk)(ii): signed with 133 days left, a rookie free agent's minimum
+    // counts toward the apron at 133 days of the two-year figure.
+    const restOfSeason: Contract = {
+      ...contract("rookie-ros", "AAA", Math.round(day(0) * 133), "2026-27"),
+      yearsOfService: 0,
+      signedAsFreeAgent: true,
+      paidDays: 133,
+    };
+    expect(apronSalaryForYear(restOfSeason, C26)).toBe(Math.round(day(2) * 133));
+
+    // A veteran gets no addback, covered days or not.
+    const vet: Contract = { ...tenDay, playerId: "vet", yearsOfService: 4 };
+    expect(apronSalaryForYear(vet, C26)).toBe(vet.years[0]!.salary);
   });
 
   it("applies team-level §2(e) inclusions and exclusions explicitly", () => {
