@@ -109,7 +109,7 @@
       "player": "Kevin Porter Jr.",
       "type": "Release",
       "detail": "Waived by Milwaukee Bucks (MIL) - leaves behind $5.3907 million in dead cap",
-      "why": "He exercised his $5,390,700 player option on Jun 25, which guaranteed the season, and Milwaukee waived him Oct 19. Until he signed with Orlando on Nov 25 the sheet charged Milwaukee the whole amount as a released contract; a player who signs again is no longer read as released, and the charge went with him. The row states it so it stays: \"His guaranteed $5.4MM salary remained on Milwaukee’s cap after he cleared waivers\" (Hoops Rumors, Nov 25), and Spotrac’s Bucks page carries $5,390,700 as dead money. Milwaukee’s right of set-off against what Orlando pays him (Art. XXVII) is not applied here."
+      "why": "He exercised his $5,390,700 player option on Jun 25, which guaranteed the season, and Milwaukee waived him Oct 19. Until he signed with Orlando on Nov 25 the sheet charged Milwaukee the whole amount as a released contract; a player who signs again is no longer read as released, and the charge went with him. The row states it so it stays: \"His guaranteed $5.4MM salary remained on Milwaukee’s cap after he cleared waivers\" (Hoops Rumors, Nov 25), and Spotrac’s Bucks page carries $5,390,700 as dead money. Milwaukee’s set-off against what Orlando pays him (Art. XXVII) is in set-offs.json and comes off after the season."
     },
     {
       "date": "Nov 23, 2026",

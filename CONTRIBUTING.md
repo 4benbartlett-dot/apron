@@ -117,6 +117,14 @@ Each is a place to be careful, and a candidate for the same treatment:
   beside it (`feed-corrections.json`, `tpe-corrections.json`,
   `manual-moves.json`), or the structured pick ledger
   (`pick-rights-2026.json`). Every correction carries its evidence in a `why`.
+- **A waived player who signs again needs two things checked.** His old
+  team's charge has to survive the signing: a player who signs is no longer
+  read as released, so the waiver row must state the dead cap ("leaves behind
+  $5.3907 million in dead cap", as Kevin Porter Jr.'s does). And the new
+  salary may set some of it off (Art. XXVII): add him to `set-offs.json`, or
+  to its `notApplied` list with the reason, usually a buyout. `setOff.test.ts`
+  fails until he is in one of them. A set-off comes off after the regular
+  season it was earned in.
 - **Outside trackers are leads, not answers.** Adopt a figure when reporting
   or the agreement's arithmetic supports it; otherwise name the disagreement
   in the test that compares the two (`externalCapCheck.test.ts` keeps each one

@@ -1,0 +1,80 @@
+{
+  "note": "Right of set-off (2023 CBA Art. XXVII). A team that waives a player and still owes him has the charge reduced when he earns more than the one-year minimum from another team in a season the old contract covered: half the difference. One entry per player, old team and season. `earned` is what the new team pays him that season (his own scale on a minimum deal, not the cap hit). `terminatedIn` is the Salary Cap Year of the waiver, whose minimum scale Step 2 uses. `stretchedOver` is the seasons the old team stretched the money over, if it did (§5(a): each stretched payment is reduced equally). The reduction is applied after the regular season it was earned in, so an entry for the current season is computed and held until then. `notApplied` lists every other player who has dead money on one team and a standard contract with another, each with the reason there is no set-off: most are buyouts, which usually waive it (§4).",
+  "setOffs": [
+    {
+      "player": "Damian Lillard",
+      "firstTeam": "MIL",
+      "subsequentTeam": "POR",
+      "season": "2025-26",
+      "earned": 14104000,
+      "terminatedIn": "2025-26",
+      "yearsOfServiceAtTermination": 13,
+      "stretchedOver": 5,
+      "why": "Milwaukee waived him in July 2025 without a buyout and stretched $112.6 million over five seasons, $22,516,603 each. Bobby Marks (ESPN, via Hoops Rumors, Jul 17, 2025): the Bucks get a set-off because his Portland salary exceeds the one-year minimum ($2,048,494); the formula is the new salary less that minimum, halved; it is applied after the 2025/26 regular season. $14,104,000 less $2,048,494 is $12,055,506, half is $6,027,753, and a fifth of that comes off each stretched season: $1,205,551. Spotrac's Bucks page carries $21,311,053 for him, the same figure to the dollar."
+    },
+    {
+      "player": "Damian Lillard",
+      "firstTeam": "MIL",
+      "subsequentTeam": "POR",
+      "season": "2026-27",
+      "earned": 13398800,
+      "terminatedIn": "2025-26",
+      "yearsOfServiceAtTermination": 13,
+      "stretchedOver": 5,
+      "why": "The waived contract ran through 2026-27, so Portland's $13,398,800 this season sets off too: half of it above $2,048,494 is $5,675,153, or $1,135,031 off each stretched season, once the 2026-27 regular season is over. With both applied the charge is $20,176,021, the \"$20.2MM through '29/30\" Marks reported."
+    },
+    {
+      "player": "Kevin Porter Jr.",
+      "firstTeam": "MIL",
+      "subsequentTeam": "ORL",
+      "season": "2026-27",
+      "earned": 2431769,
+      "terminatedIn": "2026-27",
+      "yearsOfServiceAtTermination": 6,
+      "why": "Milwaukee waived him Oct 19, 2026 with $5,390,700 guaranteed and no buyout (Hoops Rumors, Nov 25: \"His guaranteed $5.4MM salary remained on Milwaukee's cap after he cleared waivers\"). Orlando signed him Nov 25 for $2,431,769 this season. Less the 2026-27 one-year minimum of $2,185,116, halved: $123,327. The Orlando deal is not guaranteed until Jan 10; if he is waived first he earns less and this entry has to be redone."
+    },
+    {
+      "player": "DeMar DeRozan",
+      "firstTeam": "SAC",
+      "subsequentTeam": "DEN",
+      "season": "2026-27",
+      "earned": 3876529,
+      "terminatedIn": "2026-27",
+      "yearsOfServiceAtTermination": 17,
+      "stretchedOver": 3,
+      "why": "Sacramento waived him Jul 6, 2026 with $10 million of $25.74 million guaranteed, no buyout, and stretched it over three seasons at $3,333,333. Denver signed him Sep 8 to a one-year minimum, which pays his own scale, $3,876,529 (the feed's \"1 year $3.88 million\"), though it counts $2,449,421 on Denver's cap. Less $2,185,116, halved: $845,707, or $281,902 off each stretched season."
+    }
+  ],
+  "notApplied": [
+    {
+      "player": "Bradley Beal",
+      "firstTeam": "PHX",
+      "why": "A buyout. Hoops Rumors, Jul 17, 2025: the Bucks' benefit \"won't be true of the Suns with Bradley Beal, since the right to set-off is typically forfeited as part of a buyout agreement\". Spotrac's Suns page carries the full stretched $19,383,010."
+    },
+    {
+      "player": "Kentavious Caldwell-Pope",
+      "firstTeam": "MEM",
+      "why": "A buyout (the feed's Jul 25, 2026 row: \"Waived by Memphis (MEM) via Buyout\"). He gave back $3,876,529 of $21,621,500, which is the minimum Philadelphia then paid him: the buyout already did what a set-off would. No report that Memphis kept the right."
+    },
+    {
+      "player": "Klay Thompson",
+      "firstTeam": "DAL",
+      "why": "A buyout (the feed's Aug 21, 2026 row: \"Waived by Dallas Mavericks (DAL) via Buyout\"). No report that Dallas kept the right."
+    },
+    {
+      "player": "Cole Anthony",
+      "firstTeam": "MEM",
+      "why": "A buyout in July 2025, stretched at $3,700,000. Spotrac's Grizzlies page carries the full figure after a season in which he was paid by Milwaukee, which is what a waived right looks like."
+    },
+    {
+      "player": "Jonathan Isaac",
+      "firstTeam": "ORL",
+      "why": "Orlando waived him Jun 27, 2026, leaving $8 million, and re-signed him Jul 1 to a one-year minimum. The team paying him is the team that waived him. Art. XXVII speaks of a \"Subsequent Team\" and no report says how the league treats a team's own re-signing; left as open, and nothing is taken off."
+    },
+    {
+      "player": "Olivier-Maxence Prosper",
+      "firstTeam": "DAL",
+      "why": "Dallas waived him in August 2025 and stretched his 2025-26 salary, the last season of that contract (the 2026-27 team option was never exercised). Memphis had him on a two-way in 2025-26, which pays less than the minimum, and what Memphis pays him in 2026-27 is outside the waived contract’s term."
+    }
+  ]
+}

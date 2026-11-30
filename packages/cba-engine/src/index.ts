@@ -37,6 +37,7 @@ export {
   renegotiationMax,
 } from "./extensions";
 export { stretchProvision, type StretchResult } from "./stretch";
+export { setOff, type SetOffInput, type SetOffResult } from "./setoff";
 export {
   poisonPillValues,
   validateSecondRoundPickException,

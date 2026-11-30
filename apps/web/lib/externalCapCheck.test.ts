@@ -31,9 +31,9 @@ import capHits2027 from "../../../packages/data/src/spotrac-cap-hits-2027.json";
 // them. What is left is listed below, each with the reason it is left.
 //
 // Their figure is still not automatically right: Hyland's one-year minimum is
-// deemed at the two-year figure under §3(f) here and not there, and their
-// Lillard set-off is an arithmetic this sheet does not model. The point is
-// that every disagreement is a sentence, not a bound.
+// deemed at the two-year figure under §3(f) here and not there. The point is
+// that every disagreement is a sentence, not a bound. (Their Lillard set-off
+// was one of those sentences for two months, and they were right.)
 //
 // Refresh with: node packages/data/scripts/scrape-apron-tracker.mjs (totals)
 //               node packages/data/scripts/scrape-external-rosters.mjs (pages)
@@ -88,10 +88,10 @@ const gap = (t: string) => Math.max(0, Math.abs(ourSalary(t) - theirSalary(t)) -
  * it a check rather than an exemption.
  */
 const EXPLAINED: Record<string, { maxGap: number; why: string }> = {
-  MIL: {
-    maxGap: 1_250_000,
-    why: "Lillard's stretched dead money reads $22,516,603 a season here and $21,311,053 on Spotrac's Milwaukee page: they apply a set-off for the salary he signed for in Portland, an arithmetic this sheet does not model. The $1,205,550 is that set-off by their reckoning.",
-  },
+  // (Milwaukee was here from Sep 22 for $1,205,550: Spotrac's page had taken
+  // a set-off off Lillard's stretched charge for the salary Portland paid him
+  // and the sheet had not. It is Art. XXVII arithmetic and the sheet does it
+  // now, from set-offs.json; the two agree to the dollar. setOff.test.ts.)
   LAC: {
     maxGap: 130_000,
     why: "Blake Wesley's 10-day hardship deal (Oct 29). Both sides price it the same way, his §3(f) deemed $2,449,421 over 174 days, or $14,077 a day. Spotrac prints the one day accrued; this sheet charges all ten ($140,771), since a 10-day is guaranteed on signing. The ten days ran out Nov 7 with no waive in the feed, and Spotrac's Nov 9 page still prints the one day's $14,077; all ten are owed, so the sheet's figure stands.",

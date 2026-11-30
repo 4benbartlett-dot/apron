@@ -1,8 +1,10 @@
-import { getLeagueData, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
+import { getLeagueData, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
 import { WAIVED_FREE_AGENTS, SUPPRESS_DEAD_CAP, RESOLVED_OFFER_SHEETS, PENDING_SIGNINGS } from "@apron/data";
 import {
   SEASON_2026_27,
   SEASON_2025_26,
+  LEAGUE_CONSTANTS,
+  setOff,
   CALENDAR_2026_27,
   leaguePhaseOn,
   tradeTimingOn,
@@ -1877,8 +1879,67 @@ function stampTradeEligibility(contracts: Contract[]): Contract[] {
   });
 }
 
+/* ------------------------------- SET-OFF ------------------------------- */
+//
+// A team that waives a player and still owes him has the charge reduced when
+// another team pays him more than the one-year minimum in a season the old
+// contract covered: half the difference (Art. XXVII §1(a)). It reaches Team
+// Salary because that counts what is "paid or to be paid" to a waived player
+// (Art. VII §4(a)(1)(i)).
+//
+// Who, when and why is in set-offs.json; the engine does the arithmetic. The
+// reduction is applied after the regular season it was earned in (Bobby
+// Marks on Lillard, Jul 17, 2025: "applied after the 2025/26 regular
+// season"), so an entry for the season in progress is computed here and
+// held. Milwaukee's charge for Lillard is $21,311,052 this season for the
+// $14,104,000 Portland paid him last season, and falls again in April.
+
+export interface SetOffLine {
+  player: string;
+  firstTeam: string;
+  subsequentTeam: string;
+  season: string;
+  /** The reduction for that season's earnings, and per stretched season. */
+  amount: number;
+  perYear: number;
+  stretched: boolean;
+  /** False while the season it was earned in is still being played. */
+  applied: boolean;
+  why: string;
+}
+export const SET_OFF_LEDGER: SetOffLine[] = SET_OFFS.map((e) => {
+  const scale = LEAGUE_CONSTANTS[e.terminatedIn];
+  if (!scale) throw new Error(`set-offs.json: no minimum scale on file for ${e.terminatedIn} (${e.player})`);
+  const r = setOff({ earned: e.earned, yearsOfServiceAtTermination: e.yearsOfServiceAtTermination, stretchedOver: e.stretchedOver }, scale);
+  return {
+    player: e.player,
+    firstTeam: e.firstTeam,
+    subsequentTeam: e.subsequentTeam,
+    season: e.season,
+    amount: r.amount,
+    perYear: r.perYear,
+    stretched: (e.stretchedOver ?? 1) > 1,
+    applied: e.season < YEAR || (e.season === YEAR && DATA_AS_OF > CALENDAR.regularSeasonEnd),
+    why: e.why,
+  };
+});
+
+function applySetOffs(contracts: Contract[]): Contract[] {
+  const applied = SET_OFF_LEDGER.filter((l) => l.applied && l.amount > 0);
+  if (!applied.length) return contracts;
+  return contracts.map((c) => {
+    if (!c.deadMoney) return c;
+    const mine = applied.filter((l) => l.firstTeam === c.teamId && normName(l.player) === normName(c.playerName));
+    if (!mine.length) return c;
+    // A stretched charge loses the same amount in every season of the
+    // stretch (§5(a)); an unstretched one loses it in the season it was for.
+    const off = (leagueYear: string) => mine.reduce((s, l) => s + (l.stretched ? l.perYear : l.season === leagueYear ? l.amount : 0), 0);
+    return { ...c, years: c.years.map((y) => ({ ...y, salary: Math.max(0, y.salary - off(y.leagueYear)) })) };
+  });
+}
+
 /** Base working roster set: trades + signings applied, rookies added. */
-export const BASE_CONTRACTS: Contract[] = stampTradeEligibility(stampYearsOfService(
+export const BASE_CONTRACTS: Contract[] = stampTradeEligibility(stampYearsOfService(applySetOffs(
   applyFiledFutureSalaries(applyFiledSalaries(
     applyIncentives(
       deemVetMinimums(
@@ -1889,7 +1950,7 @@ export const BASE_CONTRACTS: Contract[] = stampTradeEligibility(stampYearsOfServ
         ),
       ),
     )),
-  ),
+  )),
 ));
 export const TRADES_APPLIED = [...afterTrades.moved, ...rookiesAfterTrades.moved];
 export const SIGNINGS_APPLIED = [...afterSignings.signed, ...afterSignedFA.signed];

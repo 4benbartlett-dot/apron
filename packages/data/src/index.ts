@@ -3,6 +3,7 @@ import raw from "./contracts-2025-26.json";
 import rookiesRaw from "./rookies-2026.json";
 import transactionsRaw from "./transactions.json";
 import manualMovesRaw from "./manual-moves.json";
+import setOffsRaw from "./set-offs.json";
 import retiredRaw from "./retired-2026.json";
 import waivedRaw from "./waived-2025-26.json";
 import impactRaw from "./impact-2026.json";
@@ -568,3 +569,25 @@ export const ROOKIES_2026 = rookiesRaw as unknown as Contract[];
 export function getLeagueData(): LeagueData {
   return LEAGUE_2025_26;
 }
+
+/** One season's set-off against a waived contract (Art. XXVII), with its
+ * evidence. The app computes the amount; this file says who, when and why. */
+export interface SetOffEntry {
+  player: string;
+  firstTeam: string;
+  subsequentTeam: string;
+  /** The Salary Cap Year the money was earned in. */
+  season: string;
+  /** What the new team pays him that season. */
+  earned: number;
+  /** The Salary Cap Year the first contract was terminated in. */
+  terminatedIn: string;
+  yearsOfServiceAtTermination: number;
+  /** Seasons the first team stretched the money over, if it did. */
+  stretchedOver?: number;
+  why: string;
+}
+export const SET_OFFS: SetOffEntry[] = (setOffsRaw as { setOffs: SetOffEntry[] }).setOffs;
+/** Waived players paid by another team where no set-off is taken, each with the reason. */
+export const SET_OFFS_NOT_APPLIED: { player: string; firstTeam: string; why: string }[] =
+  (setOffsRaw as { notApplied: { player: string; firstTeam: string; why: string }[] }).notApplied;

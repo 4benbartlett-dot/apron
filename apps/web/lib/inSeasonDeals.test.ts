@@ -246,7 +246,8 @@ describe("a rest-of-season signing with no term on the row", () => {
   // dataIntegrity.test.ts caught it. The waiver row states the dead cap now.
   // "His guaranteed $5.4MM salary remained on Milwaukee's cap after he
   // cleared waivers" (Hoops Rumors, Nov 25). Milwaukee's set-off against
-  // what Orlando pays him (Art. XXVII) is not modeled.
+  // what Orlando pays him (Art. XXVII) comes off after the season:
+  // setOff.test.ts.
   it("signing with Orlando does not take Porter's $5,390,700 off Milwaukee's books", () => {
     const owed = dead("MIL", "Kevin Porter Jr.")!;
     expect(owed).toBeDefined();

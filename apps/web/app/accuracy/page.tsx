@@ -23,6 +23,7 @@ const COVERED = [
   "Extensions, each with their own year limits, raise limits, and the extend-and-trade freeze window.",
   "Draft picks that behave like the real thing: a pick you already owe is off your board, the Stepien rule stops you trading away first-rounders two years running, and every trade updates who owns what for the moves that follow.",
   "Waive a player yourself and the guaranteed money sticks to your books as dead money — counting against the cap, tax, and apron — following the real guarantee. Choose to stretch it and it spreads evenly over 2N+1 years under the 15%-of-cap guardrail.",
+  "Set-off on the real sheets: when a waived player signs elsewhere for more than the one-year minimum, his old team's charge drops by half the difference (Art. XXVII), after the season he earns it in. Milwaukee's charge for Damian Lillard is $21.3M and not $22.5M for that reason. Buyouts usually give the right up, and those are left alone. A waive you make on the board is not set off against a later signing.",
   "Your actual July 2026 starting point: which teams already spent an exception, who is hard-capped and why, and which cap-room teams gave up their mid-level and bi-annual for the year.",
 ];
 
