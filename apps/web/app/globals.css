@@ -9612,6 +9612,157 @@ button:active { transform: translateY(0.5px); }
 .egg-thewall { display: none; }
 }
 
+/* ---------- December 2026: the ruling, the reunion, the horn ---------- */
+
+/* LAC — Compliance: the league office reads a Clippers signing twice. */
+.egg-compliance { position: fixed; z-index: 60; pointer-events: none; overflow: hidden; border-radius: var(--cp-r); animation: cp-out 0.6s 4s ease both; }
+@keyframes cp-out { to { opacity: 0; } }
+.cp-veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--panel) 93%, transparent); backdrop-filter: saturate(0.55); opacity: 0; animation: cp-veil-kf 0.4s ease forwards; }
+@keyframes cp-veil-kf { to { opacity: 1; } }
+.cp-scan { position: absolute; left: 0; right: 0; top: 0; height: 34px; margin-top: -34px; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--tier-second_apron) 16%, transparent) 70%, color-mix(in srgb, var(--tier-second_apron) 85%, transparent) 97%, transparent); animation: cp-scan-kf 1.15s 0.25s cubic-bezier(0.45, 0, 0.55, 1) both; }
+.cp-scan-b { animation-delay: 1.5s; }
+@keyframes cp-scan-kf { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: calc(100% + 34px); opacity: 0; } }
+.cp-rec { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: cp-veil-kf 0.3s 0.2s ease forwards; }
+.cp-rec i { width: 7px; height: 7px; border-radius: 50%; background: var(--tier-second_apron); box-shadow: 0 0 6px var(--tier-second_apron); animation: cp-blink 0.9s steps(2, jump-none) infinite; }
+@keyframes cp-blink { 50% { opacity: 0.15; } }
+.cp-list { position: absolute; left: 18px; top: 52px; display: grid; gap: 11px; }
+.cp-line { display: flex; align-items: center; gap: 9px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12.5px; letter-spacing: 0.02em; color: var(--text); opacity: 0; transform: translateX(-6px); animation: cp-line-kf 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes cp-line-kf { to { opacity: 1; transform: none; } }
+.cp-box { position: relative; width: 13px; height: 13px; flex-shrink: 0; border: 1.5px solid var(--border-strong); border-radius: 3px; background: var(--panel); }
+.cp-box b { position: absolute; left: 3px; top: -3px; width: 6px; height: 11px; border: solid var(--tier-below_cap); border-width: 0 2.5px 2.5px 0; transform: rotate(40deg) scale(0); transform-origin: 60% 80%; animation: cp-tick-kf 0.26s cubic-bezier(0.34, 1.7, 0.5, 1) forwards; }
+@keyframes cp-tick-kf { to { transform: rotate(40deg) scale(1); } }
+.cp-stamp { position: absolute; right: 8%; top: 150px; font-size: 26px; color: var(--tier-below_cap); animation: stamp-in 0.45s 2.65s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+
+/* LAC — The Shelf: the forfeited firsts, struck and dropped one at a time. */
+.egg-forfeit { position: fixed; z-index: 60; pointer-events: none; overflow: hidden; border-radius: var(--ff-r); animation: cp-out 0.6s 4.5s ease both; }
+.ff-veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--panel) 93%, transparent); opacity: 0; animation: cp-veil-kf 0.35s ease forwards; }
+.ff-head { position: absolute; left: 0; right: 0; top: 54px; text-align: center; font-family: var(--font-mono), ui-monospace, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: cp-veil-kf 0.4s 0.15s ease forwards; }
+.ff-shelf { position: absolute; left: 7%; right: 7%; top: 86px; height: 44px; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 5px; border-bottom: 2px solid var(--border-strong); }
+.ff-tag { position: relative; align-self: end; margin-bottom: 3px; padding: 5px 2px 4px; text-align: center; white-space: nowrap; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--border-strong); border-radius: 4px; box-shadow: 0 1px 0 var(--border); opacity: 0; transform-origin: 50% 100%; animation: ff-tag-in 0.4s cubic-bezier(0.34, 1.5, 0.5, 1) forwards, ff-tag-drop 0.85s cubic-bezier(0.5, 0, 0.9, 0.4) forwards; }
+@keyframes ff-tag-in { from { opacity: 0; transform: translateY(-14px) rotate(var(--tilt)); } to { opacity: 1; transform: none; } }
+@keyframes ff-tag-drop { 0% { opacity: 1; transform: none; } 18% { transform: translateY(-3px) rotate(calc(var(--tilt) * -1)); } 100% { opacity: 0; transform: translateY(190px) rotate(calc(var(--tilt) * 9)); } }
+.ff-tag i { position: absolute; left: 3px; right: 3px; top: 50%; height: 2.5px; margin-top: -1px; border-radius: 2px; background: var(--tier-second_apron); transform: rotate(-9deg) scaleX(0); animation: ff-strike 0.2s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+@keyframes ff-strike { to { transform: rotate(-9deg) scaleX(1); } }
+.ff-out { position: absolute; left: 0; right: 0; top: 176px; text-align: center; font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; font-weight: 600; color: var(--text); opacity: 0; animation: ff-out-kf 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ff-out b { color: var(--tier-below_cap); }
+@keyframes ff-out-kf { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* LEAGUE — The File: a closed case, reopened. */
+.egg-casefile { position: fixed; inset: 0; z-index: 190; pointer-events: none; animation: cf-out 0.7s 5.4s ease both; }
+@keyframes cf-out { to { opacity: 0; } }
+.cf-dim { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 48%, rgba(23, 20, 14, 0.42), rgba(23, 20, 14, 0.82)); opacity: 0; animation: cp-veil-kf 0.5s ease forwards; }
+.cf-desk { position: absolute; inset: 0; display: grid; place-items: center; perspective: 900px; }
+.cf-folder { position: relative; width: min(340px, 78vw); aspect-ratio: 4 / 3; transform: translateY(70vh) rotate(-9deg); animation: cf-slide 0.85s 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+@keyframes cf-slide { 0% { transform: translateY(70vh) rotate(-9deg); } 70% { transform: translateY(-6px) rotate(-1.5deg); } 100% { transform: translateY(0) rotate(-2.5deg); } }
+.cf-tab { position: absolute; left: 8%; top: -22px; height: 24px; padding: 5px 14px 0; background: #d9bd83; border: 1px solid #a98c52; border-bottom: 0; border-radius: 7px 7px 0 0; font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5a4520; white-space: nowrap; }
+.cf-sheet { position: absolute; left: 5%; right: 3%; top: -5px; bottom: 6px; background: #fdfcf8; border: 1px solid #ddd6c3; border-radius: 3px; transform: rotate(1.4deg); }
+.cf-sheet-b { transform: rotate(-0.8deg); left: 3%; right: 6%; }
+.cf-cover { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 9px; padding: 9% 9% 0; background: linear-gradient(170deg, #e4c98f, #d6b878 70%, #cbab69); border: 1px solid #a98c52; border-radius: 4px 9px 6px 6px; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.cf-office { font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #6d5526; }
+.cf-re { font-family: var(--font-mono), ui-monospace, monospace; font-size: clamp(12px, 3.6vw, 15px); font-weight: 600; color: #2c2212; }
+.cf-rule { display: block; height: 1.5px; width: 82%; background: rgba(90, 69, 32, 0.32); }
+.cf-rule-b { width: 64%; }
+.cf-rule-c { width: 73%; }
+.cf-closed { position: absolute; left: 9%; bottom: 12%; font-size: clamp(16px, 5vw, 22px); color: rgba(64, 52, 30, 0.55); transform: rotate(-7deg); }
+.cf-reopened { position: absolute; right: 5%; bottom: 20%; font-size: clamp(24px, 8vw, 38px); border-width: 4px; padding: 2px 14px; color: #bd2828; opacity: 0; animation: cf-slam 0.5s 2.6s cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
+@keyframes cf-slam { 0% { opacity: 0; transform: scale(2.6) rotate(-20deg); } 55% { opacity: 1; transform: scale(0.93) rotate(-9deg); } 78% { transform: scale(1.05) rotate(-12.5deg); } 100% { opacity: 1; transform: scale(1) rotate(-11deg); } }
+.egg-casefile .cf-desk { animation: cf-thud 0.32s 2.86s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes cf-thud { 20% { transform: translate(-3px, 4px); } 45% { transform: translate(3px, -2px); } 70% { transform: translate(-1px, 1px); } }
+
+/* TOR — Four Bounces: the ball sits on the iron four times, then drops. */
+.egg-bounces { position: fixed; z-index: 60; pointer-events: none; border-radius: var(--fb-r); animation: cp-out 0.6s 5.2s ease both; }
+.egg-bounces { overflow: hidden; }
+.fb-glow { position: absolute; inset: 0; border-radius: var(--fb-r); background: radial-gradient(90% 150px at 70% 120px, rgba(206, 17, 65, 0.13), transparent 75%), linear-gradient(to bottom, color-mix(in srgb, var(--panel) 95%, transparent) 0, color-mix(in srgb, var(--panel) 95%, transparent) 230px, transparent 330px); box-shadow: inset 0 0 0 1.5px rgba(206, 17, 65, 0.4); opacity: 0; animation: fb-glow-kf 5.6s 0.1s ease both; }
+@keyframes fb-glow-kf { 0% { opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+.fb-hoop { position: absolute; right: 70px; top: 124px; width: 46px; height: 0; }
+.fb-board { position: absolute; left: 44px; top: -34px; width: 5px; height: 46px; border-radius: 2px; background: color-mix(in srgb, var(--text) 78%, transparent); opacity: 0; animation: cp-veil-kf 0.3s 0.1s ease forwards; }
+.fb-rim { position: absolute; left: 0; top: -2px; width: 46px; height: 4px; border-radius: 2px; background: #d9541e; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2); transform: scaleX(0); transform-origin: 100% 50%; animation: fb-rim-in 0.3s 0.15s cubic-bezier(0.34, 1.5, 0.5, 1) forwards, fb-rim-ring 0.16s 4 alternate ease-in-out; animation-delay: 0.15s, 1.2s; }
+@keyframes fb-rim-in { to { transform: scaleX(1); } }
+@keyframes fb-rim-ring { to { translate: 0 1.5px; } }
+.fb-net { position: absolute; left: 0; top: 2px; stroke: color-mix(in srgb, var(--text) 62%, transparent); stroke-width: 1.2; stroke-linecap: round; opacity: 0; transform-origin: 50% 0; animation: cp-veil-kf 0.3s 0.25s ease forwards, fb-net-kf 0.55s 3.55s cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes fb-net-kf { 30% { transform: scaleY(1.28) scaleX(0.86); } 62% { transform: scaleY(0.93) scaleX(1.05); } 100% { transform: none; } }
+.fb-ping { position: absolute; left: 14px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #d9541e; opacity: 0; animation: fb-ping-kf 0.5s ease-out both; }
+@keyframes fb-ping-kf { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.9); } }
+.fb-ball { position: absolute; left: 12px; top: -22px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #f5a05a, #dc6a1e 58%, #a8480f); box-shadow: inset -1px -2px 0 rgba(0, 0, 0, 0.18), 0 0 0 0.6px rgba(60, 25, 5, 0.6); opacity: 0; animation: fb-ball-kf 3.5s 0.5s linear both; }
+.fb-ball::before, .fb-ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 0 solid rgba(60, 25, 5, 0.6); }
+.fb-ball::before { border-left-width: 1px; transform: translateX(9.5px) scaleX(0.02); background: rgba(60, 25, 5, 0.6); }
+.fb-ball::after { border-top-width: 1px; transform: translateY(9.5px); border-radius: 0; }
+/* x drifts across the cylinder; y is the height off the iron. Up eases out,
+   down eases in. Touches land at 20%, 38%, 52% and 64% of the flight. */
+@keyframes fb-ball-kf {
+  0% { opacity: 0; transform: translate(-170px, 92px) rotate(-300deg); animation-timing-function: cubic-bezier(0.2, 0.75, 0.5, 1); }
+  5% { opacity: 1; }
+  12% { transform: translate(-58px, -46px) rotate(-150deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  20% { transform: translate(-7px, 0) rotate(-60deg); animation-timing-function: cubic-bezier(0.15, 0.7, 0.4, 1); }
+  29% { transform: translate(2px, -38px) rotate(-10deg); animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.5); }
+  38% { transform: translate(9px, 0) rotate(40deg); animation-timing-function: cubic-bezier(0.15, 0.7, 0.4, 1); }
+  45% { transform: translate(4px, -22px) rotate(64deg); animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.5); }
+  52% { transform: translate(-5px, 0) rotate(86deg); animation-timing-function: cubic-bezier(0.15, 0.7, 0.4, 1); }
+  58% { transform: translate(-1px, -11px) rotate(98deg); animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.5); }
+  64% { transform: translate(4px, 0) rotate(108deg); animation-timing-function: cubic-bezier(0.15, 0.7, 0.4, 1); }
+  70% { transform: translate(2px, -4px) rotate(112deg); animation-timing-function: ease-in-out; }
+  78% { transform: translate(1px, 0) rotate(114deg); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
+  86% { opacity: 1; transform: translate(1px, 12px) rotate(120deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  96% { opacity: 1; transform: translate(1px, 62px) rotate(150deg); }
+  100% { opacity: 0; transform: translate(1px, 84px) rotate(160deg); }
+}
+.fb-count { position: absolute; left: 26px; top: 62px; display: flex; gap: 16px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 24px; font-weight: 600; color: var(--text); }
+.fb-count b { opacity: 0; transform: scale(1.8); animation: fb-count-kf 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
+@keyframes fb-count-kf { to { opacity: 1; transform: none; } }
+.fb-stamp { position: absolute; left: 34%; top: 132px; white-space: nowrap; font-size: 21px; color: #ce1141; opacity: 0; animation: fb-stamp-kf 0.5s 3.75s cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
+@keyframes fb-stamp-kf { 0% { opacity: 0; transform: translateX(-50%) scale(2) rotate(-12deg); } 60% { opacity: 1; transform: translateX(-50%) scale(0.95) rotate(-3deg); } 100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-5deg); } }
+
+/* LEAGUE — The Horn: a deadline-day trade, a second before three. */
+.egg-horn { position: fixed; inset: 0; z-index: 190; pointer-events: none; animation: cf-out 0.6s 4.3s ease both; }
+.hn-frame { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 0 5px #e02a2a, inset 0 0 46px 10px rgba(224, 42, 42, 0.6), inset 0 0 150px 30px rgba(224, 42, 42, 0.26); }
+.egg-horn.hn-over .hn-frame { animation: hn-frame-kf 2s ease-out both; }
+@keyframes hn-frame-kf { 0% { opacity: 0; } 5% { opacity: 1; } 16% { opacity: 0.45; } 24% { opacity: 1; } 70% { opacity: 0.9; } 100% { opacity: 0; } }
+.hn-board { position: absolute; left: 50%; top: 84px; display: grid; justify-items: center; gap: 7px; padding: 11px 22px 13px; background: #14110b; border: 1px solid #3b3424; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06); transform: translate(-50%, -190px); animation: hn-drop 0.5s 0.08s cubic-bezier(0.25, 1.25, 0.4, 1) forwards; }
+@keyframes hn-drop { to { transform: translate(-50%, 0); } }
+.hn-label { font-family: var(--font-mono), ui-monospace, monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #a69c80; white-space: nowrap; }
+.hn-clock { position: relative; display: flex; align-items: center; gap: 12px; }
+.hn-digits { font-family: var(--font-mono), ui-monospace, monospace; font-size: clamp(34px, 9vw, 54px); font-weight: 600; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: #ff5a3c; text-shadow: 0 0 14px rgba(255, 70, 40, 0.75), 0 0 2px rgba(255, 190, 160, 0.9); }
+.egg-horn.hn-over .hn-digits { color: #ff2f2f; animation: hn-flash 0.24s 5 alternate steps(2, jump-none); }
+@keyframes hn-flash { to { opacity: 0.25; } }
+.hn-lamp { width: 11px; height: 11px; border-radius: 50%; background: #3a1512; box-shadow: inset 0 0 0 1px #5d2a22; }
+.egg-horn.hn-over .hn-lamp { background: #ff2f2f; box-shadow: 0 0 14px 4px rgba(255, 47, 47, 0.8); }
+.hn-stamp { position: absolute; left: 50%; top: calc(84px + 126px); font-size: clamp(26px, 7vw, 42px); border-width: 4px; padding: 2px 18px; color: var(--tier-below_cap); background: color-mix(in srgb, var(--panel) 88%, transparent); opacity: 0; animation: hn-stamp-kf 0.45s 1.62s cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
+@keyframes hn-stamp-kf { 0% { opacity: 0; transform: translateX(-50%) scale(2.3) rotate(-14deg); } 55% { opacity: 1; transform: translateX(-50%) scale(0.94) rotate(-3deg); } 100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-5deg); } }
+
+/* MECHANIC — Taffy: one block of salary pulled out to 2n + 1 seasons. */
+.egg-taffy { position: fixed; z-index: 60; pointer-events: none; overflow: hidden; border-radius: var(--tf-r); animation: cp-out 0.6s 3.6s ease both; }
+.tf-veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--panel) 93%, transparent); opacity: 0; animation: cp-veil-kf 0.35s ease forwards; }
+.tf-pull { position: absolute; left: 8%; right: 8%; top: 120px; height: 40px; display: grid; place-items: center; }
+.tf-block { grid-area: 1 / 1; width: 100%; height: 40px; border-radius: 5px; background: var(--accent); transform: scaleX(0.16); animation: tf-in 0.35s 0.15s cubic-bezier(0.34, 1.5, 0.5, 1) backwards, tf-pull-kf 1.1s 0.6s cubic-bezier(0.6, 0, 0.2, 1) forwards, tf-gone 0.12s 1.75s linear forwards; }
+@keyframes tf-in { from { opacity: 0; transform: scaleX(0.16) scaleY(0.2); } }
+@keyframes tf-pull-kf { 0% { transform: scaleX(0.16) scaleY(1); } 55% { transform: scaleX(0.72) scaleY(0.5); } 82% { transform: scaleX(1.04) scaleY(0.24); } 100% { transform: scaleX(1) scaleY(0.3); } }
+@keyframes tf-gone { to { opacity: 0; } }
+.tf-slices { grid-area: 1 / 1; width: 100%; height: 12px; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
+.tf-slices i { border-radius: 3px; background: var(--accent); opacity: 0; animation: tf-slice 0.42s cubic-bezier(0.34, 1.7, 0.5, 1) forwards; }
+@keyframes tf-slice { 0% { opacity: 1; transform: scaleY(1); } 40% { opacity: 1; transform: scaleY(2.3) translateY(-2px); } 100% { opacity: 1; transform: none; } }
+.tf-math { position: absolute; left: 0; right: 0; top: 180px; text-align: center; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); opacity: 0; animation: ff-out-kf 0.45s 1.95s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.tf-math b { color: var(--text); }
+.tf-stamp { position: absolute; left: 50%; top: 52px; white-space: nowrap; font-size: 19px; color: var(--accent-ink); opacity: 0; animation: fb-stamp-kf 0.5s 2.2s cubic-bezier(0.22, 1.2, 0.36, 1) forwards; }
+
+/* Dec. 25: snow through the page. Paper-white by lamplight, ink-grey by day. */
+.egg-snow { position: fixed; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; animation: cf-out 1.2s 12s ease both; }
+.egg-snow i { position: absolute; top: -12px; border-radius: 50%; background: color-mix(in srgb, var(--text) 30%, var(--panel)); box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text) 22%, transparent); animation: snow-fall linear both; }
+@media (prefers-color-scheme: dark) { .egg-snow i { background: #f4f1e9; box-shadow: 0 0 5px rgba(244, 241, 233, 0.5); } }
+@keyframes snow-fall { 0% { transform: translate(0, 0); } 50% { transform: translate(var(--dx), 52vh); } 100% { transform: translate(calc(var(--dx) * -0.4), 104vh); } }
+
+/* The 404's waiver wire: two feed rows for the address that isn't here. */
+.nf-wire { width: min(560px, 100%); text-align: left; }
+.nf-row { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.45; opacity: 0; animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nf-row:last-child { border-bottom: 1px solid var(--border); }
+.nf-row .nf-date { font-family: var(--font-mono), ui-monospace, monospace; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.nf-row .nf-type { font-family: var(--font-mono), ui-monospace, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.nf-row .nf-path { font-family: var(--font-mono), ui-monospace, monospace; font-weight: 600; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-compliance, .egg-forfeit, .egg-casefile, .egg-bounces, .egg-horn, .egg-taffy, .egg-snow { display: none; }
+  .nf-row { animation: none; opacity: 1; }
+}
+
 /* ------------------------------------------------------------------ */
 /*  Front office (/admin) — the same paper, with forms on it            */
 /* ------------------------------------------------------------------ */

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WaiverWire } from "@/components/WaiverWire";
 
 export default function NotFound() {
   return (
@@ -19,7 +20,8 @@ export default function NotFound() {
           How to play
         </Link>
       </div>
-      <div className="tabular mt-8 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+      <WaiverWire />
+      <div className="tabular mt-6 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
         404 · 2023 CBA · Art. Four-Oh-Four
       </div>
     </div>

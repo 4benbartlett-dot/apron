@@ -17,7 +17,8 @@ import {
   type MechanismId,
 } from "@apron/cba-engine";
 import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, fitTpePlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
-import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEgg, rockCrackEgg, subwayEgg, chalkTossEgg, hawkDiveEgg, cigarEgg, swarmEgg, stampedeEgg, summitEgg, assemblyLineEgg, lightYearsEgg, launchEgg, brickyardEgg, theWallEgg, premiereEgg, gritGrindEgg, whiteHotEgg, antlersEgg, northernLightsEgg, beadThrowEgg, bingBongEgg, finaleEgg, bellTollEgg, valleySunriseEgg, dameTimeEgg, theNorthEgg, theRiffEgg, blossomsEgg, perfectionEgg, lotteryEgg, freezeEgg, auditEgg, commissionerEgg, heistEgg } from "@/components/teamEggs";
+import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEgg, rockCrackEgg, subwayEgg, chalkTossEgg, hawkDiveEgg, cigarEgg, swarmEgg, stampedeEgg, summitEgg, assemblyLineEgg, lightYearsEgg, launchEgg, brickyardEgg, theWallEgg, premiereEgg, gritGrindEgg, whiteHotEgg, antlersEgg, northernLightsEgg, beadThrowEgg, bingBongEgg, finaleEgg, bellTollEgg, valleySunriseEgg, dameTimeEgg, theNorthEgg, theRiffEgg, blossomsEgg, perfectionEgg, lotteryEgg, freezeEgg, auditEgg, commissionerEgg, heistEgg, complianceEgg, forfeitEgg, caseFileEgg, fourBouncesEgg, hornEgg, taffyEgg } from "@/components/teamEggs";
+import { LEAGUE_RULINGS, forfeituresOf, rulingDateLabel } from "@apron/data";
 import { suggestSignings, faImpact, SIGN_POSITIONS } from "@/lib/signingFit";
 import { ImpactPill, PosBadge } from "@/components/PlayerTags";
 import { Term } from "@/components/Term";
@@ -381,7 +382,11 @@ export default function OffseasonSim() {
     // league jackpots
     const perfectTeam = board.find((t) => gains[t] && gains[t]!.projWins >= 82 && touches(t));
     const lotteryTeam = board.find((t) => gains[t] && gains[t]!.projWins <= 8 && touches(t));
-    const touchedAll = TEAM_IDS.every((t) => lg.moves.some((m) => moveTouches(m, t)));
+    // An extension or a waive names no team, and moveTouches answers "yes"
+    // for every team so the projection can decide. Counted here, one waive
+    // was all thirty franchises and summoned the Commissioner on move one.
+    const namesTeams = (m: Move) => m.kind !== "extend" && m.kind !== "waive";
+    const touchedAll = TEAM_IDS.every((t) => lg.moves.some((m) => namesTeams(m) && moveTouches(m, t)));
     const spendOf = (m: Move) => (m.kind === "sign" || m.kind === "sign_trade" || m.kind === "extend" ? m.salary * (m.years ?? 1) : 0);
     const spentNow = lg.moves.reduce((s2, m) => s2 + spendOf(m), 0);
     // team pieces
@@ -446,6 +451,33 @@ export default function OffseasonSim() {
       });
       if (!(heistWinner && bestNet >= 25 && bestRecv >= bestGiven * 2 && board.includes(heistWinner))) heistWinner = undefined;
     }
+    // ---- the ruling, the reunion, the horn ----
+    // The Clippers' monitoring program: its ruling, and which of its years
+    // the board's day falls in. Nothing fires once the program has run out.
+    const lacRuling = LEAGUE_RULINGS.find((r) => r.team === "LAC" && r.penalties.some((p) => p.kind === "monitoring"));
+    const monitorYears = lacRuling?.penalties.flatMap((p) => (p.kind === "monitoring" ? [p.years] : []))[0] ?? 0;
+    const monitorYear = lacRuling
+      ? Math.floor((Date.parse(SIM_DATE) - Date.parse(lacRuling.date)) / (365.25 * 86_400_000)) + 1
+      : 0;
+    const lacMonitored = !!lacRuling && monitorYear >= 1 && monitorYear <= monitorYears;
+    const lacSigned =
+      lacMonitored && board.includes("LAC")
+        ? mv.kind === "sign" && mv.teamId === "LAC"
+          ? mv.playerId
+          : mv.kind === "sign_trade" && mv.toTeam === "LAC"
+            ? mv.playerId
+            : undefined
+        : undefined;
+    const lacForfeited = forfeituresOf("LAC").filter((f) => f.round === 1).map((f) => f.year).sort();
+    const lacFirstOut =
+      mv.kind === "trade" && board.includes("LAC") && lacForfeited.length > 0
+        ? (mv.picks ?? []).find((p) => p.from === "LAC" && p.to !== "LAC" && p.id.endsWith("|1"))
+        : undefined;
+    const KAWHI = "leonaka01";
+    const kawhiHome = mv.kind === "trade" && !!lacRuling && mv.players.some((p) => p.playerId === KAWHI && p.to === "LAC");
+    const kawhiInToronto = lg.contracts.some((c) => c.playerId === KAWHI && c.teamId === "TOR" && !c.deadMoney);
+    const stretched = mv.kind === "waive" && mv.stretch ? before?.find((c) => c.playerId === mv.playerId && !c.deadMoney) : undefined;
+
     // League jackpots — one takeover per move, rarest first, and each rung
     // checks its cooldown so a spent show doesn't swallow the move for the
     // rungs below it. Perfection/Lottery/Commissioner/Audit fire from the
@@ -453,10 +485,13 @@ export default function OffseasonSim() {
     // its show, and the once-per-session policy is what stops repeats.
     if (perfectTeam && eggReady("perfection")) perfectionEgg(teamMeta(perfectTeam).name);
     else if (lotteryTeam && eggReady("lottery")) lotteryEgg(lotteryTeam);
+    else if (kawhiHome && eggReady("casefile")) caseFileEgg(rulingDateLabel(lacRuling!.date));
     else if (touchedAll && eggReady("commish")) commissionerEgg();
     else if (frozeOver && touches(frozeOver) && eggReady(`freeze:${frozeOver}`)) freezeEgg(frozeOver);
     else if (spentNow >= 1_000_000_000 && eggReady("audit")) auditEgg(`${spentNow.toLocaleString("en-US")}`);
     else if (heistWinner && eggReady("heist")) heistEgg(teamMeta(heistWinner).name);
+    else if (mv.kind === "trade" && mv.day === "deadline" && eggReady("horn"))
+      hornEgg(shortDate(TRADE_DEADLINE).replace(/, \d{4}$/, ""));
 
     // Team reactions — independent checks (not else-if): a multi-team deal
     // can trip several, and the queue serializes them. Ordered by billing.
@@ -506,6 +541,13 @@ export default function OffseasonSim() {
     if ((gains.LAC?.wins ?? 0) >= 2 && touches("LAC")) theWallEgg();
     if ((gains.ORL?.wins ?? 0) >= 2 && touches("ORL")) finaleEgg();
     if (gainOf("PHX") && touches("PHX")) valleySunriseEgg();
+    if (lacSigned) complianceEgg(lg.playerName(lacSigned), monitorYear, monitorYears);
+    if (lacFirstOut) forfeitEgg(lacForfeited, Number(lacFirstOut.id.split("|")[1]), lacFirstOut.to);
+    if (kawhiInToronto && (gains.TOR?.wins ?? 0) >= 1 && touches("TOR")) fourBouncesEgg();
+    // Art. VII §7(d)(5): twice the seasons left, plus one. The count is the
+    // one the waive itself was booked with.
+    if (stretched && board.includes(stretched.teamId))
+      taffyEgg(stretched.teamId, stretched.playerName, computeWaive(stretched).stretch.years);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lg.moves.length]);
 

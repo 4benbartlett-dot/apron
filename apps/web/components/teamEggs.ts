@@ -71,6 +71,12 @@ const EGG_POLICY: Record<string, "once" | "day" | number> = {
   north: 10 * 60_000,
   riff: 10 * 60_000,
   blossoms: 10 * 60_000,
+  compliance: 10 * 60_000,
+  forfeit: 10 * 60_000,
+  casefile: "once",
+  bounces: 10 * 60_000,
+  horn: 10 * 60_000,
+  taffy: 10 * 60_000,
 };
 function eggAllowed(key: string): boolean {
   const policy = EGG_POLICY[key] ?? EGG_POLICY[key.split(":")[0]!];
@@ -502,6 +508,12 @@ if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
     chalkTossEgg: demo("chalk", chalkTossEgg),
     lightTheBeam: demo("beam", lightTheBeam),
     heatCultureEgg: demo("heat", heatCultureEgg),
+    complianceEgg: demo("compliance", complianceEgg),
+    forfeitEgg: demo("forfeit", forfeitEgg),
+    caseFileEgg: demo("casefile", caseFileEgg),
+    fourBouncesEgg: demo("bounces", fourBouncesEgg),
+    hornEgg: demo("horn", hornEgg),
+    taffyEgg: demo("taffy", taffyEgg),
   };
 }
 
@@ -4152,3 +4164,283 @@ function heistEggRun(winner?: string) {
 }
 
 
+
+/* ---- December 2026: the ruling, the reunion, the horn --------------------
+ * Six that follow the news. On Sept. 2, 2026 the league took five Clippers
+ * firsts, fined the owner $30 million and put the organization under a
+ * five-year monitoring program; on Sept. 14 Kawhi Leonard went back to
+ * Toronto. The callers pass every date and count from league-rulings.json
+ * and the calendar, so nothing here goes stale when the data moves. */
+
+/** Fit an overlay to the part of a board card the reader can see, in
+ * viewport coordinates. A card is a whole roster tall, usually taller than
+ * the window, so a show laid out against the full card plays half of itself
+ * below the fold. Against the visible part, every beat is on screen. A card
+ * scrolled almost out of view gets the full rectangle, and nobody sees it. */
+function overCard(card: HTMLElement, cls: string, radiusVar: string): HTMLDivElement {
+  const r = card.getBoundingClientRect();
+  const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const seenTop = Math.max(r.top, Math.min(header, r.bottom));
+  const seenBottom = Math.min(r.bottom, window.innerHeight);
+  const seen = seenBottom - seenTop >= 240;
+  const top = seen ? seenTop : r.top;
+  const height = seen ? seenBottom - seenTop : r.height;
+  const wrap = document.createElement("div");
+  wrap.className = cls;
+  wrap.style.left = `${r.left}px`;
+  wrap.style.top = `${top}px`;
+  wrap.style.width = `${r.width}px`;
+  wrap.style.height = `${height}px`;
+  wrap.style.setProperty(radiusVar, getComputedStyle(card).borderRadius || "8px");
+  return wrap;
+}
+const esc = (t: string) => t.replace(/[<>&"]/g, (ch) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[ch]!);
+const ORDINAL_WORD = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const countWord = (n: number) => ORDINAL_WORD[n] ?? String(n);
+
+/** LAC — Compliance. The Clippers sign someone, and the league office reads
+ * it twice: a scan line walks the card, three boxes tick in the margin, a
+ * recording light blinks in the corner, and the slip comes back CLEARED.
+ * `year` of `of` is where the monitoring program stands on the board's day. */
+export function complianceEgg(playerName: string, year: number, of: number) {
+  queueEgg("compliance", 4700, () => complianceEggRun(playerName, year, of));
+}
+function complianceEggRun(playerName: string, year: number, of: number) {
+  const stamp = "Cleared";
+  const text = `Read twice at the league office. ${playerName}'s deal is clean. The monitoring program is in year ${countWord(year)} of ${countWord(of)}.`;
+  const why = "Any Clippers signing gets the compliance read.";
+  if (reducedMotion()) {
+    leagueToast(stamp, text, undefined, why);
+    return;
+  }
+  const card = cardOf("LAC");
+  if (!card || document.querySelector(".egg-compliance")) {
+    if (!card) reopenEgg("compliance");
+    return;
+  }
+  const wrap = overCard(card, "egg-compliance", "--cp-r");
+  const lines = ["Contract on file", "Endorsements disclosed", "Team partners: none"];
+  const list = lines
+    .map(
+      (l, i) =>
+        `<span class="cp-line" style="animation-delay:${700 + i * 520}ms">` +
+        `<i class="cp-box"><b style="animation-delay:${980 + i * 520}ms"></b></i>${l}</span>`,
+    )
+    .join("");
+  wrap.innerHTML =
+    '<i class="cp-veil"></i>' +
+    '<i class="cp-scan"></i><i class="cp-scan cp-scan-b"></i>' +
+    '<span class="cp-rec"><i></i>League office · monitoring</span>' +
+    `<span class="cp-list">${list}</span>` +
+    '<b class="cp-stamp stamp">Cleared</b>';
+  document.body.appendChild(wrap);
+  setTimeout(() => leagueToast(stamp, text, undefined, why), 2750);
+  setTimeout(() => wrap.remove(), 4700);
+}
+
+/** LAC — The Shelf. A Clippers first leaves in a trade. The picks the league
+ * already took line up across the card as paper tags, each is struck in red
+ * and drops off the shelf, and the one going out in the trade is the only
+ * tag that leaves with a destination. `years` are the forfeited drafts. */
+export function forfeitEgg(years: number[], tradedYear: number, toTeam: string) {
+  queueEgg("forfeit", 5200, () => forfeitEggRun(years, tradedYear, toTeam));
+}
+function forfeitEggRun(years: number[], tradedYear: number, toTeam: string) {
+  const n = years.length;
+  const stamp = "Noted";
+  const text = `${countWord(n).replace(/^./, (c) => c.toUpperCase())} firsts went to the league office for nothing. This one at least brought something back.`;
+  const why = "Trading a Clippers first after the Sept. 2 ruling.";
+  if (reducedMotion() || n === 0) {
+    leagueToast(stamp, text, "red", why);
+    return;
+  }
+  const card = cardOf("LAC");
+  if (!card || document.querySelector(".egg-forfeit")) {
+    if (!card) reopenEgg("forfeit");
+    return;
+  }
+  const wrap = overCard(card, "egg-forfeit", "--ff-r");
+  const yy = (y: number) => `&rsquo;${String(y).slice(2)}`;
+  const tags = years
+    .map(
+      (y, i) =>
+        `<span class="ff-tag" style="--i:${i};--tilt:${i % 2 ? 3 : -3}deg;animation-delay:${250 + i * 110}ms,${1500 + i * 300}ms">` +
+        `${yy(y)} 1st<i style="animation-delay:${1150 + i * 300}ms"></i></span>`,
+    )
+    .join("");
+  wrap.innerHTML =
+    '<i class="ff-veil"></i>' +
+    '<span class="ff-head">Forfeited to the league</span>' +
+    `<span class="ff-shelf" style="--n:${n}">${tags}</span>` +
+    `<span class="ff-out" style="animation-delay:${1700 + n * 300}ms">${yy(tradedYear)} 1st <b>&rarr; ${esc(toTeam)}</b></span>`;
+  document.body.appendChild(wrap);
+  setTimeout(() => leagueToast(stamp, text, "red", why), 1900 + n * 300);
+  setTimeout(() => wrap.remove(), 5200);
+}
+
+/** LEAGUE · THE FILE — Kawhi Leonard is traded back to the Clippers. The room
+ * dims, a manila folder slides onto the desk already stamped CLOSED, and a
+ * red REOPENED lands across it. Page-covering, so it needs no card.
+ * `fileDate` is the ruling's date as the folder tab prints it. */
+export function caseFileEgg(fileDate: string) {
+  queueEgg("casefile", 6200, () => caseFileEggRun(fileDate));
+}
+function caseFileEggRun(fileDate: string) {
+  const stamp = "Reopened";
+  const text = "The league office would like to see the endorsement paperwork first. All of it.";
+  const why = "Sending Kawhi Leonard back to the Clippers reopens the file.";
+  if (reducedMotion()) {
+    leagueToast(stamp, text, "red", why);
+    return;
+  }
+  if (document.querySelector(".egg-casefile")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "egg-casefile";
+  wrap.setAttribute("role", "status");
+  wrap.innerHTML =
+    '<i class="cf-dim"></i>' +
+    '<div class="cf-desk">' +
+    '<div class="cf-folder">' +
+    `<span class="cf-tab">File ${esc(fileDate)}</span>` +
+    '<span class="cf-sheet"></span><span class="cf-sheet cf-sheet-b"></span>' +
+    '<div class="cf-cover">' +
+    '<span class="cf-office">Office of the Commissioner</span>' +
+    '<span class="cf-re">RE: Leonard, K. &middot; L.A. Clippers</span>' +
+    '<span class="cf-rule"></span><span class="cf-rule cf-rule-b"></span><span class="cf-rule cf-rule-c"></span>' +
+    '<b class="cf-closed stamp">Closed</b>' +
+    '<b class="cf-reopened stamp">Reopened</b>' +
+    "</div></div></div>";
+  document.body.appendChild(wrap);
+  setTimeout(() => leagueToast(stamp, text, "red", why), 3250);
+  setTimeout(() => wrap.remove(), 6200);
+}
+
+/** TOR — Four Bounces. Leonard is a Raptor again and the move makes Toronto
+ * better: a rim hangs off the card's top edge, the ball comes in from the
+ * corner, and it sits on the iron four times, each bounce counted in the
+ * margin, before it drops. May 12, 2019, replayed on a cap sheet. */
+export function fourBouncesEgg() {
+  queueEgg("bounces", 5900, () => fourBouncesEggRun());
+}
+function fourBouncesEggRun() {
+  const stamp = "Four bounces";
+  const text = "Then in. May 12, 2019. He is back in the building where it dropped.";
+  const why = "Toronto improves with Kawhi Leonard on the roster.";
+  if (reducedMotion()) {
+    leagueToast(stamp, text, undefined, why);
+    return;
+  }
+  const card = cardOf("TOR");
+  if (!card || document.querySelector(".egg-bounces")) {
+    if (!card) reopenEgg("bounces");
+    return;
+  }
+  const wrap = overCard(card, "egg-bounces", "--fb-r");
+  // touch times, as a share of the ball's 3.5s flight (see fb-ball-kf)
+  const T0 = 500;
+  const D = 3500;
+  const touches = [0.2, 0.38, 0.52, 0.64];
+  const pings = touches.map((t) => `<i class="fb-ping" style="animation-delay:${Math.round(T0 + t * D)}ms"></i>`).join("");
+  const count = touches
+    .map((t, i) => `<b style="animation-delay:${Math.round(T0 + t * D)}ms">${i + 1}</b>`)
+    .join("");
+  wrap.innerHTML =
+    '<i class="fb-glow"></i>' +
+    '<span class="fb-hoop">' +
+    '<i class="fb-board"></i><i class="fb-rim"></i>' +
+    '<svg class="fb-net" width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden="true">' +
+    '<path d="M2 1 L10 32 M12 1 L16 32 M23 1 L23 32 M34 1 L30 32 M44 1 L36 32 M4 11 L42 11 M7 21 L39 21 M10 32 L36 32"/></svg>' +
+    pings +
+    '<i class="fb-ball"></i>' +
+    "</span>" +
+    `<span class="fb-count">${count}</span>` +
+    '<b class="fb-stamp stamp">Four bounces</b>';
+  document.body.appendChild(wrap);
+  shakeLater(card, T0 + 0.9 * D);
+  setTimeout(() => leagueToast(stamp, text, undefined, why), T0 + 0.93 * D);
+  setTimeout(() => wrap.remove(), 5900);
+}
+function shakeLater(card: HTMLElement, ms: number) {
+  setTimeout(() => {
+    if (card.isConnected) shake(card, "egg-shudder", 600);
+  }, ms);
+}
+
+/** LEAGUE · THE HORN — a trade made with the board set to deadline day. A
+ * scoreboard clock drops from the top of the page and ticks to the hour, the
+ * trade is stamped a second before it, and at the horn the edge of the
+ * screen lights red like the strip around a backboard. `dayLabel` is the
+ * calendar's deadline ("Feb. 11"). */
+export function hornEgg(dayLabel: string) {
+  queueEgg("horn", 5000, () => hornEggRun(dayLabel));
+}
+function hornEggRun(dayLabel: string) {
+  const stamp = "At the horn";
+  const text = "Filed at 2:59:59 p.m. Eastern. The league office picked up on the last ring.";
+  const why = "A trade made with the board set to deadline day.";
+  if (reducedMotion()) {
+    leagueToast(stamp, text, undefined, why);
+    return;
+  }
+  if (document.querySelector(".egg-horn")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "egg-horn";
+  wrap.setAttribute("role", "status");
+  wrap.innerHTML =
+    '<i class="hn-frame"></i>' +
+    '<div class="hn-board">' +
+    `<span class="hn-label">Trade deadline &middot; ${esc(dayLabel)} &middot; p.m. Eastern</span>` +
+    '<span class="hn-clock"><b class="hn-digits">2:59:56</b><i class="hn-lamp"></i></span>' +
+    "</div>" +
+    '<b class="hn-stamp stamp">Filed</b>';
+  document.body.appendChild(wrap);
+  const digits = wrap.querySelector<HTMLElement>(".hn-digits");
+  // one tick every 520ms from the moment the board has dropped in
+  ["2:59:57", "2:59:58", "2:59:59", "3:00:00"].forEach((t, i) => {
+    setTimeout(() => {
+      if (!digits) return;
+      digits.textContent = t;
+      if (i === 3) wrap.classList.add("hn-over");
+    }, 620 + i * 520);
+  });
+  setTimeout(() => leagueToast(stamp, text, undefined, why), 2450);
+  setTimeout(() => wrap.remove(), 5000);
+}
+
+/** MECHANIC · TAFFY — a waive with the stretch provision. One block of salary
+ * sits on the team's card, is pulled out to twice the seasons left plus one,
+ * and snaps into that many thin slices. `seasons` is how many it becomes. */
+export function taffyEgg(team: string, playerName: string, seasons: number) {
+  queueEgg("taffy", 4300, () => taffyEggRun(team, playerName, seasons));
+}
+function taffyEggRun(team: string, playerName: string, seasons: number) {
+  const n = Math.max(3, Math.min(seasons, 9));
+  const stamp = "Stretched";
+  const text = `${playerName} is off the roster and on the books for ${countWord(n)} seasons: twice what was left, plus one.`;
+  const why = "Waiving a player with the stretch provision (Art. VII §7(d)(5)).";
+  if (reducedMotion()) {
+    leagueToast(stamp, text, undefined, why);
+    return;
+  }
+  const card = cardOf(team);
+  if (!card || document.querySelector(".egg-taffy")) {
+    if (!card) reopenEgg("taffy");
+    return;
+  }
+  const wrap = overCard(card, "egg-taffy", "--tf-r");
+  const slices = Array.from(
+    { length: n },
+    (_, i) => `<i style="animation-delay:${1750 + i * 70}ms"></i>`,
+  ).join("");
+  wrap.innerHTML =
+    '<i class="tf-veil"></i>' +
+    '<span class="tf-pull">' +
+    '<i class="tf-block"></i>' +
+    `<span class="tf-slices" style="--n:${n}">${slices}</span>` +
+    "</span>" +
+    `<span class="tf-math">2 &times; seasons left + 1 = <b>${n}</b></span>` +
+    '<b class="tf-stamp stamp">Stretched</b>';
+  document.body.appendChild(wrap);
+  setTimeout(() => leagueToast(stamp, text, undefined, why), 2300);
+  setTimeout(() => wrap.remove(), 4300);
+}
