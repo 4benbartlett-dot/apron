@@ -2,6 +2,27 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Doug Christie",
+      "pos": "COA",
+      "date": "Dec 03, 2026",
+      "type": "Other",
+      "detail": "Fired by Sacramento Kings (SAC)"
+    },
+    {
+      "player": "Jalen Green",
+      "pos": "SG",
+      "date": "Dec 03, 2026",
+      "type": "Trade",
+      "detail": "Traded to New Orleans (NOP) from Phoenix (PHX) with $3 million for Dejounte Murray, a 2032 2nd round pick [PHX right to swap; less favorable of HOU and PHX for NOP] and a 2033 2nd round pick [NOP pick]"
+    },
+    {
+      "player": "Dejounte Murray",
+      "pos": "PG",
+      "date": "Dec 03, 2026",
+      "type": "Trade",
+      "detail": "Traded to Phoenix (PHX) from New Orleans (NOP) with a 2032 2nd round pick [PHX right to swap; less favorable of HOU and PHX for NOP] and a 2033 2nd round pick [NOP pick] for Jalen Green and $3 million"
+    },
+    {
       "player": "Cameron Thomas",
       "pos": "SG",
       "date": "Nov 30, 2026",

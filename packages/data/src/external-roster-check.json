@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
@@ -6147,15 +6147,15 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Jalen Green",
-          "pos": "SG",
-          "type": "RK-EXT",
-          "cap": 36251166,
-          "base": 36000000,
+          "name": "Dejounte Murray",
+          "pos": "PG",
+          "type": "VET-EXT",
+          "cap": 32785071,
+          "base": 28767536,
           "likely": 0,
-          "unlikely": 0,
+          "unlikely": 2435997,
           "tradeBonus": 0,
-          "guaranteed": 36000000,
+          "guaranteed": 28767536,
           "nonGuaranteed": false
         },
         {
@@ -6475,11 +6475,11 @@
       ],
       "summary": {
         "hardCap": "second_apron",
-        "activeRoster": 190579034,
+        "activeRoster": 187112939,
         "deadMoney": 23197051,
         "capHold": 26150716,
-        "capTotal": 239926801,
-        "apronTotal": 213776085
+        "capTotal": 236460706,
+        "apronTotal": 212745987
       }
     },
     "POR": {
@@ -7935,6 +7935,18 @@
           "nonGuaranteed": false
         },
         {
+          "name": "Jalen Green",
+          "pos": "SG",
+          "type": "RK-EXT",
+          "cap": 36251166,
+          "base": 36000000,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 36000000,
+          "nonGuaranteed": false
+        },
+        {
           "name": "Jordan Poole",
           "pos": "SG",
           "type": "RK-EXT",
@@ -7944,18 +7956,6 @@
           "unlikely": 3750000,
           "tradeBonus": 0,
           "guaranteed": 34044642,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Dejounte Murray",
-          "pos": "PG",
-          "type": "VET-EXT",
-          "cap": 32785071,
-          "base": 28767536,
-          "likely": 0,
-          "unlikely": 2435997,
-          "tradeBonus": 0,
-          "guaranteed": 28767536,
           "nonGuaranteed": false
         },
         {
@@ -8233,11 +8233,11 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 196221049,
+        "activeRoster": 199687144,
         "deadMoney": 148828,
         "capHold": 15832689,
-        "capTotal": 212202566,
-        "apronTotal": 202788678
+        "capTotal": 215668661,
+        "apronTotal": 203818776
       }
     },
     "WAS": {

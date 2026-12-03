@@ -40,6 +40,37 @@ describe("Art. VII §2(e) Apron Team Salary", () => {
     expect(capSheet(data, "AAA", C26).apronSalary).toBe(expected);
   });
 
+  // Dejounte Murray's contract carries $2,435,997 of unlikely bonuses. On
+  // Dec 3, 2026 New Orleans traded him to Phoenix for Jalen Green, and the
+  // trade's post-trade figure moved his Salary but left the bonuses on New
+  // Orleans' side: its room under the first-apron hard cap read $2.4M short,
+  // and Phoenix's under the second read $2.4M long.
+  it("moves a traded player's unlikely bonuses with him", () => {
+    const withBonus: Contract = {
+      ...contract("bonus", "AAA", 30_000_000, "2026-27"),
+      years: [{ leagueYear: "2026-27", salary: 30_000_000, guarantee: "full", excludedPerformanceBonus: 2_400_000 }],
+    };
+    const plain = contract("plain", "BBB", 31_000_000, "2026-27");
+    const before = [filler("AAA", 150_000_000, "2026-27"), filler("BBB", 150_000_000, "2026-27"), withBonus, plain];
+    const trade: Trade = {
+      teams: ["AAA", "BBB"],
+      players: [
+        { playerId: "bonus", from: "AAA", to: "BBB" },
+        { playerId: "plain", from: "BBB", to: "AAA" },
+      ],
+    };
+    const after = league(
+      before.map((k) => (k.playerId === "bonus" ? { ...k, teamId: "BBB" } : k.playerId === "plain" ? { ...k, teamId: "AAA" } : k)),
+      "2026-27",
+    );
+    const v = validateTrade(league(before, "2026-27"), trade, C26);
+    const post = (t: string) => v.teams.find((x) => x.teamId === t)!.postTradeSalary;
+    expect(post("AAA")).toBe(apronTeamSalary(after, "AAA", C26));
+    expect(post("BBB")).toBe(apronTeamSalary(after, "BBB", C26));
+    expect(post("AAA")).toBe(181_000_000);
+    expect(post("BBB")).toBe(182_400_000);
+  });
+
   // Memphis signed Lawson Lovering, one year of service, to a 10-day on
   // Nov 27, 2026. The addback's ceiling is the "Minimum Player Salary" for
   // two years of service, which Art. I §1(kk)(iii) makes ten days of the

@@ -2183,6 +2183,28 @@
           "protection": "6-30",
           "note": "Conditional: Charlotte holds the right to swap the least favorable of its own, Utah's and Cleveland's 2029 firsts for Minnesota's 2029 first (protected 6-30), and MAY then convey the pick it receives (Minnesota's) to Phoenix. Only materializes if Minnesota's pick lands 1-5; if it lands within the protected 6-30 range it is not conveyable and both Minnesota's obligation to Charlotte and Charlotte's swap right (hence Phoenix's receipt) are extinguished.",
           "source": "Minnesota-Utah, 7/6/2022; Cleveland-Utah, 9/3/2022; Phoenix-Utah, 1/21/2025; Charlotte-Phoenix, 6/30/2025; Charlotte-Minnesota, pending; Charlotte-Phoenix, pending"
+        },
+        {
+          "year": 2032,
+          "round": 2,
+          "kind": "swap_right",
+          "counterparties": [
+            "NOP"
+          ],
+          "favorable": "more",
+          "note": "Phoenix may swap the 2032 second it is left with (the less favorable of Houston's and its own; Chicago takes the more favorable) for New Orleans' 2032 second. From the Jalen Green trade.",
+          "source": "Atlanta-Brooklyn-Golden State-Houston-L.A. Lakers-Minnesota-Phoenix, 7/6/2025; Chicago-Minnesota, 2/5/2026; New Orleans-Phoenix, 12/3/2026"
+        },
+        {
+          "year": 2033,
+          "round": 2,
+          "kind": "outright",
+          "origin": "NOP",
+          "counterparties": [
+            "NOP"
+          ],
+          "note": "New Orleans' 2033 2nd to Phoenix, with Dejounte Murray, for Jalen Green.",
+          "source": "New Orleans-Phoenix, 12/3/2026"
         }
       ]
     },

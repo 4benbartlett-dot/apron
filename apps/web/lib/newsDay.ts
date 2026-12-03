@@ -197,33 +197,78 @@ export function parseLegs(detail: string): Leg[] {
   return out;
 }
 
-/** The return side of a two-team row: "Traded to CLE from CHA for X and cash". */
+/** Where a clause's first " for " falls, outside any bracketed note: "[most
+ * favorable of MEM, PHI and UTA for NOP]" has one of its own. -1 if none. */
+function topLevelFor(s: string): number {
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i]!;
+    if (ch === "[") depth++;
+    else if (ch === "]") depth--;
+    else if (depth === 0 && s.startsWith(" for ", i)) return i;
+  }
+  return -1;
+}
+
+/**
+ * The picks and cash of a two-team row. The prose has two lists and they run
+ * opposite ways: "Traded to PHX from NOP with A for B" sends A the way the
+ * player went (NOP to PHX) and B back (PHX to NOP). Either list may be absent.
+ *
+ * Until the Dec 3, 2026 Green-Murray trade both lists were read as the
+ * return. Murray's row, "with a 2032 2nd round pick and a 2033 2nd round pick
+ * for Jalen Green and $3 million", put New Orleans' picks on Phoenix's
+ * outgoing side as well as its incoming one, and the card read four picks,
+ * two each way.
+ */
 function parseSimple(detail: string): Leg[] {
   const m = detail.match(
-    /Traded to\s+(.+?)\s*\(([A-Za-z]{2,4})\)\s*from\s+(.+?)\s*\(([A-Za-z]{2,4})\)(?:\s*(?:for|with)\s+(.+?))?\s*$/,
+    /Traded to\s+(.+?)\s*\(([A-Za-z]{2,4})\)\s*from\s+(.+?)\s*\(([A-Za-z]{2,4})\)\s*(.*?)\s*$/,
   );
   if (!m || !isTeam(m[2]!) || !isTeam(m[4]!) || !m[5]) return [];
   const to = std(m[2]!);
   const from = std(m[4]!);
+  const rest = ` ${m[5]!}`;
+  let along = "";
+  let back = "";
+  if (rest.startsWith(" with ")) {
+    const cut = topLevelFor(rest);
+    along = cut < 0 ? rest.slice(6) : rest.slice(6, cut);
+    back = cut < 0 ? "" : rest.slice(cut + 5);
+  } else if (rest.startsWith(" for ")) back = rest.slice(5);
+  else return [];
   const out: Leg[] = [];
-  for (const raw of splitAssets(m[5]!)) {
-    const asset = raw.replace(/^(a|an|the)\s+/i, "").trim();
-    const kind = classifyAsset(asset);
-    // The return side flows the OTHER way: he came from `from`, so what was
-    // paid for him went to `from`. Only cash and picks are taken here —
-    // the players on the return side have their own rows.
-    if (kind === "player") continue;
-    out.push({ from: to, to: from, asset, kind });
-  }
+  const take = (list: string, sender: string, receiver: string) => {
+    for (const raw of splitAssets(list)) {
+      const asset = raw.replace(/^(a|an|the)\s+/i, "").trim();
+      const kind = classifyAsset(asset);
+      // Only cash and picks are taken here: every player in the deal has a
+      // row of his own.
+      if (kind === "player") continue;
+      out.push({ from: sender, to: receiver, asset, kind });
+    }
+  };
+  take(along, from, to);
+  take(back, to, from);
   return out;
 }
 
 const classifyAsset = (asset: string): Leg["kind"] =>
-  /round pick/i.test(asset)
+  /round pick|\bpick\b|future swaps?/i.test(asset)
     ? "pick"
-    : /^\$?[\d,]+$/.test(asset) || /^cash/i.test(asset)
+    : /^\$?[\d,.]+(\s*(million|thousand))?$/i.test(asset) || /^cash/i.test(asset)
       ? "cash"
       : "player";
+
+/** Dollars in a cash asset: "$3 million", "$1,000,000". Zero when the row
+ * says only "cash", which is how most of them read. */
+export function cashAmount(asset: string): number {
+  const m = /^\$?([\d,.]+)\s*(million|thousand)?$/i.exec(asset.trim());
+  if (!m) return 0;
+  const n = Number(m[1]!.replace(/,/g, ""));
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(n * (/million/i.test(m[2] ?? "") ? 1_000_000 : /thousand/i.test(m[2] ?? "") ? 1_000 : 1));
+}
 
 const currentSalaryOf = (c: Contract) =>
   c.years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
@@ -350,7 +395,7 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
   }
   const cash = legs
     .filter((l) => l.kind === "cash")
-    .map((l) => ({ from: l.from, to: l.to, amount: Number(l.asset.replace(/[^\d]/g, "")) || 1 }));
+    .map((l) => ({ from: l.from, to: l.to, amount: cashAmount(l.asset) || 1 }));
 
   // Judged on the day it was made. Without the date, every contract carrying
   // a freeze reads as frozen whatever day it is, so from Dec. 15 on a real
@@ -410,7 +455,14 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
   // them to the same ledger from the prose, on both legs.
   for (const l of legs) {
     if (l.kind === "player") continue;
-    const text = l.kind === "cash" ? "Cash" : l.asset.replace(/\s*\[.*?\]\s*/g, " ").trim();
+    const stated = l.kind === "cash" ? cashAmount(l.asset) : 0;
+    // A right to swap is not a pick changing hands; the bracketed note is
+    // where the feed says which it is.
+    const bare = l.asset.replace(/\s*\[.*?\]\s*/g, " ").trim();
+    const text =
+      l.kind === "cash"
+        ? stated ? `${fmt(stated)} cash` : "Cash"
+        : /\[[^\]]*right to swap/i.test(l.asset) ? bare.replace(/round pick$/i, "round swap") : bare;
     docket.find((d) => d.teamId === l.to)?.gets.push({ label: text, pick: true });
     docket.find((d) => d.teamId === l.from)?.sends.push({ label: text, pick: true });
   }
@@ -424,7 +476,9 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
     extraViolations: [],
     hasFirsts,
   });
-  const consequences = tradeConsequences(v.teams, appliedTpe, holdsOf(pre), v.checks as never);
+  const consequences = tradeConsequences(v.teams, appliedTpe, holdsOf(pre), v.checks as never, (team) =>
+    players.filter((p) => p.to === team).map((p) => nameOf(p.playerId)),
+  );
 
   // Headline: the biggest incoming salary is the story, and the team that got
   // him is the subject. "Cleveland lands Peyton Watson" beats a team list.

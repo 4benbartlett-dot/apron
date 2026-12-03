@@ -1,6 +1,6 @@
 {
   "source": "Basketball-Reference injury report",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "gamesLeft": 61,
   "byId": {
     "gueyemo02": {
@@ -14,17 +14,6 @@
       "gamesOut": 3,
       "basis": "stated timeline"
     },
-    "landajo01": {
-      "name": "Jock Landale",
-      "team": "Atlanta Hawks",
-      "date": "Wed, Dec 2, 2026",
-      "onset": "Sun, Nov 15, 2026",
-      "desc": "Day To Day (Hip) - Landale did not play on Tuesday's (Dec. 1) game against the Heat.",
-      "type": "Hip",
-      "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
-    },
     "mccolcj01": {
       "name": "CJ McCollum",
       "team": "Atlanta Hawks",
@@ -32,7 +21,7 @@
       "desc": "Out (Calf) - The Hawks said on Tuesday (Nov. 17) that McCollum will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network.",
       "type": "Calf",
       "status": "out (weeks)",
-      "gamesOut": 6,
+      "gamesOut": 5,
       "basis": "stated timeline"
     },
     "newelas01": {
@@ -43,7 +32,7 @@
       "desc": "Out (Toe) - Newell underwent surgery on Tuesday (Nov. 17) for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, per Brad Rowland of the Locked On Po",
       "type": "Toe",
       "status": "out (weeks)",
-      "gamesOut": 50,
+      "gamesOut": 49,
       "basis": "stated timeline"
     },
     "veesahe01": {
@@ -84,7 +73,7 @@
       "desc": "Out (Hamstring) - The Hornets said on Sunday (Nov. 8) that Knueppel was diagnosed with a left hamstring strain Sunday and will be re-evaluated in four weeks.",
       "type": "Hamstring",
       "status": "day-to-day",
-      "gamesOut": 2,
+      "gamesOut": 1,
       "basis": "stated timeline"
     },
     "schrode01": {
@@ -102,10 +91,10 @@
       "name": "Leonard Miller",
       "team": "Chicago Bulls",
       "date": "Wed, Dec 2, 2026",
-      "desc": "Day To Day (Hamstring) - Miller did not play on Tuesday's (Dec. 1) game against the Knicks.",
+      "desc": "Day To Day (Hamstring) - Miller is Probable for Thursday's (Dec. 3) game against the Cavaliers.",
       "type": "Hamstring",
-      "status": "day-to-day",
-      "gamesOut": 1,
+      "status": "available",
+      "gamesOut": 0,
       "basis": "day to day"
     },
     "powelno01": {
@@ -133,10 +122,10 @@
       "name": "James Harden",
       "team": "Cleveland Cavaliers",
       "date": "Wed, Dec 2, 2026",
-      "desc": "Day To Day (Illness) - Harden did not play on Tuesday's (Dec. 1) game against the Pacers.",
+      "desc": "Day To Day (Illness) - Harden is Questionable for Thursday's (Dec. 3) game against the Bulls.",
       "type": "Illness",
-      "status": "day-to-day",
-      "gamesOut": 1,
+      "status": "available",
+      "gamesOut": 0,
       "basis": "day to day"
     },
     "mobleev01": {
@@ -164,12 +153,12 @@
     "biberta01": {
       "name": "Tarik Biberovic",
       "team": "Dallas Mavericks",
-      "date": "Thu, Nov 26, 2026",
+      "date": "Tue, Dec 1, 2026",
       "onset": "Thu, Oct 29, 2026",
-      "desc": "Out (Heel) - Biberovic did not play in Friday's (Nov. 27) game against the Suns.",
+      "desc": "Out (Heel) - Biberovic will remain on the inactive list for Wednesday's (Dec. 2) game against the Magic.",
       "type": "Heel",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 2,
       "basis": "out, no timeline"
     },
     "delarse01": {
@@ -188,7 +177,7 @@
       "team": "Dallas Mavericks",
       "date": "Tue, Dec 1, 2026",
       "onset": "Thu, Nov 19, 2026",
-      "desc": "Out (Groin) - Lawal did not play in Monday's (Nov. 30) game against the Celtics.",
+      "desc": "Out (Groin) - The Mavericks said that Lawal is OUT for Wednesday's (Dec. 2) game versus the Magic.",
       "type": "Groin",
       "status": "day-to-day",
       "gamesOut": 2,
@@ -208,75 +197,57 @@
     "martica02": {
       "name": "Caleb Martin",
       "team": "Dallas Mavericks",
-      "date": "Tue, Dec 1, 2026",
+      "date": "Thu, Dec 3, 2026",
       "onset": "Sat, Nov 28, 2026",
-      "desc": "Day To Day (Ankle) - Martin is Doubtful for Wednesday's (Dec. 2) game against the Magic.",
+      "desc": "Day To Day (Ankle) - Martin did not play on Wednesday's (Dec. 2) game against the Magic.",
       "type": "Ankle",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "sassema01": {
       "name": "Marcus Sasser",
       "team": "Dallas Mavericks",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Out (Leg) - Sasser is Out for Wednesday's (Dec. 2) game against the Magic.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Tue, Dec 1, 2026",
+      "desc": "Day To Day (Leg) - Sasser did not play on Wednesday's (Dec. 2) game against the Magic.",
       "type": "Leg",
       "status": "day-to-day",
-      "gamesOut": 2,
-      "basis": "out, no timeline"
-    },
-    "braunch01": {
-      "name": "Christian Braun",
-      "team": "Denver Nuggets",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Illness) - Braun is Questionable for Wednesday's (Dec. 2) game against the 76ers.",
-      "type": "Illness",
-      "status": "available",
-      "gamesOut": 0,
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "jonessp01": {
       "name": "Spencer Jones",
       "team": "Denver Nuggets",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Out (Thumb) - Jones is Out for Wednesday's (Dec. 2) game against the 76ers.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Tue, Dec 1, 2026",
+      "desc": "Day To Day (Thumb) - Jones did not play on Wednesday's (Dec. 2) game against the 76ers.",
       "type": "Thumb",
       "status": "day-to-day",
-      "gamesOut": 2,
-      "basis": "out, no timeline"
+      "gamesOut": 1,
+      "basis": "day to day"
     },
     "cunnica01": {
       "name": "Cade Cunningham",
       "team": "Detroit Pistons",
-      "date": "Tue, Dec 1, 2026",
+      "date": "Thu, Dec 3, 2026",
       "onset": "Sat, Nov 21, 2026",
-      "desc": "Day To Day (Knee) - Cunningham is Questionable for Wednesday's (Dec. 2) game against the Grizzlies.",
+      "desc": "Day To Day (Knee) - Cunningham did not play on Wednesday's (Dec. 2) game against the Grizzlies.",
       "type": "Knee",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "durenja01": {
       "name": "Jalen Duren",
       "team": "Detroit Pistons",
-      "date": "Mon, Nov 30, 2026",
+      "date": "Wed, Dec 2, 2026",
       "onset": "Sun, Oct 25, 2026",
-      "desc": "Out (Hamstring) - The Pistons reported that Duren is OUT for Monday's (Nov. 30) game versus the Nuggets.",
+      "desc": "Out (Hamstring) - The Pistons reported on Wednesday (Dec. 2) that Duren will miss at least one week.",
       "type": "Hamstring",
       "status": "day-to-day",
-      "gamesOut": 2,
-      "basis": "out, no timeline"
-    },
-    "huertke01": {
-      "name": "Kevin Huerter",
-      "team": "Detroit Pistons",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Calf) - Huerter is Questionable for Wednesday's (Dec. 2) game against the Grizzlies.",
-      "type": "Calf",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "day to day"
+      "gamesOut": 3,
+      "basis": "stated timeline"
     },
     "okorieb01": {
       "name": "Ebuka Okorie",
@@ -300,16 +271,6 @@
       "gamesOut": 9,
       "basis": "stated timeline"
     },
-    "reedpa01": {
-      "name": "Paul Reed",
-      "team": "Detroit Pistons",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Wrist) - Reed is Questionable for Wednesday's (Dec. 2) game against the Grizzlies.",
-      "type": "Wrist",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "day to day"
-    },
     "butleji01": {
       "name": "Jimmy Butler",
       "team": "Golden State Warriors",
@@ -318,7 +279,7 @@
       "desc": "Out (Knee) - The Warriors said on Friday (Oct. 16) that Butler could return sometime between January and February as he continues recovering from a torn right ACL, per Anthony Slater of ESPN.",
       "type": "Torn ACL",
       "status": "out (weeks)",
-      "gamesOut": 28,
+      "gamesOut": 27,
       "basis": "stated timeline"
     },
     "curryst01": {
@@ -340,7 +301,7 @@
       "desc": "Out (Knee) - The Warriors reported on Friday (Oct. 16) that Moody is progressing toward a potential return between December and January after rupturing his left patellar tendon in March, per Anthony S",
       "type": "Knee",
       "status": "out (weeks)",
-      "gamesOut": 25,
+      "gamesOut": 24,
       "basis": "stated timeline"
     },
     "porzikr01": {
@@ -360,8 +321,8 @@
       "date": "Wed, Dec 2, 2026",
       "desc": "Day To Day (Knee) - Crawford did not play on Tuesday's (Dec. 1) game versus the Raptors.",
       "type": "Knee",
-      "status": "day-to-day",
-      "gamesOut": 1,
+      "status": "available",
+      "gamesOut": 0,
       "basis": "day to day"
     },
     "vanvlfr01": {
@@ -370,8 +331,8 @@
       "date": "Wed, Dec 2, 2026",
       "desc": "Day To Day (Knee) - VanVleet did not play on Tuesday's (Dec. 1) game versus the Raptors.",
       "type": "Knee",
-      "status": "day-to-day",
-      "gamesOut": 1,
+      "status": "available",
+      "gamesOut": 0,
       "basis": "day to day"
     },
     "furphjo01": {
@@ -381,9 +342,29 @@
       "onset": "Tue, Nov 25, 2025",
       "desc": "Out (Knee) - The Pacers said on Friday (Nov. 27) that Furphy was assigned to the G-League for reconditioning, per Scott Agness of FieldhouseFiles.com.",
       "type": "Knee",
+      "status": "available",
+      "gamesOut": 0,
+      "basis": "out, no timeline"
+    },
+    "halibty01": {
+      "name": "Tyrese Haliburton",
+      "team": "Indiana Pacers",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Hamstring) - Haliburton did not play on Wednesday's (Dec. 2) game against the Hawks.",
+      "type": "Hamstring",
       "status": "day-to-day",
       "gamesOut": 1,
-      "basis": "out, no timeline"
+      "basis": "day to day"
+    },
+    "mccontj01": {
+      "name": "T.J. McConnell",
+      "team": "Indiana Pacers",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Hamstring) - McConnell did not play on Wednesday's (Dec. 2) game against the Hawks.",
+      "type": "Hamstring",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
     },
     "sheppbe01": {
       "name": "Ben Sheppard",
@@ -406,16 +387,36 @@
       "gamesOut": 0,
       "basis": "out, no timeline"
     },
+    "hachiru01": {
+      "name": "Rui Hachimura",
+      "team": "Los Angeles Clippers",
+      "date": "Wed, Dec 2, 2026",
+      "desc": "Out (Hamstring) - Hachimura is Out for Wednesday's (Dec. 2) game against the Timberwolves.",
+      "type": "Hamstring",
+      "status": "day-to-day",
+      "gamesOut": 3,
+      "basis": "out, no timeline"
+    },
+    "ingrabr01": {
+      "name": "Brandon Ingram",
+      "team": "Los Angeles Clippers",
+      "date": "Wed, Dec 2, 2026",
+      "desc": "Out (Achilles) - Ingram is Out for Wednesday's (Dec. 2) game against the Timberwolves.",
+      "type": "Torn Achilles",
+      "status": "out (season)",
+      "gamesOut": 61,
+      "basis": "injury type"
+    },
     "konanya01": {
       "name": "Yanic Konan Niederhäuser",
       "team": "Los Angeles Clippers",
       "date": "Wed, Dec 2, 2026",
       "onset": "Sun, Nov 29, 2026",
-      "desc": "Day To Day (Toe) - Niederhauser did not play on Tuesday's (Dec. 1) against the Suns.",
+      "desc": "Out (Toe) - Niederhauser is Out for Wednesday's (Dec. 2) game against the Timberwolves.",
       "type": "Toe",
       "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
+      "gamesOut": 3,
+      "basis": "out, no timeline"
     },
     "millejo02": {
       "name": "Jordan Miller",
@@ -430,11 +431,11 @@
     "thybuma01": {
       "name": "Matisse Thybulle",
       "team": "Los Angeles Lakers",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Back) - Thybulle is Questionable for Wednesday's (Dec. 2) game against the Pelicans.",
-      "type": "Back",
-      "status": "available",
-      "gamesOut": 0,
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Rib) - Thybulle did not return on Wednesday's (Dec. 2) game against the Pelicans.",
+      "type": "Rib",
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "boozeca02": {
@@ -445,19 +446,8 @@
       "desc": "Out (Ankle) - The Grizzlies reported on Monday (Nov. 23) that Boozer will be re-evaluated in four weeks, per Brett Siegel of ClutchPoints.com.",
       "type": "Ankle",
       "status": "out (weeks)",
-      "gamesOut": 9,
+      "gamesOut": 8,
       "basis": "stated timeline"
-    },
-    "edeyza01": {
-      "name": "Zach Edey",
-      "team": "Memphis Grizzlies",
-      "date": "Wed, Dec 2, 2026",
-      "onset": "Sun, Nov 29, 2026",
-      "desc": "Day To Day (Ankle) - Edey did not play on Tuesday's (Dec. 1) game against the 76ers.",
-      "type": "Ankle",
-      "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
     },
     "grantje01": {
       "name": "Jerami Grant",
@@ -467,7 +457,7 @@
       "desc": "Out (Calf) - The Grizzlies said on Sunday (Nov. 22) that Grant will be re-evaluated in two weeks.",
       "type": "Calf",
       "status": "day-to-day",
-      "gamesOut": 2,
+      "gamesOut": 1,
       "basis": "stated timeline"
     },
     "jacksgg01": {
@@ -478,7 +468,7 @@
       "desc": "Out (Foot) - Jackson underwent a procedure on Tuesday (Nov. 17) to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three mo",
       "type": "Foot",
       "status": "out (weeks)",
-      "gamesOut": 36,
+      "gamesOut": 35,
       "basis": "stated timeline"
     },
     "pippesc02": {
@@ -502,16 +492,6 @@
       "gamesOut": 2,
       "basis": "out, no timeline"
     },
-    "jaqueja01": {
-      "name": "Jaime Jaquez Jr.",
-      "team": "Milwaukee Bucks",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Ankle) - Jaquez Jr. is Questionable for Wednesday's (Dec. 2) game against the Knicks.",
-      "type": "Ankle",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "day to day"
-    },
     "turnemy01": {
       "name": "Myles Turner",
       "team": "Milwaukee Bucks",
@@ -528,11 +508,11 @@
       "team": "Minnesota Timberwolves",
       "date": "Wed, Dec 2, 2026",
       "onset": "Sat, Nov 28, 2026",
-      "desc": "Day To Day (Ankle) - Ball did not play on Tuesday's (Dec. 1) game against Portland.",
+      "desc": "Out (Ankle) - Ball is OUT for Wednesday's (Dec. 2) game against the Clippers.",
       "type": "Ankle",
       "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
+      "gamesOut": 3,
+      "basis": "out, no timeline"
     },
     "clarkja02": {
       "name": "Jaylen Clark",
@@ -567,44 +547,36 @@
       "gamesOut": 0,
       "basis": "out, no timeline"
     },
+    "goberru01": {
+      "name": "Rudy Gobert",
+      "team": "Minnesota Timberwolves",
+      "date": "Wed, Dec 2, 2026",
+      "desc": "Out (Foot) - Gobert is Out for Wednesday's (Dec. 2) game against the Clippers.",
+      "type": "Foot",
+      "status": "day-to-day",
+      "gamesOut": 3,
+      "basis": "out, no timeline"
+    },
     "joneshe01": {
       "name": "Herbert Jones",
       "team": "New Orleans Pelicans",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Knee) - Jones is Questionable for Wednesday's (Dec. 2) game against the Lakers.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Tue, Dec 1, 2026",
+      "desc": "Day To Day (Knee) - Jones did not play on Wednesday's (Dec. 2) game against the Lakers.",
       "type": "Knee",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "mathube01": {
       "name": "Bennedict Mathurin",
       "team": "New Orleans Pelicans",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Foot) - Mathurin is Questionable for Wednesday's (Dec. 2) game against the Lakers.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Tue, Dec 1, 2026",
+      "desc": "Day To Day (Foot) - Mathurin did not play on Wednesday's (Dec. 2) game against the Lakers.",
       "type": "Foot",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "day to day"
-    },
-    "missiyv01": {
-      "name": "Yves Missi",
-      "team": "New Orleans Pelicans",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Knee) - Missi is Questionable for Wednesday's (Dec. 2) game against the Lakers.",
-      "type": "Knee",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "day to day"
-    },
-    "murphtr02": {
-      "name": "Trey Murphy III",
-      "team": "New Orleans Pelicans",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Knee) - Murphy III is Probable for Wednesday's (Dec. 2) game against the Lakers.",
-      "type": "Knee",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "murrade01": {
@@ -620,8 +592,9 @@
     "clarkjo01": {
       "name": "Jordan Clarkson",
       "team": "New York Knicks",
-      "date": "Wed, Dec 2, 2026",
-      "desc": "Day To Day (Plantar) - Clarkson did not play on Tuesday's (Dec. 1) game against the Bulls.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Wed, Dec 2, 2026",
+      "desc": "Day To Day (Plantar) - Clarkson did not play on Wednesday's (Dec. 2) game against the Bucks.",
       "type": "Plantar",
       "status": "day-to-day",
       "gamesOut": 1,
@@ -630,20 +603,20 @@
     "drumman01": {
       "name": "Andre Drummond",
       "team": "New York Knicks",
-      "date": "Wed, Dec 2, 2026",
-      "desc": "Day To Day (Concussion) - Drummond did not play on Tuesday's (Dec. 1) game against the Bulls.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Wed, Dec 2, 2026",
+      "desc": "Day To Day (Concussion) - Drummond did not play on Wednesday's (Dec. 2) game against the Bucks.",
       "type": "Concussion",
       "status": "day-to-day",
       "gamesOut": 1,
       "basis": "day to day"
     },
-    "hartjo01": {
-      "name": "Josh Hart",
+    "townska01": {
+      "name": "Karl-Anthony Towns",
       "team": "New York Knicks",
-      "date": "Wed, Dec 2, 2026",
-      "onset": "Sun, Nov 29, 2026",
-      "desc": "Day To Day (Calf) - Hart did not play on Tuesday's (Dec. 1) game against the Bulls.",
-      "type": "Calf",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Achilles) - Towns did not play on Wednesday's (Dec. 2) game against the Bucks.",
+      "type": "Torn Achilles",
       "status": "day-to-day",
       "gamesOut": 1,
       "basis": "day to day"
@@ -653,7 +626,7 @@
       "team": "Oklahoma City Thunder",
       "date": "Fri, Oct 30, 2026",
       "onset": "Thu, Oct 29, 2026",
-      "desc": "Out (Knee) - Holmgren underwent a biological treatment on Friday (Oct. 30) to address a small patellar tendon tear and will miss at least 8-10 weeks, per Nick Crain of Slam.",
+      "desc": "Out (Knee) - The Thunder said that Holmgren underwent a biological treatment on Friday (Oct. 30) to address a small patellar tendon tear and will miss at least 8-10 weeks, per Nick Crain of Slam.",
       "type": "Knee",
       "status": "out (weeks)",
       "gamesOut": 17,
@@ -664,29 +637,18 @@
       "team": "Oklahoma City Thunder",
       "date": "Tue, Nov 17, 2026",
       "onset": "Mon, Jun 8, 2026",
-      "desc": "Out (Knee) - Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 we",
+      "desc": "Out (Knee) - The Thunder said on Tuesday (Nov. 17) that Sorber underwent an arthroscopic knee procedure to address inflammation at the patellofemoral joint in his right knee, and he's expected to retu",
       "type": "Knee",
       "status": "out (weeks)",
       "gamesOut": 19,
       "basis": "stated timeline"
-    },
-    "topicni01": {
-      "name": "Nikola Topić",
-      "team": "Oklahoma City Thunder",
-      "date": "Fri, Nov 27, 2026",
-      "onset": "Thu, Nov 19, 2026",
-      "desc": "Out (Hip) - Topic is OUT for Saturday's (Nov. 28) game against the Bucks, per Brandon Rahbar of DailyThunder.com.",
-      "type": "Hip",
-      "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "out, no timeline"
     },
     "wallaca01": {
       "name": "Cason Wallace",
       "team": "Oklahoma City Thunder",
       "date": "Fri, Oct 30, 2026",
       "onset": "Mon, Oct 26, 2026",
-      "desc": "Out (Shoulder) - Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today.",
+      "desc": "Out (Shoulder) - The Thunder said that Wallace underwent surgery on Friday (Oct. 30) to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, per Cle",
       "type": "Shoulder",
       "status": "available",
       "gamesOut": 0,
@@ -695,12 +657,11 @@
     "willija06": {
       "name": "Jalen Williams",
       "team": "Oklahoma City Thunder",
-      "date": "Wed, Oct 28, 2026",
-      "onset": "Mon, Oct 26, 2026",
-      "desc": "Out (Ankle) - Williams has been diagnosed with a dislocated left ankle and fractured fibula, which will require surgery, Shams Charania of ESPN.",
-      "type": "Ankle",
+      "date": "Mon, Nov 23, 2026",
+      "desc": "Out (Leg) - The Thunder said on Monday (Nov. 23) that Williams underwent successful surgery to repair a fractured left fibula and he will be re-evaluated before the end of the regular season, per Tim ",
+      "type": "Leg",
       "status": "out (weeks)",
-      "gamesOut": 47,
+      "gamesOut": 59,
       "basis": "injury type"
     },
     "willija07": {
@@ -708,7 +669,7 @@
       "team": "Oklahoma City Thunder",
       "date": "Tue, Dec 1, 2026",
       "onset": "Sat, Nov 21, 2026",
-      "desc": "Out (Back) - Williams did not play in Monday's (Nov. 30) game against the Nets.",
+      "desc": "Out (Back) - The Thunder said that Williams is OIUT for Wednesday's (Dec. 2) game against the Nets.",
       "type": "Back",
       "status": "day-to-day",
       "gamesOut": 2,
@@ -717,51 +678,74 @@
     "banchpa01": {
       "name": "Paolo Banchero",
       "team": "Orlando Magic",
-      "date": "Sat, Oct 24, 2026",
-      "desc": "Out (Ankle) - The Magic reported on Saturday (Oct. 24) that Banchero will miss approximately 4-6 weeks with a right high ankle sprain.",
+      "date": "Sun, Nov 29, 2026",
+      "onset": "Sat, Oct 24, 2026",
+      "desc": "Out (Ankle) - The Magic reported on Sunday (Nov. 29) that Banchero has been participating in on-court work and remains to be right on schedule, per Jason Beede of the Orlando Sentinel.",
       "type": "Ankle",
       "status": "day-to-day",
       "gamesOut": 1,
-      "basis": "stated timeline"
+      "basis": "out, no timeline"
     },
     "isaacjo01": {
       "name": "Jonathan Isaac",
       "team": "Orlando Magic",
-      "date": "Sun, Nov 1, 2026",
+      "date": "Sun, Nov 29, 2026",
       "onset": "Thu, Oct 29, 2026",
-      "desc": "Out (Knee) - Isaac's latest knee setback is unfortunate, but it's encouraging that he's progressing through rehab and remains confident he'll return this season.",
+      "desc": "Out (Knee) - The Magic listed Isaac as OUT for Sunday's (Nov. 29) game versus the Pistons.",
       "type": "Knee",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "out, no timeline"
     },
     "nelsoiz01": {
       "name": "Izaiyah Nelson",
       "team": "Orlando Magic",
-      "date": "Mon, Sep 28, 2026",
-      "desc": "Out (Ankle) - Team president Jeff Weltman said Monday (Sept. 28) that Nelson remains about a month away from returning to the court after offseason surgery, per Philip Rossman-Reich of OrlandoMagicDai",
+      "date": "Sun, Nov 29, 2026",
+      "onset": "Mon, Sep 28, 2026",
+      "desc": "Out (Ankle) - The Magic said on Sunday (Nov. 29) that Nelson remains without a clear timetable.",
       "type": "Ankle",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "stated timeline"
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "out, no timeline"
     },
     "pendano01": {
       "name": "Noah Penda",
       "team": "Orlando Magic",
-      "date": "Sat, Oct 17, 2026",
-      "desc": "Out (Hamstring) - The Magic reported on Saturday (Oct. 17) that Penda suffered a partially torn right hamstring and there are no updates on a timetable for return yet, per Jason Beede of the Orlando S",
+      "date": "Sun, Nov 29, 2026",
+      "onset": "Sat, Oct 17, 2026",
+      "desc": "Out (Hamstring) - The Magic reported on Sunday (Nov. 29) that Penda remains to be OUT indefinitely.",
       "type": "Hamstring",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "out, no timeline"
+    },
+    "barlodo01": {
+      "name": "Dominick Barlow",
+      "team": "Philadelphia 76ers",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Back) - Barlow did not play on Wednesday's (Dec. 2) game against the Nuggets.",
+      "type": "Back",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
     },
     "brownja02": {
       "name": "Jaylen Brown",
       "team": "Philadelphia 76ers",
-      "date": "Wed, Dec 2, 2026",
+      "date": "Thu, Dec 3, 2026",
       "onset": "Thu, Nov 19, 2026",
-      "desc": "Day To Day (Hamstring) - Brown did not play on Tuesday's (Dec. 1) game against the Grizzlies.",
+      "desc": "Day To Day (Hamstring) - Brown did not play on Wednesday's (Dec. 2) game against the Nuggets.",
       "type": "Hamstring",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
+    },
+    "embiijo01": {
+      "name": "Joel Embiid",
+      "team": "Philadelphia 76ers",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Foot) - Embiid did not play on Wednesday's (Dec. 2) game against the Nuggets.",
+      "type": "Foot",
       "status": "day-to-day",
       "gamesOut": 1,
       "basis": "day to day"
@@ -776,13 +760,33 @@
       "gamesOut": 61,
       "basis": "stated timeline"
     },
+    "jamesle01": {
+      "name": "LeBron James",
+      "team": "Philadelphia 76ers",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Back) - James did not play on Wednesday's (Dec. 2) game against the Nuggets.",
+      "type": "Back",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
+    },
     "wadede01": {
       "name": "Dean Wade",
       "team": "Philadelphia 76ers",
-      "date": "Wed, Dec 2, 2026",
+      "date": "Thu, Dec 3, 2026",
       "onset": "Thu, Nov 19, 2026",
-      "desc": "Day To Day (Hamstring) - Wade did not play on Tuesday's (Dec. 1) game against the Grizzlies.",
+      "desc": "Day To Day (Hamstring) - Wade did not play on Wednesday's (Dec. 2) game against the Nuggets.",
       "type": "Hamstring",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
+    },
+    "greenja05": {
+      "name": "Jalen Green",
+      "team": "Phoenix Suns",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Illness) - Green did not play on Wednesday's (Dec. 2) game versus the Kings.",
+      "type": "Illness",
       "status": "day-to-day",
       "gamesOut": 1,
       "basis": "day to day"
@@ -802,11 +806,11 @@
       "team": "Portland Trail Blazers",
       "date": "Wed, Dec 2, 2026",
       "onset": "Sat, Nov 28, 2026",
-      "desc": "Day To Day (Ankle) - Hansen did not play on Tuesday's (Dec. 1) game against Minnesota.",
+      "desc": "Out (Ankle) - Hansen is Out for Thursday's (Dec. 3) game against the Jazz.",
       "type": "Ankle",
       "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
+      "gamesOut": 3,
+      "basis": "out, no timeline"
     },
     "krejcvi01": {
       "name": "Vít Krejčí",
@@ -824,11 +828,11 @@
       "team": "Portland Trail Blazers",
       "date": "Wed, Dec 2, 2026",
       "onset": "Sat, Nov 28, 2026",
-      "desc": "Day To Day (Calf) - Lillard did not play on Tuesday's (Dec. 1) game against Minnesota.",
+      "desc": "Out (Calf) - Lillard is Out for Thursday's (Dec. 3) game against the Jazz.",
       "type": "Calf",
       "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
+      "gamesOut": 3,
+      "basis": "out, no timeline"
     },
     "sharpsh01": {
       "name": "Shaedon Sharpe",
@@ -845,10 +849,10 @@
       "team": "Portland Trail Blazers",
       "date": "Wed, Dec 2, 2026",
       "onset": "Sun, Nov 29, 2026",
-      "desc": "Day To Day (Illness) - Williams III did not play on Tuesday's (Dec. 1) game against Minnesota.",
+      "desc": "Day To Day (Illness) - Williams III is Questionable for Thursday's (Dec. 3) game against the Jazz.",
       "type": "Illness",
-      "status": "day-to-day",
-      "gamesOut": 1,
+      "status": "available",
+      "gamesOut": 0,
       "basis": "day to day"
     },
     "youngch01": {
@@ -856,10 +860,10 @@
       "team": "Portland Trail Blazers",
       "date": "Wed, Dec 2, 2026",
       "onset": "Fri, Nov 20, 2026",
-      "desc": "Day To Day (Heel) - Youngblood did not play on Tuesday's (Dec. 1) game against Minnesota.",
+      "desc": "Day To Day (Heel) - Youngblood is Questionable for Thursday's (Dec. 3) game against the Jazz.",
       "type": "Heel",
-      "status": "day-to-day",
-      "gamesOut": 1,
+      "status": "available",
+      "gamesOut": 0,
       "basis": "day to day"
     },
     "lavinza01": {
@@ -867,18 +871,7 @@
       "team": "Sacramento Kings",
       "date": "Tue, Dec 1, 2026",
       "onset": "Sun, Nov 29, 2026",
-      "desc": "Out (Knee) - LaVine will now miss a fourth consecutive contest. His next opportunity to suit up will come Sunday in Denver.",
-      "type": "Knee",
-      "status": "day-to-day",
-      "gamesOut": 2,
-      "basis": "out, no timeline"
-    },
-    "raynama01": {
-      "name": "Maxime Raynaud",
-      "team": "Sacramento Kings",
-      "date": "Mon, Nov 30, 2026",
-      "onset": "Thu, Oct 15, 2026",
-      "desc": "Out (Knee) - The Kings said that Raynaud was recalled from his G-League conditioning, per James Ham of ESPN 1320 Sacramento.",
+      "desc": "Out (Knee) - The Kings said that LaVine is OUT for Wednesday's (Dec. 2) game versus the Suns.",
       "type": "Knee",
       "status": "day-to-day",
       "gamesOut": 2,
@@ -897,21 +890,12 @@
     "castlst01": {
       "name": "Stephon Castle",
       "team": "San Antonio Spurs",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Hip) - Castle is Out for Wednesday's (Dec. 2) game against the Raptors.",
+      "date": "Thu, Dec 3, 2026",
+      "onset": "Tue, Dec 1, 2026",
+      "desc": "Day To Day (Hip) - Castle did not play on Wednesday's (Dec. 2) game against the Raptors.",
       "type": "Hip",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "day to day"
-    },
-    "champju02": {
-      "name": "Julian Champagnie",
-      "team": "San Antonio Spurs",
-      "date": "Tue, Dec 1, 2026",
-      "desc": "Day To Day (Hamstring) - Champagnie is Questionable for Wednesday's (Dec. 2) game against the Raptors.",
-      "type": "Hamstring",
-      "status": "available",
-      "gamesOut": 0,
+      "status": "day-to-day",
+      "gamesOut": 1,
       "basis": "day to day"
     },
     "harrito02": {
@@ -922,7 +906,7 @@
       "desc": "Out (Calf) - The Spurs said on Sunday (Nov. 29) that Harris has been ramping up with live reps, and the coach expects him to return to game action soon, per NBA reporter Matthew Tynan.",
       "type": "Calf",
       "status": "day-to-day",
-      "gamesOut": 2,
+      "gamesOut": 1,
       "basis": "out, no timeline"
     },
     "quainja01": {
@@ -934,6 +918,16 @@
       "status": "available",
       "gamesOut": 0,
       "basis": "out, no timeline"
+    },
+    "barnesc01": {
+      "name": "Scottie Barnes",
+      "team": "Toronto Raptors",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Knee) - Barnes did not play on Wednesday's (Dec. 2) game against the Spurs.",
+      "type": "Knee",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
     },
     "barrerj01": {
       "name": "RJ Barrett",
@@ -956,15 +950,35 @@
       "gamesOut": 0,
       "basis": "stated timeline"
     },
+    "murraco01": {
+      "name": "Collin Murray-Boyles",
+      "team": "Toronto Raptors",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Shin) - Murray-Boyles did not play on Wednesday's (Dec. 2) game against the Spurs.",
+      "type": "Shin",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
+    },
+    "quickim01": {
+      "name": "Immanuel Quickley",
+      "team": "Toronto Raptors",
+      "date": "Thu, Dec 3, 2026",
+      "desc": "Day To Day (Foot) - Quickley did not play on Wednesday's (Dec. 2) game against the Spurs.",
+      "type": "Foot",
+      "status": "day-to-day",
+      "gamesOut": 1,
+      "basis": "day to day"
+    },
     "greenjo02": {
       "name": "Josh Green",
       "team": "Utah Jazz",
       "date": "Wed, Dec 2, 2026",
-      "desc": "Day To Day (Ankle) - Green did not return on Tuesday's (Dec. 1) game against the Warriors.",
+      "desc": "Out (Ankle) - Green is Out for Thursday's (Dec. 3) game against the Trail Blazers.",
       "type": "Ankle",
       "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
+      "gamesOut": 3,
+      "basis": "out, no timeline"
     },
     "jacksja02": {
       "name": "Jaren Jackson Jr.",
@@ -993,27 +1007,17 @@
       "team": "Utah Jazz",
       "date": "Wed, Dec 2, 2026",
       "onset": "Sun, Nov 29, 2026",
-      "desc": "Day To Day (Calf) - Mykhailiuk did not play on Tuesday's (Dec. 1) game against the Warriors.",
+      "desc": "Out (Calf) - Mykhailiuk is Out for Thursday's (Dec. 3) game against the Trail Blazers.",
       "type": "Calf",
       "status": "day-to-day",
-      "gamesOut": 1,
-      "basis": "day to day"
-    },
-    "beekmre01": {
-      "name": "Reece Beekman",
-      "team": "Washington Wizards",
-      "date": "Mon, Nov 2, 2026",
-      "desc": "Out (Shoulder) - The Wizards announced on Monday (Nov. 2) that Beekman sustained a right acromioclavicular joint injury and will be re-evaluated in approximately three weeks.",
-      "type": "Shoulder",
-      "status": "available",
-      "gamesOut": 0,
-      "basis": "stated timeline"
+      "gamesOut": 3,
+      "basis": "out, no timeline"
     },
     "champju01": {
       "name": "Justin Champagnie",
       "team": "Washington Wizards",
       "date": "Wed, Oct 28, 2026",
-      "desc": "Out (Foot) - Champagnie underwent foot surgery and is expected to be sidelined for several months, per Josh Robbins of The Athletic.",
+      "desc": "Out (Foot) - The Wizards said on Wednesday (Oct. 28) that Champagnie underwent foot surgery and is expected to be sidelined for several months, per Josh Robbins of The Athletic.",
       "type": "Foot",
       "status": "out (weeks)",
       "gamesOut": 26,
@@ -1022,9 +1026,9 @@
     "vukcetr01": {
       "name": "Tristan Vukcevic",
       "team": "Washington Wizards",
-      "date": "Sun, Nov 8, 2026",
+      "date": "Mon, Nov 23, 2026",
       "onset": "Thu, Oct 1, 2026",
-      "desc": "Out (Hip) - The Wizards said on Sunday (Nov. 8) that Vukcevic is OUT indefinitely.",
+      "desc": "Out (Hip) - The Wizards said on Monday (Nov. 23) that Vukcevic is OUT indefinitely.",
       "type": "Hip",
       "status": "available",
       "gamesOut": 0,

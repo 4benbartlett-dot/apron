@@ -307,7 +307,21 @@ export function validateTrade(
 
     const signedPre = teamSalary(data, teamId, c.leagueYear);
     const pre = apronTeamSalary(data, teamId, c);
-    const post = pre - outgoingCapSalary + incomingCapSalary;
+    // What a contract adds to Apron Team Salary beyond its Salary goes where
+    // the contract goes: unlikely bonuses (excluded from Salary by Art. VII
+    // §3(d), added back by §2(e)(1)(i)) and the two-year-minimum add-back.
+    // Dejounte Murray carries $2,435,997 of unlikely bonuses. When New Orleans
+    // sent him to Phoenix on Dec 3, 2026 that money stayed on New Orleans'
+    // side of this sum and never reached Phoenix's, so each team's room under
+    // its hard cap was off by that much, in opposite directions.
+    const apronExtras = trade.players.reduce((sum, m) => {
+      if (m.from === m.to || (m.from !== teamId && m.to !== teamId)) return sum;
+      const k = findContract(data, m.playerId);
+      if (!k) return sum;
+      const extra = apronSalaryForYear(k, c) - salaryForYear(k, c.leagueYear);
+      return sum + (m.to === teamId ? extra : -extra);
+    }, 0);
+    const post = pre - outgoingCapSalary + incomingCapSalary + apronExtras;
     const preTier = classifyTier(pre, c);
     const postTier = classifyTier(post, c);
     // Kept free-agent holds consume below-cap absorption room (they're Team

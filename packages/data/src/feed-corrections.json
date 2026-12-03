@@ -126,6 +126,20 @@
       "detail": "Signed a 2 year Rest-of-Season contract with Utah Jazz (UTA) - includes 2027-28 Team Option",
       "newDate": "Nov 30, 2026",
       "why": "Spotrac dates the row Dec 1 and leaves out the option. The Jazz announced the signing and Tony Bradley's waiver in a pair of press releases on Monday, Nov 30 (Hoops Rumors, Nov 30, 4:55 pm), a day after Shams Charania reported the agreement. Hoops Rumors (Dec 2): a two-year, minimum-salary deal, non-guaranteed for this season, with a team option for 2027/28, and \"his full $2,175,301 salary for '26/27 if he remains under contract through January 7\". The figure says Nov 30 as well: his five-year minimum of $2,845,883 times 133 days left of 174 (Art. I §1(kk)(ii)) is $2,175,301, and 133 days are left on Nov 30. On Dec 1 it would be 132 and $2,158,946. Two seasons, so it counts at his own scale (Art. VII §3(f) reaches one-year contracts only). Spotrac's Jazz page carries the same $2,175,301."
+    },
+    {
+      "date": "Dec 03, 2026",
+      "player": "Jalen Green",
+      "type": "Trade",
+      "detail": "Traded to New Orleans (NOP) from Phoenix (PHX) with $3 million for Dejounte Murray, a 2032 2nd round pick [PHX right to swap; less favorable of HOU and PHX for NOP] and a 2033 2nd round pick [NOP pick]",
+      "why": "Spotrac prints the two picks bare. Hoops Rumors (Dec 3, Arthur Hill), relaying Jake Fischer of The Stein Line: Phoenix receives a 2033 second-round pick from New Orleans, and the right to \"swap the least favorable of Houston's and their own 2032 second-round pick\" for New Orleans' 2032 second. RealGM's ledger has Chicago taking the more favorable of Houston's and Phoenix's 2032 seconds and Phoenix the other, so that is the pick Phoenix can swap. The $3 million is ESPN's figure (Shams Charania), and the Pelicans announced the trade on Dec 3."
+    },
+    {
+      "date": "Dec 03, 2026",
+      "player": "Dejounte Murray",
+      "type": "Trade",
+      "detail": "Traded to Phoenix (PHX) from New Orleans (NOP) with a 2032 2nd round pick [PHX right to swap; less favorable of HOU and PHX for NOP] and a 2033 2nd round pick [NOP pick] for Jalen Green and $3 million",
+      "why": "The same two picks as on Jalen Green's row; see the note there."
     }
   ]
 }

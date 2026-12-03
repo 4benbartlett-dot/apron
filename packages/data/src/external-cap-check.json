@@ -1,7 +1,7 @@
 {
   "source": "Spotrac NBA Team Apron Tracker (via Firecrawl)",
   "url": "https://www.spotrac.com/nba/apron/_/year/2026",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "note": "An INDEPENDENT answer to the same question our sheet computes, for all 30 teams. Nothing in the app reads this; externalCapCheck.test.ts diffs against it so a disagreement is a number rather than a surprise. Their figure is not automatically correct — ours has reproduced beat-writer numbers Spotrac lagged on — but an unexplained gap is a lead.",
   "lines": {
     "firstApron": 209015000,
@@ -39,7 +39,7 @@
       "secondApronHardCapped": true
     },
     "PHX": {
-      "apronSalary": 213776085,
+      "apronSalary": 212745987,
       "firstApronHardCapped": false,
       "secondApronHardCapped": true
     },
@@ -69,7 +69,7 @@
       "secondApronHardCapped": false
     },
     "NOP": {
-      "apronSalary": 202788678,
+      "apronSalary": 203818776,
       "firstApronHardCapped": true,
       "secondApronHardCapped": false
     },

@@ -174,6 +174,9 @@ export function tradeConsequences(
   /** Engine rule checks — used to surface the row-H aggregation / row-I cash
    * second-apron hard caps, which finish at/below 2A so no tier change shows. */
   checks?: { ruleId?: string; ok?: boolean; teamId?: string }[],
+  /** Who each team takes in. A replayed real trade passes it, so a cap whose
+   * recorded source is this very trade is not read as one it already had. */
+  incomingNames?: (team: string) => string[],
 ): MoveConsequence[] {
   const out: MoveConsequence[] = [];
   const cappedNew = new Set<string>();
@@ -184,14 +187,28 @@ export function tradeConsequences(
   // Finney-Smith into its mid-level in July; "now hard-capped at the second
   // apron" told a reader its ceiling had moved up. Say what the trade
   // triggers and which cap actually binds.
+  //
+  // The same line twice is the other case. On Dec 3, 2026 New Orleans took
+  // Jalen Green with expanded matching and Phoenix sent $3 million with him:
+  // a first-apron cap and a second-apron one, each the line the team had
+  // carried since the summer (Mathurin's mid-level, Kennard's). "Now
+  // hard-capped" said something had changed.
   const capped = (team: string, line: number, lineLabel: string, why: string): MoveConsequence => {
     const fs = feedStateOf(team);
+    const cause = hardCapCause(fs.hardCapSource);
     if (fs.hardCap < line) {
-      const cause = hardCapCause(fs.hardCapSource);
       return {
         team,
         severity: "note",
         text: `${name(team)} also trigger a ${lineLabel} hard cap — ${why} — but the first-apron cap they already carry${cause ? ` from ${cause}` : ""} is the one that binds.`,
+      };
+    }
+    const thisTrade = (incomingNames?.(team) ?? []).some((n) => fs.hardCapSource?.includes(n));
+    if (fs.hardCap === line && !thisTrade) {
+      return {
+        team,
+        severity: "note",
+        text: `${name(team)} trigger a ${lineLabel} hard cap — ${why} — the line they already carry${cause ? ` from ${cause}` : ""}.`,
       };
     }
     return { team, severity: "cap", text: "" };
@@ -205,11 +222,16 @@ export function tradeConsequences(
     const absorption = Math.max(0, C.salaryCap - t.preTradeSalary - holdsOf(t.teamId)) + t.outgoingSalary + 250_000;
     if (belowAprons && matchable > t.outgoingSalary + 1 && matchable > absorption + 1) {
       cappedNew.add(t.teamId);
-      out.push({
-        team: t.teamId,
-        severity: "cap",
-        text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the season — they used expanded matching, taking back more than 100% + $250k of what they sent out.`,
-      });
+      const already = capped(t.teamId, C.firstApron, "first-apron", "they used expanded matching, taking back more than 100% + $250k of what they sent out");
+      out.push(
+        already.severity === "note"
+          ? already
+          : {
+              team: t.teamId,
+              severity: "cap",
+              text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the season — they used expanded matching, taking back more than 100% + $250k of what they sent out.`,
+            },
+      );
     }
     const use = tpeUse?.[t.teamId];
     if (!cappedNew.has(t.teamId) && (t.tpeAbsorbed ?? 0) > 0 && use != null && isRowFCapped(use)) {

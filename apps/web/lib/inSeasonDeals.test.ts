@@ -19,8 +19,8 @@ import {
   type Move,
 } from "@/lib/league";
 import { sanitizeMoves } from "@/lib/moveGuard";
-import { TRANSACTIONS } from "@apron/data";
-import { buildTradeCard } from "@/lib/newsDay";
+import { ACQUIRED_PICKS, TRANSACTIONS } from "@apron/data";
+import { buildTradeCard, cashAmount, parseLegs } from "@/lib/newsDay";
 
 const dead = (team: string, name: string) => deadMoneyOf(BASE_CONTRACTS, team).find((c) => c.playerName === name);
 
@@ -69,6 +69,90 @@ describe("a real trade's card names the exception the team actually used", () =>
     const card = buildTradeCard(rows, "2026-11-08")!;
     expect(card.legal).toBe(true);
     expect(card.docket!.find((d) => d.teamId === "OKC")!.tpeUse?.label).toBe("Aaron Wiggins TPE");
+  });
+});
+
+// Dec 3, 2026: Phoenix sent Jalen Green and $3 million to New Orleans for
+// Dejounte Murray, New Orleans' 2033 second and a 2032 second-round swap. The
+// feed words a two-team row "Traded to A from B with X for Y", and both lists
+// had been read as the return, so the card showed the two picks going each way
+// and no cash at all.
+describe("a two-team trade row has two lists, and they run opposite ways", () => {
+  const leg = (detail: string) => parseLegs(detail).map((l) => `${l.from}>${l.to} ${l.kind} ${l.asset}`);
+
+  it("what comes with the player goes his way, and what he was traded for goes back", () => {
+    expect(leg("Traded to Phoenix (PHX) from New Orleans (NOP) with a 2032 2nd round pick and a 2033 2nd round pick for Jalen Green and $3 million")).toEqual([
+      "NOP>PHX pick 2032 2nd round pick",
+      "NOP>PHX pick 2033 2nd round pick",
+      "PHX>NOP cash $3 million",
+    ]);
+    expect(leg("Traded to New Orleans (NOP) from Phoenix (PHX) with $3 million for Dejounte Murray, a 2032 2nd round pick and a 2033 2nd round pick")).toEqual([
+      "PHX>NOP cash $3 million",
+      "NOP>PHX pick 2032 2nd round pick",
+      "NOP>PHX pick 2033 2nd round pick",
+    ]);
+  });
+
+  it("the Aug 14 Schröder rows agree on who paid: Cleveland", () => {
+    expect(leg("Traded to Charlotte (CHA) from Cleveland (CLE) with cash for Tre Mann")).toEqual(["CLE>CHA cash cash"]);
+    expect(leg("Traded to Cleveland (CLE) from Charlotte (CHA) for Dennis Schröder and cash")).toEqual(["CLE>CHA cash cash"]);
+  });
+
+  it("a note in brackets with its own \"for\" does not end the list", () => {
+    expect(
+      leg("Traded to Memphis (MEM) from New Orleans (NOP) with Jordan Hawkins and a 2032 2nd round pick [MEM right to swap; most favorable of MEM, PHI and UTA for NOP] for AJ Johnson and Taj Gibson"),
+    ).toEqual(["NOP>MEM pick 2032 2nd round pick [MEM right to swap; most favorable of MEM, PHI and UTA for NOP]"]);
+  });
+
+  it("reads a stated amount of cash, and none where the row says only cash", () => {
+    expect(cashAmount("$3 million")).toBe(3_000_000);
+    expect(cashAmount("$1,000,000")).toBe(1_000_000);
+    expect(cashAmount("cash considerations")).toBe(0);
+  });
+});
+
+describe("the Dec. 3 Green-Murray trade", () => {
+  const rows = TRANSACTIONS.filter((t) => t.type === "Trade" && t.date === "Dec 03, 2026" && /\((NOP|PHX)\)/.test(t.detail));
+  const on = (name: string) => BASE_CONTRACTS.find((c) => c.playerName === name && !c.deadMoney)!;
+
+  it("moves each player at his filed salary", () => {
+    expect([on("Jalen Green").teamId, salaryForYear(on("Jalen Green"), YEAR)]).toEqual(["NOP", 36_251_166]);
+    expect([on("Dejounte Murray").teamId, salaryForYear(on("Dejounte Murray"), YEAR)]).toEqual(["PHX", 32_785_071]);
+  });
+
+  it("is legal, with the picks going to Phoenix and the cash to New Orleans", () => {
+    const card = buildTradeCard(rows, "2026-12-03")!;
+    expect(card.legal).toBe(true);
+    const side = (t: string) => card.docket!.find((d) => d.teamId === t)!;
+    const extras = (xs: { label: string; pick?: boolean }[]) => xs.filter((x) => x.pick).map((x) => x.label);
+    expect(extras(side("PHX").gets)).toEqual(["2032 2nd round swap", "2033 2nd round pick"]);
+    expect(extras(side("PHX").sends)).toEqual(["$3.0M cash"]);
+    expect(extras(side("NOP").gets)).toEqual(["$3.0M cash"]);
+    expect(extras(side("NOP").sends)).toEqual(["2032 2nd round swap", "2033 2nd round pick"]);
+  });
+
+  it("triggers two hard caps and moves neither team's line", () => {
+    // New Orleans took back more than it sent (row E, first apron) and Phoenix
+    // sent cash (row I, second apron). Each has carried that line since the
+    // summer, so the card names the cap and says it is the one already there.
+    const card = buildTradeCard(rows, "2026-12-03")!;
+    const said = (t: string) => card.consequences!.filter((c) => c.team === t).map((c) => c.text).join(" | ");
+    expect(card.consequences!.filter((c) => c.severity === "cap")).toEqual([]);
+    expect(said("NOP")).toContain("the line they already carry from Bennedict Mathurin’s non-taxpayer mid-level");
+    expect(said("PHX")).toContain("the line they already carry from Luke Kennard’s taxpayer mid-level");
+  });
+
+  it("measures each team's room with Murray's unlikely bonuses on the side he went to", () => {
+    // $2,435,997 of them, which count toward the apron and not the cap. The
+    // engine had left them in New Orleans: $2.8M of room there, $11.4M in Phoenix.
+    const card = buildTradeCard(rows, "2026-12-03")!;
+    const checks = card.checks!.map((c) => c.text).join(" | ");
+    expect(checks).toContain("NOP stays $5.2M under the hard cap");
+    expect(checks).toContain("PHX stays $8.9M under the hard cap");
+  });
+
+  it("puts New Orleans' 2033 second in Phoenix's hands", () => {
+    expect(ACQUIRED_PICKS.find((p) => p.id === "NOP|2033|2")?.team).toBe("PHX");
   });
 });
 
