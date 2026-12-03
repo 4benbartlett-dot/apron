@@ -22,10 +22,12 @@ describe("when each frozen player can be traded", () => {
     for (const c of n) expect(c.restrictionCite).toBe("2023 CBA Art. VII §8(d)(ii)");
   });
 
-  it("a late signing waits three months instead: a Sep. 30 Exhibit 9, claimed off waivers, is Dec. 30", () => {
-    // Bradley's contract is the one New York signed him to; Utah claimed it.
-    expect(named("Tony Bradley").tradeableFrom).toBe("2026-12-30");
+  it("a late signing waits three months instead: a Sep. 16 Exhibit 9 that made the team is Dec. 16", () => {
     expect(named("James Wiseman").tradeableFrom).toBe("2026-12-16");
+    // (Tony Bradley was the other: a Sep. 30 Exhibit 9 with New York that Utah
+    // claimed off waivers, Dec. 30. Utah waived him on Nov. 30, so he is on no
+    // roster to be traded from.)
+    expect(active.filter((c) => c.playerName === "Tony Bradley")).toEqual([]);
   });
 
   it("the reported Bird re-signs wait for Jan. 15 (Art. VII §8(d)(iii))", () => {
@@ -129,10 +131,11 @@ describe("today versus the deadline", () => {
   // signed Aug 8, is free Feb 8, before it, as the Phoenix reporting says.
   //
   // The rest signed in November, too late for three months to run out by
-  // Feb. 11: Gabe Vincent (Sacramento, Nov. 23, free Feb. 23) and Kevin Porter
-  // Jr. (Orlando, Nov. 25, free Feb. 25). Anyone signed after Nov. 11 joins
-  // this list. (Orlando Robinson was on it for a week: Chicago signed him
-  // Nov. 13 and waived him on the 23rd.)
+  // Feb. 11: Gabe Vincent (Sacramento, Nov. 23, free Feb. 23), Kevin Porter
+  // Jr. (Orlando, Nov. 25, free Feb. 25) and Cam Thomas (Utah, Nov. 30, free
+  // Feb. 28). Anyone signed after Nov. 11 joins this list. (Orlando Robinson
+  // was on it for a week: Chicago signed him Nov. 13 and waived him on the
+  // 23rd.)
   it("by the deadline every summer free agent is eligible, and only the long freezes and the November signings are left", () => {
     // A 10-day can't be traded at all, so whoever is on one today is set
     // aside: Lawson Lovering's with Memphis runs Nov. 27 to Dec. 6.
@@ -140,8 +143,8 @@ describe("today versus the deadline", () => {
       .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !tradeableOn(c, TRADE_DEADLINE))
       .map((c) => c.playerName)
       .sort();
-    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr."].sort());
-    for (const name of ["Gabe Vincent", "Kevin Porter Jr."]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
+    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"].sort());
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
     for (const c of active.filter((x) => x.restriction && /^10-day/.test(x.restriction))) expect(tradeableOn(c, TRADE_DEADLINE), c.playerName).toBe(false);
     expect(tradeableOn(named("Dillon Brooks"), TRADE_DEADLINE)).toBe(true);
   });

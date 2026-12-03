@@ -2,6 +2,20 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Cameron Thomas",
+      "pos": "SG",
+      "date": "Nov 30, 2026",
+      "type": "Signing",
+      "detail": "Signed a 2 year Rest-of-Season contract with Utah Jazz (UTA) - includes 2027-28 Team Option"
+    },
+    {
+      "player": "Tony Bradley",
+      "pos": "C",
+      "date": "Nov 30, 2026",
+      "type": "Release",
+      "detail": "Waived by Utah Jazz (UTA) ($1,674,074 cap savings)"
+    },
+    {
       "player": "Adam Caporn",
       "pos": "COA",
       "date": "Nov 29, 2026",
@@ -37,18 +51,18 @@
       "detail": "Signed a 2 year contract with Brooklyn Nets (BKN) as head coach"
     },
     {
-      "player": "Gabe Vincent",
-      "pos": "PG",
-      "date": "Nov 23, 2026",
-      "type": "Signing",
-      "detail": "Signed a Rest-of-Season contract with Sacramento Kings (SAC)"
-    },
-    {
       "player": "Orlando Robinson",
       "pos": "C",
       "date": "Nov 24, 2026",
       "type": "Release",
       "detail": "Waived by Chicago Bulls (CHI) ($2,052,215 cap savings)"
+    },
+    {
+      "player": "Gabe Vincent",
+      "pos": "PG",
+      "date": "Nov 23, 2026",
+      "type": "Signing",
+      "detail": "Signed a Rest-of-Season contract with Sacramento Kings (SAC)"
     },
     {
       "player": "Zack Austin",

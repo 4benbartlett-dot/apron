@@ -92,6 +92,10 @@ const EXPLAINED: Record<string, { maxGap: number; why: string }> = {
   // a set-off off Lillard's stretched charge for the salary Portland paid him
   // and the sheet had not. It is Art. XXVII arithmetic and the sheet does it
   // now, from set-offs.json; the two agree to the dollar. setOff.test.ts.)
+  UTA: {
+    maxGap: 270_000,
+    why: "Tony Bradley's dead money. Utah waived him on Nov 30 and both sides pay him 44 days, opening night through Dec 2. Spotrac's Jazz page charges 44 days of his eight-year base, $3,506,659: $886,741. But its own page carried him at $2,449,421 while he was on the roster, because a one-year minimum for a veteran counts at the two-year figure (Art. VII §3(f)), and the days he was paid count at the same figure: $619,394. Spotrac's transaction row gives a third number, $1,674,074 saved of $2,449,421, which leaves $775,347. $267,347 apart; left as their figure, not adopted.",
+  },
   LAC: {
     maxGap: 130_000,
     why: "Blake Wesley's 10-day hardship deal (Oct 29). Both sides price it the same way, his §3(f) deemed $2,449,421 over 174 days, or $14,077 a day. Spotrac prints the one day accrued; this sheet charges all ten ($140,771), since a 10-day is guaranteed on signing. The ten days ran out Nov 7 with no waive in the feed, and Spotrac's Nov 9 page still prints the one day's $14,077; all ten are owed, so the sheet's figure stands.",

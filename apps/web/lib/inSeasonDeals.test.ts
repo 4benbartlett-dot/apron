@@ -254,16 +254,57 @@ describe("a rest-of-season signing with no term on the row", () => {
     expect(salaryForYear(owed, YEAR)).toBe(5_390_700);
   });
 
+  // Utah signed Cam Thomas on Monday, Nov. 30, and waived Tony Bradley to
+  // make the room; the Jazz announced both that day (Hoops Rumors, Nov 30,
+  // 4:55 pm). Spotrac's row says Dec. 1 and calls him Cameron, which matched
+  // nobody on the sheet until the two names were joined. Two seasons at the
+  // minimum, not guaranteed this season, a team option on the second (Hoops
+  // Rumors, Dec 2: "his full $2,175,301 salary for '26/27 if he remains under
+  // contract through January 7"). That is his five-year minimum times 133
+  // days of 174, and 133 days are left on Nov. 30. A day later it would be
+  // $2,158,946.
+  it("books Thomas in Utah on Nov. 30: two seasons, 133 days of his own minimum", () => {
+    const thomas = signed("Cam Thomas")!;
+    expect(thomas.teamId).toBe("UTA");
+    expect(thomas.paidDays).toBe(133);
+    expect(thisYear("Cam Thomas")).toMatchObject({ salary: 2_175_301, guarantee: "non_guaranteed" });
+    expect(thisYear("Cam Thomas")!.salary).toBe(Math.round((C.minimumSalaries[5]! / 174) * 133));
+    const next = thomas.years.filter((y) => y.leagueYear > YEAR);
+    expect(next.map((y) => y.leagueYear)).toEqual(["2027-28"]);
+    // Spotrac's 2027-28 page for Utah: $3,219,451.
+    expect(next[0]!.salary).toBe(3_219_451);
+  });
+
+  // Bradley was a camp invite Utah claimed and converted to a standard
+  // contract on Oct. 19: one season at the minimum, not guaranteed (Hoops
+  // Rumors, Nov 29: "his contract was non-guaranteed"). Waived Nov. 30, he
+  // was paid from opening night through the two days on waivers, Dec. 2: 44
+  // days. An eight-year veteran's one-year minimum counts at the two-year
+  // figure (Art. VII §3(f)), so Utah keeps 44 days of $2,449,421. A converted
+  // deal waived in season used to fall through to the contract he had the
+  // year before, and Utah was charged nothing.
+  it("Bradley's converted camp deal leaves Utah the 44 days it paid him", () => {
+    expect(signed("Tony Bradley")).toBeUndefined();
+    const bradley = dead("UTA", "Tony Bradley")!;
+    expect(bradley).toBeDefined();
+    expect(bradley.paidDays).toBe(44);
+    expect(salaryForYear(bradley, YEAR)).toBe(Math.round((C.minimumSalaries[2]! / 174) * 44));
+    expect(salaryForYear(bradley, YEAR)).toBe(619_394);
+    expect(rosterOf(BASE_CONTRACTS, "UTA").some((c) => c.playerName === "Tony Bradley")).toBe(false);
+    expect(rosterOf(BASE_CONTRACTS, "UTA").filter((c) => !c.twoWay)).toHaveLength(15);
+  });
+
   // Three months from the signing, and the deadline is Feb. 11. Plumlee,
-  // signed Nov. 11, is free on deadline day. Vincent and Porter are not free
-  // until after it and cannot be traded this season.
-  it("each waits three months from the day he signed, which keeps two of them out of the deadline", () => {
+  // signed Nov. 11, is free on deadline day. Vincent, Porter and Thomas are
+  // not free until after it and cannot be traded this season.
+  it("each waits three months from the day he signed, which keeps three of them out of the deadline", () => {
     expect(signed("Mason Plumlee")!.tradeableFrom).toBe("2027-02-11");
     expect(signed("Gabe Vincent")!.tradeableFrom).toBe("2027-02-23");
     expect(signed("Kevin Porter Jr.")!.tradeableFrom).toBe("2027-02-25");
+    expect(signed("Cam Thomas")!.tradeableFrom).toBe("2027-02-28");
     expect(signed("Mason Plumlee")!.tradeableFrom! <= TRADE_DEADLINE).toBe(true);
-    for (const name of ["Gabe Vincent", "Kevin Porter Jr."]) expect(signed(name)!.tradeableFrom! > TRADE_DEADLINE, name).toBe(true);
-    for (const name of ["Mason Plumlee", "Gabe Vincent", "Kevin Porter Jr."]) expect(signed(name)!.tradeableFrom! > SIM_DATE, name).toBe(true);
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) expect(signed(name)!.tradeableFrom! > TRADE_DEADLINE, name).toBe(true);
+    for (const name of ["Mason Plumlee", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) expect(signed(name)!.tradeableFrom! > SIM_DATE, name).toBe(true);
   });
 
   // Memphis signed Lawson Lovering to a 10-day on Nov. 27. He has one year

@@ -32,8 +32,24 @@ import { shortPlayerName } from "./names";
 import { feedIso, daysBetween, dayBefore } from "./feedDate";
 import { posteriorRating, simulateSeason, type SimGame, type SimTeam, type TeamOutlook } from "./seasonSim";
 
+/** A first name one source spells out and the sheet does not. Spotrac's feed
+ * and cap pages say "Cameron Thomas"; the contract sheet, the stats and the
+ * reporting say Cam. The feed joins on the name, so his Nov. 30 signing with
+ * Utah matched nobody until this said they are one player. */
+const SAME_PLAYER: Record<string, string> = {
+  "cameron thomas": "cam thomas",
+};
+/** The same table for the letters-only join the signings pass uses. */
+const SAME_PLAYER_BARE: Record<string, string> = Object.fromEntries(
+  Object.entries(SAME_PLAYER).map(([from, to]) => [from.replace(/ /g, ""), to.replace(/ /g, "")]),
+);
+
 /** Normalize a player name for joining across data sources. */
 export function normName(name: string): string {
+  const k = plainName(name);
+  return SAME_PLAYER[k] ?? k;
+}
+function plainName(name: string): string {
   return name
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -253,11 +269,12 @@ const stdTeam = (code: string) =>
   SPOTRAC_TO_STD[code.toUpperCase()] ?? code.toUpperCase();
 
 function norm(s: string): string {
-  return s
+  const k = s
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z]/g, "");
+  return SAME_PLAYER_BARE[k] ?? k;
 }
 
 /** Normalized name with any generational suffix dropped — matched as a whole
@@ -1232,6 +1249,30 @@ function applyInSeasonDeals(contracts: Contract[]): Contract[] {
       };
     }
     const conv = CONVERTED_TO_STANDARD.get(k);
+    if (conv && cut && cut > conv.date && cut >= CALENDAR.openingNight && VALID_TEAMS.has(conv.team)) {
+      // A converted camp deal waived once the season is on. It was not
+      // guaranteed, so he is owed the days from opening night (or the
+      // conversion, if later) through the two on waivers, at the figure he
+      // counted at. Utah converted Tony Bradley on Oct. 19 and waived him on
+      // Nov. 30: 44 days of the two-year minimum an eight-year veteran's
+      // one-year deal counts at (Art. VII §3(f)), $619,394. Before this he
+      // fell through to the contract he had the season before and Utah was
+      // charged nothing.
+      const start = conv.date > CALENDAR.openingNight ? conv.date : CALENDAR.openingNight;
+      const deemed = deemedMinSalary(c.playerId, ownMin, 1);
+      const served = Math.min(seasonDaysFrom(start), Math.round(daysBetween(start, cut)) + 1 + WAIVER_DAYS);
+      const owed = STATED_RELEASE.get(k) ?? Math.round((deemed / SEASON_DAYS) * served);
+      noteTermination(c, conv.team, deemed);
+      return {
+        ...cloneContract(c),
+        teamId: conv.team,
+        years: [...past, ...(owed > 0 ? [{ leagueYear: YEAR, salary: owed, guarantee: "full" as const }] : [])],
+        paidDays: served,
+        restriction: undefined,
+        deadMoney: true,
+        signedAsFreeAgent: true,
+      };
+    }
     if (conv && !(cut && cut > conv.date) && VALID_TEAMS.has(conv.team)) {
       const cur = c.years.find((y) => y.leagueYear === YEAR);
       if (cur && cur.salary > 0 && c.teamId === conv.team) return c; // a priced deal already booked
