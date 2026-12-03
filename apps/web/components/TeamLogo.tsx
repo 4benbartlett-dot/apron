@@ -105,6 +105,12 @@ const RECIPES: Record<string, Recipe> = {
   WAS: { fx: "oath", a: "#e31837", b: "#002b5c", extra: { i: 4 } },
 };
 
+/** A team's two colors, primary first — the same pair its logo scene uses. */
+export function teamColors(id: string): [string, string] | null {
+  const r = RECIPES[id];
+  return r ? [r.a, r.b] : null;
+}
+
 function ExtraNodes({ extra }: { extra: Extra }) {
   return (
     <span className="li-fx li-x" aria-hidden>

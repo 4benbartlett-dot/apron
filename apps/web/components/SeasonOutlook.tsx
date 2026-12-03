@@ -6,6 +6,7 @@ import type { Contract } from "@apron/cba-engine";
 import { SEASON_2027 } from "@apron/data";
 import { BASE_CONTRACTS, seasonOutlook } from "@/lib/league";
 import type { TeamOutlook } from "@/lib/seasonSim";
+import { FormStrip } from "@/components/TeamPageDetails";
 
 // Same count and seed as /standings, so a team's odds read the same on both.
 const SIMS = 5000;
@@ -45,7 +46,12 @@ export function SeasonOutlook({ team, contracts, moved }: { team: string; contra
       {cell(
         "Record",
         r ? `${r.w}-${r.l}` : "—",
-        r ? `${r.nrtg >= 0 ? "+" : ""}${r.nrtg.toFixed(1)} net so far` : undefined,
+        r ? (
+          <>
+            {`${r.nrtg >= 0 ? "+" : ""}${r.nrtg.toFixed(1)} net so far`}
+            <FormStrip team={team} />
+          </>
+        ) : undefined,
       )}
       {o ? (
         <>

@@ -18,7 +18,8 @@ import {
 } from "@apron/cba-engine";
 import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, fitTpePlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
 import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEgg, rockCrackEgg, subwayEgg, chalkTossEgg, hawkDiveEgg, cigarEgg, swarmEgg, stampedeEgg, summitEgg, assemblyLineEgg, lightYearsEgg, launchEgg, brickyardEgg, theWallEgg, premiereEgg, gritGrindEgg, whiteHotEgg, antlersEgg, northernLightsEgg, beadThrowEgg, bingBongEgg, finaleEgg, bellTollEgg, valleySunriseEgg, dameTimeEgg, theNorthEgg, theRiffEgg, blossomsEgg, perfectionEgg, lotteryEgg, freezeEgg, auditEgg, commissionerEgg, heistEgg, complianceEgg, forfeitEgg, caseFileEgg, fourBouncesEgg, hornEgg, taffyEgg } from "@/components/teamEggs";
-import { LEAGUE_RULINGS, forfeituresOf, rulingDateLabel } from "@apron/data";
+import { forfeituresOf, rulingDateLabel } from "@apron/data";
+import { monitoringOn } from "@/lib/teamPage";
 import { suggestSignings, faImpact, SIGN_POSITIONS } from "@/lib/signingFit";
 import { ImpactPill, PosBadge } from "@/components/PlayerTags";
 import { Term } from "@/components/Term";
@@ -454,14 +455,9 @@ export default function OffseasonSim() {
     // ---- the ruling, the reunion, the horn ----
     // The Clippers' monitoring program: its ruling, and which of its years
     // the board's day falls in. Nothing fires once the program has run out.
-    const lacRuling = LEAGUE_RULINGS.find((r) => r.team === "LAC" && r.penalties.some((p) => p.kind === "monitoring"));
-    const monitorYears = lacRuling?.penalties.flatMap((p) => (p.kind === "monitoring" ? [p.years] : []))[0] ?? 0;
-    const monitorYear = lacRuling
-      ? Math.floor((Date.parse(SIM_DATE) - Date.parse(lacRuling.date)) / (365.25 * 86_400_000)) + 1
-      : 0;
-    const lacMonitored = !!lacRuling && monitorYear >= 1 && monitorYear <= monitorYears;
+    const lacMonitor = monitoringOn("LAC", SIM_DATE);
     const lacSigned =
-      lacMonitored && board.includes("LAC")
+      lacMonitor && board.includes("LAC")
         ? mv.kind === "sign" && mv.teamId === "LAC"
           ? mv.playerId
           : mv.kind === "sign_trade" && mv.toTeam === "LAC"
@@ -474,7 +470,7 @@ export default function OffseasonSim() {
         ? (mv.picks ?? []).find((p) => p.from === "LAC" && p.to !== "LAC" && p.id.endsWith("|1"))
         : undefined;
     const KAWHI = "leonaka01";
-    const kawhiHome = mv.kind === "trade" && !!lacRuling && mv.players.some((p) => p.playerId === KAWHI && p.to === "LAC");
+    const kawhiHome = mv.kind === "trade" && !!lacMonitor && mv.players.some((p) => p.playerId === KAWHI && p.to === "LAC");
     const kawhiInToronto = lg.contracts.some((c) => c.playerId === KAWHI && c.teamId === "TOR" && !c.deadMoney);
     const stretched = mv.kind === "waive" && mv.stretch ? before?.find((c) => c.playerId === mv.playerId && !c.deadMoney) : undefined;
 
@@ -485,7 +481,7 @@ export default function OffseasonSim() {
     // its show, and the once-per-session policy is what stops repeats.
     if (perfectTeam && eggReady("perfection")) perfectionEgg(teamMeta(perfectTeam).name);
     else if (lotteryTeam && eggReady("lottery")) lotteryEgg(lotteryTeam);
-    else if (kawhiHome && eggReady("casefile")) caseFileEgg(rulingDateLabel(lacRuling!.date));
+    else if (kawhiHome && eggReady("casefile")) caseFileEgg(rulingDateLabel(lacMonitor!.since));
     else if (touchedAll && eggReady("commish")) commissionerEgg();
     else if (frozeOver && touches(frozeOver) && eggReady(`freeze:${frozeOver}`)) freezeEgg(frozeOver);
     else if (spentNow >= 1_000_000_000 && eggReady("audit")) auditEgg(`${spentNow.toLocaleString("en-US")}`);
@@ -541,7 +537,7 @@ export default function OffseasonSim() {
     if ((gains.LAC?.wins ?? 0) >= 2 && touches("LAC")) theWallEgg();
     if ((gains.ORL?.wins ?? 0) >= 2 && touches("ORL")) finaleEgg();
     if (gainOf("PHX") && touches("PHX")) valleySunriseEgg();
-    if (lacSigned) complianceEgg(lg.playerName(lacSigned), monitorYear, monitorYears);
+    if (lacSigned) complianceEgg(lg.playerName(lacSigned), lacMonitor!.year, lacMonitor!.of);
     if (lacFirstOut) forfeitEgg(lacForfeited, Number(lacFirstOut.id.split("|")[1]), lacFirstOut.to);
     if (kawhiInToronto && (gains.TOR?.wins ?? 0) >= 1 && touches("TOR")) fourBouncesEgg();
     // Art. VII §7(d)(5): twice the seasons left, plus one. The count is the

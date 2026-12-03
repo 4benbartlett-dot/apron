@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { spendingPower } from "@apron/cba-engine";
 import { DRAFT_PICKS, PICK_RIGHTS, type OwnFirstObligation } from "@apron/data";
-import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, PICK_YEARS } from "@/lib/league";
+import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS } from "@/lib/league";
 import { useLeague } from "@/lib/store";
 import { fmtM, fmtFull, hardCapCause } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
@@ -15,11 +16,14 @@ import { TeamProfile } from "@/components/TeamProfile";
 import { ImpactPill, PosBadge } from "@/components/PlayerTags";
 import { Tumbleweed } from "@/components/Tumbleweed";
 import { SeasonOutlook } from "@/components/SeasonOutlook";
+import { FilingSign, MonitorTag, PayrollGhosts, PayToggle, VacancySign, payIn, useRally, type PayUnit } from "@/components/TeamPageDetails";
 
 export default function TeamWarRoom() {
   const params = useParams();
   const id = String(params.id || "").toUpperCase();
   const lg = useLeague();
+  const [payUnit, setPayUnit] = useState<PayUnit>("season");
+  const onLogo = useRally(id);
 
   if (!TEAM_IDS.includes(id)) {
     return <div className="text-[var(--muted)]">Unknown team “{id}”.</div>;
@@ -129,15 +133,18 @@ export default function TeamWarRoom() {
   return (
     <div>
       <div className="mb-5 flex items-center gap-4">
-        <TeamLogo id={id} size={56} flourish />
+        <span onClick={onLogo} className="select-none">
+          <TeamLogo id={id} size={56} flourish />
+        </span>
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{meta.name}</h1>
-          <div className="mt-1 flex items-center gap-3">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <TierBadge tier={sheet.tier} />
             <span className="tabular text-sm text-[var(--muted)]">
               {fmtFull(committed)} committed
               {holds > 0 && ` + ${fmtM(holds)} FA holds`}
             </span>
+            <span className="hidden sm:contents"><MonitorTag team={id} /></span>
           </div>
         </div>
         <div className="ml-auto flex gap-2">
@@ -145,6 +152,9 @@ export default function TeamWarRoom() {
           <Link href={`/?sign=${id}`} className="rounded-md border border-[var(--border)] px-3 py-1.5 text-sm font-semibold hover:bg-[var(--panel-2)]">Sign FAs →</Link>
         </div>
       </div>
+
+      {/* On a phone the header has no room for it; it gets its own line. */}
+      <div className="-mt-2 mb-4 empty:hidden sm:hidden"><MonitorTag team={id} /></div>
 
       <div className="panel mb-4 p-4">
         <div className="mb-2 text-sm font-semibold">What the {meta.name} can do this offseason</div>
@@ -217,9 +227,13 @@ export default function TeamWarRoom() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="panel p-4">
-          <div className="mb-2 text-sm font-semibold">Roster <span className="text-[var(--muted)]">({roster.length})</span></div>
+          <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
+            <span>Roster <span className="text-[var(--muted)]">({roster.length})</span></span>
+            <VacancySign count={roster.length} />
+            <span className="ml-auto"><PayToggle unit={payUnit} onChange={setPayUnit} /></span>
+          </div>
           <div className="max-h-[50vh] space-y-1 overflow-y-auto">
-            {roster.map((c) => (
+            {roster.map((c, i) => (
               <div key={c.playerId} className="flex items-center justify-between rounded-md bg-[var(--panel-2)] px-2.5 py-1.5 text-sm">
                 <span className="flex min-w-0 items-center gap-1.5">
                   <ImpactPill c={c} />
@@ -227,10 +241,11 @@ export default function TeamWarRoom() {
                   <span className="truncate">{c.playerName}</span>
                   {c.restriction && <span className="shrink-0 text-[9px] font-bold text-[var(--tier-second_apron)]">NO-TRADE</span>}
                 </span>
-                <span className="tabular shrink-0 text-[var(--muted)]">{fmtM(salaryOf(c))}</span>
+                <span key={payUnit} className="tabular tp-roll shrink-0 text-[var(--muted)]" style={{ animationDelay: `${Math.min(i, 16) * 22}ms` }}>{payIn(payUnit, salaryOf(c))}</span>
               </div>
             ))}
           </div>
+          <PayrollGhosts rows={deadMoneyOf(lg.contracts, id)} unit={payUnit} />
         </div>
 
         <div className="panel p-4">
@@ -284,8 +299,8 @@ export default function TeamWarRoom() {
             const firstYear = PICK_YEARS[0];
             const maxOwnYear = Math.max(PICK_YEARS[PICK_YEARS.length - 1]!, ...(rights?.ownFirstObligations ?? []).map((o) => o.year));
             const ownYears = Array.from({ length: maxOwnYear - firstYear + 1 }, (_, i) => firstYear + i);
-            const chip = (color: string, text: string, title: string, key: string) => (
-              <span key={key} title={title} className="tabular rounded-[4px] border px-1.5 py-0.5 text-[10px] font-medium"
+            const chip = (color: string, text: string, title: string, key: string, cls = "") => (
+              <span key={key} title={title} className={`tabular rounded-[4px] border px-1.5 py-0.5 text-[10px] font-medium ${cls}`}
                 style={{ borderColor: color, color, background: `color-mix(in srgb, ${color} 8%, transparent)` }}>{text}</span>
             );
             const oblChip = (y: number, o: OwnFirstObligation, key: string) => {
@@ -294,7 +309,10 @@ export default function TeamWarRoom() {
               const color = o.status === "owed" || o.status === "forfeited" ? "var(--tier-second_apron)" : "var(--tier-taxpayer)";
               const label =
                 o.status === "frozen" ? "frozen" : o.status === "forfeited" ? "forfeited" : o.status === "owed" ? `→ ${o.to ?? ""}` : o.status === "protected" ? `prot ${o.protection ?? ""}`.trim() : `swap w/ ${o.to ?? ""}`;
-              return chip(color, `’${y - 2000} ${label}`, o.note ?? `${y} first-rounder`, key);
+              // The league's two marks get their own ink: a forfeited year is
+              // stamped onto the shelf, a frozen one catches the light.
+              const mark = o.status === "forfeited" ? "dc-forfeited" : o.status === "frozen" ? "dc-frozen" : "";
+              return chip(color, `’${y - 2000} ${label}`, o.note ?? `${y} first-rounder`, key, mark);
             };
             // PHX easter egg: when nearly every own first is encumbered or
             // already out the door, a tumbleweed rolls through the shelf.
@@ -326,7 +344,7 @@ export default function TeamWarRoom() {
                     // rather than quietly losing a row.
                     if (h.forfeited)
                       return (
-                        <span key={`h${i}`} title={h.note} className="tabular rounded-[4px] border px-1.5 py-0.5 text-[10px] font-medium"
+                        <span key={`h${i}`} title={h.note} className="dc-forfeited tabular rounded-[4px] border px-1.5 py-0.5 text-[10px] font-medium"
                           style={{ borderColor: "var(--tier-second_apron)", color: "var(--tier-second_apron)", background: "color-mix(in srgb, var(--tier-second_apron) 8%, transparent)" }}>
                           <span className="line-through decoration-[1.5px]">{`’${h.year - 2000} ${h.round === 1 ? "1st" : "2nd"} · ${kindTxt}`}</span> · forfeited
                         </span>
@@ -354,6 +372,8 @@ export default function TeamWarRoom() {
           })()}
         </div>
       </div>
+
+      <FilingSign team={id} />
     </div>
   );
 }
