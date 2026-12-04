@@ -155,6 +155,11 @@ client component (`"use client"`) can't export metadata, so it inherits the
 homepage's: give it a `layout.tsx` with `generateMetadata` beside it, as
 `app/team/[id]` has. `pageMeta.test.ts` keeps the thirty team pages distinct.
 
+A title is under 70 characters, which is where Bing cuts it; the same test
+checks every one. Each page has one `<h1>`, and it has to be in the HTML the
+server sends: the homepage's is built in `OffseasonSim` before the wait for
+the saved session, for that reason.
+
 ## The rules index
 
 `apps/web/lib/provisions.ts` lists each provision the board enforces: an

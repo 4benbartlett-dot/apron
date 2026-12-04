@@ -111,7 +111,7 @@ function salaryCapPost(): BlogPost {
   return {
     slug: "nba-salary-cap-2026-27",
     title: `The ${YEAR} NBA salary cap, tax, and aprons: every number that matters`,
-    metaTitle: `NBA Salary Cap ${YEAR}: ${fmtM(C.salaryCap)} Cap, Tax Line, Aprons, MLE & Max Contracts`,
+    metaTitle: `NBA Salary Cap ${YEAR}: ${fmtM(C.salaryCap)} Cap, Tax Line, Aprons & MLEs`,
     metaDescription: `The ${YEAR} NBA salary cap is ${fmtFull(C.salaryCap)}. The luxury tax line, first and second aprons, mid-level exceptions, max salaries, and minimums — all the official figures in one place.`,
     dek: "The cap, tax line, both aprons, every exception, the max tiers, and the minimum scale, from the official cap memo.",
     answer: `The NBA salary cap for ${YEAR} is ${fmtFull(C.salaryCap)}. The luxury tax line is ${fmtFull(C.luxuryTaxLine)}, the first apron is ${fmtFull(C.firstApron)}, and the second apron is ${fmtFull(C.secondApron)}. The non-taxpayer mid-level exception is ${fmtFull(C.nonTaxpayerMLE)}, and a first-year max contract runs from ${fmtFull(C.maxSalary["0-6"])} to ${fmtFull(C.maxSalary["10+"])} depending on years of service.`,
@@ -209,7 +209,7 @@ function apronTeamsPost(): BlogPost {
   return {
     slug: "nba-teams-over-the-apron-2026-27",
     title: `Which NBA teams are over the first and second apron in ${YEAR}?`,
-    metaTitle: `NBA Teams Over the Second Apron & First Apron (${YEAR}) — All 30 Payrolls`,
+    metaTitle: `NBA Teams Over the First & Second Apron (${YEAR}) — All 30 Payrolls`,
     metaDescription: `Every NBA team's ${YEAR} apron salary, ranked: which teams are over the second apron (${fmtM(C.secondApron)}), the first apron (${fmtM(C.firstApron)}), and the tax line. Updated with current rosters.`,
     dek: "All 30 payrolls against the tax line and both aprons, from current signed contracts.",
     answer: `As of ${prettyDate(DATA_AS_OF)}, ${second.length} team${second.length === 1 ? " is" : "s are"} over the ${YEAR} second apron of ${fmtM(C.secondApron)}${second.length ? ` (${nicknames(second)})` : ""}, and ${first.length} more ${first.length === 1 ? "is" : "are"} over the first apron of ${fmtM(C.firstApron)}${first.length ? ` (${nicknames(first)})` : ""}. Another ${tax.length} ${tax.length === 1 ? "sits" : "sit"} above the luxury tax line but below the aprons.`,
@@ -345,7 +345,7 @@ function tpePost(): BlogPost {
   return {
     slug: "biggest-nba-trade-exceptions",
     title: "The biggest traded-player exceptions in the NBA right now",
-    metaTitle: `Biggest NBA Trade Exceptions (TPEs) ${YEAR} — Amounts and Expiration Dates`,
+    metaTitle: `Biggest NBA Trade Exceptions (TPEs) ${YEAR} — Amounts & Expirations`,
     metaDescription: `Every usable NBA traded-player exception, largest first: the team, the player it came from, the amount, and when it expires. ${tpes.length} live TPEs as of ${prettyDate(DATA_AS_OF)}.`,
     dek: "Who has one, how big it is, when it expires, and what it can absorb.",
     answer: tpes.length
@@ -481,7 +481,7 @@ function aboutTheMachinePost(): BlogPost {
   return {
     slug: "nba-trade-machine-that-checks-the-apron",
     title: "An NBA trade machine that checks the apron rules, not just the salaries",
-    metaTitle: "NBA Trade Machine With Apron Rules, Hard Caps & CBA Citations | Over the Apron",
+    metaTitle: "NBA Trade Machine With Apron Rules, Hard Caps & CBA Citations",
     metaDescription:
       "Over the Apron is a free NBA trade machine and offseason simulator built on the 2023 CBA. It checks apron restrictions, hard caps, sign-and-trades, and the Stepien rule, and cites the rule when a move is blocked.",
     dek: "What Over the Apron checks, how it's tested against real moves, and where it's still approximate.",

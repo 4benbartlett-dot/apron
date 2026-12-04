@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SEO_TERMS, glossaryFor, SITE } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "NBA CBA Terms Explained — Aprons, MLEs, TPEs, Matching | Over the Apron",
+  title: "NBA CBA Terms Explained — Aprons, MLEs, TPEs | Over the Apron",
   description:
     "Plain-English explainers for apron-era CBA concepts, with 2026-27 dollar figures and current team context.",
   alternates: { canonical: `${SITE}/terms` },

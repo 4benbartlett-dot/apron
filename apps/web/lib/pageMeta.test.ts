@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { TEAM_IDS, teamMeta, teamNickname } from "@/lib/league";
-import { SITE, teamSheetMeta, teamSlug } from "@/lib/seo";
+import { SEO_TERMS, SITE, teamSheetMeta, teamSlug } from "@/lib/seo";
+import { blogPosts } from "@/lib/blog";
 import sitemap from "@/app/sitemap";
 
 // Bing Webmaster Tools, Nov 14, 2026: "There are too many pages with
@@ -42,6 +43,52 @@ describe("each team's cap-sheet page has its own title and description", () => {
     const layout = readFileSync(join(dir, "layout.tsx"), "utf8");
     expect(layout).toMatch(/export async function generateMetadata/);
     expect(layout).toMatch(/teamSheetMeta/);
+  });
+});
+
+// Bing Webmaster Tools, Dec 3, 2026: "Title too long" on nine pages (it wants
+// fewer than 70 characters; /standings ran to 82) and "The <h1> tag is
+// missing" on the homepage, whose headline was drawn only after the saved
+// session loaded in the browser.
+describe("a page title fits a search result", () => {
+  const MAX = 69;
+  const app = join(__dirname, "..", "app");
+
+  it("every term page and every blog post", () => {
+    for (const t of SEO_TERMS) expect(t.metaTitle.length, t.metaTitle).toBeLessThanOrEqual(MAX);
+    for (const p of blogPosts()) expect(p.metaTitle.length, p.metaTitle).toBeLessThanOrEqual(MAX);
+  });
+
+  it("every team's trade machine", () => {
+    const tail = " Trade Machine — 2026 Cap Sheet, Exceptions & Hard Cap";
+    expect(readFileSync(join(app, "teams", "[team]", "trade-machine", "page.tsx"), "utf8")).toContain(`\`\${t.nickname}${tail}\``);
+    for (const id of TEAM_IDS) expect(`${teamNickname(id)}${tail}`.length, id).toBeLessThanOrEqual(MAX);
+  });
+
+  it("every title written out in a page or layout file", () => {
+    const files = (readdirSync(app, { recursive: true }) as string[]).filter((f) => /(^|\/)(page|layout)\.tsx$/.test(f));
+    const titles = files.flatMap((f) =>
+      [...readFileSync(join(app, f), "utf8").matchAll(/^ {2,4}title: "([^"]+)",$/gm)].map((m) => ({ f, title: m[1]! })),
+    );
+    expect(titles.length).toBeGreaterThan(10);
+    for (const t of titles) expect(t.title.length, `${t.f}: ${t.title}`).toBeLessThanOrEqual(MAX);
+  });
+
+  it("and no two term or blog titles are the same", () => {
+    const all = [...SEO_TERMS.map((t) => t.metaTitle), ...blogPosts().map((p) => p.metaTitle)];
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+describe("the homepage headline", () => {
+  const src = readFileSync(join(__dirname, "..", "components", "OffseasonSim.tsx"), "utf8");
+
+  it("is the board's only <h1>, and is built before the wait for the saved session", () => {
+    expect(src.match(/<h1[\s>]/g)).toHaveLength(1);
+    const firstReturn = src.indexOf("if (!ready || board.length === 0) {\n    return (");
+    expect(firstReturn).toBeGreaterThan(0);
+    expect(src.indexOf("<h1")).toBeLessThan(firstReturn);
+    expect(src.slice(firstReturn, firstReturn + 400)).toContain("{headBlock}");
   });
 });
 

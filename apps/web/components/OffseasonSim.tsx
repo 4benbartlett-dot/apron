@@ -1000,16 +1000,33 @@ export default function OffseasonSim() {
     .filter(([, mv]) => board.includes(mv.from) && board.includes(mv.to))
     .map(([id, mv]) => ({ id, from: mv.from, to: mv.to }));
 
+  // The page's one top-level heading. It is in the HTML the server sends, before the saved
+  // session loads, and it stays in the same place in every state below so it
+  // is painted once and never moves.
+  const headBlock = (
+    <div>
+      <h1 className="text-[26px] font-bold leading-tight tracking-tight">
+        {headline.lead} <span className="underline-swipe">{headline.emph}</span>.
+      </h1>
+      {headline.sub && (
+        <p className="mt-1 text-[13px] font-semibold text-[var(--accent-ink)]">{headline.sub}</p>
+      )}
+      <p className="mt-1 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
+        {headline.intro}
+      </p>
+    </div>
+  );
+
   // First run: no team yet — the landing IS the team picker.
-  if (!ready) return <div className="min-h-[50vh]" />;
-  if (board.length === 0) {
+  if (!ready || board.length === 0) {
     return (
-      <div className="pb-24 pt-2">
+      <div className="pb-24">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">{headBlock}</div>
         {/* Picking a front office lands on ITS war room first — cap sheet,
             rotation, draft capital — whose Trade→ / Sign FAs→ CTAs deep-link
             back here with the team staged. Returning sessions skip the picker
             entirely (the board restores), so only fresh starts route away. */}
-        <TeamPicker onPick={(id) => router.push(`/team/${id}`)} />
+        {ready ? <TeamPicker onPick={(id) => router.push(`/team/${id}`)} /> : <div className="min-h-[50vh]" />}
       </div>
     );
   }
@@ -1017,17 +1034,7 @@ export default function OffseasonSim() {
   return (
     <div className="pb-24">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-[26px] font-bold leading-tight tracking-tight">
-            {headline.lead} <span className="underline-swipe">{headline.emph}</span>.
-          </h1>
-          {headline.sub && (
-            <p className="mt-1 text-[13px] font-semibold text-[var(--accent-ink)]">{headline.sub}</p>
-          )}
-          <p className="mt-1 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
-            {headline.intro}
-          </p>
-        </div>
+        {headBlock}
         <div className="flex flex-wrap items-center gap-2">
           <div role="radiogroup" aria-label="Trade as of" className="inline-flex overflow-hidden rounded-md border border-[var(--border)] text-[12px] font-semibold">
             {([

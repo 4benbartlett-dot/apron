@@ -178,7 +178,7 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "traded-player-exception",
     key: "tpe",
     question: "What is a traded-player exception (TPE)?",
-    metaTitle: "Traded-Player Exceptions (TPE) Explained — Active NBA TPEs | Over the Apron",
+    metaTitle: "Traded-Player Exceptions (TPE) Explained — Active NBA TPEs",
     metaDescription:
       "What a TPE is, how one is created, the first-apron catch on using one — plus the biggest active NBA trade exceptions right now.",
     sections: [
@@ -213,7 +213,7 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "stepien-rule",
     key: "picks",
     question: "What is the Stepien rule?",
-    metaTitle: "The Stepien Rule Explained — NBA First-Round Pick Trading Limits | Over the Apron",
+    metaTitle: "The Stepien Rule Explained — NBA First-Round Pick Trading Limits",
     metaDescription:
       "Why NBA teams can't trade first-round picks in consecutive future drafts, how protections and swaps count, with real 2026 examples.",
     sections: [
@@ -350,7 +350,7 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "cap-space",
     key: "cap_room",
     question: "How does NBA cap space work?",
-    metaTitle: `NBA Cap Space 2026-27 — ${fmtM(C.salaryCap)} Cap, Holds & Renouncing | Over the Apron`,
+    metaTitle: `NBA Cap Space 2026-27 — ${fmtM(C.salaryCap)} Cap, Holds & Renouncing`,
     metaDescription: `The 2026-27 cap is ${fmtFull(C.salaryCap)}. How cap holds shrink usable room, what renouncing costs, and what room teams give up.`,
     sections: [
       lines(),
@@ -373,7 +373,7 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "hard-cap",
     key: "hard_cap",
     question: "What triggers an NBA hard cap?",
-    metaTitle: "NBA Hard Caps Explained — Triggers and Current Capped Teams | Over the Apron",
+    metaTitle: "NBA Hard Caps Explained — Triggers and Current Capped Teams",
     metaDescription:
       "The NBA has no permanent hard cap — teams create their own. The main triggers, both apron lines, and teams currently hard-capped in the data.",
     sections: [
@@ -409,7 +409,7 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "cap-hold",
     key: "cap_hold",
     question: "What is a cap hold?",
-    metaTitle: "Cap Holds Explained — Why Teams Have Less Room Than You Think | NBA CBA",
+    metaTitle: "NBA Cap Holds Explained — Why Teams Have Less Room Than You Think",
     metaDescription:
       "Free-agent cap holds, what they're worth, why they exist, and how renouncing them trades Bird rights for room.",
     sections: [
@@ -433,7 +433,7 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "minimum-contract",
     key: "minimum",
     question: "How much is an NBA minimum contract?",
-    metaTitle: "NBA Minimum Salaries 2026-27 — Scale by Years of Service | Over the Apron",
+    metaTitle: "NBA Minimum Salaries 2026-27 — Scale by Years of Service",
     metaDescription:
       "Selected rows from the 2026-27 minimum-salary scale, the 2-YOS deemed charge on veteran one-year minimums, and why minimums remain available at any payroll.",
     sections: [
