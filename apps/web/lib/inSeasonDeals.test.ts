@@ -259,14 +259,24 @@ describe("a rest-of-season signing with no term on the row", () => {
   const signed = (name: string) => BASE_CONTRACTS.find((c) => c.playerName === name && !c.deadMoney);
   const thisYear = (name: string) => signed(name)?.years.find((y) => y.leagueYear === YEAR);
 
-  it("is one season at the minimum, paid by the day: Plumlee's $2,139,724 is the reported figure", () => {
-    const plumlee = signed("Mason Plumlee")!;
-    expect(plumlee.teamId).toBe("SAC");
-    expect(plumlee.paidDays).toBe(152);
-    // One-year minimum for a veteran counts at the two-year figure (Art. VII
-    // §3(f)), times 152 days left of 174 (Art. I §1(kk)(ii)).
-    expect(thisYear("Mason Plumlee")).toMatchObject({ salary: 2_139_724, guarantee: "non_guaranteed" });
-    expect(plumlee.years.filter((y) => y.leagueYear > YEAR)).toEqual([]);
+  // On the roster Plumlee counted $2,139,724: the two-year figure a veteran's
+  // one-year minimum counts at (Art. VII §3(f)), times 152 days left of 174
+  // (Art. I §1(kk)(ii)). Sacramento waived him on Dec. 7, 29 days in, counting
+  // the two on waivers. He was paid those days at his own ten-year minimum,
+  // $646,088, and that is less than the two-year figure, so the league
+  // reimburses none of it (Art. IV §6(h)) and all of it counts. Spotrac's
+  // Kings page carries $646,088; 29 days of the two-year figure would be
+  // $408,237.
+  it("Plumlee's one-year minimum, waived after 29 days, leaves what he was paid at his own scale", () => {
+    expect(signed("Mason Plumlee")).toBeUndefined();
+    const plumlee = dead("SAC", "Mason Plumlee")!;
+    expect(plumlee).toBeDefined();
+    expect(plumlee.paidDays).toBe(29);
+    expect(salaryForYear(plumlee, YEAR)).toBe(Math.round((C.minimumSalaries[10]! / 174) * 29));
+    expect(salaryForYear(plumlee, YEAR)).toBe(646_088);
+    // Spotrac's waiver row: $1,493,636 saved of the $2,139,724 he counted.
+    expect(Math.round((C.minimumSalaries[2]! / 174) * 152) - salaryForYear(plumlee, YEAR)).toBe(1_493_636);
+    expect(rosterOf(BASE_CONTRACTS, "SAC").some((c) => c.playerName === "Mason Plumlee")).toBe(false);
   });
 
   // Robinson's row had no term either, and was first booked as one season at
@@ -363,32 +373,37 @@ describe("a rest-of-season signing with no term on the row", () => {
   // contract on Oct. 19: one season at the minimum, not guaranteed (Hoops
   // Rumors, Nov 29: "his contract was non-guaranteed"). Waived Nov. 30, he
   // was paid from opening night through the two days on waivers, Dec. 2: 44
-  // days. An eight-year veteran's one-year minimum counts at the two-year
-  // figure (Art. VII §3(f)), so Utah keeps 44 days of $2,449,421. A converted
-  // deal waived in season used to fall through to the contract he had the
-  // year before, and Utah was charged nothing.
+  // days. On the roster an eight-year veteran's one-year minimum counts at
+  // the two-year figure (Art. VII §3(f)). Waived, it leaves what he was paid
+  // at his own scale, since 44 days' pay is under the two-year figure and the
+  // league reimburses none of it (Art. IV §6(h)): $886,741, which Spotrac's
+  // Jazz page carries. This read $619,394, 44 days of the two-year figure,
+  // from Dec 2 to Dec 7. A converted deal waived in season used to fall
+  // through to the contract he had the year before, and Utah was charged
+  // nothing.
   it("Bradley's converted camp deal leaves Utah the 44 days it paid him", () => {
     expect(signed("Tony Bradley")).toBeUndefined();
     const bradley = dead("UTA", "Tony Bradley")!;
     expect(bradley).toBeDefined();
     expect(bradley.paidDays).toBe(44);
-    expect(salaryForYear(bradley, YEAR)).toBe(Math.round((C.minimumSalaries[2]! / 174) * 44));
-    expect(salaryForYear(bradley, YEAR)).toBe(619_394);
+    expect(salaryForYear(bradley, YEAR)).toBe(Math.round((C.minimumSalaries[8]! / 174) * 44));
+    expect(salaryForYear(bradley, YEAR)).toBe(886_741);
     expect(rosterOf(BASE_CONTRACTS, "UTA").some((c) => c.playerName === "Tony Bradley")).toBe(false);
     expect(rosterOf(BASE_CONTRACTS, "UTA").filter((c) => !c.twoWay)).toHaveLength(15);
   });
 
-  // Three months from the signing, and the deadline is Feb. 11. Plumlee,
-  // signed Nov. 11, is free on deadline day. Vincent, Porter and Thomas are
-  // not free until after it and cannot be traded this season.
-  it("each waits three months from the day he signed, which keeps three of them out of the deadline", () => {
-    expect(signed("Mason Plumlee")!.tradeableFrom).toBe("2027-02-11");
+  // Three months from the signing, and the deadline is Feb. 11. Vincent,
+  // Porter and Thomas all signed after Nov. 11, are not free until after the
+  // deadline, and cannot be traded this season. (Plumlee, signed Nov. 11,
+  // would have been free on deadline day; Sacramento waived him Dec. 7.)
+  it("each waits three months from the day he signed, which keeps all three out of the deadline", () => {
     expect(signed("Gabe Vincent")!.tradeableFrom).toBe("2027-02-23");
     expect(signed("Kevin Porter Jr.")!.tradeableFrom).toBe("2027-02-25");
     expect(signed("Cam Thomas")!.tradeableFrom).toBe("2027-02-28");
-    expect(signed("Mason Plumlee")!.tradeableFrom! <= TRADE_DEADLINE).toBe(true);
-    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) expect(signed(name)!.tradeableFrom! > TRADE_DEADLINE, name).toBe(true);
-    for (const name of ["Mason Plumlee", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) expect(signed(name)!.tradeableFrom! > SIM_DATE, name).toBe(true);
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) {
+      expect(signed(name)!.tradeableFrom! > TRADE_DEADLINE, name).toBe(true);
+      expect(signed(name)!.tradeableFrom! > SIM_DATE, name).toBe(true);
+    }
   });
 
   // Memphis signed Lawson Lovering to a 10-day on Nov. 27. He has one year

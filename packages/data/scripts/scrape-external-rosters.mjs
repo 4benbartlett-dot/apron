@@ -27,11 +27,12 @@
 // numbers where our sheet matched the beat writers and theirs did not.
 
 import "./firecrawl-throttle.mjs";
-import { writeFileSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localToday } from "./today.mjs";
+import { parseTeamPage } from "./parse-team-page.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "external-roster-check.json");
@@ -67,29 +68,37 @@ function getKey() {
 }
 const key = getKey();
 
-// Raw markdown is cached under SPOTRAC_CACHE_DIR when set, so a parser change
-// can be re-run against thirty pages without thirty more Firecrawl calls.
-const CACHE = process.env.SPOTRAC_CACHE_DIR;
-async function scrape(url, tries = 3) {
-  const slug = url.replace(/[^a-z0-9]+/gi, "_");
-  if (CACHE) {
+// The page is read from its HTML (parse-team-page.mjs), and every page pulled
+// is kept in a cache outside the repo. So when Spotrac changes the page, the
+// reader can be fixed and re-run with --offline against the pages already
+// paid for. On Dec 7, 2026 a redesign made all sixty pages unreadable and the
+// run fetched every one of them before saying so; nothing was kept, and the
+// fix needed them fetched again.
+const CACHE = process.env.SPOTRAC_CACHE_DIR ?? join(tmpdir(), "apron-spotrac-pages");
+mkdirSync(CACHE, { recursive: true });
+const OFFLINE = process.argv.includes("--offline");
+const cacheFile = (team) => join(CACHE, `${team}-${SEASON}.html`);
+
+async function scrape(team, tries = 3) {
+  if (OFFLINE) {
     try {
-      return readFileSync(`${CACHE}/${slug}.md`, "utf8");
+      return readFileSync(cacheFile(team), "utf8");
     } catch {
-      /* not cached */
+      return null;
     }
   }
+  const url = `https://www.spotrac.com/nba/${SLUGS[team]}/cap/_/year/${SEASON}`;
   for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true, maxAge: 0 }),
+        body: JSON.stringify({ url, formats: ["rawHtml"], onlyMainContent: false, maxAge: 0 }),
       });
       const j = JSON.parse(await res.text());
-      if (j.success) {
-        if (CACHE) writeFileSync(`${CACHE}/${slug}.md`, j.data.markdown);
-        return j.data.markdown;
+      if (j.success && j.data?.rawHtml) {
+        writeFileSync(cacheFile(team), j.data.rawHtml);
+        return j.data.rawHtml;
       }
     } catch (e) {
       // A dropped connection (ECONNRESET mid-run) is a retry, not a crash.
@@ -98,79 +107,6 @@ async function scrape(url, tries = 3) {
     await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
   }
   return null;
-}
-
-const num = (s) => {
-  const m = String(s ?? "").match(/([\d,]+)/);
-  if (!m) return 0;
-  const v = Number(m[1].replace(/,/g, ""));
-  return /\$-|-\$/.test(String(s)) ? -v : v;
-};
-
-/**
- * The page is four tables and a summary. The active table's header reads
- * "Player (14 of 15 + 0 of 3 TW)"; its columns are Pos, Age, Type, Cap Hit,
- * % of cap, Base Salary, Likely, Unlikely, Trade Bonus Proration, Guaranteed
- * (a "-" is non-guaranteed). Dead money has "Pos |  |  | Cap Hit"; cap holds
- * carry a "Qualifying Offer" column and the player's Bird status; two-ways
- * (when listed) share the active columns.
- */
-function parsePage(md) {
-  const out = { active: [], twoWay: [], dead: [], holds: [], exceptions: [], summary: {} };
-  let section = null;
-  // "This team is currently hard-capped at the first apron." — on the apron summary.
-  const hc = md.match(/currently hard-capped at the (first|second) apron/i);
-  out.summary.hardCap = hc ? `${hc[1].toLowerCase()}_apron` : null;
-  for (const line of md.split("\n")) {
-    if (/^\| Player \(\d+ of 15/.test(line)) { section = "active"; continue; }
-    if (/^\| Player \(\d+\) \| Pos \| Age \| Type \| Cap Hit \| Cap Hit PctLeague Cap \| Qualifying Offer/.test(line)) { section = "holds"; continue; }
-    if (/^\| Player \(\d+\) \| Pos \|  \|  \| Cap Hit/.test(line)) { section = "dead"; continue; }
-    if (/^\| Player \(\d+ of 3 TW\)|^\| Player \(\d+\) \| Pos \| Age \| Type \| Cap Hit \| Cap Hit PctLeague Cap \| Base Salary/.test(line)) { section = "twoWay"; continue; }
-    if (/^\| Type \| Reason/.test(line)) { section = "exceptions"; continue; }
-    const sm = line.match(/^\| (Active Roster|Dead Money|Cap Hold|Total Allocations) \| \$?(-?[\d,$-]+) \|/);
-    if (sm) {
-      const k = sm[1], v = num(sm[2]);
-      if (k === "Total Allocations") {
-        if (out.summary.capTotal == null) out.summary.capTotal = v;
-        else if (out.summary.apronTotal == null) out.summary.apronTotal = v;
-      } else if (k === "Active Roster") out.summary.activeRoster = v;
-      else if (k === "Dead Money") out.summary.deadMoney = v;
-      else if (k === "Cap Hold") out.summary.capHold = v;
-      continue;
-    }
-    // The exceptions table: | Type | Reason | Used On | Expires | Original | Available |
-    // A trade exception's row is "| Trade | Kawhi Leonard trade with TOR |  | 9/14/2027 | $3,168,489 | $3,168,489 |".
-    if (section === "exceptions") {
-      const cells = line.split("|").slice(1, -1).map((c) => c.trim());
-      if (cells.length >= 6 && /\$[\d,]+/.test(cells[4] ?? "")) {
-        const [type, reason, usedOn, expires, original, available] = cells;
-        const [m, d, y] = (expires.match(/(\d+)\/(\d+)\/(\d{4})/) ?? []).slice(1);
-        out.exceptions.push({
-          type, reason, usedOn, expires: y ? `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}` : expires,
-          original: num(original), available: num(available),
-        });
-      }
-      continue;
-    }
-    const nm = line.match(/^\| [^|\[]*\[([^\]]+)\]\(https:\/\/www\.spotrac\.com\/nba\/player\/[^)]*\)([^|]*)\|(.*)$/);
-    if (!nm || !section) continue;
-    const name = nm[1].trim();
-    const flag = nm[2].replace(/<br>/g, " ").trim();
-    const cells = nm[3].split("|").map((c) => c.trim());
-    if (section === "active" || section === "twoWay") {
-      const [pos, , type, cap, , base, likely, unlikely, tradeBonus, guaranteed] = cells;
-      out[section].push({
-        name, pos, type: type || "", cap: num(cap), base: num(base), likely: num(likely), unlikely: num(unlikely),
-        tradeBonus: num(tradeBonus), guaranteed: guaranteed === "-" ? 0 : num(guaranteed), nonGuaranteed: guaranteed === "-",
-      });
-    } else if (section === "dead") {
-      out.dead.push({ name, flag, cap: num(cells[3]) });
-    } else if (section === "holds") {
-      const [pos, , type, cap, , qo, , , rights] = cells;
-      out.holds.push({ name, pos, type: type || "", cap: num(cap), qo: num(qo), rights: rights || "" });
-    }
-  }
-  return out;
 }
 
 const want = process.argv.slice(2).filter((a) => SLUGS[a]);
@@ -186,20 +122,64 @@ const prior = (() => {
 
 const byTeam = { ...prior };
 let failed = 0;
+let read = 0;
+/** Unreadable pages in a row before the run stops asking for more. */
+const STOP_AFTER = 3;
 for (const t of teams) {
-  const md = await scrape(`https://www.spotrac.com/nba/${SLUGS[t]}/cap/_/year/${SEASON}`);
-  if (!md) {
-    console.error(`  ${t}  FETCH FAILED — keeping any prior rows`);
+  // If the first few pages are all unreadable, the page has changed, and the
+  // other fifty-odd will say the same thing at a Firecrawl call apiece.
+  if (!OFFLINE && read === 0 && failed >= STOP_AFTER) {
+    console.error(
+      `\nSTOPPED: the first ${failed} pages could not be read, so Spotrac's page has probably changed.\n` +
+        `Not fetching the other ${teams.length - failed}. The pages pulled are in ${CACHE};\n` +
+        `fix scripts/parse-team-page.mjs and re-run with --offline to check it against them.\n` +
+        `The rest of the refresh does not need this step: "pnpm --filter @apron/data refresh" runs without it.`,
+    );
+    process.exitCode = 1;
+    break;
+  }
+  const html = await scrape(t);
+  if (!html) {
+    console.error(`  ${t}  ${OFFLINE ? "not in the cache" : "FETCH FAILED"} — keeping any prior rows`);
     failed++;
     continue;
   }
   let page;
   try {
-    page = parsePage(md);
+    page = parseTeamPage(html);
   } catch (e) {
     console.error(`  ${t}  parse threw: ${e?.message ?? e} — keeping prior`);
     failed++;
     continue;
+  }
+  // The page's own totals are the check: rows that do not add up to them
+  // were read wrong, and the old page is better than a wrong one.
+  if (page.problems.length) {
+    console.error(`  ${t}  could not be read, keeping prior:\n${page.problems.map((x) => `         ${x}`).join("\n")}`);
+    failed++;
+    continue;
+  }
+  delete page.problems;
+  read++;
+  // The short rendering has cap hits and nothing else. A player whose cap
+  // hit is what it was on the last full page keeps that page's base salary,
+  // incentives and guarantee; one whose hit moved, or who is new, has only
+  // the hit, and the run says who.
+  let carriedNote = "";
+  if (page.detail === "caps") {
+    const before = prior[t] ?? {};
+    const moved = [];
+    const carry = (rows, old) =>
+      rows.map((r) => {
+        const was = (old ?? []).find((o) => o.name === r.name && o.cap === r.cap);
+        if (!was) moved.push(r.name);
+        return was ? { ...was } : r;
+      });
+    page.active = carry(page.active, before.active);
+    page.holds = carry(page.holds, before.holds);
+    page.dead = carry(page.dead, before.dead);
+    page.exceptions = before.exceptions ?? [];
+    carriedNote = `  (cap hits only; detail carried from the last full page${moved.length ? `, none for: ${moved.join(", ")}` : ""})`;
   }
   const n = page.active.length;
   // A team page that yields almost nothing parsed wrong; keep what we had.
@@ -216,11 +196,9 @@ for (const t of teams) {
   }
   const sum = (xs, k) => xs.reduce((s, x) => s + (x[k] || 0), 0);
   const active = sum(page.active, "cap");
-  if (page.summary.activeRoster != null && active !== page.summary.activeRoster)
-    console.error(`  ${t}  active rows sum to ${active}, page says ${page.summary.activeRoster}`);
   byTeam[t] = page;
   console.log(
-    `  ${t}  ${String(n).padStart(2)} players  active $${(active / 1e6).toFixed(1)}M  dead $${(sum(page.dead, "cap") / 1e6).toFixed(2)}M  unlikely $${(sum(page.active, "unlikely") / 1e6).toFixed(2)}M  apron $${(page.summary.apronTotal / 1e6).toFixed(1)}M`,
+    `  ${t}  ${String(n).padStart(2)} players  active $${(active / 1e6).toFixed(1)}M  dead $${(sum(page.dead, "cap") / 1e6).toFixed(2)}M  unlikely $${(sum(page.active, "unlikely") / 1e6).toFixed(2)}M  apron $${(page.summary.apronTotal / 1e6).toFixed(1)}M${carriedNote}`,
   );
 }
 

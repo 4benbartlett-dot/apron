@@ -1,9 +1,10 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-07",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
+      "detail": "full",
       "active": [
         {
           "name": "Jalen Johnson",
@@ -184,45 +185,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Jalen Wilson",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "RayJ Dennis",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Rafael Castro",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Devin Carter",
@@ -324,6 +290,7 @@
       }
     },
     "BOS": {
+      "detail": "caps",
       "active": [
         {
           "name": "Jayson Tatum",
@@ -492,55 +459,12 @@
           "tradeBonus": 0,
           "guaranteed": 2406205,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Amari Williams",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Dillon Mitchell",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Devin Carter",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
-        {
-          "name": "Blake Griffin",
-          "pos": "C",
-          "type": "FA",
-          "cap": 2449421,
-          "qo": 0,
-          "rights": "Non-Bird"
-        },
         {
           "name": "Torrey Craig",
           "pos": "SF",
@@ -550,10 +474,10 @@
           "rights": "Non-Bird"
         },
         {
-          "name": "Max Shulga",
-          "pos": "G",
-          "type": "ROS",
-          "cap": 2185116,
+          "name": "Blake Griffin",
+          "pos": "C",
+          "type": "FA",
+          "cap": 2449421,
           "qo": 0,
           "rights": "Non-Bird"
         },
@@ -564,6 +488,14 @@
           "cap": 2185116,
           "qo": 0,
           "rights": "Two-Way"
+        },
+        {
+          "name": "Max Shulga",
+          "pos": "G",
+          "type": "ROS",
+          "cap": 2185116,
+          "qo": 0,
+          "rights": "Non-Bird"
         }
       ],
       "exceptions": [
@@ -633,6 +565,7 @@
       }
     },
     "BKN": {
+      "detail": "full",
       "active": [
         {
           "name": "Michael Porter Jr.",
@@ -813,45 +746,10 @@
           "tradeBonus": 0,
           "guaranteed": 2941440,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Grant Nelson",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Chaney Johnson",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Tyler Bilodeau",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [],
       "exceptions": [
@@ -872,6 +770,7 @@
       }
     },
     "CHA": {
+      "detail": "full",
       "active": [
         {
           "name": "Coby White",
@@ -1052,45 +951,10 @@
           "tradeBonus": 0,
           "guaranteed": 2411090,
           "nonGuaranteed": false
-        },
-        {
-          "name": "P.J. Hall",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Kylan Boswell",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Michael Ajayi",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Rob Dillingham",
@@ -1173,6 +1037,7 @@
       }
     },
     "CHI": {
+      "detail": "full",
       "active": [
         {
           "name": "Josh Giddey",
@@ -1341,45 +1206,10 @@
           "tradeBonus": 0,
           "guaranteed": 2406205,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Jaylin Sellers",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jordan Hawkins",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Tobe Awaka",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Kam Jones",
@@ -1412,6 +1242,7 @@
       }
     },
     "CLE": {
+      "detail": "full",
       "active": [
         {
           "name": "Evan Mobley",
@@ -1580,45 +1411,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Ernest Udeh Jr.",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Norchad Omier",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Zack Austin",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Cam Whitmore",
@@ -1741,6 +1537,7 @@
       }
     },
     "DAL": {
+      "detail": "full",
       "active": [
         {
           "name": "Kyrie Irving",
@@ -1921,45 +1718,10 @@
           "tradeBonus": 0,
           "guaranteed": 2185116,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Tobi Lawal",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jett Howard",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Walter Clayton Jr.",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 337490,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Klay Thompson",
@@ -2092,6 +1854,7 @@
       }
     },
     "DEN": {
+      "detail": "full",
       "active": [
         {
           "name": "Nikola Jokic",
@@ -2260,45 +2023,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Cam Whitmore",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Ryan Nembhard",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Bryce Hopkins",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Jonas Valanciunas",
@@ -2400,6 +2128,7 @@
       }
     },
     "DET": {
+      "detail": "full",
       "active": [
         {
           "name": "Cade Cunningham",
@@ -2580,45 +2309,10 @@
           "tradeBonus": 0,
           "guaranteed": 2150917,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Ugonna Onyenso",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Isaac Jones",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Elijah Harkless",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Gary Harris",
@@ -2680,6 +2374,7 @@
       }
     },
     "GSW": {
+      "detail": "full",
       "active": [
         {
           "name": "Stephen Curry",
@@ -2860,45 +2555,10 @@
           "tradeBonus": 0,
           "guaranteed": 2150917,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Malevy Leons",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Graham Ike",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "L.J. Cryer",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -3049,6 +2709,7 @@
       }
     },
     "HOU": {
+      "detail": "full",
       "active": [
         {
           "name": "Kevin Durant",
@@ -3217,45 +2878,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Oscar Tshiebwe",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Julian Phillips",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Quadir Copeland",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -3334,11 +2960,12 @@
       }
     },
     "IND": {
+      "detail": "caps",
       "active": [
         {
-          "name": "Pascal Siakam",
-          "pos": "PF",
-          "type": "FA",
+          "name": "Tyrese Haliburton",
+          "pos": "PG",
+          "type": "DRK-EXT",
           "cap": 48924624,
           "base": 48924624,
           "likely": 0,
@@ -3348,9 +2975,9 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Tyrese Haliburton",
-          "pos": "PG",
-          "type": "DRK-EXT",
+          "name": "Pascal Siakam",
+          "pos": "PF",
+          "type": "FA",
           "cap": 48924624,
           "base": 48924624,
           "likely": 0,
@@ -3396,9 +3023,9 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Aaron Nesmith",
-          "pos": "SF",
-          "type": "RK-EXT",
+          "name": "T.J. McConnell",
+          "pos": "PG",
+          "type": "VET-EXT",
           "cap": 11000000,
           "base": 11000000,
           "likely": 0,
@@ -3408,9 +3035,9 @@
           "nonGuaranteed": false
         },
         {
-          "name": "T.J. McConnell",
-          "pos": "PG",
-          "type": "VET-EXT",
+          "name": "Aaron Nesmith",
+          "pos": "SF",
+          "type": "RK-EXT",
           "cap": 11000000,
           "base": 11000000,
           "likely": 0,
@@ -3502,45 +3129,10 @@
           "tradeBonus": 0,
           "guaranteed": 2296271,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Braden Smith",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jalen Slawson",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Kobe Brown",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -3587,6 +3179,7 @@
       }
     },
     "LAL": {
+      "detail": "full",
       "active": [
         {
           "name": "Luka Doncic",
@@ -3767,45 +3360,10 @@
           "tradeBonus": 0,
           "guaranteed": 2150917,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Chris Manon",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Arthur Kaluma",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Carson Cooper",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 298474,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Dalton Knecht",
@@ -3833,6 +3391,7 @@
       }
     },
     "MEM": {
+      "detail": "full",
       "active": [
         {
           "name": "Jerami Grant",
@@ -4013,57 +3572,10 @@
           "tradeBonus": 0,
           "guaranteed": 2296271,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Lawson Lovering",
-          "pos": "C",
-          "type": "10D",
-          "cap": 125581,
-          "base": 125581,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 125581,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Javon Small",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 85300,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Richie Saunders",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 304327,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jahmai Mashack",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Kentavious Caldwell-Pope",
@@ -4099,6 +3611,11 @@
           "name": "Mamadi Diakite",
           "flag": "",
           "cap": 464050
+        },
+        {
+          "name": "Lawson Lovering",
+          "flag": "",
+          "cap": 125581
         }
       ],
       "holds": [],
@@ -4138,13 +3655,14 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 120676633,
-        "deadMoney": 40562721,
+        "activeRoster": 120551052,
+        "deadMoney": 40688302,
         "capTotal": 161239354,
         "apronTotal": 163864717
       }
     },
     "MIA": {
+      "detail": "full",
       "active": [
         {
           "name": "Giannis Antetokounmpo",
@@ -4313,45 +3831,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Keshad Johnson",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Vladislav Goldin",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Tre Donaldson",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -4422,6 +3905,7 @@
       }
     },
     "MIL": {
+      "detail": "full",
       "active": [
         {
           "name": "Tyler Herro",
@@ -4602,45 +4086,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Cormac Ryan",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Pete Nance",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Kam Jones",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Damian Lillard",
@@ -4720,6 +4169,7 @@
       }
     },
     "MIN": {
+      "detail": "full",
       "active": [
         {
           "name": "Anthony Edwards",
@@ -4888,45 +4338,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Rocco Zikarsky",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Zyon Pullin",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Johni Broome",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "John Konchar",
@@ -5012,6 +4427,7 @@
       }
     },
     "NYK": {
+      "detail": "full",
       "active": [
         {
           "name": "Karl-Anthony Towns",
@@ -5180,45 +4596,10 @@
           "tradeBonus": 0,
           "guaranteed": 2296271,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Tyler Nickel",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Dalton Knecht",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jaden Akins",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Drew Eubanks",
@@ -5272,6 +4653,7 @@
       }
     },
     "OKC": {
+      "detail": "full",
       "active": [
         {
           "name": "Jalen Williams",
@@ -5452,45 +4834,10 @@
           "tradeBonus": 0,
           "guaranteed": 2850000,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Micah Peavy",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 331638,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Josh Dix",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Brooks Barnhizer",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Dalen Terry",
@@ -5560,6 +4907,7 @@
       }
     },
     "ORL": {
+      "detail": "full",
       "active": [
         {
           "name": "Franz Wagner",
@@ -5726,8 +5074,8 @@
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
+          "guaranteed": 350000,
+          "nonGuaranteed": false
         },
         {
           "name": "Noah Penda",
@@ -5740,45 +5088,10 @@
           "tradeBonus": 0,
           "guaranteed": 2150917,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Izaiyah Nelson",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Alex Morales",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Colin Castleton",
-          "pos": "PF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Jonathan Isaac",
@@ -5832,6 +5145,7 @@
       }
     },
     "PHI": {
+      "detail": "full",
       "active": [
         {
           "name": "Joel Embiid",
@@ -6000,45 +5314,10 @@
           "tradeBonus": 0,
           "guaranteed": 2296271,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Rayan Rupert",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Caleb Love",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Tacko Fall",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -6133,6 +5412,7 @@
       }
     },
     "PHX": {
+      "detail": "full",
       "active": [
         {
           "name": "Devin Booker",
@@ -6301,45 +5581,10 @@
           "tradeBonus": 0,
           "guaranteed": 2150917,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Drew Timme",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Pat Spencer",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Duop Reath",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Bradley Beal",
@@ -6471,6 +5716,14 @@
           "expires": "2027-02-05",
           "original": 5000000,
           "available": 5000000
+        },
+        {
+          "type": "Trade",
+          "reason": "Jalen Green trade with NOP",
+          "usedOn": "",
+          "expires": "2027-12-03",
+          "original": 3466095,
+          "available": 3466095
         }
       ],
       "summary": {
@@ -6483,6 +5736,7 @@
       }
     },
     "POR": {
+      "detail": "full",
       "active": [
         {
           "name": "Ja Morant",
@@ -6565,7 +5819,7 @@
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 13398000,
+          "guaranteed": 13398800,
           "nonGuaranteed": false
         },
         {
@@ -6651,45 +5905,10 @@
           "tradeBonus": 0,
           "guaranteed": 2449421,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Chris Youngblood",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "John Tonje",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jayson Kent",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Didi Louzada",
@@ -6767,6 +5986,7 @@
       }
     },
     "SAC": {
+      "detail": "full",
       "active": [
         {
           "name": "Zach LaVine",
@@ -6913,18 +6133,6 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Mason Plumlee",
-          "pos": "C",
-          "type": "ROS",
-          "cap": 2139724,
-          "base": 3386393,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
           "name": "Gabe Vincent",
           "pos": "PG",
           "type": "ROS",
@@ -6947,50 +6155,20 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Sean Pedulla",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Jonathan Mogbo",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Leaky Black",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "DeMar DeRozan",
           "flag": "WAIVED",
           "cap": 3333333
+        },
+        {
+          "name": "Mason Plumlee",
+          "flag": "",
+          "cap": 646088
         }
       ],
       "holds": [
@@ -7103,14 +6281,15 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 194793948,
-        "deadMoney": 3333333,
+        "activeRoster": 192654224,
+        "deadMoney": 3979421,
         "capHold": 19066758,
-        "capTotal": 217194039,
-        "apronTotal": 201977281
+        "capTotal": 215700403,
+        "apronTotal": 200483645
       }
     },
     "SAS": {
+      "detail": "full",
       "active": [
         {
           "name": "De'Aaron Fox",
@@ -7279,45 +6458,10 @@
           "tradeBonus": 0,
           "guaranteed": 3286399,
           "nonGuaranteed": false
-        },
-        {
-          "name": "David Jones-Garcia",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Ja'Kobi Gillespie",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Maliq Brown",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -7372,6 +6516,7 @@
       }
     },
     "TOR": {
+      "detail": "full",
       "active": [
         {
           "name": "Kawhi Leonard",
@@ -7540,45 +6685,10 @@
           "tradeBonus": 0,
           "guaranteed": 1357763,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Malachi Smith",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Kevin McCullar Jr.",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Nate Bittle",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -7649,6 +6759,7 @@
       }
     },
     "UTA": {
+      "detail": "full",
       "active": [
         {
           "name": "Jaren Jackson Jr.",
@@ -7829,45 +6940,10 @@
           "tradeBonus": 0,
           "guaranteed": 0,
           "nonGuaranteed": true
-        },
-        {
-          "name": "Harrison Ingram",
-          "pos": "SF",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Kobe Bufkin",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
-        },
-        {
-          "name": "Jonas Aidoo",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Tony Bradley",
@@ -7921,6 +6997,7 @@
       }
     },
     "NOP": {
+      "detail": "full",
       "active": [
         {
           "name": "Zion Williamson",
@@ -8101,45 +7178,10 @@
           "tradeBonus": 0,
           "guaranteed": 2296271,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Julian Reese",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Jaron Pierre Jr.",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Malik Dia",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Taj Gibson",
@@ -8241,6 +7283,7 @@
       }
     },
     "WAS": {
+      "detail": "full",
       "active": [
         {
           "name": "Anthony Davis",
@@ -8421,45 +7464,10 @@
           "tradeBonus": 0,
           "guaranteed": 0,
           "nonGuaranteed": true
-        },
-        {
-          "name": "Jamir Watkins",
-          "pos": "G",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Felix Okpara",
-          "pos": "C",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Reece Beekman",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [],
       "holds": [
         {
@@ -8578,6 +7586,7 @@
       }
     },
     "LAC": {
+      "detail": "full",
       "active": [
         {
           "name": "Darius Garland",
@@ -8758,45 +7767,10 @@
           "tradeBonus": 0,
           "guaranteed": 1705630,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Jalen Pickett",
-          "pos": "PG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Nick Martinelli",
-          "pos": "F",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 339441,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Cameron Christie",
-          "pos": "SG",
-          "type": "2W",
-          "cap": 0,
-          "base": 0,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 91000,
-          "nonGuaranteed": false
         }
       ],
       "twoWay": [],
+      "pending": [],
       "dead": [
         {
           "name": "Johni Broome",

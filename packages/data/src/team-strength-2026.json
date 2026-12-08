@@ -1,6 +1,6 @@
 {
-  "source": "team_strength_2026 — projNrtg from the in-repo model baseline (leagueStandings over BASE_CONTRACTS); av = the allocateRotation minutes-weighted mean of player Apron Value; nrtg/w are 2025-26 actuals carried through untouched. Rebaselined 2026-12-03.",
-  "asOf": "2026-12-03",
+  "source": "team_strength_2026 — projNrtg from the in-repo model baseline (leagueStandings over BASE_CONTRACTS); av = the allocateRotation minutes-weighted mean of player Apron Value; nrtg/w are 2025-26 actuals carried through untouched. Rebaselined 2026-12-07.",
+  "asOf": "2026-12-07",
   "calibration": {
     "talentZ": 2.561,
     "perdZ": 1.496,
@@ -12,26 +12,26 @@
   },
   "byTeam": {
     "ATL": {
-      "av": 55.8,
+      "av": 55.9,
       "projNrtg": 0.6,
       "nrtg": 2.4,
       "w": 42
     },
     "BKN": {
       "av": 49.3,
-      "projNrtg": -6.7,
+      "projNrtg": -6.8,
       "nrtg": -10.3,
       "w": 27
     },
     "BOS": {
-      "av": 61.1,
-      "projNrtg": 6.2,
+      "av": 61.2,
+      "projNrtg": 6.3,
       "nrtg": 8.2,
       "w": 55
     },
     "CHA": {
-      "av": 52.7,
-      "projNrtg": -3,
+      "av": 52.8,
+      "projNrtg": -3.1,
       "nrtg": 5,
       "w": 40
     },
@@ -42,8 +42,8 @@
       "w": 30
     },
     "CLE": {
-      "av": 60.6,
-      "projNrtg": 2.8,
+      "av": 60.7,
+      "projNrtg": 2.9,
       "nrtg": 4,
       "w": 46
     },
@@ -55,67 +55,67 @@
     },
     "DEN": {
       "av": 60.4,
-      "projNrtg": 1.5,
+      "projNrtg": 1.4,
       "nrtg": 5.2,
       "w": 50
     },
     "DET": {
-      "av": 59.1,
-      "projNrtg": 6.3,
+      "av": 59.2,
+      "projNrtg": 6.4,
       "nrtg": 8.2,
       "w": 46
     },
     "GSW": {
-      "av": 57.8,
-      "projNrtg": 2.3,
+      "av": 58,
+      "projNrtg": 2.4,
       "nrtg": -0.6,
       "w": 42
     },
     "HOU": {
-      "av": 60.6,
-      "projNrtg": 4.4,
+      "av": 60.7,
+      "projNrtg": 4.5,
       "nrtg": 5.4,
       "w": 50
     },
     "IND": {
-      "av": 55.3,
-      "projNrtg": -2.7,
+      "av": 55.2,
+      "projNrtg": -2.8,
       "nrtg": -8,
       "w": 35
     },
     "LAC": {
-      "av": 49,
-      "projNrtg": -8.5,
+      "av": 49.8,
+      "projNrtg": -7.5,
       "nrtg": 1.1,
       "w": 28
     },
     "LAL": {
-      "av": 58.6,
-      "projNrtg": 5.5,
+      "av": 58.7,
+      "projNrtg": 5.4,
       "nrtg": 1.7,
       "w": 50
     },
     "MEM": {
-      "av": 53.3,
+      "av": 53.4,
       "projNrtg": -3.1,
       "nrtg": -5.9,
       "w": 36
     },
     "MIA": {
-      "av": 59.1,
-      "projNrtg": 3.2,
+      "av": 59,
+      "projNrtg": 3.1,
       "nrtg": 2.2,
       "w": 49
     },
     "MIL": {
-      "av": 50,
-      "projNrtg": -6.2,
+      "av": 49.9,
+      "projNrtg": -6.4,
       "nrtg": -6.5,
       "w": 31
     },
     "MIN": {
       "av": 59.6,
-      "projNrtg": 2.8,
+      "projNrtg": 2.9,
       "nrtg": 3.1,
       "w": 46
     },
@@ -126,14 +126,14 @@
       "w": 28
     },
     "NYK": {
-      "av": 59,
-      "projNrtg": 4.1,
+      "av": 58.8,
+      "projNrtg": 4,
       "nrtg": 6.5,
       "w": 50
     },
     "OKC": {
-      "av": 62.9,
-      "projNrtg": 10,
+      "av": 63,
+      "projNrtg": 10.1,
       "nrtg": 11.1,
       "w": 65
     },
@@ -144,26 +144,26 @@
       "w": 41
     },
     "PHI": {
-      "av": 60.5,
+      "av": 60.6,
       "projNrtg": 3.7,
       "nrtg": -0.2,
       "w": 44
     },
     "PHX": {
-      "av": 54,
+      "av": 54.1,
       "projNrtg": -0.4,
       "nrtg": 1.4,
       "w": 41
     },
     "POR": {
-      "av": 57.5,
-      "projNrtg": 0,
+      "av": 57.6,
+      "projNrtg": -0.1,
       "nrtg": -0.2,
       "w": 38
     },
     "SAC": {
-      "av": 47.2,
-      "projNrtg": -11.1,
+      "av": 47.1,
+      "projNrtg": -11.6,
       "nrtg": -10.1,
       "w": 18
     },
@@ -180,13 +180,13 @@
       "w": 50
     },
     "UTA": {
-      "av": 51.5,
-      "projNrtg": -5.9,
+      "av": 51.7,
+      "projNrtg": -5.8,
       "nrtg": -8.2,
       "w": 36
     },
     "WAS": {
-      "av": 50.5,
+      "av": 50.6,
       "projNrtg": -5.9,
       "nrtg": -11.8,
       "w": 31

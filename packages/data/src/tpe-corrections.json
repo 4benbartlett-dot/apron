@@ -22,6 +22,13 @@
       "amount": 3263400,
       "expires": "2027-11-08",
       "why": "Sacramento sent Clifford ($3,263,400) to Oklahoma City on Nov 8 for two second-round picks and took back no salary, which creates an exception of his Salary good for one year (Art. VII §6(j)). Spotrac's Keith Smith reported it at roughly $3.3 million; neither tracker's exception page listed it as of Nov 9."
+    },
+    {
+      "team": "PHX",
+      "player": "Jalen Green",
+      "amount": 3466095,
+      "expires": "2027-12-03",
+      "why": "Phoenix sent Jalen Green ($36,251,166) to New Orleans on Dec 3 and took back Dejounte Murray, whose Salary is $32,785,071: his base and likely bonuses, without the $2,435,997 of unlikely bonuses Art. VII §3(d) keeps out of Salary. The difference is an exception good for one year (Art. VII §6(j)). Spotrac’s Suns page lists it at $3,466,095, expiring Dec 3, 2027; the ledger’s last pull of the exception trackers was Nov 9."
     }
   ]
 }

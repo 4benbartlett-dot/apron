@@ -1167,6 +1167,29 @@ const REST_OF_SEASON = (() => {
   return out;
 })();
 
+/**
+ * What a one-year minimum leaves on the books when the player is waived
+ * before it is guaranteed: what he was paid, at his own scale.
+ *
+ * On the roster, a veteran's one-year minimum counts at the two-year figure,
+ * because the league pays the rest: his Salary is "the portion of such
+ * Minimum Player Salary that is not reimbursed" (Art. VII §3(f)), and the
+ * fund reimburses "the Compensation paid ... less ... the Minimum Player
+ * Salary for a player with two (2) Years of Service" (Art. IV §6(h)). A
+ * player waived after a few weeks has been paid less than the two-year
+ * figure, so nothing is reimbursed and all of what he was paid counts.
+ *
+ * Sacramento waived Mason Plumlee on Dec. 7, 2026, 29 days into a
+ * rest-of-season minimum: 29 days of his ten-year $3,876,529 is $646,088,
+ * not the $408,237 that 29 days of $2,449,421 would be. Tony Bradley's 44
+ * days in Utah are $886,741, not $619,394. Spotrac carries both figures. The
+ * charge stops at what the contract counted for, where the reimbursement
+ * begins.
+ */
+function waivedOneYearMinimum(ownMin: number, countedAt: number, daysPaid: number): number {
+  return Math.min(Math.round((ownMin / SEASON_DAYS) * daysPaid), countedAt);
+}
+
 function applyInSeasonDeals(contracts: Contract[]): Contract[] {
   return contracts.map((c) => {
     if (c.deadMoney) return c;
@@ -1212,10 +1235,12 @@ function applyInSeasonDeals(contracts: Contract[]): Contract[] {
         // is non-guaranteed unless reporting says otherwise (Terry's was:
         // HoopsHype, Nov. 4), so he is owed the days he was on the roster plus
         // the two on waivers. Signed Nov. 4, waived Nov. 8: seven days,
-        // $105,629, which is Spotrac's dead-cap row to the dollar. A waive
-        // row that states its own dead cap wins.
+        // $105,629, which is Spotrac's dead-cap row to the dollar. A one-year
+        // deal pays those days at his own scale (waivedOneYearMinimum). A
+        // waive row that states its own dead cap wins.
         const served = Math.min(paidDays, Math.round(daysBetween(ros.date, cut)) + 1 + WAIVER_DAYS);
-        const owed = STATED_RELEASE.get(k) ?? Math.round(daily * served);
+        const owed =
+          STATED_RELEASE.get(k) ?? (ros.years === 1 ? waivedOneYearMinimum(ownMin, Math.round(daily * paidDays), served) : Math.round(daily * served));
         noteTermination(c, ros.team, Math.round(daily * paidDays));
         return {
           ...cloneContract(c),
@@ -1252,16 +1277,15 @@ function applyInSeasonDeals(contracts: Contract[]): Contract[] {
     if (conv && cut && cut > conv.date && cut >= CALENDAR.openingNight && VALID_TEAMS.has(conv.team)) {
       // A converted camp deal waived once the season is on. It was not
       // guaranteed, so he is owed the days from opening night (or the
-      // conversion, if later) through the two on waivers, at the figure he
-      // counted at. Utah converted Tony Bradley on Oct. 19 and waived him on
-      // Nov. 30: 44 days of the two-year minimum an eight-year veteran's
-      // one-year deal counts at (Art. VII §3(f)), $619,394. Before this he
-      // fell through to the contract he had the season before and Utah was
-      // charged nothing.
+      // conversion, if later) through the two on waivers. Utah converted
+      // Tony Bradley on Oct. 19 and waived him on Nov. 30: 44 days at his
+      // own eight-year minimum, $886,741 (waivedOneYearMinimum says why it
+      // is his own scale). Before this he fell through to the contract he
+      // had the season before and Utah was charged nothing.
       const start = conv.date > CALENDAR.openingNight ? conv.date : CALENDAR.openingNight;
       const deemed = deemedMinSalary(c.playerId, ownMin, 1);
       const served = Math.min(seasonDaysFrom(start), Math.round(daysBetween(start, cut)) + 1 + WAIVER_DAYS);
-      const owed = STATED_RELEASE.get(k) ?? Math.round((deemed / SEASON_DAYS) * served);
+      const owed = STATED_RELEASE.get(k) ?? waivedOneYearMinimum(ownMin, deemed, served);
       noteTermination(c, conv.team, deemed);
       return {
         ...cloneContract(c),

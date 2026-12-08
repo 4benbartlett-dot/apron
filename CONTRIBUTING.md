@@ -125,6 +125,18 @@ Each is a place to be careful, and a candidate for the same treatment:
   to its `notApplied` list with the reason, usually a buyout. `setOff.test.ts`
   fails until he is in one of them. A set-off comes off after the regular
   season it was earned in.
+- **A scraped page is read by what its columns are called, and checked
+  against its own totals.** Spotrac redesigned three pages in three weeks
+  (Nov 20, Nov 21, Dec 7, 2026) and each time a reader fitted to cell
+  positions in Firecrawl's markdown matched nothing. `html-tables.mjs` reads a
+  page's tables from its HTML by header name; `parse-team-page.mjs` adds the
+  rows up against the totals the page prints and refuses a reading that does
+  not match, saying which total. Pulled pages are cached outside the repo
+  (`$TMPDIR/apron-spotrac-pages`), so a reader is fixed and re-run with
+  `--offline` against pages already paid for, and a run stops after three
+  unreadable pages. The apron tracker and the transactions feed are still
+  read from markdown; move them to `html-tables.mjs` the next time either
+  breaks.
 - **Outside trackers are leads, not answers.** Adopt a figure when reporting
   or the agreement's arithmetic supports it; otherwise name the disagreement
   in the test that compares the two (`externalCapCheck.test.ts` keeps each one

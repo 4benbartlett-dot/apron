@@ -2,6 +2,13 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Mason Plumlee",
+      "pos": "C",
+      "date": "Dec 07, 2026",
+      "type": "Release",
+      "detail": "Waived by Sacramento Kings (SAC) ($1,493,636 cap savings)"
+    },
+    {
       "player": "Doug Christie",
       "pos": "COA",
       "date": "Dec 03, 2026",

@@ -672,6 +672,19 @@
     },
     {
       "team": "PHX",
+      "player": "Jalen Green",
+      "amount": 3466095,
+      "expires": "2027-12-03",
+      "singleSource": true,
+      "sources": [
+        "curated"
+      ],
+      "added": {
+        "why": "Phoenix sent Jalen Green ($36,251,166) to New Orleans on Dec 3 and took back Dejounte Murray, whose Salary is $32,785,071: his base and likely bonuses, without the $2,435,997 of unlikely bonuses Art. VII §3(d) keeps out of Salary. The difference is an exception good for one year (Art. VII §6(j)). Spotrac’s Suns page lists it at $3,466,095, expiring Dec 3, 2027; the ledger’s last pull of the exception trackers was Nov 9."
+      }
+    },
+    {
+      "team": "PHX",
       "player": "Nigel Hayes-Davis",
       "amount": 2048494,
       "expires": "2027-02-05",
