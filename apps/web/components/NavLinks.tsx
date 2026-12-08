@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// Six items, deliberately. Transactions, Draft picks and Deadlines moved to the
+// Seven items, deliberately. Transactions, Draft picks and Deadlines moved to the
 // footer — they're reference pages you go looking for, not places you navigate
-// mid-build, and the header was too crowded to read at a glance.
+// mid-build, and the header was too crowded to read at a glance. The Daily is
+// here because it is the one page meant to be opened every day.
 const NAV = [
   { href: "/", label: "Trade board" },
+  { href: "/daily", label: "Daily" },
   { href: "/guide", label: "How to play" },
   { href: "/glossary", label: "Glossary" },
   { href: "/league", label: "League" },

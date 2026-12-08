@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/terms", 0.8),
     page("/teams", 0.8, "daily"),
     page("/rules", 0.8),
+    page("/daily", 0.8, "daily"),
     page("/accuracy", 0.7),
     page("/guide", 0.6),
     page("/league", 0.6, "daily"),

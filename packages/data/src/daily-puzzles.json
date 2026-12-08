@@ -1,0 +1,2050 @@
+{
+  "note": "One puzzle a day for /daily: a real trade between two rosters, and the one rule that blocks it (or none). Made by apps/web/lib/dailyPuzzle.ts from the rosters as they stood on `generatedOn` and ruled by the board's own ruleOnBaseTrade. Days before `generatedOn` are kept as they were played. Days from it on are re-ruled at every refresh and remade if the ruling changed. Do not edit by hand.",
+  "launch": "2026-12-08",
+  "generatedOn": "2026-12-08",
+  "lines": {
+    "cap": 164961000,
+    "tax": 200428000,
+    "firstApron": 209015000,
+    "secondApron": 221686000
+  },
+  "puzzles": [
+    {
+      "date": "2026-12-08",
+      "n": 1,
+      "sides": [
+        {
+          "team": "DEN",
+          "teamName": "Denver Nuggets",
+          "payroll": 224836337,
+          "position": "$3.2M over the second apron",
+          "hardCap": null,
+          "after": 222738578,
+          "exceptions": [
+            10232558,
+            2221677
+          ],
+          "sends": [
+            {
+              "name": "Christian Braun",
+              "salary": 21551726
+            },
+            {
+              "name": "DaRon Holmes",
+              "salary": 3372120
+            }
+          ]
+        },
+        {
+          "team": "PHX",
+          "teamName": "Phoenix Suns",
+          "payroll": 212745987,
+          "position": "$3.7M over the first apron, $8.9M under the second",
+          "hardCap": "Hard-capped at the second apron",
+          "after": 214843746,
+          "exceptions": [
+            5000000,
+            3466095,
+            2048494
+          ],
+          "sends": [
+            {
+              "name": "Miles Bridges",
+              "salary": 22826087
+            }
+          ]
+        }
+      ],
+      "answer": "second-apron-aggregation",
+      "options": [
+        "second-apron-aggregation",
+        "stepien",
+        "salary-matching",
+        "hard-cap",
+        "minimum-aggregation",
+        "legal"
+      ],
+      "reason": "Denver would finish over the second apron and so cannot aggregate salaries: at least one incoming salary can only be matched by combining two or more outgoing players. (Aggregating is only legal if the trade itself drops the team to or below the second apron.)",
+      "citation": "2023 CBA Art. VII §2(e), row H — a team may not use an Aggregated Standard Traded Player Exception if its post-trade Apron Team Salary exceeds the second apron.",
+      "hints": [
+        "Look at the Nuggets' side of it.",
+        "It is a rule about a line a team's payroll may not cross."
+      ],
+      "whyNot": {
+        "stepien": "No first-round pick changes hands.",
+        "salary-matching": "Phoenix absorbs $3.37M of incoming salary into a traded-player exception (Jalen Green TPE). Denver sends $24.92M and takes back $22.83M: within its $24.92M limit. Phoenix sends $22.83M and takes back $21.55M.",
+        "hard-cap": "Denver has no hard cap and takes back no more than it sends. Phoenix is capped at the second apron and would end $6.8M under it.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 3,
+      "token": "eyJ0IjpbIkRFTiIsIlBIWCJdLCJzIjp7ImhvbG1lZGEwMSI6eyJmcm9tIjoiREVOIiwidG8iOiJQSFgifSwiYnJhdW5jaDAxIjp7ImZyb20iOiJERU4iLCJ0byI6IlBIWCJ9LCJicmlkZ21pMDIiOnsiZnJvbSI6IlBIWCIsInRvIjoiREVOIn19fQ"
+    },
+    {
+      "date": "2026-12-09",
+      "n": 2,
+      "sides": [
+        {
+          "team": "ATL",
+          "teamName": "Atlanta Hawks",
+          "payroll": 199865774,
+          "position": "Over the cap, $9.1M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 204072672,
+          "exceptions": [
+            2349578,
+            2150917,
+            1971962
+          ],
+          "sends": [
+            {
+              "name": "Jalen Johnson",
+              "salary": 30000000
+            }
+          ]
+        },
+        {
+          "team": "MEM",
+          "teamName": "Memphis Grizzlies",
+          "payroll": 163604544,
+          "position": "$3.7M under the salary cap",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 159397646,
+          "exceptions": [
+            28872920,
+            2163172
+          ],
+          "sends": [
+            {
+              "name": "Jerami Grant",
+              "salary": 34206898
+            }
+          ]
+        }
+      ],
+      "answer": "legal",
+      "options": [
+        "second-apron-aggregation",
+        "minimum-aggregation",
+        "salary-matching",
+        "matched-offer-sheet",
+        "re-sign-january-15",
+        "legal"
+      ],
+      "reason": "",
+      "citation": "",
+      "hints": [
+        "Add up what each team sends and what it takes back.",
+        "Nobody here is frozen, and neither team ends over a line it is capped at."
+      ],
+      "whyNot": {
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "salary-matching": "Atlanta sends $30.00M and takes back $34.21M: within its $39.10M limit. Memphis sends $34.21M and takes back $30.00M: within its $43.30M limit.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkFUTCIsIk1FTSJdLCJzIjp7ImpvaG5zamEwNSI6eyJmcm9tIjoiQVRMIiwidG8iOiJNRU0ifSwiZ3JhbnRqZTAxIjp7ImZyb20iOiJNRU0iLCJ0byI6IkFUTCJ9fX0"
+    },
+    {
+      "date": "2026-12-10",
+      "n": 3,
+      "sides": [
+        {
+          "team": "POR",
+          "teamName": "Portland Trail Blazers",
+          "payroll": 192093473,
+          "position": "Over the cap, $16.9M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 195311021,
+          "exceptions": [
+            3132000
+          ],
+          "sends": [
+            {
+              "name": "Sidy Cissoko",
+              "salary": 2497812
+            }
+          ]
+        },
+        {
+          "team": "CHI",
+          "teamName": "Chicago Bulls",
+          "payroll": 168296457,
+          "position": "Over the cap, $40.7M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 165078909,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Matas Buzelis",
+              "salary": 5715360
+            }
+          ]
+        }
+      ],
+      "answer": "salary-matching",
+      "options": [
+        "minimum-aggregation",
+        "hard-cap",
+        "second-apron-aggregation",
+        "two-month-aggregation",
+        "salary-matching",
+        "legal"
+      ],
+      "reason": "Portland can take back at most $5.25M for $2.50M sent out (expanded matching, 200% + $250k band), but is acquiring $5.72M — over by $0.47M.",
+      "citation": "2023 CBA Art. VII §6(j)(1)(i)-(iv) — Traded Player Exception salary matching.",
+      "hints": [
+        "Look at the Trail Blazers' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "hard-cap": "Portland takes back more than it sends but stays under the first apron.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 1,
+      "token": "eyJ0IjpbIlBPUiIsIkNISSJdLCJzIjp7ImNpc3Nvc2kwMSI6eyJmcm9tIjoiUE9SIiwidG8iOiJDSEkifSwiYnV6ZWxtYTAxIjp7ImZyb20iOiJDSEkiLCJ0byI6IlBPUiJ9fX0"
+    },
+    {
+      "date": "2026-12-11",
+      "n": 4,
+      "sides": [
+        {
+          "team": "OKC",
+          "teamName": "Oklahoma City Thunder",
+          "payroll": 218148521,
+          "position": "$9.1M over the first apron, $3.5M under the second",
+          "hardCap": null,
+          "after": 218167801,
+          "exceptions": [
+            17722222,
+            11323006,
+            5764638
+          ],
+          "sends": [
+            {
+              "name": "Bennett Stirtz",
+              "salary": 4717320,
+              "note": "signed his rookie contract Jul. 3"
+            },
+            {
+              "name": "Nique Clifford",
+              "salary": 3263400,
+              "note": "acquired by trade Nov 8"
+            }
+          ]
+        },
+        {
+          "team": "CHI",
+          "teamName": "Chicago Bulls",
+          "payroll": 168296457,
+          "position": "Over the cap, $40.7M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 168277177,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Tre Jones",
+              "salary": 8000000
+            }
+          ]
+        }
+      ],
+      "answer": "two-month-aggregation",
+      "options": [
+        "extension-six-months",
+        "free-agent-december-15",
+        "two-month-aggregation",
+        "draft-pick-30-days",
+        "re-sign-january-15",
+        "legal"
+      ],
+      "reason": "Nique Clifford (until Jan. 8, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
+      "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+      "hints": [
+        "Look at the Thunder' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "draft-pick-30-days": "Bennett Stirtz's wait under that rule ended Aug 2.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIk9LQyIsIkNISSJdLCJzIjp7ImNsaWZmbmkwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJDSEkifSwic3RpcnRiZTAxIjp7ImZyb20iOiJPS0MiLCJ0byI6IkNISSJ9LCJqb25lc3RyMDEiOnsiZnJvbSI6IkNISSIsInRvIjoiT0tDIn19fQ"
+    },
+    {
+      "date": "2026-12-12",
+      "n": 5,
+      "sides": [
+        {
+          "team": "IND",
+          "teamName": "Indiana Pacers",
+          "payroll": 206779934,
+          "position": "Over the cap, $2.2M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 215841062,
+          "exceptions": [
+            1075459
+          ],
+          "sends": [
+            {
+              "name": "Tyrese Haliburton",
+              "salary": 48924624
+            }
+          ]
+        },
+        {
+          "team": "PHI",
+          "teamName": "Philadelphia 76ers",
+          "payroll": 207186472,
+          "position": "Over the cap, $1.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 198125344,
+          "exceptions": [
+            4221360,
+            2296274,
+            2150917
+          ],
+          "sends": [
+            {
+              "name": "Joel Embiid",
+              "salary": 57985752
+            }
+          ]
+        }
+      ],
+      "answer": "hard-cap",
+      "options": [
+        "minimum-aggregation",
+        "salary-matching",
+        "second-apron-aggregation",
+        "two-month-aggregation",
+        "hard-cap",
+        "legal"
+      ],
+      "reason": "Indiana takes back more than it sends, which hard-caps it at the first apron ($209.01M); this trade would put it at $215.84M — $6.83M over the hard cap.",
+      "citation": "2023 CBA Art. VII §2(e), row E — using the Expanded Traded Player Exception hard-caps a team at the first apron for the remainder of the league year.",
+      "hints": [
+        "Look at the Pacers' side of it.",
+        "It is a rule about a line a team's payroll may not cross."
+      ],
+      "whyNot": {
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "salary-matching": "Indiana sends $48.92M and takes back $57.99M: within its $61.16M limit. Philadelphia sends $57.99M and takes back $48.92M: within its $72.73M limit.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIklORCIsIlBISSJdLCJzIjp7ImhhbGlidHkwMSI6eyJmcm9tIjoiSU5EIiwidG8iOiJQSEkifSwiZW1iaWlqbzAxIjp7ImZyb20iOiJQSEkiLCJ0byI6IklORCJ9fX0"
+    },
+    {
+      "date": "2026-12-13",
+      "n": 6,
+      "sides": [
+        {
+          "team": "LAC",
+          "teamName": "Los Angeles Clippers",
+          "payroll": 183207324,
+          "position": "Over the cap, $25.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 183222328,
+          "exceptions": [
+            3168489,
+            2654880,
+            2296274
+          ],
+          "sends": [
+            {
+              "name": "Jordan Miller",
+              "salary": 5300000,
+              "note": "re-signed Jul. 9 for more than 120% of his old salary while over the cap"
+            }
+          ]
+        },
+        {
+          "team": "MEM",
+          "teamName": "Memphis Grizzlies",
+          "payroll": 163604544,
+          "position": "$3.7M under the salary cap",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 163589540,
+          "exceptions": [
+            28872920,
+            2163172
+          ],
+          "sends": [
+            {
+              "name": "Kris Murray",
+              "salary": 5315004
+            }
+          ]
+        }
+      ],
+      "answer": "re-sign-january-15",
+      "options": [
+        "two-month-aggregation",
+        "extension-six-months",
+        "re-sign-january-15",
+        "second-apron-aggregation",
+        "free-agent-december-15",
+        "legal"
+      ],
+      "reason": "Jordan Miller cannot be traded on Dec. 13, 2026 — re-signed Jul. 9 for more than 120% of his old salary while over the cap, so he waits for the later of Jan. 15 and three months: tradeable Jan. 15, 2027",
+      "citation": "2023 CBA Art. VII §8(d)(iii)",
+      "hints": [
+        "Look at the Clippers' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkxBQyIsIk1FTSJdLCJzIjp7Im1pbGxlam8wMiI6eyJmcm9tIjoiTEFDIiwidG8iOiJNRU0ifSwibXVycmFrcjAxIjp7ImZyb20iOiJNRU0iLCJ0byI6IkxBQyJ9fX0"
+    },
+    {
+      "date": "2026-12-14",
+      "n": 7,
+      "sides": [
+        {
+          "team": "BOS",
+          "teamName": "Boston Celtics",
+          "payroll": 198722406,
+          "position": "Over the cap, $10.3M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 198855808,
+          "exceptions": [
+            27678571,
+            2952348,
+            2546675
+          ],
+          "sends": [
+            {
+              "name": "Neemias Queta",
+              "salary": 2667944,
+              "note": "extended Jul. 6 past what an extend-and-trade allows"
+            }
+          ]
+        },
+        {
+          "team": "MIL",
+          "teamName": "Milwaukee Bucks",
+          "payroll": 192535789,
+          "position": "Over the cap, $16.5M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 192402387,
+          "exceptions": [
+            25456566
+          ],
+          "sends": [
+            {
+              "name": "Jericho Sims",
+              "salary": 2801346
+            }
+          ]
+        }
+      ],
+      "answer": "extension-six-months",
+      "options": [
+        "hard-cap",
+        "matched-offer-sheet",
+        "re-sign-january-15",
+        "free-agent-december-15",
+        "extension-six-months",
+        "legal"
+      ],
+      "reason": "Neemias Queta cannot be traded on Dec. 14, 2026 — extended Jul. 6 past what an extend-and-trade allows, which freezes him for six months: tradeable Jan. 6, 2027",
+      "citation": "2023 CBA Art. VII §8(f)(i)",
+      "hints": [
+        "Look at the Celtics' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "hard-cap": "Boston takes back more than it sends but stays under the first apron.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkJPUyIsIk1JTCJdLCJzIjp7InF1ZXRhbmUwMSI6eyJmcm9tIjoiQk9TIiwidG8iOiJNSUwifSwic2ltc2plMDEiOnsiZnJvbSI6Ik1JTCIsInRvIjoiQk9TIn19fQ"
+    },
+    {
+      "date": "2026-12-15",
+      "n": 8,
+      "sides": [
+        {
+          "team": "CHA",
+          "teamName": "Charlotte Hornets",
+          "payroll": 171232110,
+          "position": "Over the cap, $37.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 171066360,
+          "exceptions": [
+            40770520,
+            9658536,
+            8200962
+          ],
+          "sends": [
+            {
+              "name": "Grant Williams",
+              "salary": 14265750
+            },
+            {
+              "name": "Its own 2027 first-round pick"
+            },
+            {
+              "name": "Its own 2028 first-round pick"
+            }
+          ]
+        },
+        {
+          "team": "ATL",
+          "teamName": "Atlanta Hawks",
+          "payroll": 199865774,
+          "position": "Over the cap, $9.1M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 200031524,
+          "exceptions": [
+            2349578,
+            2150917,
+            1971962
+          ],
+          "sends": [
+            {
+              "name": "Jock Landale",
+              "salary": 14100000,
+              "note": "signed as a free agent Jul. 10"
+            }
+          ]
+        }
+      ],
+      "answer": "stepien",
+      "options": [
+        "poison-pill",
+        "matched-offer-sheet",
+        "stepien",
+        "hard-cap",
+        "salary-matching",
+        "legal"
+      ],
+      "reason": "Trading the 2027 first leaves Charlotte Hornets without a first in 2027 and 2028 — consecutive future drafts (Stepien rule).",
+      "citation": "NBA league rule",
+      "hints": [
+        "Look at the Hornets' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "poison-pill": "Nobody in this trade has signed a rookie-scale extension that has not started yet.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "hard-cap": "Atlanta takes back more than it sends but stays under the first apron.",
+        "salary-matching": "Charlotte sends $14.27M and takes back $14.10M: within its $23.36M limit. Atlanta sends $14.10M and takes back $14.27M: within its $23.20M limit.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 3,
+      "token": "eyJ0IjpbIkNIQSIsIkFUTCJdLCJzIjp7IndpbGxpZ3IwMSI6eyJmcm9tIjoiQ0hBIiwidG8iOiJBVEwifSwibGFuZGFqbzAxIjp7ImZyb20iOiJBVEwiLCJ0byI6IkNIQSJ9fSwicCI6eyJDSEF8MjAyN3wxIjp7ImZyb20iOiJDSEEiLCJ0byI6IkFUTCJ9LCJDSEF8MjAyOHwxIjp7ImZyb20iOiJDSEEiLCJ0byI6IkFUTCJ9fX0"
+    },
+    {
+      "date": "2026-12-16",
+      "n": 9,
+      "sides": [
+        {
+          "team": "UTA",
+          "teamName": "Utah Jazz",
+          "payroll": 183577722,
+          "position": "Over the cap, $25.4M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 202782402,
+          "exceptions": [
+            15054411,
+            2296274
+          ],
+          "sends": [
+            {
+              "name": "Darryn Peterson",
+              "salary": 13195320,
+              "note": "signed his rookie contract Jul. 1"
+            }
+          ]
+        },
+        {
+          "team": "ORL",
+          "teamName": "Orlando Magic",
+          "payroll": 221621520,
+          "position": "$12.6M over the first apron, $0.1M under the second",
+          "hardCap": null,
+          "after": 202416840,
+          "exceptions": [
+            7000000
+          ],
+          "sends": [
+            {
+              "name": "Jalen Suggs",
+              "salary": 32400000
+            }
+          ]
+        }
+      ],
+      "answer": "salary-matching",
+      "options": [
+        "stepien",
+        "hard-cap",
+        "second-apron-aggregation",
+        "salary-matching",
+        "minimum-aggregation",
+        "legal"
+      ],
+      "reason": "Utah can take back at most $22.29M for $13.20M sent out (expanded matching, outgoing + $9.1M band), but is acquiring $32.40M — over by $10.11M.",
+      "citation": "2023 CBA Art. VII §6(j)(1)(i)-(iv) — Traded Player Exception salary matching.",
+      "hints": [
+        "Look at the Jazz' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "stepien": "No first-round pick changes hands.",
+        "hard-cap": "Utah takes back more than it sends but stays under the first apron.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 1,
+      "token": "eyJ0IjpbIlVUQSIsIk9STCJdLCJzIjp7InBldGVyZGEwMiI6eyJmcm9tIjoiVVRBIiwidG8iOiJPUkwifSwic3VnZ3NqYTAxIjp7ImZyb20iOiJPUkwiLCJ0byI6IlVUQSJ9fX0"
+    },
+    {
+      "date": "2026-12-17",
+      "n": 10,
+      "sides": [
+        {
+          "team": "TOR",
+          "teamName": "Toronto Raptors",
+          "payroll": 208051402,
+          "position": "Over the cap, $1.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 208051402,
+          "exceptions": [
+            6383525
+          ],
+          "sends": [
+            {
+              "name": "Jaden Bradley",
+              "salary": 1357763,
+              "note": "signed as a free agent Sep. 21"
+            }
+          ]
+        },
+        {
+          "team": "ATL",
+          "teamName": "Atlanta Hawks",
+          "payroll": 199865774,
+          "position": "Over the cap, $9.1M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 199865774,
+          "exceptions": [
+            2349578,
+            2150917,
+            1971962
+          ],
+          "sends": [
+            {
+              "name": "Henri Veesaar",
+              "salary": 1357763,
+              "note": "signed his rookie contract Jul. 1"
+            }
+          ]
+        }
+      ],
+      "answer": "free-agent-december-15",
+      "options": [
+        "extension-six-months",
+        "matched-offer-sheet",
+        "re-sign-january-15",
+        "free-agent-december-15",
+        "two-month-aggregation",
+        "legal"
+      ],
+      "reason": "Jaden Bradley cannot be traded on Dec. 17, 2026 — signed as a free agent Sep. 21, so he waits for the later of Dec. 15 and three months: tradeable Dec. 21, 2026",
+      "citation": "2023 CBA Art. VII §8(d)(ii)",
+      "hints": [
+        "Look at the Raptors' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 1,
+      "token": "eyJ0IjpbIlRPUiIsIkFUTCJdLCJzIjp7ImJyYWRsamEwMiI6eyJmcm9tIjoiVE9SIiwidG8iOiJBVEwifSwidmVlc2FoZTAxIjp7ImZyb20iOiJBVEwiLCJ0byI6IlRPUiJ9fX0"
+    },
+    {
+      "date": "2026-12-18",
+      "n": 11,
+      "sides": [
+        {
+          "team": "NOP",
+          "teamName": "New Orleans Pelicans",
+          "payroll": 203818776,
+          "position": "Over the cap, $5.2M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 202157124,
+          "exceptions": [
+            7021895,
+            4500000
+          ],
+          "sends": [
+            {
+              "name": "Jalen Green",
+              "salary": 36251166,
+              "note": "acquired by trade Dec 3"
+            },
+            {
+              "name": "Herbert Jones",
+              "salary": 14898786
+            }
+          ]
+        },
+        {
+          "team": "MIA",
+          "teamName": "Miami Heat",
+          "payroll": 206189256,
+          "position": "Over the cap, $2.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 207850908,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Bam Adebayo",
+              "salary": 49488300
+            }
+          ]
+        }
+      ],
+      "answer": "two-month-aggregation",
+      "options": [
+        "extension-six-months",
+        "two-month-aggregation",
+        "re-sign-january-15",
+        "free-agent-december-15",
+        "salary-matching",
+        "legal"
+      ],
+      "reason": "Jalen Green (until Feb. 3, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
+      "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+      "hints": [
+        "Look at the Pelicans' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "salary-matching": "New Orleans sends $51.15M and takes back $49.49M: within its $64.19M limit. Miami sends $49.49M and takes back $51.15M: within its $62.11M limit.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIk5PUCIsIk1JQSJdLCJzIjp7ImdyZWVuamEwNSI6eyJmcm9tIjoiTk9QIiwidG8iOiJNSUEifSwiam9uZXNoZTAxIjp7ImZyb20iOiJOT1AiLCJ0byI6Ik1JQSJ9LCJhZGViYWJhMDEiOnsiZnJvbSI6Ik1JQSIsInRvIjoiTk9QIn19fQ"
+    },
+    {
+      "date": "2026-12-19",
+      "n": 12,
+      "sides": [
+        {
+          "team": "NOP",
+          "teamName": "New Orleans Pelicans",
+          "payroll": 203818776,
+          "position": "Over the cap, $5.2M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 204028892,
+          "exceptions": [
+            7021895,
+            4500000
+          ],
+          "sends": [
+            {
+              "name": "Saddiq Bey",
+              "salary": 6557080,
+              "note": "extended Sep. 17 past what an extend-and-trade allows"
+            }
+          ]
+        },
+        {
+          "team": "LAC",
+          "teamName": "Los Angeles Clippers",
+          "payroll": 183207324,
+          "position": "Over the cap, $25.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 183980770,
+          "exceptions": [
+            3168489,
+            2654880,
+            2296274
+          ],
+          "sends": [
+            {
+              "name": "Isaiah Jackson",
+              "salary": 7000000
+            }
+          ]
+        }
+      ],
+      "answer": "extension-six-months",
+      "options": [
+        "minimum-aggregation",
+        "matched-offer-sheet",
+        "free-agent-december-15",
+        "two-month-aggregation",
+        "extension-six-months",
+        "legal"
+      ],
+      "reason": "Saddiq Bey cannot be traded on Dec. 19, 2026 — extended Sep. 17 past what an extend-and-trade allows, which freezes him for six months: tradeable Mar. 17, 2027",
+      "citation": "2023 CBA Art. VII §8(f)(i)",
+      "hints": [
+        "Look at the Pelicans' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIk5PUCIsIkxBQyJdLCJzIjp7ImJleXNhMDEiOnsiZnJvbSI6Ik5PUCIsInRvIjoiTEFDIn0sImphY2tzaXMwMSI6eyJmcm9tIjoiTEFDIiwidG8iOiJOT1AifX19"
+    },
+    {
+      "date": "2026-12-20",
+      "n": 13,
+      "sides": [
+        {
+          "team": "PHX",
+          "teamName": "Phoenix Suns",
+          "payroll": 212745987,
+          "position": "$3.7M over the first apron, $8.9M under the second",
+          "hardCap": "Hard-capped at the second apron",
+          "after": 212031701,
+          "exceptions": [
+            5000000,
+            3466095,
+            2048494
+          ],
+          "sends": [
+            {
+              "name": "Collin Gillespie",
+              "salary": 10714286,
+              "note": "re-signed Jul. 7 for more than 120% of his old salary while over the cap"
+            }
+          ]
+        },
+        {
+          "team": "BKN",
+          "teamName": "Brooklyn Nets",
+          "payroll": 160056358,
+          "position": "$4.9M under the salary cap",
+          "hardCap": null,
+          "after": 160770644,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Day'Ron Sharpe",
+              "salary": 10000000,
+              "note": "signed as a free agent Jul. 6"
+            }
+          ]
+        }
+      ],
+      "answer": "re-sign-january-15",
+      "options": [
+        "two-month-aggregation",
+        "draft-pick-30-days",
+        "extension-six-months",
+        "re-sign-january-15",
+        "second-apron-aggregation",
+        "legal"
+      ],
+      "reason": "Collin Gillespie cannot be traded on Dec. 20, 2026 — re-signed Jul. 7 for more than 120% of his old salary while over the cap, so he waits for the later of Jan. 15 and three months: tradeable Jan. 15, 2027",
+      "citation": "2023 CBA Art. VII §8(d)(iii)",
+      "hints": [
+        "Look at the Suns' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "draft-pick-30-days": "Nobody in this trade signed his first contract in the last thirty days.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIlBIWCIsIkJLTiJdLCJzIjp7ImdpbGxlY28wMSI6eyJmcm9tIjoiUEhYIiwidG8iOiJCS04ifSwic2hhcnBkYTAxIjp7ImZyb20iOiJCS04iLCJ0byI6IlBIWCJ9fX0"
+    },
+    {
+      "date": "2026-12-21",
+      "n": 14,
+      "sides": [
+        {
+          "team": "SAS",
+          "teamName": "San Antonio Spurs",
+          "payroll": 200979967,
+          "position": "Over the cap, $8.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 198860287,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Stephon Castle",
+              "salary": 10015920
+            }
+          ]
+        },
+        {
+          "team": "NOP",
+          "teamName": "New Orleans Pelicans",
+          "payroll": 203818776,
+          "position": "Over the cap, $5.2M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 205938456,
+          "exceptions": [
+            7021895,
+            4500000
+          ],
+          "sends": [
+            {
+              "name": "Jeremiah Fears",
+              "salary": 7896240
+            }
+          ]
+        }
+      ],
+      "answer": "legal",
+      "options": [
+        "salary-matching",
+        "extension-six-months",
+        "minimum-aggregation",
+        "second-apron-aggregation",
+        "matched-offer-sheet",
+        "legal"
+      ],
+      "reason": "",
+      "citation": "",
+      "hints": [
+        "Add up what each team sends and what it takes back.",
+        "Nobody here is frozen, and neither team ends over a line it is capped at."
+      ],
+      "whyNot": {
+        "salary-matching": "San Antonio sends $10.02M and takes back $7.90M: within its $19.11M limit. New Orleans sends $7.90M and takes back $10.02M: within its $16.04M limit.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIlNBUyIsIk5PUCJdLCJzIjp7ImNhc3Rsc3QwMSI6eyJmcm9tIjoiU0FTIiwidG8iOiJOT1AifSwiZmVhcnNqZTAxIjp7ImZyb20iOiJOT1AiLCJ0byI6IlNBUyJ9fX0"
+    },
+    {
+      "date": "2026-12-22",
+      "n": 15,
+      "sides": [
+        {
+          "team": "DEN",
+          "teamName": "Denver Nuggets",
+          "payroll": 224836337,
+          "position": "$3.2M over the second apron",
+          "hardCap": null,
+          "after": 223623985,
+          "exceptions": [
+            10232558,
+            2221677
+          ],
+          "sends": [
+            {
+              "name": "Julian Strawther",
+              "salary": 4826931
+            },
+            {
+              "name": "Marvin Bagley III",
+              "salary": 2449421,
+              "note": "signed as a free agent Jul. 15"
+            }
+          ]
+        },
+        {
+          "team": "MIN",
+          "teamName": "Minnesota Timberwolves",
+          "payroll": 216680955,
+          "position": "$7.7M over the first apron, $5.0M under the second",
+          "hardCap": "Hard-capped at the second apron",
+          "after": 217893307,
+          "exceptions": [
+            10774038,
+            6576120,
+            2498412
+          ],
+          "sends": [
+            {
+              "name": "Jonathan Kuminga",
+              "salary": 6064000,
+              "note": "signed as a free agent Sep. 3"
+            }
+          ]
+        }
+      ],
+      "answer": "second-apron-aggregation",
+      "options": [
+        "two-month-aggregation",
+        "salary-matching",
+        "matched-offer-sheet",
+        "minimum-aggregation",
+        "second-apron-aggregation",
+        "legal"
+      ],
+      "reason": "Denver would finish over the second apron and so cannot aggregate salaries: at least one incoming salary can only be matched by combining two or more outgoing players. (Aggregating is only legal if the trade itself drops the team to or below the second apron.)",
+      "citation": "2023 CBA Art. VII §2(e), row H — a team may not use an Aggregated Standard Traded Player Exception if its post-trade Apron Team Salary exceeds the second apron.",
+      "hints": [
+        "Look at the Nuggets' side of it.",
+        "It is a rule about a line a team's payroll may not cross."
+      ],
+      "whyNot": {
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "salary-matching": "Minnesota absorbs $2.45M of incoming salary into a traded-player exception (Josh Green TPE). Denver sends $7.28M and takes back $6.06M: within its $7.28M limit. Minnesota sends $6.06M and takes back $4.83M.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 3,
+      "token": "eyJ0IjpbIkRFTiIsIk1JTiJdLCJzIjp7InN0cmF3anUwMSI6eyJmcm9tIjoiREVOIiwidG8iOiJNSU4ifSwiYmFnbGVtYTAxIjp7ImZyb20iOiJERU4iLCJ0byI6Ik1JTiJ9LCJrdW1pbmpvMDEiOnsiZnJvbSI6Ik1JTiIsInRvIjoiREVOIn19fQ"
+    },
+    {
+      "date": "2026-12-23",
+      "n": 16,
+      "sides": [
+        {
+          "team": "SAS",
+          "teamName": "San Antonio Spurs",
+          "payroll": 200979967,
+          "position": "Over the cap, $8.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 207331618,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Tarris Reed Jr.",
+              "salary": 3076920,
+              "note": "signed his rookie contract Jul. 3"
+            }
+          ]
+        },
+        {
+          "team": "CHI",
+          "teamName": "Chicago Bulls",
+          "payroll": 168296457,
+          "position": "Over the cap, $40.7M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 161944806,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Jalen Smith",
+              "salary": 9428571
+            }
+          ]
+        }
+      ],
+      "answer": "salary-matching",
+      "options": [
+        "minimum-aggregation",
+        "salary-matching",
+        "hard-cap",
+        "second-apron-aggregation",
+        "two-month-aggregation",
+        "legal"
+      ],
+      "reason": "San Antonio can take back at most $6.40M for $3.08M sent out (expanded matching, 200% + $250k band), but is acquiring $9.43M — over by $3.02M.",
+      "citation": "2023 CBA Art. VII §6(j)(1)(i)-(iv) — Traded Player Exception salary matching.",
+      "hints": [
+        "Look at the Spurs' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "hard-cap": "San Antonio takes back more than it sends but stays under the first apron.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 1,
+      "token": "eyJ0IjpbIlNBUyIsIkNISSJdLCJzIjp7InJlZWRqdGEwMSI6eyJmcm9tIjoiU0FTIiwidG8iOiJDSEkifSwic21pdGhqYTA0Ijp7ImZyb20iOiJDSEkiLCJ0byI6IlNBUyJ9fX0"
+    },
+    {
+      "date": "2026-12-24",
+      "n": 17,
+      "sides": [
+        {
+          "team": "CLE",
+          "teamName": "Cleveland Cavaliers",
+          "payroll": 208969955,
+          "position": "Over the cap, $0.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 209542545,
+          "exceptions": [
+            16660836,
+            10000000,
+            1439674
+          ],
+          "sends": [
+            {
+              "name": "Nae'Qwan Tomlin",
+              "salary": 2411090
+            }
+          ]
+        },
+        {
+          "team": "NYK",
+          "teamName": "New York Knicks",
+          "payroll": 220861653,
+          "position": "$11.8M over the first apron, $0.8M under the second",
+          "hardCap": null,
+          "after": 220289063,
+          "exceptions": [
+            899118
+          ],
+          "sends": [
+            {
+              "name": "Pacôme Dadiet",
+              "salary": 2983680
+            }
+          ]
+        }
+      ],
+      "answer": "hard-cap",
+      "options": [
+        "second-apron-aggregation",
+        "minimum-aggregation",
+        "hard-cap",
+        "matched-offer-sheet",
+        "salary-matching",
+        "legal"
+      ],
+      "reason": "Cleveland takes back more than it sends, which hard-caps it at the first apron ($209.01M); this trade would put it at $209.54M — $0.53M over the hard cap.",
+      "citation": "2023 CBA Art. VII §2(e), row E — using the Expanded Traded Player Exception hard-caps a team at the first apron for the remainder of the league year.",
+      "hints": [
+        "Look at the Cavaliers' side of it.",
+        "It is a rule about a line a team's payroll may not cross."
+      ],
+      "whyNot": {
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "salary-matching": "Cleveland sends $2.41M and takes back $2.98M: within its $4.82M limit. New York sends $2.98M and takes back $2.41M: within its $2.98M limit.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkNMRSIsIk5ZSyJdLCJzIjp7InRvbWxpbmEwMSI6eyJmcm9tIjoiQ0xFIiwidG8iOiJOWUsifSwiZGFkaWVwYTAxIjp7ImZyb20iOiJOWUsiLCJ0byI6IkNMRSJ9fX0"
+    },
+    {
+      "date": "2026-12-25",
+      "n": 18,
+      "sides": [
+        {
+          "team": "PHI",
+          "teamName": "Philadelphia 76ers",
+          "payroll": 207186472,
+          "position": "Over the cap, $1.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 207656202,
+          "exceptions": [
+            4221360,
+            2296274,
+            2150917
+          ],
+          "sends": [
+            {
+              "name": "Tyrese Maxey",
+              "salary": 40770520
+            },
+            {
+              "name": "Its own 2029 first-round pick"
+            },
+            {
+              "name": "Its own 2030 first-round pick"
+            }
+          ]
+        },
+        {
+          "team": "ORL",
+          "teamName": "Orlando Magic",
+          "payroll": 221621520,
+          "position": "$12.6M over the first apron, $0.1M under the second",
+          "hardCap": null,
+          "after": 221151790,
+          "exceptions": [
+            7000000
+          ],
+          "sends": [
+            {
+              "name": "Paolo Banchero",
+              "salary": 41240250
+            }
+          ]
+        }
+      ],
+      "answer": "stepien",
+      "options": [
+        "hard-cap",
+        "matched-offer-sheet",
+        "stepien",
+        "salary-matching",
+        "poison-pill",
+        "legal"
+      ],
+      "reason": "Philadelphia 76ers' 2028 first is already owed to Boston (protected — it may not convey, so it can't be counted); trading the 2029 first leaves 2028 and 2029 both uncovered (Stepien rule).",
+      "citation": "NBA league rule",
+      "hints": [
+        "Look at the 76ers' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "hard-cap": "Philadelphia takes back more than it sends but stays under the first apron.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "salary-matching": "Philadelphia sends $40.77M and takes back $41.24M: within its $51.21M limit. Orlando sends $41.24M and takes back $40.77M: within its $41.24M limit.",
+        "poison-pill": "Nobody in this trade has signed a rookie-scale extension that has not started yet.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 3,
+      "token": "eyJ0IjpbIlBISSIsIk9STCJdLCJzIjp7Im1heGV5dHkwMSI6eyJmcm9tIjoiUEhJIiwidG8iOiJPUkwifSwiYmFuY2hwYTAxIjp7ImZyb20iOiJPUkwiLCJ0byI6IlBISSJ9fSwicCI6eyJQSEl8MjAyOXwxIjp7ImZyb20iOiJQSEkiLCJ0byI6Ik9STCJ9LCJQSEl8MjAzMHwxIjp7ImZyb20iOiJQSEkiLCJ0byI6Ik9STCJ9fX0"
+    },
+    {
+      "date": "2026-12-26",
+      "n": 19,
+      "sides": [
+        {
+          "team": "MIN",
+          "teamName": "Minnesota Timberwolves",
+          "payroll": 216680955,
+          "position": "$7.7M over the first apron, $5.0M under the second",
+          "hardCap": "Hard-capped at the second apron",
+          "after": 216594535,
+          "exceptions": [
+            10774038,
+            6576120,
+            2498412
+          ],
+          "sends": [
+            {
+              "name": "Jaylen Clark",
+              "salary": 3086420,
+              "note": "re-signed Jul. 10 for more than 120% of his old salary while over the cap"
+            }
+          ]
+        },
+        {
+          "team": "DAL",
+          "teamName": "Dallas Mavericks",
+          "payroll": 190674984,
+          "position": "Over the cap, $18.3M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 190761404,
+          "exceptions": [
+            7004114,
+            2909520,
+            2150917
+          ],
+          "sends": [
+            {
+              "name": "Tarik Biberovic",
+              "salary": 3000000,
+              "note": "signed his first NBA contract Jul. 10 with the team holding his draft rights"
+            }
+          ]
+        }
+      ],
+      "answer": "re-sign-january-15",
+      "options": [
+        "re-sign-january-15",
+        "extension-six-months",
+        "draft-pick-30-days",
+        "poison-pill",
+        "matched-offer-sheet",
+        "legal"
+      ],
+      "reason": "Jaylen Clark cannot be traded on Dec. 26, 2026 — re-signed Jul. 10 for more than 120% of his old salary while over the cap, so he waits for the later of Jan. 15 and three months: tradeable Jan. 15, 2027",
+      "citation": "2023 CBA Art. VII §8(d)(iii)",
+      "hints": [
+        "Look at the Timberwolves' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "draft-pick-30-days": "Tarik Biberovic's wait under that rule ended Aug 9.",
+        "poison-pill": "Nobody in this trade has signed a rookie-scale extension that has not started yet.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIk1JTiIsIkRBTCJdLCJzIjp7ImNsYXJramEwMiI6eyJmcm9tIjoiTUlOIiwidG8iOiJEQUwifSwiY3VyYXRlZC10YXJpay1iaWJlcm92aWMiOnsiZnJvbSI6IkRBTCIsInRvIjoiTUlOIn19fQ"
+    },
+    {
+      "date": "2026-12-27",
+      "n": 20,
+      "sides": [
+        {
+          "team": "CLE",
+          "teamName": "Cleveland Cavaliers",
+          "payroll": 208969955,
+          "position": "Over the cap, $0.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 207864327,
+          "exceptions": [
+            16660836,
+            10000000,
+            1439674
+          ],
+          "sends": [
+            {
+              "name": "Donovan Mitchell",
+              "salary": 50105628,
+              "note": "extended Jul. 8 past what an extend-and-trade allows"
+            }
+          ]
+        },
+        {
+          "team": "UTA",
+          "teamName": "Utah Jazz",
+          "payroll": 183577722,
+          "position": "Over the cap, $25.4M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 184683350,
+          "exceptions": [
+            15054411,
+            2296274
+          ],
+          "sends": [
+            {
+              "name": "Jaren Jackson Jr.",
+              "salary": 49000000
+            }
+          ]
+        }
+      ],
+      "answer": "extension-six-months",
+      "options": [
+        "free-agent-december-15",
+        "re-sign-january-15",
+        "two-month-aggregation",
+        "matched-offer-sheet",
+        "extension-six-months",
+        "legal"
+      ],
+      "reason": "Donovan Mitchell cannot be traded on Dec. 27, 2026 — extended Jul. 8 past what an extend-and-trade allows, which freezes him for six months: tradeable Jan. 8, 2027",
+      "citation": "2023 CBA Art. VII §8(f)(i)",
+      "hints": [
+        "Look at the Cavaliers' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkNMRSIsIlVUQSJdLCJzIjp7Im1pdGNoZG8wMSI6eyJmcm9tIjoiQ0xFIiwidG8iOiJVVEEifSwiamFja3NqYTAyIjp7ImZyb20iOiJVVEEiLCJ0byI6IkNMRSJ9fX0"
+    },
+    {
+      "date": "2026-12-28",
+      "n": 21,
+      "sides": [
+        {
+          "team": "NYK",
+          "teamName": "New York Knicks",
+          "payroll": 220861653,
+          "position": "$11.8M over the first apron, $0.8M under the second",
+          "hardCap": null,
+          "after": 224412232,
+          "exceptions": [
+            899118
+          ],
+          "sends": [
+            {
+              "name": "Jordan Clarkson",
+              "salary": 2449421,
+              "note": "signed as a free agent Jul. 10"
+            }
+          ]
+        },
+        {
+          "team": "UTA",
+          "teamName": "Utah Jazz",
+          "payroll": 183577722,
+          "position": "Over the cap, $25.4M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 180027143,
+          "exceptions": [
+            15054411,
+            2296274
+          ],
+          "sends": [
+            {
+              "name": "Josh Okogie",
+              "salary": 6000000,
+              "note": "signed as a free agent Jul. 9"
+            }
+          ]
+        }
+      ],
+      "answer": "salary-matching",
+      "options": [
+        "salary-matching",
+        "second-apron-aggregation",
+        "hard-cap",
+        "minimum-aggregation",
+        "free-agent-december-15",
+        "legal"
+      ],
+      "reason": "New York can take back at most $2.45M for $2.45M sent out (100% matching — first-apron team; the $250k allowance is removed because post-trade apron salary exceeds the first apron), but is acquiring $6.00M — over by $3.55M.",
+      "citation": "2023 CBA Art. VII §6(j)(1)(i)-(ii), §6(j)(3), and §2(e) — apron teams are limited to 100% matching after the 2023-24 transition rule.",
+      "hints": [
+        "Look at the Knicks' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "hard-cap": "New York has no hard cap and takes back no more than it sends. Utah is capped at the first apron and would end $29.0M under it.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "free-agent-december-15": "Jordan Clarkson's wait under that rule ended Dec 15, and Josh Okogie's wait under that rule ended Dec 15.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 1,
+      "token": "eyJ0IjpbIk5ZSyIsIlVUQSJdLCJzIjp7ImNsYXJram8wMSI6eyJmcm9tIjoiTllLIiwidG8iOiJVVEEifSwib2tvZ2lqbzAxIjp7ImZyb20iOiJVVEEiLCJ0byI6Ik5ZSyJ9fX0"
+    },
+    {
+      "date": "2026-12-29",
+      "n": 22,
+      "sides": [
+        {
+          "team": "HOU",
+          "teamName": "Houston Rockets",
+          "payroll": 200413923,
+          "position": "Over the cap, $8.6M under the first apron",
+          "hardCap": "Hard-capped at the second apron",
+          "after": 200335567,
+          "exceptions": [
+            13335000
+          ],
+          "sends": [
+            {
+              "name": "Tari Eason",
+              "salary": 14053356,
+              "note": "re-signed Jul. 9 for more than 120% of his old salary while over the cap"
+            }
+          ]
+        },
+        {
+          "team": "ATL",
+          "teamName": "Atlanta Hawks",
+          "payroll": 199865774,
+          "position": "Over the cap, $9.1M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 199944130,
+          "exceptions": [
+            2349578,
+            2150917,
+            1971962
+          ],
+          "sends": [
+            {
+              "name": "Corey Kispert",
+              "salary": 13975000
+            }
+          ]
+        }
+      ],
+      "answer": "re-sign-january-15",
+      "options": [
+        "minimum-aggregation",
+        "extension-six-months",
+        "matched-offer-sheet",
+        "re-sign-january-15",
+        "free-agent-december-15",
+        "legal"
+      ],
+      "reason": "Tari Eason cannot be traded on Dec. 29, 2026 — re-signed Jul. 9 for more than 120% of his old salary while over the cap, so he waits for the later of Jan. 15 and three months: tradeable Jan. 15, 2027",
+      "citation": "2023 CBA Art. VII §8(d)(iii)",
+      "hints": [
+        "Look at the Rockets' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkhPVSIsIkFUTCJdLCJzIjp7ImVhc29udGEwMSI6eyJmcm9tIjoiSE9VIiwidG8iOiJBVEwifSwia2lzcGVjbzAxIjp7ImZyb20iOiJBVEwiLCJ0byI6IkhPVSJ9fX0"
+    },
+    {
+      "date": "2026-12-30",
+      "n": 23,
+      "sides": [
+        {
+          "team": "BOS",
+          "teamName": "Boston Celtics",
+          "payroll": 198722406,
+          "position": "Over the cap, $10.3M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 198904462,
+          "exceptions": [
+            27678571,
+            2952348,
+            2546675
+          ],
+          "sends": [
+            {
+              "name": "Neemias Queta",
+              "salary": 2667944,
+              "note": "extended Jul. 6 past what an extend-and-trade allows"
+            }
+          ]
+        },
+        {
+          "team": "OKC",
+          "teamName": "Oklahoma City Thunder",
+          "payroll": 218148521,
+          "position": "$9.1M over the first apron, $3.5M under the second",
+          "hardCap": null,
+          "after": 217966465,
+          "exceptions": [
+            17722222,
+            11323006,
+            5764638
+          ],
+          "sends": [
+            {
+              "name": "Ajay Mitchell",
+              "salary": 2850000
+            }
+          ]
+        }
+      ],
+      "answer": "extension-six-months",
+      "options": [
+        "extension-six-months",
+        "draft-pick-30-days",
+        "matched-offer-sheet",
+        "re-sign-january-15",
+        "second-apron-aggregation",
+        "legal"
+      ],
+      "reason": "Neemias Queta cannot be traded on Dec. 30, 2026 — extended Jul. 6 past what an extend-and-trade allows, which freezes him for six months: tradeable Jan. 6, 2027",
+      "citation": "2023 CBA Art. VII §8(f)(i)",
+      "hints": [
+        "Look at the Celtics' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "draft-pick-30-days": "Nobody in this trade signed his first contract in the last thirty days.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkJPUyIsIk9LQyJdLCJzIjp7InF1ZXRhbmUwMSI6eyJmcm9tIjoiQk9TIiwidG8iOiJPS0MifSwibWl0Y2hhajAxIjp7ImZyb20iOiJPS0MiLCJ0byI6IkJPUyJ9fX0"
+    },
+    {
+      "date": "2026-12-31",
+      "n": 24,
+      "sides": [
+        {
+          "team": "DEN",
+          "teamName": "Denver Nuggets",
+          "payroll": 224836337,
+          "position": "$3.2M over the second apron",
+          "hardCap": null,
+          "after": 225369670,
+          "exceptions": [
+            10232558,
+            2221677
+          ],
+          "sends": [
+            {
+              "name": "Zeke Nnaji",
+              "salary": 7466667
+            }
+          ]
+        },
+        {
+          "team": "SAS",
+          "teamName": "San Antonio Spurs",
+          "payroll": 200979967,
+          "position": "Over the cap, $8.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 200446634,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Harrison Barnes",
+              "salary": 8000000,
+              "note": "signed as a free agent Jul. 8"
+            }
+          ]
+        }
+      ],
+      "answer": "legal",
+      "options": [
+        "two-month-aggregation",
+        "extension-six-months",
+        "salary-matching",
+        "re-sign-january-15",
+        "second-apron-aggregation",
+        "legal"
+      ],
+      "reason": "",
+      "citation": "",
+      "hints": [
+        "Add up what each team sends and what it takes back.",
+        "Nobody here is frozen, and neither team ends over a line it is capped at."
+      ],
+      "whyNot": {
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "salary-matching": "Denver absorbs $8.00M of incoming salary into a traded-player exception (Peyton Watson TPE). Denver sends $7.47M and takes back $0.00M. San Antonio sends $8.00M and takes back $7.47M: within its $16.25M limit.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "second-apron-aggregation": "Denver is over the second apron, but sends one player and combines nothing."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkRFTiIsIlNBUyJdLCJzIjp7Im5uYWppemUwMSI6eyJmcm9tIjoiREVOIiwidG8iOiJTQVMifSwiYmFybmVoYTAyIjp7ImZyb20iOiJTQVMiLCJ0byI6IkRFTiJ9fX0"
+    },
+    {
+      "date": "2027-01-01",
+      "n": 25,
+      "sides": [
+        {
+          "team": "DEN",
+          "teamName": "Denver Nuggets",
+          "payroll": 224836337,
+          "position": "$3.2M over the second apron",
+          "hardCap": null,
+          "after": 223982983,
+          "exceptions": [
+            10232558,
+            2221677
+          ],
+          "sends": [
+            {
+              "name": "DaRon Holmes",
+              "salary": 3372120
+            },
+            {
+              "name": "Trevon Brazile",
+              "salary": 1357763,
+              "note": "signed his rookie contract Jul. 10"
+            }
+          ]
+        },
+        {
+          "team": "NOP",
+          "teamName": "New Orleans Pelicans",
+          "payroll": 203818776,
+          "position": "Over the cap, $5.2M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 204672130,
+          "exceptions": [
+            7021895,
+            4500000
+          ],
+          "sends": [
+            {
+              "name": "DeAndre Jordan",
+              "salary": 3876529,
+              "note": "signed as a free agent Jul. 10"
+            }
+          ]
+        }
+      ],
+      "answer": "second-apron-aggregation",
+      "options": [
+        "second-apron-aggregation",
+        "two-month-aggregation",
+        "poison-pill",
+        "minimum-aggregation",
+        "salary-matching",
+        "legal"
+      ],
+      "reason": "Denver would finish over the second apron and so cannot aggregate salaries: at least one incoming salary can only be matched by combining two or more outgoing players. (Aggregating is only legal if the trade itself drops the team to or below the second apron.)",
+      "citation": "2023 CBA Art. VII §2(e), row H — a team may not use an Aggregated Standard Traded Player Exception if its post-trade Apron Team Salary exceeds the second apron.",
+      "hints": [
+        "Look at the Nuggets' side of it.",
+        "It is a rule about a line a team's payroll may not cross."
+      ],
+      "whyNot": {
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "poison-pill": "Nobody in this trade has signed a rookie-scale extension that has not started yet.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "salary-matching": "Denver sends $4.73M and takes back $3.88M: within its $4.73M limit. New Orleans sends $3.88M and takes back $4.73M: within its $8.00M limit.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 3,
+      "token": "eyJ0IjpbIkRFTiIsIk5PUCJdLCJzIjp7ImhvbG1lZGEwMSI6eyJmcm9tIjoiREVOIiwidG8iOiJOT1AifSwiYnJheml0cjAxIjp7ImZyb20iOiJERU4iLCJ0byI6Ik5PUCJ9LCJqb3JkYWRlMDEiOnsiZnJvbSI6Ik5PUCIsInRvIjoiREVOIn19fQ"
+    },
+    {
+      "date": "2027-01-02",
+      "n": 26,
+      "sides": [
+        {
+          "team": "OKC",
+          "teamName": "Oklahoma City Thunder",
+          "payroll": 218148521,
+          "position": "$9.1M over the first apron, $3.5M under the second",
+          "hardCap": null,
+          "after": 218453515,
+          "exceptions": [
+            17722222,
+            11323006,
+            5764638
+          ],
+          "sends": [
+            {
+              "name": "Bennett Stirtz",
+              "salary": 4717320,
+              "note": "signed his rookie contract Jul. 3"
+            },
+            {
+              "name": "Nique Clifford",
+              "salary": 3263400,
+              "note": "acquired by trade Nov 8"
+            }
+          ]
+        },
+        {
+          "team": "DAL",
+          "teamName": "Dallas Mavericks",
+          "payroll": 190674984,
+          "position": "Over the cap, $18.3M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 190369990,
+          "exceptions": [
+            7004114,
+            2909520,
+            2150917
+          ],
+          "sends": [
+            {
+              "name": "Max Christie",
+              "salary": 8285714
+            }
+          ]
+        }
+      ],
+      "answer": "two-month-aggregation",
+      "options": [
+        "stepien",
+        "two-month-aggregation",
+        "re-sign-january-15",
+        "draft-pick-30-days",
+        "matched-offer-sheet",
+        "legal"
+      ],
+      "reason": "Nique Clifford (until Jan. 8, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
+      "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+      "hints": [
+        "Look at the Thunder' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "stepien": "No first-round pick changes hands.",
+        "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
+        "draft-pick-30-days": "Bennett Stirtz's wait under that rule ended Aug 2.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIk9LQyIsIkRBTCJdLCJzIjp7ImNsaWZmbmkwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJEQUwifSwic3RpcnRiZTAxIjp7ImZyb20iOiJPS0MiLCJ0byI6IkRBTCJ9LCJjaHJpc21hMDIiOnsiZnJvbSI6IkRBTCIsInRvIjoiT0tDIn19fQ"
+    },
+    {
+      "date": "2027-01-03",
+      "n": 27,
+      "sides": [
+        {
+          "team": "LAL",
+          "teamName": "Los Angeles Lakers",
+          "payroll": 200897322,
+          "position": "Over the cap, $8.1M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 201823582,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "Austin Reaves",
+              "salary": 41240250,
+              "note": "re-signed Jul. 12 for more than 120% of his old salary while over the cap"
+            }
+          ]
+        },
+        {
+          "team": "LAC",
+          "teamName": "Los Angeles Clippers",
+          "payroll": 183207324,
+          "position": "Over the cap, $25.8M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 182281064,
+          "exceptions": [
+            3168489,
+            2654880,
+            2296274
+          ],
+          "sends": [
+            {
+              "name": "Darius Garland",
+              "salary": 42166510
+            }
+          ]
+        }
+      ],
+      "answer": "re-sign-january-15",
+      "options": [
+        "poison-pill",
+        "re-sign-january-15",
+        "matched-offer-sheet",
+        "draft-pick-30-days",
+        "two-month-aggregation",
+        "legal"
+      ],
+      "reason": "Austin Reaves cannot be traded on Jan. 3, 2027 — re-signed Jul. 12 for more than 120% of his old salary while over the cap, so he waits for the later of Jan. 15 and three months: tradeable Jan. 15, 2027",
+      "citation": "2023 CBA Art. VII §8(d)(iii)",
+      "hints": [
+        "Look at the Lakers' side of it.",
+        "It is a rule about when a player can be traded at all."
+      ],
+      "whyNot": {
+        "poison-pill": "Nobody in this trade has signed a rookie-scale extension that has not started yet.",
+        "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
+        "draft-pick-30-days": "Nobody in this trade signed his first contract in the last thirty days.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIkxBTCIsIkxBQyJdLCJzIjp7InJlYXZlYXUwMSI6eyJmcm9tIjoiTEFMIiwidG8iOiJMQUMifSwiZ2FybGFkYTAxIjp7ImZyb20iOiJMQUMiLCJ0byI6IkxBTCJ9fX0"
+    },
+    {
+      "date": "2027-01-04",
+      "n": 28,
+      "sides": [
+        {
+          "team": "OKC",
+          "teamName": "Oklahoma City Thunder",
+          "payroll": 218148521,
+          "position": "$9.1M over the first apron, $3.5M under the second",
+          "hardCap": null,
+          "after": 248898361,
+          "exceptions": [
+            17722222,
+            11323006,
+            5764638
+          ],
+          "sends": [
+            {
+              "name": "Alex Caruso",
+              "salary": 19550160
+            }
+          ]
+        },
+        {
+          "team": "TOR",
+          "teamName": "Toronto Raptors",
+          "payroll": 208051402,
+          "position": "Over the cap, $1.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 177301562,
+          "exceptions": [
+            6383525
+          ],
+          "sends": [
+            {
+              "name": "Kawhi Leonard",
+              "salary": 50300000
+            }
+          ]
+        }
+      ],
+      "answer": "salary-matching",
+      "options": [
+        "hard-cap",
+        "salary-matching",
+        "minimum-aggregation",
+        "two-month-aggregation",
+        "second-apron-aggregation",
+        "legal"
+      ],
+      "reason": "Oklahoma City can take back at most $19.55M for $19.55M sent out (100% matching — first-apron team; the $250k allowance is removed because post-trade apron salary exceeds the first apron), but is acquiring $50.30M — over by $30.75M.",
+      "citation": "2023 CBA Art. VII §6(j)(1)(i)-(ii), §6(j)(3), and §2(e) — apron teams are limited to 100% matching after the 2023-24 transition rule.",
+      "hints": [
+        "Look at the Thunder' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "hard-cap": "Oklahoma City has no hard cap and takes back no more than it sends. Toronto is capped at the first apron and would end $31.7M under it.",
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 1,
+      "token": "eyJ0IjpbIk9LQyIsIlRPUiJdLCJzIjp7ImNhcnVzYWwwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJUT1IifSwibGVvbmFrYTAxIjp7ImZyb20iOiJUT1IiLCJ0byI6Ik9LQyJ9fX0"
+    },
+    {
+      "date": "2027-01-05",
+      "n": 29,
+      "sides": [
+        {
+          "team": "SAS",
+          "teamName": "San Antonio Spurs",
+          "payroll": 200979967,
+          "position": "Over the cap, $8.0M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 209948233,
+          "exceptions": [],
+          "sends": [
+            {
+              "name": "De'Aaron Fox",
+              "salary": 49488300
+            }
+          ]
+        },
+        {
+          "team": "BOS",
+          "teamName": "Boston Celtics",
+          "payroll": 198722406,
+          "position": "Over the cap, $10.3M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 189754140,
+          "exceptions": [
+            27678571,
+            2952348,
+            2546675
+          ],
+          "sends": [
+            {
+              "name": "Jayson Tatum",
+              "salary": 58456566
+            }
+          ]
+        }
+      ],
+      "answer": "hard-cap",
+      "options": [
+        "minimum-aggregation",
+        "salary-matching",
+        "extension-six-months",
+        "hard-cap",
+        "second-apron-aggregation",
+        "legal"
+      ],
+      "reason": "San Antonio takes back more than it sends, which hard-caps it at the first apron ($209.01M); this trade would put it at $209.95M — $0.93M over the hard cap.",
+      "citation": "2023 CBA Art. VII §2(e), row E — using the Expanded Traded Player Exception hard-caps a team at the first apron for the remainder of the league year.",
+      "hints": [
+        "Look at the Spurs' side of it.",
+        "It is a rule about a line a team's payroll may not cross."
+      ],
+      "whyNot": {
+        "minimum-aggregation": "No player signed to a minimum contract this offseason is being combined with others here.",
+        "salary-matching": "San Antonio sends $49.49M and takes back $58.46M: within its $61.86M limit. Boston sends $58.46M and takes back $49.49M: within its $73.32M limit.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 2,
+      "token": "eyJ0IjpbIlNBUyIsIkJPUyJdLCJzIjp7ImZveGRlMDEiOnsiZnJvbSI6IlNBUyIsInRvIjoiQk9TIn0sInRhdHVtamEwMSI6eyJmcm9tIjoiQk9TIiwidG8iOiJTQVMifX19"
+    },
+    {
+      "date": "2027-01-06",
+      "n": 30,
+      "sides": [
+        {
+          "team": "DAL",
+          "teamName": "Dallas Mavericks",
+          "payroll": 190674984,
+          "position": "Over the cap, $18.3M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 190411400,
+          "exceptions": [
+            7004114,
+            2909520,
+            2150917
+          ],
+          "sends": [
+            {
+              "name": "Daniel Gafford",
+              "salary": 17263584
+            },
+            {
+              "name": "Its own 2030 first-round pick"
+            },
+            {
+              "name": "Its own 2031 first-round pick"
+            }
+          ]
+        },
+        {
+          "team": "DET",
+          "teamName": "Detroit Pistons",
+          "payroll": 194498178,
+          "position": "Over the cap, $14.5M under the first apron",
+          "hardCap": "Hard-capped at the first apron",
+          "after": 194761762,
+          "exceptions": [
+            15000000,
+            5198983
+          ],
+          "sends": [
+            {
+              "name": "John Collins",
+              "salary": 17000000,
+              "note": "signed as a free agent Jul. 7"
+            }
+          ]
+        }
+      ],
+      "answer": "stepien",
+      "options": [
+        "salary-matching",
+        "extension-six-months",
+        "hard-cap",
+        "stepien",
+        "poison-pill",
+        "legal"
+      ],
+      "reason": "Trading the 2030 first leaves Dallas Mavericks without a first in 2030 and 2031 — consecutive future drafts (Stepien rule).",
+      "citation": "NBA league rule",
+      "hints": [
+        "Look at the Mavericks' side of it.",
+        "It is a rule about what a trade can contain: the money, the packaging, or the picks."
+      ],
+      "whyNot": {
+        "salary-matching": "Dallas sends $17.26M and takes back $17.00M: within its $26.36M limit. Detroit sends $17.00M and takes back $17.26M: within its $26.10M limit.",
+        "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
+        "hard-cap": "Detroit takes back more than it sends but stays under the first apron.",
+        "poison-pill": "Nobody in this trade has signed a rookie-scale extension that has not started yet.",
+        "legal": "It is not legal. One rule stops it."
+      },
+      "level": 3,
+      "token": "eyJ0IjpbIkRBTCIsIkRFVCJdLCJzIjp7ImdhZmZvZGEwMSI6eyJmcm9tIjoiREFMIiwidG8iOiJERVQifSwiY29sbGlqbzAxIjp7ImZyb20iOiJERVQiLCJ0byI6IkRBTCJ9fSwicCI6eyJEQUx8MjAzMHwxIjp7ImZyb20iOiJEQUwiLCJ0byI6IkRFVCJ9LCJEQUx8MjAzMXwxIjp7ImZyb20iOiJEQUwiLCJ0byI6IkRFVCJ9fX0"
+    }
+  ]
+}

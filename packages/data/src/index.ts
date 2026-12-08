@@ -4,6 +4,7 @@ import rookiesRaw from "./rookies-2026.json";
 import transactionsRaw from "./transactions.json";
 import manualMovesRaw from "./manual-moves.json";
 import setOffsRaw from "./set-offs.json";
+import dailyPuzzlesRaw from "./daily-puzzles.json";
 import retiredRaw from "./retired-2026.json";
 import waivedRaw from "./waived-2025-26.json";
 import impactRaw from "./impact-2026.json";
@@ -594,3 +595,61 @@ export const SET_OFFS: SetOffEntry[] = (setOffsRaw as { setOffs: SetOffEntry[] }
 /** Waived players paid by another team where no set-off is taken, each with the reason. */
 export const SET_OFFS_NOT_APPLIED: { player: string; firstTeam: string; why: string }[] =
   (setOffsRaw as { notApplied: { player: string; firstTeam: string; why: string }[] }).notApplied;
+
+/* ------------------------------ The Daily ------------------------------ */
+
+/** Something a team sends in a daily puzzle: a player, or a pick. */
+export interface PuzzleAsset {
+  /** A player's name, or a pick ("Its own 2029 first-round pick"). */
+  name: string;
+  /** This season's salary. Absent for a pick. */
+  salary?: number;
+  /** How and when he got here, when the sheet says. */
+  note?: string;
+}
+export interface PuzzleSide {
+  team: string;
+  teamName: string;
+  /** Apron salary before the trade. */
+  payroll: number;
+  /** Where that sits against the cap and the aprons. */
+  position: string;
+  /** "Hard-capped at the first apron", or null. */
+  hardCap: string | null;
+  /** Apron salary if the trade went through. */
+  after: number;
+  /** Trade exceptions the team has not used, largest first. */
+  exceptions: number[];
+  sends: PuzzleAsset[];
+}
+/** One day's puzzle: a real trade, and the one rule that stops it (or none). */
+export interface DailyPuzzle {
+  date: string;
+  n: number;
+  sides: [PuzzleSide, PuzzleSide];
+  /** A provision id (the rules index), or "legal". */
+  answer: string;
+  /** Six choices, the answer among them, "legal" always last. */
+  options: string[];
+  /** The board's words for the block. Empty when the trade is legal. */
+  reason: string;
+  citation: string;
+  /** Shown one at a time after a wrong guess. */
+  hints: string[];
+  /** For each wrong choice, why that rule is not what stops this trade. */
+  whyNot: Record<string, string>;
+  /** 1 warm-up, 2 standard, 3 hard. */
+  level: 1 | 2 | 3;
+  /** The trade as a share token (?t=). */
+  token: string;
+}
+/** The four lines a payroll is measured against, for the puzzle's ruler. */
+export interface DailyLines {
+  cap: number;
+  tax: number;
+  firstApron: number;
+  secondApron: number;
+}
+/** The stored puzzles, oldest first. Written by dailyPuzzleBuild.test.ts in the web app. */
+export const DAILY_PUZZLES: DailyPuzzle[] = (dailyPuzzlesRaw as unknown as { puzzles: DailyPuzzle[] }).puzzles;
+export const DAILY_LINES: DailyLines = (dailyPuzzlesRaw as unknown as { lines: DailyLines }).lines;

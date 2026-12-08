@@ -13,3 +13,6 @@ export const MOVES_KEY = "apron_gm_moves_v1";
 export const MOVES_BACKUP_KEY = "apron_gm_moves_prev_v1";
 /** The teams on the board (JSON `string[]`, at most eight). */
 export const BOARD_KEY = "apron_board_v1";
+/** The Daily's results (JSON, by date: the answers tried and whether it was
+ * solved), read by components/DailyGame.tsx. */
+export const DAILY_KEY = "apron_daily_v1";

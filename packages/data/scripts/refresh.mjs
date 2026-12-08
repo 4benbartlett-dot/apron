@@ -51,6 +51,12 @@ if (!args.has("--no-tests")) {
     cwd: WEB,
     env: { ...process.env, REBASELINE_TEAM_STRENGTH: "1" },
   });
+  // The Daily's puzzles are made from the rosters. Keep the days already
+  // played, and remake any day ahead whose trade no longer gets its ruling.
+  run("daily puzzles", "npx", ["vitest", "run", "lib/dailyPuzzleBuild.test.ts"], {
+    cwd: WEB,
+    env: { ...process.env, BUILD_DAILY_PUZZLES: "1" },
+  });
   run("tests", "npx", ["vitest", "run"], { cwd: WEB });
 }
 console.log(

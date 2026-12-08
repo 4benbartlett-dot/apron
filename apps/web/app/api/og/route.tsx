@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import { summarizeTrade, filingNo, decodeTradeParam, verdictLine } from "@/lib/trade-share";
+import { DAILY_PUZZLES, type DailyPuzzle } from "@apron/data";
+import { leagueDay, puzzleFor } from "@/lib/dailyShared";
 
 const truncate = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 /** Verdict color that reads on the dark seal strip. */
@@ -437,8 +439,57 @@ const DIMS = {
   story: { width: 1080, height: 1920 },
 } as const;
 
+/** The Daily's card: the day's trade and the question, never the answer. */
+function DailyCard({ p }: { p: DailyPuzzle }) {
+  const side = (s: DailyPuzzle["sides"][number]) => (
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, background: panel, border: `1px solid ${border}`, borderRadius: 14, overflow: "hidden" }}>
+      <div style={{ display: "flex", padding: "14px 24px", background: panel2, borderBottom: `1px solid ${border}`, fontSize: 19, letterSpacing: 1.5, color: muted, fontFamily: mono }}>
+        {`${s.teamName.toUpperCase()} SEND`}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", padding: "8px 24px 14px" }}>
+        {s.sends.slice(0, 4).map((a) => (
+          <div key={a.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "9px 0" }}>
+            <div style={{ display: "flex", fontSize: s.sends.length > 2 ? 27 : 32, fontWeight: 700 }}>{truncate(a.name, 26)}</div>
+            {a.salary != null && <div style={{ display: "flex", fontSize: 23, color: muted, fontFamily: mono, marginLeft: 16 }}>{money(a.salary)}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: bg, color: ink, padding: "48px 56px", fontFamily: "sans-serif" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <Wordmark />
+        <div style={{ display: "flex", fontSize: 21, letterSpacing: 2, color: accentInk, fontFamily: mono, fontWeight: 600 }}>{`THE DAILY · NO. ${p.n}`}</div>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", marginTop: 34 }}>
+        {side(p.sides[0])}
+        <div style={{ display: "flex", padding: "0 20px", fontSize: 19, letterSpacing: 2, color: muted, fontFamily: mono }}>FOR</div>
+        {side(p.sides[1])}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
+        <div style={{ display: "flex", fontSize: 58, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1.05 }}>Is it legal?</div>
+        <div style={{ display: "flex", fontSize: 25, color: muted, marginTop: 10 }}>If not, which rule stops it? Three guesses.</div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", borderTop: `1px solid ${border}`, paddingTop: 18, marginTop: 22, fontSize: 20, color: muted, fontFamily: mono }}>
+        <div style={{ display: "flex" }}>ONE REAL TRADE A DAY</div>
+        <div style={{ display: "flex" }}>OVERTHEAPRON.COM/DAILY</div>
+      </div>
+    </div>
+  );
+}
+
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  // The Daily: ?daily=YYYY-MM-DD draws that day's puzzle. A day that has not
+  // come yet, or was never made, gets today's: the card must not show a
+  // trade before its day.
+  const dailyParam = url.searchParams.get("daily");
+  if (dailyParam) {
+    const today = leagueDay();
+    const p = DAILY_PUZZLES.find((x) => x.date === dailyParam && x.date <= today) ?? puzzleFor(DAILY_PUZZLES, today);
+    if (p) return new ImageResponse(<DailyCard p={p} />, DIMS.feed);
+  }
   const t = url.searchParams.get("t") || "";
   const fmtParam = url.searchParams.get("fmt");
   const dims = DIMS[(fmtParam as keyof typeof DIMS) in DIMS ? (fmtParam as keyof typeof DIMS) : "feed"];

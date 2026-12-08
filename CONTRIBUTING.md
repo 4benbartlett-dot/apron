@@ -205,6 +205,40 @@ the engine gains a rule id, give it an entry, or `provisions.test.ts` fails.
 - `apps/web/lib/caseNotes.ts` holds the About page's "Where the fine print
   mattered" notes. Short, first person, plain; no account of what the code does.
 
+## The Daily
+
+`/daily` is one trade a day and the board's question: is it legal, and if
+not, which rule stops it. Three guesses, then the ruling.
+
+- **A puzzle is a ruling, not a script.** `apps/web/lib/dailyPuzzle.ts`
+  searches the current rosters for a trade that `ruleOnBaseTrade` blocks for
+  exactly one reason, or for none. The answer, the reason and the citation
+  are the ruling's. Nothing about a puzzle is written by hand.
+- **Puzzles are stored so everyone gets the same one**:
+  `packages/data/src/daily-puzzles.json`, thirty days ahead. Days already
+  played are kept as they were. The refresh re-rules every day from today on
+  and remakes any whose trade no longer gets its ruling (a player traded, a
+  freeze lifted); `dailyPuzzle.test.ts` fails until that has been run:
+  `BUILD_DAILY_PUZZLES=1 npx vitest run lib/dailyPuzzleBuild.test.ts`.
+- **The page loads no rosters.** `DailyGame.tsx` reads the stored puzzles and
+  `dailyShared.ts`, which imports nothing from `league.ts`. Keep it that way.
+- A new kind of puzzle is a search in `SEARCH` and a line in `WANTED`. A rule
+  a guess can name has to be in `CHOICES` and in the rules index.
+- **A wrong guess says why it is wrong.** `whyNotFor` writes one sentence per
+  wrong choice from the same ruling: the engine's own words where it ran that
+  check and the trade passed, and otherwise the fact that makes the rule
+  beside the point. A new rule in `CHOICES` needs a sentence there.
+- **A team is written by name.** The engine writes codes ("DEN would
+  finish"); `spellOut` turns a code into the city, and the two Los Angeles
+  teams into their nicknames with the verbs made plural. The test fails on a
+  code anywhere a player reads.
+- **Tomorrow's trade is not in the page.** The page is rendered per request
+  and sends only the days that have come. A shared result links to its day
+  (`/daily?d=2026-12-08`), and `/api/og?daily=` draws that day's card with
+  the trade and no answer; a day that has not come gets today's.
+- The day turns over at midnight in New York (`leagueDay`). Results are in
+  the visitor's browser under `DAILY_KEY`.
+
 ## Writing
 
 Site copy and commit messages are plain statements: what happened, what the
