@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
@@ -290,7 +290,7 @@
       }
     },
     "BOS": {
-      "detail": "caps",
+      "detail": "full",
       "active": [
         {
           "name": "Jayson Tatum",
@@ -466,6 +466,14 @@
       "dead": [],
       "holds": [
         {
+          "name": "Blake Griffin",
+          "pos": "C",
+          "type": "FA",
+          "cap": 2449421,
+          "qo": 0,
+          "rights": "Non-Bird"
+        },
+        {
           "name": "Torrey Craig",
           "pos": "SF",
           "type": "ROS",
@@ -474,10 +482,10 @@
           "rights": "Non-Bird"
         },
         {
-          "name": "Blake Griffin",
-          "pos": "C",
-          "type": "FA",
-          "cap": 2449421,
+          "name": "Max Shulga",
+          "pos": "G",
+          "type": "ROS",
+          "cap": 2185116,
           "qo": 0,
           "rights": "Non-Bird"
         },
@@ -488,14 +496,6 @@
           "cap": 2185116,
           "qo": 0,
           "rights": "Two-Way"
-        },
-        {
-          "name": "Max Shulga",
-          "pos": "G",
-          "type": "ROS",
-          "cap": 2185116,
-          "qo": 0,
-          "rights": "Non-Bird"
         }
       ],
       "exceptions": [
@@ -2960,12 +2960,12 @@
       }
     },
     "IND": {
-      "detail": "caps",
+      "detail": "full",
       "active": [
         {
-          "name": "Tyrese Haliburton",
-          "pos": "PG",
-          "type": "DRK-EXT",
+          "name": "Pascal Siakam",
+          "pos": "PF",
+          "type": "FA",
           "cap": 48924624,
           "base": 48924624,
           "likely": 0,
@@ -2975,9 +2975,9 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Pascal Siakam",
-          "pos": "PF",
-          "type": "FA",
+          "name": "Tyrese Haliburton",
+          "pos": "PG",
+          "type": "DRK-EXT",
           "cap": 48924624,
           "base": 48924624,
           "likely": 0,
@@ -3023,9 +3023,9 @@
           "nonGuaranteed": false
         },
         {
-          "name": "T.J. McConnell",
-          "pos": "PG",
-          "type": "VET-EXT",
+          "name": "Aaron Nesmith",
+          "pos": "SF",
+          "type": "RK-EXT",
           "cap": 11000000,
           "base": 11000000,
           "likely": 0,
@@ -3035,9 +3035,9 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Aaron Nesmith",
-          "pos": "SF",
-          "type": "RK-EXT",
+          "name": "T.J. McConnell",
+          "pos": "PG",
+          "type": "VET-EXT",
           "cap": 11000000,
           "base": 11000000,
           "likely": 0,
@@ -5511,18 +5511,6 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Jordan Goodwin",
-          "pos": "PG",
-          "type": "FA",
-          "cap": 5864198,
-          "base": 5864198,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 5864198,
-          "nonGuaranteed": false
-        },
-        {
           "name": "Koa Peat",
           "pos": "PF",
           "type": "RK-1ST",
@@ -5728,11 +5716,11 @@
       ],
       "summary": {
         "hardCap": "second_apron",
-        "activeRoster": 187112939,
+        "activeRoster": 181248741,
         "deadMoney": 23197051,
         "capHold": 26150716,
-        "capTotal": 236460706,
-        "apronTotal": 212745987
+        "capTotal": 230596508,
+        "apronTotal": 206881789
       }
     },
     "POR": {

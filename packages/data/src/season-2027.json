@@ -1,6 +1,6 @@
 {
  "source": "Basketball-Reference NBA_2027 schedule + ratings",
- "asOf": "2026-12-06",
+ "asOf": "2026-12-07",
  "games": [
   {
    "date": "2026-10-20",
@@ -2357,22 +2357,30 @@
   {
    "date": "2026-12-07",
    "away": "BKN",
-   "home": "CHI"
+   "home": "CHI",
+   "awayPts": 118,
+   "homePts": 91
   },
   {
    "date": "2026-12-07",
    "away": "MIA",
-   "home": "IND"
+   "home": "IND",
+   "awayPts": 110,
+   "homePts": 138
   },
   {
    "date": "2026-12-07",
    "away": "GSW",
-   "home": "NOP"
+   "home": "NOP",
+   "awayPts": 120,
+   "homePts": 119
   },
   {
    "date": "2026-12-07",
    "away": "CHA",
-   "home": "TOR"
+   "home": "TOR",
+   "awayPts": 111,
+   "homePts": 117
   },
   {
    "date": "2026-12-08",
@@ -6826,21 +6834,21 @@
   }
  ],
  "ratings": {
-  "SAS": {
-   "w": 19,
-   "l": 5,
-   "ortg": 119.45,
-   "drtg": 108.92,
-   "nrtg": 10.53,
-   "nrtgAdj": 10.15
-  },
   "HOU": {
    "w": 18,
    "l": 5,
    "ortg": 122.76,
    "drtg": 113.11,
    "nrtg": 9.66,
-   "nrtgAdj": 10.15
+   "nrtgAdj": 10.17
+  },
+  "SAS": {
+   "w": 19,
+   "l": 5,
+   "ortg": 119.45,
+   "drtg": 108.92,
+   "nrtg": 10.53,
+   "nrtgAdj": 10.12
   },
   "MIN": {
    "w": 18,
@@ -6848,7 +6856,7 @@
    "ortg": 115.41,
    "drtg": 106.14,
    "nrtg": 9.27,
-   "nrtgAdj": 9.33
+   "nrtgAdj": 9.31
   },
   "POR": {
    "w": 15,
@@ -6856,7 +6864,7 @@
    "ortg": 116.01,
    "drtg": 110.41,
    "nrtg": 5.6,
-   "nrtgAdj": 7.04
+   "nrtgAdj": 7.07
   },
   "BOS": {
    "w": 15,
@@ -6864,7 +6872,7 @@
    "ortg": 116.18,
    "drtg": 107.55,
    "nrtg": 8.64,
-   "nrtgAdj": 6.9
+   "nrtgAdj": 6.89
   },
   "MEM": {
    "w": 16,
@@ -6872,7 +6880,7 @@
    "ortg": 118.45,
    "drtg": 111.09,
    "nrtg": 7.36,
-   "nrtgAdj": 6.16
+   "nrtgAdj": 6.31
   },
   "LAL": {
    "w": 18,
@@ -6880,7 +6888,7 @@
    "ortg": 118.8,
    "drtg": 113.11,
    "nrtg": 5.69,
-   "nrtgAdj": 5.21
+   "nrtgAdj": 5.17
   },
   "DET": {
    "w": 14,
@@ -6896,7 +6904,7 @@
    "ortg": 113.56,
    "drtg": 110.01,
    "nrtg": 3.55,
-   "nrtgAdj": 2.15
+   "nrtgAdj": 2.23
   },
   "NYK": {
    "w": 12,
@@ -6904,15 +6912,7 @@
    "ortg": 114.39,
    "drtg": 111.01,
    "nrtg": 3.39,
-   "nrtgAdj": 2.06
-  },
-  "MIA": {
-   "w": 14,
-   "l": 7,
-   "ortg": 116.96,
-   "drtg": 115.42,
-   "nrtg": 1.54,
-   "nrtgAdj": 1.22
+   "nrtgAdj": 2.04
   },
   "OKC": {
    "w": 11,
@@ -6920,7 +6920,7 @@
    "ortg": 114.64,
    "drtg": 113.15,
    "nrtg": 1.5,
-   "nrtgAdj": 1.12
+   "nrtgAdj": 1.29
   },
   "DAL": {
    "w": 12,
@@ -6928,7 +6928,7 @@
    "ortg": 113.53,
    "drtg": 114.27,
    "nrtg": -0.74,
-   "nrtgAdj": 0.85
+   "nrtgAdj": 0.99
   },
   "PHI": {
    "w": 18,
@@ -6936,23 +6936,31 @@
    "ortg": 115.19,
    "drtg": 113.73,
    "nrtg": 1.46,
-   "nrtgAdj": 0.79
+   "nrtgAdj": 0.9
   },
   "TOR": {
-   "w": 8,
+   "w": 9,
    "l": 13,
-   "ortg": 116.01,
-   "drtg": 115.43,
-   "nrtg": 0.58,
-   "nrtgAdj": 0.74
+   "ortg": 116.31,
+   "drtg": 115.48,
+   "nrtg": 0.84,
+   "nrtgAdj": 0.6
   },
   "GSW": {
-   "w": 11,
+   "w": 12,
    "l": 10,
-   "ortg": 113.19,
-   "drtg": 114.06,
-   "nrtg": -0.86,
-   "nrtgAdj": 0.5
+   "ortg": 113.27,
+   "drtg": 114.05,
+   "nrtg": -0.78,
+   "nrtgAdj": 0.23
+  },
+  "MIA": {
+   "w": 14,
+   "l": 8,
+   "ortg": 116.74,
+   "drtg": 116.57,
+   "nrtg": 0.17,
+   "nrtgAdj": -0.14
   },
   "DEN": {
    "w": 12,
@@ -6960,7 +6968,7 @@
    "ortg": 115.74,
    "drtg": 116.3,
    "nrtg": -0.56,
-   "nrtgAdj": -0.33
+   "nrtgAdj": -0.26
   },
   "PHX": {
    "w": 10,
@@ -6968,7 +6976,7 @@
    "ortg": 114.32,
    "drtg": 116.28,
    "nrtg": -1.97,
-   "nrtgAdj": -1.51
+   "nrtgAdj": -1.48
   },
   "ORL": {
    "w": 11,
@@ -6976,7 +6984,15 @@
    "ortg": 112.52,
    "drtg": 113.85,
    "nrtg": -1.33,
-   "nrtgAdj": -2.05
+   "nrtgAdj": -1.99
+  },
+  "IND": {
+   "w": 9,
+   "l": 14,
+   "ortg": 113.27,
+   "drtg": 114.63,
+   "nrtg": -1.37,
+   "nrtgAdj": -2.1
   },
   "CLE": {
    "w": 10,
@@ -6984,7 +7000,7 @@
    "ortg": 117.12,
    "drtg": 118.05,
    "nrtg": -0.93,
-   "nrtgAdj": -2.17
+   "nrtgAdj": -2.2
   },
   "UTA": {
    "w": 6,
@@ -6992,15 +7008,7 @@
    "ortg": 109.92,
    "drtg": 115.22,
    "nrtg": -5.29,
-   "nrtgAdj": -2.61
-  },
-  "IND": {
-   "w": 8,
-   "l": 14,
-   "ortg": 112.02,
-   "drtg": 114.75,
-   "nrtg": -2.72,
-   "nrtgAdj": -3.57
+   "nrtgAdj": -2.62
   },
   "LAC": {
    "w": 5,
@@ -7008,23 +7016,23 @@
    "ortg": 110.9,
    "drtg": 116.6,
    "nrtg": -5.7,
-   "nrtgAdj": -4.22
-  },
-  "CHI": {
-   "w": 8,
-   "l": 13,
-   "ortg": 113.63,
-   "drtg": 118.85,
-   "nrtg": -5.21,
-   "nrtgAdj": -5.55
+   "nrtgAdj": -4.25
   },
   "NOP": {
    "w": 7,
-   "l": 16,
-   "ortg": 112.2,
-   "drtg": 118.98,
-   "nrtg": -6.78,
-   "nrtgAdj": -6.62
+   "l": 17,
+   "ortg": 112.27,
+   "drtg": 118.81,
+   "nrtg": -6.54,
+   "nrtgAdj": -6.25
+  },
+  "CHI": {
+   "w": 8,
+   "l": 14,
+   "ortg": 112.85,
+   "drtg": 119.13,
+   "nrtg": -6.28,
+   "nrtgAdj": -6.79
   },
   "WAS": {
    "w": 8,
@@ -7032,7 +7040,15 @@
    "ortg": 111.63,
    "drtg": 117.92,
    "nrtg": -6.29,
-   "nrtgAdj": -7.06
+   "nrtgAdj": -7.11
+  },
+  "BKN": {
+   "w": 7,
+   "l": 15,
+   "ortg": 113.35,
+   "drtg": 119.46,
+   "nrtg": -6.11,
+   "nrtgAdj": -7.38
   },
   "MIL": {
    "w": 5,
@@ -7040,23 +7056,15 @@
    "ortg": 110.89,
    "drtg": 120.59,
    "nrtg": -9.7,
-   "nrtgAdj": -8.05
-  },
-  "BKN": {
-   "w": 6,
-   "l": 15,
-   "ortg": 112.8,
-   "drtg": 120.56,
-   "nrtg": -7.76,
-   "nrtgAdj": -8.94
+   "nrtgAdj": -8.03
   },
   "CHA": {
    "w": 5,
-   "l": 15,
-   "ortg": 108.18,
-   "drtg": 116.64,
-   "nrtg": -8.46,
-   "nrtgAdj": -9.54
+   "l": 16,
+   "ortg": 108.56,
+   "drtg": 116.93,
+   "nrtg": -8.36,
+   "nrtgAdj": -9.24
   },
   "SAC": {
    "w": 2,
@@ -7064,7 +7072,7 @@
    "ortg": 107.39,
    "drtg": 120.43,
    "nrtg": -13.05,
-   "nrtgAdj": -10.12
+   "nrtgAdj": -10.13
   }
  }
 }

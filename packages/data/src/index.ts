@@ -366,6 +366,9 @@ export interface SpotracCapHit {
   tradeBonus?: number;
   type?: string;
   nonGuaranteed?: boolean;
+  /** Set when Spotrac's pages no longer list the player at all and his
+   * guaranteed figure was kept on file: the last day they listed it. */
+  carriedFrom?: string;
 }
 export const SPOTRAC_CAP_HITS_2026: Record<string, SpotracCapHit> =
   (spotracCapHitsRaw as { byName: Record<string, SpotracCapHit> }).byName;

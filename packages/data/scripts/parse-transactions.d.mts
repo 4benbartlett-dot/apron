@@ -6,4 +6,5 @@ export interface ParsedTransaction {
   detail: string;
 }
 export function classify(detail: string): string;
-export function parse(md: string): ParsedTransaction[];
+/** `problems` is empty when every row of the page's table came out as a transaction. */
+export function parseTransactions(html: string): { rows: ParsedTransaction[]; problems: string[]; tableFound: boolean };

@@ -521,13 +521,15 @@ export function validateSpotracCapHits(x: unknown, ctx: SchemaCtx): Issue[] {
   for (const [name, o] of Object.entries(x.byName)) {
     const p = `$.byName.${name}`;
     if (!/^[a-z0-9 ]+$/.test(name)) c.fail(p, "keys are normalized names: lowercase, no punctuation");
-    if (!c.object(o, p, ["name", "team", "cap", "base", "likely", "unlikely", "tradeBonus", "type", "nonGuaranteed"])) continue;
+    if (!c.object(o, p, ["name", "team", "cap", "base", "likely", "unlikely", "tradeBonus", "type", "nonGuaranteed", "carriedFrom"])) continue;
     c.str(o.name, `${p}.name`, { required: true });
     c.team(o.team, `${p}.team`, ctx);
     for (const k of ["cap", "base", "likely", "unlikely"]) c.num(o[k], `${p}.${k}`, { required: true, int: true, min: 0 });
     c.num(o.tradeBonus, `${p}.tradeBonus`, { int: true, min: 0 });
     c.str(o.type, `${p}.type`);
     c.bool(o.nonGuaranteed, `${p}.nonGuaranteed`);
+    // The day the page last listed a guaranteed figure it has since lost.
+    c.str(o.carriedFrom, `${p}.carriedFrom`, { re: ISO_DATE_RE });
   }
   return c.issues;
 }

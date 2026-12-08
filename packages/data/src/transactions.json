@@ -2,6 +2,13 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "John Ukomadu",
+      "pos": "F",
+      "date": "Dec 08, 2026",
+      "type": "Signing",
+      "detail": "Signed a Two-Way contract with Washington Wizards (WAS)"
+    },
+    {
       "player": "Mason Plumlee",
       "pos": "C",
       "date": "Dec 07, 2026",
@@ -28,6 +35,13 @@
       "date": "Dec 03, 2026",
       "type": "Trade",
       "detail": "Traded to Phoenix (PHX) from New Orleans (NOP) with a 2032 2nd round pick [PHX right to swap; less favorable of HOU and PHX for NOP] and a 2033 2nd round pick [NOP pick] for Jalen Green and $3 million"
+    },
+    {
+      "player": "Cam Spencer",
+      "pos": "SG",
+      "date": "Dec 02, 2026",
+      "type": "Other",
+      "detail": "Fined $25,000 for Ball Into Stands against Philadelphia (PHI) - for kicking a water bottle into spectator stands during MEM-PHI game"
     },
     {
       "player": "Cameron Thomas",

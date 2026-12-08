@@ -18,13 +18,12 @@
 // provenance behind rosters. A run that parses nothing ABORTS without writing —
 // an upstream markup change must never blank the feed.
 
-import "./firecrawl-throttle.mjs";
 import { writeFileSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localToday } from "./today.mjs";
-import { classify, parse } from "./parse-transactions.mjs";
+import { classify, parseTransactions } from "./parse-transactions.mjs";
+import { fetchPage, CACHE, OFFLINE } from "./spotrac-page.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "transactions.json");
@@ -36,34 +35,6 @@ const BASE = "https://www.spotrac.com/nba/transactions";
 const PAGE_LIMIT = 50;
 /** Earliest date worth pulling when --full is asked for (2026 league year opens Jun 30). */
 const OFFSEASON_START = "2026-06-01";
-
-function getKey() {
-  if (process.env.FIRECRAWL_API_KEY) return process.env.FIRECRAWL_API_KEY;
-  try {
-    const env = readFileSync(join(homedir(), ".env"), "utf8");
-    const m = env.match(/FIRECRAWL_API_KEY=(\S+)/);
-    if (m) return m[1];
-  } catch {
-    /* ignore */
-  }
-  throw new Error("FIRECRAWL_API_KEY not found in env or ~/.env");
-}
-
-async function scrape(url, key) {
-  const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true, maxAge: 0 }),
-  });
-  const j = await res.json();
-  if (!j.success) {
-    throw new Error("Firecrawl failed: " + JSON.stringify(j).slice(0, 200));
-  }
-  return j.data.markdown;
-}
 
 const iso = (d) => d.toISOString().slice(0, 10);
 const addDays = (isoStr, n) => {
@@ -83,16 +54,28 @@ function toIso(mdy) {
 }
 
 /** Pull [start, end] inclusive, splitting any window that comes back saturated. */
-async function pullWindow(start, end, key, out, depth = 0) {
+async function pullWindow(start, end, out, depth = 0) {
   const url = `${BASE}/_/start/${start}/end/${end}`;
-  const rows = parse(await scrape(url, key));
+  const html = await fetchPage(url, `transactions-${start}_${end}`);
+  if (html == null) throw new Error(OFFLINE ? `${start} to ${end} is not in the cache (${CACHE})` : `could not fetch ${url}`);
+  const { rows, problems } = parseTransactions(html);
+  // A row of the table that did not come out as a transaction is one dropped
+  // without a word. Refuse the pull and print the rows.
+  if (problems.length) {
+    console.error(
+      `\nABORT: ${problems.length} row(s) of Spotrac's transactions table for ${start} to ${end} could not be read:\n` +
+        problems.map((x) => `  ${x}`).join("\n") +
+        `\nThe page is in ${CACHE}; fix scripts/parse-transactions.mjs and re-run with --offline. ${OUT} left untouched.`,
+    );
+    process.exit(1);
+  }
   const saturated = rows.length >= PAGE_LIMIT;
   console.log(`  ${start} → ${end}  ${String(rows.length).padStart(3)} rows${saturated ? "  (saturated — splitting)" : ""}`);
   if (saturated && start !== end && depth < 8) {
     // Split the window and recurse; a single saturated DAY is as fine as we can slice.
     const mid = iso(new Date((Date.parse(start + "T00:00:00Z") + Date.parse(end + "T00:00:00Z")) / 2));
-    await pullWindow(start, mid, key, out, depth + 1);
-    await pullWindow(addDays(mid, 1), end, key, out, depth + 1);
+    await pullWindow(start, mid, out, depth + 1);
+    await pullWindow(addDays(mid, 1), end, out, depth + 1);
     return;
   }
   out.push(...rows);
@@ -100,7 +83,6 @@ async function pullWindow(start, end, key, out, depth = 0) {
 
 // ----------------------------------------------------------------------------
 
-const key = getKey();
 const existing = (() => {
   try {
     return JSON.parse(readFileSync(OUT, "utf8"));
@@ -110,7 +92,7 @@ const existing = (() => {
 })();
 const prior = existing.transactions ?? [];
 
-const args = process.argv.slice(2).filter((a) => a !== "--full");
+const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const full = process.argv.includes("--full");
 const today = localToday();
 let start = args[0];
@@ -119,21 +101,24 @@ if (!start) {
   if (full || !prior.length) {
     start = OFFSEASON_START;
   } else {
-    // Incremental: re-pull from a few days before our newest row so late-posted
-    // rows (Spotrac backfills official dates) aren't missed.
+    // Incremental: re-pull from ten days before our newest row so late-posted
+    // rows (Spotrac backfills official dates) aren't missed. It was three
+    // days, and a fine dated Dec 2 that Spotrac posted on Dec 8 fell outside
+    // it. In season ten days is a dozen rows and still one request.
     const newest = prior.map((t) => toIso(t.date)).filter(Boolean).sort().at(-1);
-    start = newest ? addDays(newest, -3) : OFFSEASON_START;
+    start = newest ? addDays(newest, -10) : OFFSEASON_START;
   }
 }
 
 console.log(`Pulling Spotrac transactions ${start} → ${end}`);
 const scraped = [];
-await pullWindow(start, end, key, scraped);
+await pullWindow(start, end, scraped);
 
 if (!scraped.length) {
   console.error(
-    `\nABORT: parsed 0 rows from ${start} → ${end}. Spotrac's markup probably changed —\n` +
-      `fix the ROW regex before rerunning. ${OUT} left untouched (${prior.length} rows).`,
+    `\nABORT: no transactions read from ${start} → ${end}: the page has no table with a Date and a\n` +
+      `Transaction column, or the table is empty. The page is in ${CACHE}; if Spotrac changed it, fix\n` +
+      `scripts/parse-transactions.mjs and re-run with --offline. ${OUT} left untouched (${prior.length} rows).`,
   );
   process.exit(1);
 }

@@ -41,10 +41,31 @@ import capHits2027 from "../../../packages/data/src/spotrac-cap-hits-2027.json";
 
 type Page = { active: { name: string; cap: number; unlikely: number }[]; dead: { name: string; cap: number }[]; summary: { apronTotal: number } };
 const page = (t: string) => (pages.byTeam as Record<string, Page>)[t]!;
-const theirApron = (t: string) => (ext.byTeam as Record<string, { apronSalary: number }>)[t]!.apronSalary;
+/**
+ * A guaranteed contract Spotrac's page stopped listing with nothing behind
+ * it: no waiver or trade in its own feed, none reported, the player on no
+ * team's page. That is the page's mistake, and their figures are read with
+ * the row put back. Each entry is checked below, and has to be removed the
+ * day the page lists him again or the feed shows where he went.
+ */
+const DROPPED_BY_THE_PAGE: { team: string; player: string; cap: number; capNext: number; since: string; why: string }[] = [
+  {
+    team: "PHX",
+    player: "Jordan Goodwin",
+    cap: 5_864_198,
+    capNext: 6_333_333,
+    since: "2026-12-08",
+    why: "On Dec 7 Spotrac's Suns page listed him at $5,864,198, fully guaranteed, the first season of the three-year deal he signed in the summer. On Dec 8 he is on no Spotrac page: not Phoenix's roster or dead money, not another team's. Their transactions feed has no row for him and no outlet reports a move. A guaranteed contract that is waived leaves dead money and one that is traded lands on another page.",
+  },
+];
+const droppedFrom = (t: string, k: "cap" | "capNext" = "cap") => DROPPED_BY_THE_PAGE.filter((d) => d.team === t).reduce((s, d) => s + d[k], 0);
+
+/** The tracker's figure as printed. */
+const trackerApron = (t: string) => (ext.byTeam as Record<string, { apronSalary: number }>)[t]!.apronSalary;
+const theirApron = (t: string) => trackerApron(t) + droppedFrom(t);
 const theirSalary = (t: string) => {
   const p = page(t);
-  return p.active.reduce((s, r) => s + r.cap, 0) + p.dead.reduce((s, r) => s + r.cap, 0);
+  return p.active.reduce((s, r) => s + r.cap, 0) + p.dead.reduce((s, r) => s + r.cap, 0) + droppedFrom(t);
 };
 const lg = leagueData(BASE_CONTRACTS);
 const ourSalary = (t: string) => engTeamSalary(lg, t, YEAR);
@@ -149,7 +170,21 @@ describe("our cap sheet against Spotrac's", () => {
   it("covers all 30 teams, on both the tracker and the pages", () => {
     expect(Object.keys(ext.byTeam).sort()).toEqual([...TEAM_IDS].sort());
     expect(Object.keys(pages.byTeam).sort()).toEqual([...TEAM_IDS].sort());
-    for (const t of TEAM_IDS) expect(page(t).summary.apronTotal, t).toBe(theirApron(t));
+    for (const t of TEAM_IDS) expect(page(t).summary.apronTotal, t).toBe(trackerApron(t));
+  });
+
+  it("a row the page dropped is still gone from every page, and the feed still has no move for him", () => {
+    const everyPage = Object.values(pages.byTeam as Record<string, Record<string, { name: string }[] | unknown>>);
+    for (const d of DROPPED_BY_THE_PAGE) {
+      const listed = everyPage.some((p) => ["active", "dead", "holds", "twoWay", "pending"].some((sec) => ((p[sec] as { name: string }[] | undefined) ?? []).some((r) => normName(r.name) === normName(d.player))));
+      expect(listed, `${d.player} is back on a Spotrac page: remove him from DROPPED_BY_THE_PAGE`).toBe(false);
+      const moved = TRANSACTIONS.filter((x) => normName(x.player) === normName(d.player) && (x.type === "Release" || x.type === "Trade") && feedIso(x.date) >= "2026-12-01");
+      expect(moved.map((x) => `${x.date} ${x.detail}`), `the feed has a move for ${d.player}: the page was right, book it and remove him`).toEqual([]);
+      // And the sheet still carries him where the page had him, at that figure.
+      const ours = BASE_CONTRACTS.find((c) => !c.deadMoney && normName(c.playerName) === normName(d.player));
+      expect(ours?.teamId, d.player).toBe(d.team);
+      expect(currentSalary(ours!), d.player).toBe(d.cap);
+    }
   });
 
   it("no team's salary drifts further than we have accounted for", () => {
@@ -209,6 +244,13 @@ describe("our cap sheet against Spotrac's", () => {
     // it came from, and the count is pinned so a silent widening of the rule
     // shows up as a number.
     for (const a of ADOPTED_FILINGS) {
+      // A filing kept on file after the page lost the player is checked
+      // against the figure the page had, which DROPPED_BY_THE_PAGE records.
+      const dropped = DROPPED_BY_THE_PAGE.find((d) => d.team === a.team && normName(d.player) === normName(a.player));
+      if (dropped) {
+        expect(a.to, `${a.player} on ${a.team}`).toBe(dropped.cap);
+        continue;
+      }
       const row = page(a.team).active.find((r) => normName(r.name) === normName(a.player) || r.cap === a.to);
       expect(row, `${a.player} on ${a.team}`).toBeDefined();
       expect(row!.cap).toBe(a.to);
@@ -323,8 +365,10 @@ const NEXT_EXPLAINED: Record<string, { maxGap: number; why: string }> = {
 
 describe("next season's commitments against Spotrac's 2027-28 tables", () => {
   it("every team agrees within rounding, except where named", () => {
-    const rows = Object.values((capHits2027 as { byName: Record<string, { team: string; cap: number }> }).byName);
-    const theirs = (t: string) => rows.filter((r) => r.team === t).reduce((s, r) => s + r.cap, 0);
+    // A figure the scraper kept on file after the page lost the player is not
+    // theirs today. It is counted through DROPPED_BY_THE_PAGE, with its reason.
+    const rows = Object.values((capHits2027 as { byName: Record<string, { team: string; cap: number; carriedFrom?: string }> }).byName).filter((r) => !r.carriedFrom);
+    const theirs = (t: string) => rows.filter((r) => r.team === t).reduce((s, r) => s + r.cap, 0) + droppedFrom(t, "capNext");
     const ours = (t: string) =>
       BASE_CONTRACTS.filter((c) => c.teamId === t && !c.deadMoney).reduce((s, c) => s + (c.years.find((y) => y.leagueYear === "2027-28")?.salary ?? 0), 0);
     const off: string[] = [];

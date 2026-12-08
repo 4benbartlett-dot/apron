@@ -13,6 +13,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localToday } from "./today.mjs";
+import { fetchRetry } from "./retry-fetch.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SEASON = Number(process.argv[2] ?? 2026);
@@ -25,7 +26,7 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
 const uncomment = (h) => h.replace(/<!--/g, "").replace(/-->/g, "");
 
 async function fetchDoc(url) {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  const res = await fetchRetry(url, { headers: { "User-Agent": UA } });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return load(uncomment(await res.text()));
 }

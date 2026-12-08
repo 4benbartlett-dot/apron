@@ -31,9 +31,11 @@ export function money(s) {
 /**
  * Every table on the page that has rows, as
  *   { id, headers: string[], rows: Row[] }
- * where a Row is { cells: string[], link, notes } — `cells` the text of each
- * cell, `link` the first anchor in the row ({ text, title, href }), `notes`
- * any small print in the first cell that is not the link (a "WAIVED" tag).
+ * where a Row is { cells: string[], link, links, notes } — `cells` the text of
+ * each cell, `link` the first anchor in the row ({ text, title, href }),
+ * `links` every anchor cell by cell, `notes` any small print in the first
+ * cell that is not the link (a "WAIVED" tag). A row with nothing in it (the
+ * pages put advertisements in table rows) is left out.
  * A table with no header row gets headers of [] and is still returned: a
  * totals table is found by what its first cells say.
  */
@@ -52,6 +54,9 @@ export function readTables(html) {
       const $tr = $(tr);
       const tds = $tr.find("th,td");
       if (!tds.length) return;
+      const cells = tds.map((_, c) => clean($(c).text())).get();
+      if (!cells.some(Boolean)) return;
+      const anchor = (a) => ({ text: clean($(a).text()), title: clean($(a).attr("title")), href: $(a).attr("href") ?? "" });
       const a = $tr.find("a").first();
       const first = tds.first();
       const notes = first
@@ -61,8 +66,9 @@ export function readTables(html) {
         .get()
         .filter(Boolean);
       rows.push({
-        cells: tds.map((_, c) => clean($(c).text())).get(),
-        link: a.length ? { text: clean(a.text()), title: clean(a.attr("title")), href: a.attr("href") ?? "" } : null,
+        cells,
+        link: a.length ? anchor(a) : null,
+        links: tds.map((_, c) => [$(c).find("a").map((_, x) => anchor(x)).get()]).get(),
         notes,
       });
     });

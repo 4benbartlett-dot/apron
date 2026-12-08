@@ -18,6 +18,7 @@ import { load } from "cheerio";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchRetry } from "./retry-fetch.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SEASON = 2027;
@@ -31,7 +32,7 @@ const team = (code) => FIX[code] ?? code;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchDoc(url) {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  const res = await fetchRetry(url, { headers: { "User-Agent": UA } });
   if (res.status === 404) return null; // a month bref has not posted
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return load((await res.text()).replace(/<!--/g, "").replace(/-->/g, ""));

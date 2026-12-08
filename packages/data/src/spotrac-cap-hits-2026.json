@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "note": "Every 2026-27 active-roster row on Spotrac's cap tables: `cap` is their cap hit (base + likely incentives), `unlikely` the bonuses Art. VII §3(d) excludes from Salary and §2(e)(1)(i) adds back for Apron Team Salary, `type` their contract label, `nonGuaranteed` when the guarantee column is blank. league.ts reads two things from it: the incentives, stamped on each player's 2026-27 row so the engine's apronTeamSalary reproduces their apron figure; and the cap hit, which replaces a figure the sheet only back-solved from a reported total when the two are within 25% (a filing beats a raise-shape assumption — Coby White's 3yr/$74M descends from $26.8M, Trae Young's starts at the max). Curated stated salaries and deemed minimums are never replaced. A re-run of scrape-external-rosters.mjs rewrites this file.",
   "byName": {
     "jalen johnson": {
@@ -1763,17 +1763,6 @@
       "type": "RK-2ND",
       "nonGuaranteed": false
     },
-    "tyrese haliburton": {
-      "name": "Tyrese Haliburton",
-      "team": "IND",
-      "cap": 48924624,
-      "base": 48924624,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "DRK-EXT",
-      "nonGuaranteed": false
-    },
     "pascal siakam": {
       "name": "Pascal Siakam",
       "team": "IND",
@@ -1783,6 +1772,17 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "FA",
+      "nonGuaranteed": false
+    },
+    "tyrese haliburton": {
+      "name": "Tyrese Haliburton",
+      "team": "IND",
+      "cap": 48924624,
+      "base": 48924624,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "DRK-EXT",
       "nonGuaranteed": false
     },
     "ivica zubac": {
@@ -1818,17 +1818,6 @@
       "type": "FA",
       "nonGuaranteed": false
     },
-    "tj mcconnell": {
-      "name": "T.J. McConnell",
-      "team": "IND",
-      "cap": 11000000,
-      "base": 11000000,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "VET-EXT",
-      "nonGuaranteed": false
-    },
     "aaron nesmith": {
       "name": "Aaron Nesmith",
       "team": "IND",
@@ -1838,6 +1827,17 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "RK-EXT",
+      "nonGuaranteed": false
+    },
+    "tj mcconnell": {
+      "name": "T.J. McConnell",
+      "team": "IND",
+      "cap": 11000000,
+      "base": 11000000,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "VET-EXT",
       "nonGuaranteed": false
     },
     "jarace walker": {
@@ -3446,17 +3446,6 @@
       "type": "FA",
       "nonGuaranteed": false
     },
-    "jordan goodwin": {
-      "name": "Jordan Goodwin",
-      "team": "PHX",
-      "cap": 5864198,
-      "base": 5864198,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "FA",
-      "nonGuaranteed": false
-    },
     "koa peat": {
       "name": "Koa Peat",
       "team": "PHX",
@@ -4787,6 +4776,18 @@
       "tradeBonus": 0,
       "type": "RK-2ND",
       "nonGuaranteed": false
+    },
+    "jordan goodwin": {
+      "name": "Jordan Goodwin",
+      "team": "PHX",
+      "cap": 5864198,
+      "base": 5864198,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "FA",
+      "nonGuaranteed": false,
+      "carriedFrom": "2026-12-07"
     }
   }
 }

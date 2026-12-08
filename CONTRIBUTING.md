@@ -126,17 +126,34 @@ Each is a place to be careful, and a candidate for the same treatment:
   fails until he is in one of them. A set-off comes off after the regular
   season it was earned in.
 - **A scraped page is read by what its columns are called, and checked
-  against its own totals.** Spotrac redesigned three pages in three weeks
-  (Nov 20, Nov 21, Dec 7, 2026) and each time a reader fitted to cell
-  positions in Firecrawl's markdown matched nothing. `html-tables.mjs` reads a
-  page's tables from its HTML by header name; `parse-team-page.mjs` adds the
-  rows up against the totals the page prints and refuses a reading that does
-  not match, saying which total. Pulled pages are cached outside the repo
-  (`$TMPDIR/apron-spotrac-pages`), so a reader is fixed and re-run with
-  `--offline` against pages already paid for, and a run stops after three
-  unreadable pages. The apron tracker and the transactions feed are still
-  read from markdown; move them to `html-tables.mjs` the next time either
-  breaks.
+  against itself.** Spotrac redesigned three pages in three weeks (Nov 20,
+  Nov 21, Dec 7, 2026) and each time a reader fitted to cell positions in
+  Firecrawl's markdown matched nothing. All three are now read from the
+  page's HTML: `html-tables.mjs` finds each table and names its columns from
+  its own header row, and a reader asks for a column by name. Each reader
+  then holds its reading to something the page supplies, and refuses the page
+  when it fails, saying what failed:
+  - `parse-team-page.mjs`: the rows add up to the totals the page prints.
+  - `parse-apron-tracker.mjs`: thirty teams, and apron salary plus room is
+    the same apron line in every row.
+  - `parse-transactions.mjs`: every row of the table comes out as a
+    transaction, in the form the feed already holds.
+
+  Pulled pages are cached outside the repo (`$TMPDIR/apron-spotrac-pages`,
+  `spotrac-page.mjs`), so a reader is fixed and re-run with `--offline`
+  against pages already paid for, and the team-page run stops after three
+  unreadable pages. When a page changes: run the scraper once, read what it
+  refused and why, fix the reader, re-run with `--offline`. The direct
+  fetches (scores, stats, injuries) retry a dropped connection
+  (`retry-fetch.mjs`).
+- **A tracker can lose a row, and the sheet reads one of its files.**
+  `spotrac-cap-hits-*.json` is an input: a player's filed salary and
+  incentives come from it. If a guaranteed figure on file is on no Spotrac
+  page at all, the scraper keeps it and stamps `carriedFrom`, and the
+  comparison names the player in `DROPPED_BY_THE_PAGE`
+  (`externalCapCheck.test.ts`) with the reason. That test fails the day the
+  page lists him again or the feed shows a waiver or trade, so the entry
+  cannot outlive its reason. Jordan Goodwin, Dec 8, 2026, is the first.
 - **Outside trackers are leads, not answers.** Adopt a figure when reporting
   or the agreement's arithmetic supports it; otherwise name the disagreement
   in the test that compares the two (`externalCapCheck.test.ts` keeps each one

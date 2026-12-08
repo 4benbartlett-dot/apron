@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localToday } from "./today.mjs";
+import { fetchRetry } from "./retry-fetch.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "player-injuries-2026.json");
@@ -130,7 +131,7 @@ function injuryType(desc) {
 }
 
 async function main() {
-  const res = await fetch(URL, { headers: { "User-Agent": UA } });
+  const res = await fetchRetry(URL, { headers: { "User-Agent": UA } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const $ = load(await res.text());
 

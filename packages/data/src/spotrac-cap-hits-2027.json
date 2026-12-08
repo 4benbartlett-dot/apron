@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "note": "Every 2027-28 active-roster row on Spotrac's cap tables: `cap` is their cap hit (base + likely incentives), `unlikely` the bonuses Art. VII §3(d) excludes from Salary and §2(e)(1)(i) adds back for Apron Team Salary, `type` their contract label, `nonGuaranteed` when the guarantee column is blank. league.ts reads two things from it: the incentives, stamped on each player's 2026-27 row so the engine's apronTeamSalary reproduces their apron figure; and the cap hit, which replaces a figure the sheet only back-solved from a reported total when the two are within 25% (a filing beats a raise-shape assumption — Coby White's 3yr/$74M descends from $26.8M, Trae Young's starts at the max). Curated stated salaries and deemed minimums are never replaced. A re-run of scrape-external-rosters.mjs rewrites this file.",
   "byName": {
     "jalen johnson": {
@@ -2357,17 +2357,6 @@
       "type": "DVET-EXT",
       "nonGuaranteed": false
     },
-    "jalen williams": {
-      "name": "Jalen Williams",
-      "team": "OKC",
-      "cap": 44539470,
-      "base": 44539470,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "DRK-EXT",
-      "nonGuaranteed": false
-    },
     "chet holmgren": {
       "name": "Chet Holmgren",
       "team": "OKC",
@@ -2377,6 +2366,17 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "rookie-maximum-extension",
+      "nonGuaranteed": false
+    },
+    "jalen williams": {
+      "name": "Jalen Williams",
+      "team": "OKC",
+      "cap": 44539470,
+      "base": 44539470,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "DRK-EXT",
       "nonGuaranteed": false
     },
     "isaiah hartenstein": {
@@ -2769,17 +2769,6 @@
       "team": "PHX",
       "cap": 6367200,
       "base": 6367200,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "FA",
-      "nonGuaranteed": false
-    },
-    "jordan goodwin": {
-      "name": "Jordan Goodwin",
-      "team": "PHX",
-      "cap": 6333333,
-      "base": 6333333,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
@@ -3533,6 +3522,18 @@
       "tradeBonus": 0,
       "type": "ROS",
       "nonGuaranteed": true
+    },
+    "jordan goodwin": {
+      "name": "Jordan Goodwin",
+      "team": "PHX",
+      "cap": 6333333,
+      "base": 6333333,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "FA",
+      "nonGuaranteed": false,
+      "carriedFrom": "2026-12-07"
     }
   }
 }

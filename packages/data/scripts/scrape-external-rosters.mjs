@@ -26,13 +26,13 @@
 // input: Spotrac lags filings we have already booked (Harden) and we have found
 // numbers where our sheet matched the beat writers and theirs did not.
 
-import "./firecrawl-throttle.mjs";
-import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { writeFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localToday } from "./today.mjs";
 import { parseTeamPage } from "./parse-team-page.mjs";
+import { fetchPage, CACHE, OFFLINE } from "./spotrac-page.mjs";
+import { SLUGS } from "./teams.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "external-roster-check.json");
@@ -47,67 +47,13 @@ const SEASON_ARG = process.argv.find((a) => a.startsWith("--year="));
 const SEASON = SEASON_ARG ? Number(SEASON_ARG.slice(7)) : 2026;
 const CAP_HITS = join(__dirname, "..", "src", `spotrac-cap-hits-${SEASON}.json`);
 
-const SLUGS = {
-  ATL: "atlanta-hawks", BOS: "boston-celtics", BKN: "brooklyn-nets", CHA: "charlotte-hornets",
-  CHI: "chicago-bulls", CLE: "cleveland-cavaliers", DAL: "dallas-mavericks", DEN: "denver-nuggets",
-  DET: "detroit-pistons", GSW: "golden-state-warriors", HOU: "houston-rockets", IND: "indiana-pacers",
-  LAC: "la-clippers", LAL: "los-angeles-lakers", MEM: "memphis-grizzlies", MIA: "miami-heat",
-  MIL: "milwaukee-bucks", MIN: "minnesota-timberwolves", NOP: "new-orleans-pelicans",
-  NYK: "new-york-knicks", OKC: "oklahoma-city-thunder", ORL: "orlando-magic",
-  PHI: "philadelphia-76ers", PHX: "phoenix-suns", POR: "portland-trail-blazers",
-  SAC: "sacramento-kings", SAS: "san-antonio-spurs", TOR: "toronto-raptors", UTA: "utah-jazz",
-  WAS: "washington-wizards",
-};
-
-function getKey() {
-  if (process.env.FIRECRAWL_API_KEY) return process.env.FIRECRAWL_API_KEY;
-  const env = readFileSync(join(homedir(), ".env"), "utf8");
-  const m = env.match(/FIRECRAWL_API_KEY=(\S+)/);
-  if (!m) throw new Error("FIRECRAWL_API_KEY not found in env or ~/.env");
-  return m[1];
-}
-const key = getKey();
-
 // The page is read from its HTML (parse-team-page.mjs), and every page pulled
-// is kept in a cache outside the repo. So when Spotrac changes the page, the
-// reader can be fixed and re-run with --offline against the pages already
-// paid for. On Dec 7, 2026 a redesign made all sixty pages unreadable and the
-// run fetched every one of them before saying so; nothing was kept, and the
-// fix needed them fetched again.
-const CACHE = process.env.SPOTRAC_CACHE_DIR ?? join(tmpdir(), "apron-spotrac-pages");
-mkdirSync(CACHE, { recursive: true });
-const OFFLINE = process.argv.includes("--offline");
-const cacheFile = (team) => join(CACHE, `${team}-${SEASON}.html`);
-
-async function scrape(team, tries = 3) {
-  if (OFFLINE) {
-    try {
-      return readFileSync(cacheFile(team), "utf8");
-    } catch {
-      return null;
-    }
-  }
-  const url = `https://www.spotrac.com/nba/${SLUGS[team]}/cap/_/year/${SEASON}`;
-  for (let i = 0; i < tries; i++) {
-    try {
-      const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ url, formats: ["rawHtml"], onlyMainContent: false, maxAge: 0 }),
-      });
-      const j = JSON.parse(await res.text());
-      if (j.success && j.data?.rawHtml) {
-        writeFileSync(cacheFile(team), j.data.rawHtml);
-        return j.data.rawHtml;
-      }
-    } catch (e) {
-      // A dropped connection (ECONNRESET mid-run) is a retry, not a crash.
-      console.error(`  retry ${i + 1}/${tries} for ${url}: ${e?.cause?.code ?? e?.message ?? e}`);
-    }
-    await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
-  }
-  return null;
-}
+// is kept in a cache outside the repo (spotrac-page.mjs). So when Spotrac
+// changes the page, the reader can be fixed and re-run with --offline against
+// the pages already paid for. On Dec 7, 2026 a redesign made all sixty pages
+// unreadable and the run fetched every one of them before saying so; nothing
+// was kept, and the fix needed them fetched again.
+const scrape = (team) => fetchPage(`https://www.spotrac.com/nba/${SLUGS[team]}/cap/_/year/${SEASON}`, `${team}-${SEASON}`);
 
 const want = process.argv.slice(2).filter((a) => SLUGS[a]);
 const teams = want.length ? want : Object.keys(SLUGS);
@@ -233,6 +179,33 @@ for (const [team, page] of Object.entries(byTeam)) {
     if (byName[k] && byName[k].team !== team) console.error(`  cap hits: ${row.name} appears on ${byName[k].team} and ${team}`);
     byName[k] = { name: row.name, team, cap: row.cap, base: row.base, likely: row.likely, unlikely: row.unlikely, tradeBonus: row.tradeBonus, type: row.type, nonGuaranteed: row.nonGuaranteed };
   }
+}
+
+// A guaranteed contract does not vanish. If a player whose guaranteed figure
+// was on file is now on no page at all (not a roster, not dead money, not a
+// cap hold, on any team) the page lost him, and the figure on file is kept
+// and marked. On Dec 8, 2026 Spotrac's Suns page dropped Jordan Goodwin
+// ($5,864,198, guaranteed) with no waiver or trade in its own feed or in any
+// report. Because this file is an input, the sheet fell back to the figure it
+// had back-solved for him and Phoenix moved $170,000 on Spotrac's mistake.
+// A player who was really waived is in dead money; one who was traded is on
+// another team's page; neither is carried.
+const everyone = new Set();
+for (const page of Object.values(byTeam))
+  for (const section of ["active", "twoWay", "pending", "dead", "holds"]) for (const row of page[section] ?? []) everyone.add(normName(row.name));
+const filed = (() => {
+  try {
+    return JSON.parse(readFileSync(CAP_HITS, "utf8"));
+  } catch {
+    return { byName: {} };
+  }
+})();
+for (const [k, row] of Object.entries(filed.byName ?? {})) {
+  if (byName[k] || everyone.has(k) || row.nonGuaranteed !== false || !(row.cap > 0)) continue;
+  byName[k] = { ...row, carriedFrom: row.carriedFrom ?? filed.asOf };
+  console.error(
+    `  ${row.name} (${row.team}, $${row.cap.toLocaleString()} guaranteed) is on no Spotrac page today; kept the figure on file since ${byName[k].carriedFrom}`,
+  );
 }
 writeFileSync(
   CAP_HITS,
