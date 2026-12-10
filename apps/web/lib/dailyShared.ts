@@ -1,16 +1,16 @@
 import { provision } from "./provisions";
-import type { DailyPuzzle } from "@apron/data";
+import type { DailyDay, DailyPuzzle } from "@apron/data";
 
 /*
  * What the daily puzzle's page needs, and nothing from the league: the page
  * reads stored puzzles, so it does not load the rosters or the engine.
  */
 
-/** The first puzzle's date. Puzzle numbers count from it. */
+/** The first day's date. Day numbers count from it. */
 export const DAILY_LAUNCH = "2026-12-08";
 export const LEGAL = "legal";
-/** Guesses a player gets. */
-export const MAX_GUESSES = 3;
+/** Trades in a day. One answer each. */
+export const TRADES_PER_DAY = 5;
 
 export const puzzleNumber = (date: string) =>
   Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${DAILY_LAUNCH}T00:00:00Z`)) / 864e5) + 1;
@@ -20,51 +20,77 @@ export function optionLabel(id: string): string {
   return id === LEGAL ? "Nothing. It's legal." : (provision(id)?.name ?? id);
 }
 
-/** The league's day: the date in New York, where the league office is. A
- * puzzle turns over at midnight Eastern for everyone. */
+/** The league's day: the date in New York, where the league office is. The
+ * Daily turns over at midnight Eastern for everyone. */
 export function leagueDay(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
-/** The puzzle for a day: that day's, or the newest one before it when the
- * day's has not been made yet. */
-export function puzzleFor(puzzles: readonly DailyPuzzle[], day: string): DailyPuzzle | undefined {
-  const upTo = puzzles.filter((p) => p.date <= day);
-  return upTo.find((p) => p.date === day) ?? upTo.at(-1) ?? puzzles[0];
+/** The day to show: that date's, or the newest one before it when the date's
+ * has not been made yet. */
+export function dayFor(days: readonly DailyDay[], date: string): DailyDay | undefined {
+  const upTo = days.filter((d) => d.date <= date);
+  return upTo.find((d) => d.date === date) ?? upTo.at(-1) ?? days[0];
 }
 
+/** What a visitor did with a day: the answer given to each trade, in order,
+ * and whether each was right. Kept in the browser, by date. */
 export interface DailyResult {
-  /** The answers tried, in order. */
-  guesses: string[];
-  solved: boolean;
+  picks: string[];
+  marks: boolean[];
 }
-export const isOver = (r: DailyResult | undefined) => !!r && (r.solved || r.guesses.length >= MAX_GUESSES);
+export const EMPTY: DailyResult = { picks: [], marks: [] };
+export const isOver = (day: DailyDay, r: DailyResult | undefined) => !!r && r.picks.length >= day.puzzles.length;
+export const scoreOf = (r: DailyResult) => r.marks.filter(Boolean).length;
 
-/** What gets copied to share a result: the number, the score, a square per guess, the address. */
-export function shareText(p: DailyPuzzle, r: DailyResult): string {
-  const squares = r.guesses.map((g) => (g === p.answer ? "🟩" : "🟥")).join("");
-  const score = r.solved ? `${r.guesses.length}/${MAX_GUESSES}` : `X/${MAX_GUESSES}`;
-  // The address names the day, so a friend opens the same trade, and the
+/** The result with one more answer on it. */
+export function answer(day: DailyDay, r: DailyResult, pick: string): DailyResult {
+  const p: DailyPuzzle | undefined = day.puzzles[r.picks.length];
+  if (!p) return r;
+  return { picks: [...r.picks, pick], marks: [...r.marks, pick === p.answer] };
+}
+
+/**
+ * A result as stored, made safe to use. For its first day the Daily was one
+ * trade with three guesses, saved as { guesses, solved }. That day is five
+ * trades now and the old result does not say which it answered, so it reads
+ * as a day not played yet.
+ */
+export function readResult(raw: unknown): DailyResult | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as { picks?: unknown; marks?: unknown };
+  const strings = (x: unknown): x is string[] => Array.isArray(x) && x.every((v) => typeof v === "string");
+  if (!strings(r.picks) || !Array.isArray(r.marks) || r.marks.length !== r.picks.length) return null;
+  const n = Math.min(r.picks.length, TRADES_PER_DAY);
+  return { picks: r.picks.slice(0, n), marks: r.marks.slice(0, n).map((m) => m === true) };
+}
+
+/** What gets copied to share a day: its number, the score, a square per trade, the address. */
+export function shareText(day: DailyDay, r: DailyResult): string {
+  const squares = day.puzzles.map((_, i) => (r.marks[i] ? "🟩" : "🟥")).join("");
+  // The address names the day, so a friend opens the same trades, and the
   // card a link unfurls into is that day's and not a cached one.
-  return `Over the Apron Daily No. ${p.n}  ${score}\n${squares}\nhttps://overtheapron.com/daily?d=${p.date}`;
+  return `Over the Apron Daily No. ${day.n}  ${scoreOf(r)}/${day.puzzles.length}\n${squares}\nhttps://overtheapron.com/daily?d=${day.date}`;
 }
 
-/** Played, won, the current run and the longest, from every result on file. */
-export function streaks(results: Record<string, DailyResult>, today: string) {
-  const days = Object.keys(results).filter((d) => isOver(results[d])).sort();
-  const won = days.filter((d) => results[d]!.solved);
+/** Days finished, trades right of trades answered, the current run of days
+ * finished in a row, and days with every trade right. */
+export function tally(results: Record<string, DailyResult>, today: string) {
+  const done = (d: string) => results[d]!.picks.length >= TRADES_PER_DAY;
+  const days = Object.keys(results).filter(done).sort();
+  const right = days.reduce((s, d) => s + scoreOf(results[d]!), 0);
+  const asked = days.reduce((s, d) => s + results[d]!.picks.length, 0);
   const prev = (d: string) => new Date(Date.parse(`${d}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
-  let best = 0;
   let run = 0;
   let last = "";
-  for (const d of won) {
+  for (const d of days) {
     run = last && prev(d) === last ? run + 1 : 1;
-    best = Math.max(best, run);
     last = d;
   }
-  // The current run counts only if it reaches today or yesterday.
-  const current = last === today || last === prev(today) ? run : 0;
-  return { played: days.length, won: won.length, current, best };
+  // The run is live only if it reaches today or yesterday.
+  const streak = last === today || last === prev(today) ? run : 0;
+  const perfect = days.filter((d) => results[d]!.marks.every(Boolean)).length;
+  return { played: days.length, right, asked, streak, perfect };
 }
 
 /** Hours and minutes until the day turns over in New York: "9h 14m". */

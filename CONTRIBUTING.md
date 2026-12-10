@@ -207,24 +207,30 @@ the engine gains a rule id, give it an entry, or `provisions.test.ts` fails.
 
 ## The Daily
 
-`/daily` is one trade a day and the board's question: is it legal, and if
-not, which rule stops it. Three guesses, then the ruling.
+`/daily` is five trades a day and the board's question about each: is it
+legal, and if not, which rule stops it. One answer per trade, then the
+ruling, so a day is five squares, green or red. (It launched Dec 8, 2026 as
+one trade with three guesses and became five the next day.)
 
 - **A puzzle is a ruling, not a script.** `apps/web/lib/dailyPuzzle.ts`
   searches the current rosters for a trade that `ruleOnBaseTrade` blocks for
   exactly one reason, or for none. The answer, the reason and the citation
   are the ruling's. Nothing about a puzzle is written by hand.
-- **Puzzles are stored so everyone gets the same one**:
-  `packages/data/src/daily-puzzles.json`, thirty days ahead. Days already
-  played are kept as they were. The refresh re-rules every day from today on
-  and remakes any whose trade no longer gets its ruling (a player traded, a
-  freeze lifted); `dailyPuzzle.test.ts` fails until that has been run:
+- **A day is five different trades**: no player twice, the answers different
+  ("legal" may come up twice), easiest first, and nobody who was in the last
+  three days when the rosters allow.
+- **Days are stored so everyone gets the same five**:
+  `packages/data/src/daily-puzzles.json`, thirty days ahead. A day that has
+  come is kept as it was, by the clock and not by the data's date. The
+  refresh rules every later trade again, keeps the ones that still get their
+  answer (with today's figures) and replaces the rest;
+  `dailyPuzzle.test.ts` fails until that has been run:
   `BUILD_DAILY_PUZZLES=1 npx vitest run lib/dailyPuzzleBuild.test.ts`.
-- **The page loads no rosters.** `DailyGame.tsx` reads the stored puzzles and
+- **The page loads no rosters.** `DailyGame.tsx` reads one stored day and
   `dailyShared.ts`, which imports nothing from `league.ts`. Keep it that way.
 - A new kind of puzzle is a search in `SEARCH` and a line in `WANTED`. A rule
-  a guess can name has to be in `CHOICES` and in the rules index.
-- **A wrong guess says why it is wrong.** `whyNotFor` writes one sentence per
+  an answer can name has to be in `CHOICES` and in the rules index.
+- **A wrong answer says why it is wrong.** `whyNotFor` writes one sentence per
   wrong choice from the same ruling: the engine's own words where it ran that
   check and the trade passed, and otherwise the fact that makes the rule
   beside the point. A new rule in `CHOICES` needs a sentence there.
@@ -232,12 +238,13 @@ not, which rule stops it. Three guesses, then the ruling.
   finish"); `spellOut` turns a code into the city, and the two Los Angeles
   teams into their nicknames with the verbs made plural. The test fails on a
   code anywhere a player reads.
-- **Tomorrow's trade is not in the page.** The page is rendered per request
-  and sends only the days that have come. A shared result links to its day
-  (`/daily?d=2026-12-08`), and `/api/og?daily=` draws that day's card with
-  the trade and no answer; a day that has not come gets today's.
+- **Tomorrow's trades are not in the page.** The page is rendered per request
+  and sends only the day on screen. A shared result links to its day
+  (`/daily?d=2026-12-09`), and `/api/og?daily=` draws that day's card with
+  its first trade and no answer; a day that has not come gets today's.
 - The day turns over at midnight in New York (`leagueDay`). Results are in
-  the visitor's browser under `DAILY_KEY`.
+  the visitor's browser under `DAILY_KEY`, as the answer given to each trade
+  and whether it was right.
 
 ## Writing
 

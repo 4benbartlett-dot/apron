@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DAILY_LINES, DAILY_PUZZLES } from "@apron/data";
+import { DAILY_DAYS, DAILY_LINES } from "@apron/data";
 import { SITE } from "@/lib/seo";
-import { MAX_GUESSES, leagueDay, puzzleFor } from "@/lib/dailyShared";
+import { TRADES_PER_DAY, dayFor, leagueDay } from "@/lib/dailyShared";
 import { DailyGame } from "@/components/DailyGame";
 
 type Search = Promise<{ d?: string | string[] }>;
 
-/** The day a shared link names, if it is a day that has a puzzle and has come. */
+/** The day a shared link names, if it is a day that has trades and has come. */
 function askedDay(d: string | string[] | undefined): string | null {
   const day = Array.isArray(d) ? d[0] : d;
   if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day) || day > leagueDay()) return null;
-  return DAILY_PUZZLES.some((p) => p.date === day) ? day : null;
+  return DAILY_DAYS.some((x) => x.date === day) ? day : null;
 }
 
 const DESCRIPTION =
-  "One real NBA trade a day, between two real rosters. Would the league approve it, and if not, which rule of the collective bargaining agreement stops it? Three guesses, then the ruling with its article and section.";
+  "Five real NBA trades a day, each between two real rosters. Would the league approve it, and if not, which rule of the collective bargaining agreement stops it? One answer each, then the ruling with its article and section.";
 
-// The card a link unfurls into shows the day's trade, so the image's address
-// carries the day. A shared result links to its own day (?d=), and a friend
-// opens the trade the sender played.
+// The card a link unfurls into shows the day's first trade, so the image's
+// address carries the day. A shared result links to its own day (?d=), and a
+// friend opens the five the sender played.
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const asked = askedDay((await searchParams).d);
-  const p = asked ? DAILY_PUZZLES.find((x) => x.date === asked) : puzzleFor(DAILY_PUZZLES, leagueDay());
-  const title = asked && p ? `The Daily No. ${p.n}: one NBA trade. Is it legal?` : "The Daily: one NBA trade a day. Is it legal? — Over the Apron";
-  const image = `/api/og?daily=${p?.date ?? "today"}&v=1`;
+  const day = dayFor(DAILY_DAYS, asked ?? leagueDay());
+  const title = asked && day ? `The Daily No. ${day.n}: five NBA trades. Are they legal?` : "The Daily: five NBA trades. Is each one legal? — Over the Apron";
+  const image = `/api/og?daily=${day?.date ?? "today"}&v=2`;
   return {
     title,
     description: DESCRIPTION,
@@ -36,19 +36,24 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 
 export default async function DailyPage({ searchParams }: { searchParams: Search }) {
   const asked = askedDay((await searchParams).d);
-  // Only the days that have come are sent to the browser, so tomorrow's
-  // answer is not in the page for anyone who looks.
+  // Only the day on screen is sent to the browser, so tomorrow's answers are
+  // not in the page for anyone who looks. The page is rendered per request.
   const today = leagueDay();
-  const played = DAILY_PUZZLES.filter((p) => p.date <= today);
-  const puzzles = played.length ? played : DAILY_PUZZLES.slice(0, 1);
+  const current = dayFor(DAILY_DAYS, today);
+  const day = dayFor(DAILY_DAYS, asked ?? today);
+  const played = DAILY_DAYS.filter((d) => d.date <= today);
+  const i = day ? played.findIndex((d) => d.date === day.date) : -1;
+  const earlier = i > 0 ? played[i - 1]!.date : null;
+  const next = i >= 0 && i < played.length - 1 ? played[i + 1]!.date : null;
+
   return (
     <div className="mx-auto max-w-4xl pb-12">
       <div className="mb-6">
         <div className="label !text-[11px] text-[var(--accent-ink)]">The Daily</div>
-        <h1 className="mt-2 text-[clamp(26px,4.5vw,40px)] font-bold leading-[1.05] tracking-tight">One trade. Is it legal?</h1>
+        <h1 className="mt-2 text-[clamp(26px,4.5vw,40px)] font-bold leading-[1.05] tracking-tight">Five trades. Is each one legal?</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-          A real trade between two real rosters, every day. Either the league would approve it, or exactly one rule stops it. You get{" "}
-          {MAX_GUESSES} guesses at which, and a wrong guess tells you why it was wrong. The answer is the one the{" "}
+          {TRADES_PER_DAY} real trades between real rosters, every day. For each, either the league would approve it or exactly one rule stops it. You
+          get one answer per trade, and the ruling straight after: the one the{" "}
           <Link href="/" className="underline decoration-[var(--border-strong)] underline-offset-2 hover:text-[var(--text)]">
             trade board
           </Link>{" "}
@@ -56,7 +61,18 @@ export default async function DailyPage({ searchParams }: { searchParams: Search
         </p>
       </div>
 
-      <DailyGame puzzles={puzzles} lines={DAILY_LINES} initialDay={asked} />
+      {day ? (
+        <DailyGame
+          key={day.date}
+          day={day}
+          lines={DAILY_LINES}
+          isToday={day.date === current?.date}
+          earlier={earlier}
+          later={next ? (next === current?.date ? "today" : next) : null}
+        />
+      ) : (
+        <div className="panel px-5 py-12 text-center text-sm text-[var(--muted)]">No trades have been filed yet.</div>
+      )}
 
       <div className="mt-8 border-t border-[var(--border)] pt-5 text-[12.5px] leading-relaxed text-[var(--muted)]">
         <p>
@@ -66,7 +82,7 @@ export default async function DailyPage({ searchParams }: { searchParams: Search
           <Link href="/rules" className="font-semibold text-[var(--accent-ink)] hover:underline">
             rules index
           </Link>
-          . Press 1 to 6 to answer from the keyboard.
+          . From the keyboard: 1 to 6 to answer, the arrow keys to move between trades.
         </p>
       </div>
     </div>

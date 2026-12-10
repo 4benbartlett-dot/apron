@@ -3,28 +3,29 @@ import { BASE_CONTRACTS, C, PICK_YEARS, TEAM_IDS, currentSalary, hardCapDetailFo
 import { provision, provisionForCheck } from "./provisions";
 import { ruleOnBaseTrade, whyNotHeld, type BaseRuling } from "./verdict";
 import { decodeTradeParam, encodeTradeParam } from "./trade-share";
-import { LEGAL, puzzleNumber } from "./dailyShared";
-import type { DailyPuzzle, PuzzleSide } from "@apron/data";
+import { LEGAL, TRADES_PER_DAY, puzzleNumber } from "./dailyShared";
+import type { DailyDay, DailyPuzzle, PuzzleSide } from "@apron/data";
 
 /*
- * THE DAILY: one trade a day, and the question the board answers. Is it
- * legal, and if not, which rule stops it?
+ * THE DAILY: five trades a day, and for each the question the board answers.
+ * Is it legal, and if not, which rule stops it? One answer per trade, so a
+ * day is five squares: green or red.
  *
  * Every puzzle is a real trade between two real rosters, ruled on by
  * ruleOnBaseTrade: the same assembly the board, the share card and the admin
  * desk use. A trade becomes a puzzle only if exactly one thing blocks it (or
  * nothing does), so there is one right answer and it is the board's.
  *
- * Nothing here is written by hand. The day picks a kind of puzzle, a seeded
- * search looks for a trade of that kind in the current data, and the ruling
- * supplies the answer, the reason in the board's words, and the citation.
- * The puzzles are generated ahead and stored (daily-puzzles.json) so that
- * everyone gets the same one, and dailyPuzzle.test.ts re-rules every stored
- * puzzle that has not been played yet against the data as it is now.
+ * Nothing here is written by hand. A day picks five kinds of puzzle, a
+ * seeded search looks for a trade of each kind in the current data, and the
+ * ruling supplies the answer, the reason in the board's words, and the
+ * citation. The days are generated ahead and stored (daily-puzzles.json) so
+ * that everyone gets the same five, and dailyPuzzle.test.ts re-rules every
+ * stored trade that has not been played yet against the data as it is now.
  */
 
 export { DAILY_LAUNCH, LEGAL, puzzleNumber, optionLabel } from "./dailyShared";
-export type { DailyPuzzle, PuzzleAsset, PuzzleSide } from "@apron/data";
+export type { DailyDay, DailyPuzzle, PuzzleAsset, PuzzleSide } from "@apron/data";
 
 /* ------------------------------- helpers ------------------------------- */
 
@@ -263,7 +264,10 @@ const swap = (a: Contract, b: Contract): Candidate => ({
 const headliner = (rng: Rng, xs: Contract[], top = 7) => pick(rng, xs.slice(0, top));
 
 export type PuzzleKind = "freeze" | "matching" | "hard_cap" | "two_month" | "second_apron" | "stepien" | "legal";
-const KINDS: PuzzleKind[] = ["freeze", "matching", "hard_cap", "legal", "two_month", "freeze", "second_apron", "stepien", "matching", "freeze"];
+/** A day draws its five from these, in a shuffled order. "freeze" and
+ * "legal" are in twice: there are several freezes to tell apart, and a day
+ * can have more than one legal trade. */
+const KINDS: PuzzleKind[] = ["freeze", "matching", "hard_cap", "legal", "two_month", "freeze", "second_apron", "stepien", "legal"];
 
 const SEARCH: Record<PuzzleKind, (pool: Pool, rng: Rng) => Candidate | undefined> = {
   // A player still inside a freeze, for one who makes the same money. Which
@@ -433,23 +437,9 @@ function sideFor(team: string, c: Candidate, date: string, r: BaseRuling): Puzzl
   };
 }
 
-const GROUP_HINT: Record<string, string> = {
-  Trades: "It is a rule about what a trade can contain: the money, the packaging, or the picks.",
-  "Aprons and hard caps": "It is a rule about a line a team's payroll may not cross.",
-  "When a player can be traded": "It is a rule about when a player can be traded at all.",
-};
-
-function hintsFor(j: Judged): string[] {
-  if (j.answer === LEGAL) return ["Add up what each team sends and what it takes back.", "Nobody here is frozen, and neither team ends over a line it is capped at."];
-  const out: string[] = [];
-  if (j.team) out.push(`Look at the ${teamNickname(j.team)}' side of it.`);
-  const g = provision(j.answer)?.group;
-  if (g && GROUP_HINT[g]) out.push(GROUP_HINT[g]!);
-  return out;
-}
-
 export function assemble(c: Candidate, j: Judged, date: string): DailyPuzzle {
-  const options = optionsFor(j.answer, rngFor(`${date}:options`));
+  // The choices are shuffled per trade, so five trades in a day do not line up.
+  const options = optionsFor(j.answer, rngFor(`${date}:${c.players.map((x) => x.playerId).join(",")}:options`));
   return {
     date,
     n: puzzleNumber(date),
@@ -458,55 +448,76 @@ export function assemble(c: Candidate, j: Judged, date: string): DailyPuzzle {
     options,
     reason: j.reason,
     citation: j.citation,
-    hints: hintsFor(j),
     whyNot: Object.fromEntries(options.filter((o) => o !== j.answer).map((o) => [o, whyNotFor(o, c, j, date)])),
     level: LEVEL[j.answer] ?? 3,
     token: encodeTradeParam(c.teams, c.players, c.picks),
   };
 }
 
+const namesIn = (p: DailyPuzzle) => p.sides.flatMap((s) => s.sends.filter((a) => a.salary != null).map((a) => a.name));
+
 /**
- * The puzzle for a date, from the data as it stands. `recent` is the puzzles
- * of the days before, so the same answer does not come up two days running
- * and the same player does not come back within two weeks.
+ * A day's five trades, from the data as it stands. `earlier` is the days
+ * before, so a player does not come back within three days. `keep` is trades
+ * the day already has that still stand: they stay, and the rest are made
+ * around them. Within a day no player appears twice, and the answers differ
+ * as far as the rosters allow ("legal" may come up twice).
  */
-export function buildPuzzle(date: string, recent: DailyPuzzle[] = []): DailyPuzzle | null {
+export function buildDay(date: string, earlier: DailyDay[] = [], keep: DailyPuzzle[] = []): DailyDay | null {
   const n = puzzleNumber(date);
-  // Each ten-day cycle goes through the kinds in its own order.
-  const cycle = shuffled(rngFor(`cycle:${Math.floor((n - 1) / KINDS.length)}`), KINDS);
-  const first = (n - 1) % KINDS.length;
-  const order = [...cycle.slice(first), ...cycle.slice(0, first)];
-  const yesterday = recent.at(-1)?.answer;
-  const seen = new Set(recent.slice(-14).flatMap((p) => p.sides.flatMap((s) => s.sends.map((a) => a.name))));
+  const day = keep.slice(0, TRADES_PER_DAY);
+  const recent = new Set(earlier.slice(-3).flatMap((d) => d.puzzles.flatMap(namesIn)));
   const pool = poolFor(date);
   const rng = rngFor(date);
-  // Two passes: first hold out for a new answer and new faces, then take what there is.
-  for (const strict of [true, false]) {
+  const order = shuffled(rngFor(`kinds:${date}`), KINDS);
+  const allowed = (answer: string) => day.filter((p) => p.answer === answer).length < (answer === LEGAL ? 2 : 1);
+  // Three passes: new answers and new faces; then new answers; then whatever there is.
+  for (const pass of [0, 1, 2]) {
     for (const kind of order) {
-      for (let attempt = 0; attempt < 60; attempt++) {
+      if (day.length >= TRADES_PER_DAY) break;
+      for (let attempt = 0; attempt < 80; attempt++) {
         const c = SEARCH[kind](pool, rng);
         if (!c) continue;
         const j = judge(c, date);
         if (!j || !WANTED[kind](j.answer)) continue;
-        if (strict && j.answer === yesterday) continue;
+        if (pass < 2 && !allowed(j.answer)) continue;
         const puzzle = assemble(c, j, date);
-        if (strict && puzzle.sides.some((s) => s.sends.some((a) => a.salary != null && seen.has(a.name)))) continue;
-        return puzzle;
+        const names = namesIn(puzzle);
+        const today = new Set(day.flatMap(namesIn));
+        if (names.some((x) => today.has(x))) continue;
+        if (pass === 0 && names.some((x) => recent.has(x))) continue;
+        day.push(puzzle);
+        break;
       }
     }
   }
-  return null;
+  if (day.length < TRADES_PER_DAY) return null;
+  // Easiest first, so a day opens with one most people get.
+  const ordered = day.map((p, i) => ({ p, i })).sort((a, b) => a.p.level - b.p.level || a.i - b.i).map((x) => x.p);
+  return { date, n, puzzles: ordered };
 }
 
-/** A stored puzzle still stands if the trade it describes gets the same ruling on its date today. */
-export function stillStands(p: DailyPuzzle): boolean {
+/**
+ * A stored trade, ruled again on its date. The same trade with today's
+ * figures if it still gets the answer it was stored with; null if it does
+ * not (a player in it was traded, a freeze lifted, a team crossed a line).
+ */
+export function reruled(p: DailyPuzzle): DailyPuzzle | null {
   const d = decodeTradeParam(p.token);
-  if (!d || d.teams.length !== 2) return false;
+  if (!d || d.teams.length !== 2) return null;
   const c: Candidate = { teams: [d.teams[0]!, d.teams[1]!], players: d.players, picks: d.picks };
   const j = judge(c, p.date);
-  if (!j || j.answer !== p.answer) return false;
-  return JSON.stringify(assemble(c, j, p.date)) === JSON.stringify(p);
+  return j && j.answer === p.answer ? assemble(c, j, p.date) : null;
 }
+
+/** A stored puzzle still stands if ruling on it again changes nothing in it. */
+export function stillStands(p: DailyPuzzle): boolean {
+  const again = reruled(p);
+  return !!again && JSON.stringify(again) === JSON.stringify(p);
+}
+
+/** A stored day stands if every one of its trades does. */
+export const dayStands = (d: DailyDay) => d.puzzles.every(stillStands);
 
 export const ALL_CHOICES = [...CHOICES, LEGAL];
 

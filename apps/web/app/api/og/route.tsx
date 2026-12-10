@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { summarizeTrade, filingNo, decodeTradeParam, verdictLine } from "@/lib/trade-share";
-import { DAILY_PUZZLES, type DailyPuzzle } from "@apron/data";
-import { leagueDay, puzzleFor } from "@/lib/dailyShared";
+import { DAILY_DAYS, type DailyDay, type DailyPuzzle } from "@apron/data";
+import { dayFor, leagueDay } from "@/lib/dailyShared";
 
 const truncate = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 /** Verdict color that reads on the dark seal strip. */
@@ -439,8 +439,9 @@ const DIMS = {
   story: { width: 1080, height: 1920 },
 } as const;
 
-/** The Daily's card: the day's trade and the question, never the answer. */
-function DailyCard({ p }: { p: DailyPuzzle }) {
+/** The Daily's card: the day's first trade and the question, never an answer. */
+function DailyCard({ day }: { day: DailyDay }) {
+  const p: DailyPuzzle = day.puzzles[0]!;
   const side = (s: DailyPuzzle["sides"][number]) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, background: panel, border: `1px solid ${border}`, borderRadius: 14, overflow: "hidden" }}>
       <div style={{ display: "flex", padding: "14px 24px", background: panel2, borderBottom: `1px solid ${border}`, fontSize: 19, letterSpacing: 1.5, color: muted, fontFamily: mono }}>
@@ -460,7 +461,7 @@ function DailyCard({ p }: { p: DailyPuzzle }) {
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: bg, color: ink, padding: "48px 56px", fontFamily: "sans-serif" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Wordmark />
-        <div style={{ display: "flex", fontSize: 21, letterSpacing: 2, color: accentInk, fontFamily: mono, fontWeight: 600 }}>{`THE DAILY · NO. ${p.n}`}</div>
+        <div style={{ display: "flex", fontSize: 21, letterSpacing: 2, color: accentInk, fontFamily: mono, fontWeight: 600 }}>{`THE DAILY · NO. ${day.n}`}</div>
       </div>
       <div style={{ display: "flex", alignItems: "center", marginTop: 34 }}>
         {side(p.sides[0])}
@@ -468,11 +469,18 @@ function DailyCard({ p }: { p: DailyPuzzle }) {
         {side(p.sides[1])}
       </div>
       <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
-        <div style={{ display: "flex", fontSize: 58, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1.05 }}>Is it legal?</div>
-        <div style={{ display: "flex", fontSize: 25, color: muted, marginTop: 10 }}>If not, which rule stops it? Three guesses.</div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <div style={{ display: "flex", fontSize: 58, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1.05 }}>Is it legal?</div>
+          <div style={{ display: "flex", marginLeft: 28 }}>
+            {day.puzzles.map((x, i) => (
+              <div key={x.token} style={{ display: "flex", width: 34, height: 34, borderRadius: 7, marginRight: 9, border: `2.5px solid ${i === 0 ? ink : border}`, background: i === 0 ? panel : "transparent" }} />
+            ))}
+          </div>
+        </div>
+        <div style={{ display: "flex", fontSize: 25, color: muted, marginTop: 10 }}>{`Trade 1 of ${day.puzzles.length} today. If not, which rule stops it?`}</div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", borderTop: `1px solid ${border}`, paddingTop: 18, marginTop: 22, fontSize: 20, color: muted, fontFamily: mono }}>
-        <div style={{ display: "flex" }}>ONE REAL TRADE A DAY</div>
+        <div style={{ display: "flex" }}>FIVE REAL TRADES A DAY</div>
         <div style={{ display: "flex" }}>OVERTHEAPRON.COM/DAILY</div>
       </div>
     </div>
@@ -487,8 +495,8 @@ export async function GET(req: Request) {
   const dailyParam = url.searchParams.get("daily");
   if (dailyParam) {
     const today = leagueDay();
-    const p = DAILY_PUZZLES.find((x) => x.date === dailyParam && x.date <= today) ?? puzzleFor(DAILY_PUZZLES, today);
-    if (p) return new ImageResponse(<DailyCard p={p} />, DIMS.feed);
+    const day = DAILY_DAYS.find((x) => x.date === dailyParam && x.date <= today) ?? dayFor(DAILY_DAYS, today);
+    if (day?.puzzles.length) return new ImageResponse(<DailyCard day={day} />, DIMS.feed);
   }
   const t = url.searchParams.get("t") || "";
   const fmtParam = url.searchParams.get("fmt");

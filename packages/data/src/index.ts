@@ -622,7 +622,7 @@ export interface PuzzleSide {
   exceptions: number[];
   sends: PuzzleAsset[];
 }
-/** One day's puzzle: a real trade, and the one rule that stops it (or none). */
+/** One puzzle: a real trade, and the one rule that stops it (or none). */
 export interface DailyPuzzle {
   date: string;
   n: number;
@@ -634,8 +634,6 @@ export interface DailyPuzzle {
   /** The board's words for the block. Empty when the trade is legal. */
   reason: string;
   citation: string;
-  /** Shown one at a time after a wrong guess. */
-  hints: string[];
   /** For each wrong choice, why that rule is not what stops this trade. */
   whyNot: Record<string, string>;
   /** 1 warm-up, 2 standard, 3 hard. */
@@ -650,6 +648,12 @@ export interface DailyLines {
   firstApron: number;
   secondApron: number;
 }
-/** The stored puzzles, oldest first. Written by dailyPuzzleBuild.test.ts in the web app. */
-export const DAILY_PUZZLES: DailyPuzzle[] = (dailyPuzzlesRaw as unknown as { puzzles: DailyPuzzle[] }).puzzles;
+/** A day of the Daily: its number and its five trades, easiest first. */
+export interface DailyDay {
+  date: string;
+  n: number;
+  puzzles: DailyPuzzle[];
+}
+/** The stored days, oldest first. Written by dailyPuzzleBuild.test.ts in the web app. */
+export const DAILY_DAYS: DailyDay[] = (dailyPuzzlesRaw as unknown as { days?: DailyDay[] }).days ?? [];
 export const DAILY_LINES: DailyLines = (dailyPuzzlesRaw as unknown as { lines: DailyLines }).lines;
