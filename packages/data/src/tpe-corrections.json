@@ -29,6 +29,13 @@
       "amount": 3466095,
       "expires": "2027-12-03",
       "why": "Phoenix sent Jalen Green ($36,251,166) to New Orleans on Dec 3 and took back Dejounte Murray, whose Salary is $32,785,071: his base and likely bonuses, without the $2,435,997 of unlikely bonuses Art. VII §3(d) keeps out of Salary. The difference is an exception good for one year (Art. VII §6(j)). Spotrac’s Suns page lists it at $3,466,095, expiring Dec 3, 2027; the ledger’s last pull of the exception trackers was Nov 9."
+    },
+    {
+      "team": "NOP",
+      "player": "Trey Murphy III",
+      "amount": 11500000,
+      "expires": "2027-12-11",
+      "why": "New Orleans sent Trey Murphy III ($27,000,000) and Jordan Poole ($34,044,642) to Brooklyn on Dec 11 and took back Michael Porter Jr. ($40,806,150) and Terance Mann ($15,500,000). Porter fits against Poole alone (125% of $34,044,642 plus $250,000 is $42,805,803), which leaves Murphy for Mann, and the difference between those two Salaries is an exception good for one year (Art. VII §6(j)). Yossi Gozlan (The Third Apron) reported an $11.5 million exception on Dec 11; Spotrac's Pelicans page does not list it yet."
     }
   ]
 }

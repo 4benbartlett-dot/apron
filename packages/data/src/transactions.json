@@ -2,11 +2,53 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Jordan Poole",
+      "pos": "SG",
+      "date": "Dec 11, 2026",
+      "type": "Trade",
+      "detail": "Traded to Brooklyn (BKN) from New Orleans (NOP) with Trey Murphy III for Michael Porter Jr., Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick]"
+    },
+    {
+      "player": "Trey Murphy III",
+      "pos": "SF",
+      "date": "Dec 11, 2026",
+      "type": "Trade",
+      "detail": "Traded to Brooklyn (BKN) from New Orleans (NOP) with Jordan Poole for Michael Porter Jr., Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick]"
+    },
+    {
+      "player": "Terance Mann",
+      "pos": "SG",
+      "date": "Dec 11, 2026",
+      "type": "Trade",
+      "detail": "Traded to New Orleans (NOP) from Brooklyn (BKN) with Michael Porter Jr., a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick] for Trey Murphy III and Jordan Poole"
+    },
+    {
+      "player": "Michael Porter Jr.",
+      "pos": "SF",
+      "date": "Dec 11, 2026",
+      "type": "Trade",
+      "detail": "Traded to New Orleans (NOP) from Brooklyn (BKN) with Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick] for Trey Murphy III and Jordan Poole"
+    },
+    {
+      "player": "Isaiah Stewart",
+      "pos": "C",
+      "date": "Dec 10, 2026",
+      "type": "Other",
+      "detail": "Fined $60,000 for Verbal or other Non-Physical Offense Against Official against San Antonio (SAS) - for improper conduct directed toward a game official"
+    },
+    {
       "player": "John Ukomadu",
       "pos": "F",
       "date": "Dec 08, 2026",
       "type": "Signing",
-      "detail": "Signed a Two-Way contract with Washington Wizards (WAS)"
+      "detail": "Signed a 2 year Two-Way contract with Washington Wizards (WAS)"
+    },
+    {
+      "player": "Reece Beekman",
+      "pos": "PG",
+      "date": "Dec 08, 2026",
+      "type": "Release",
+      "detail": "Waived by Washington Wizards (WAS)"
     },
     {
       "player": "Mason Plumlee",

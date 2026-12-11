@@ -49,14 +49,11 @@ const page = (t: string) => (pages.byTeam as Record<string, Page>)[t]!;
  * day the page lists him again or the feed shows where he went.
  */
 const DROPPED_BY_THE_PAGE: { team: string; player: string; cap: number; capNext: number; since: string; why: string }[] = [
-  {
-    team: "PHX",
-    player: "Jordan Goodwin",
-    cap: 5_864_198,
-    capNext: 6_333_333,
-    since: "2026-12-08",
-    why: "On Dec 7 Spotrac's Suns page listed him at $5,864,198, fully guaranteed, the first season of the three-year deal he signed in the summer. On Dec 8 he is on no Spotrac page: not Phoenix's roster or dead money, not another team's. Their transactions feed has no row for him and no outlet reports a move. A guaranteed contract that is waived leaves dead money and one that is traded lands on another page.",
-  },
+  // (Jordan Goodwin, Phoenix, was here from Dec 8, 2026: $5,864,198, fully
+  // guaranteed, on Spotrac's Suns page Dec 7 and on no Spotrac page Dec 8,
+  // with no waiver or trade in their feed or in any report. Nothing was
+  // booked. Their Dec 11 page lists him again at the same figure, and the
+  // check below said to take him out.)
 ];
 const droppedFrom = (t: string, k: "cap" | "capNext" = "cap") => DROPPED_BY_THE_PAGE.filter((d) => d.team === t).reduce((s, d) => s + d[k], 0);
 
@@ -140,7 +137,15 @@ const EXPLAINED: Record<string, { maxGap: number; why: string }> = {
  * does, each with the reason. The apron is salary plus add-backs, so the
  * whole of this is an add-back one side counts and the other does not.
  */
-const APRON_EXPLAINED: Record<string, { maxGap: number; why: string }> = {
+const APRON_EXPLAINED: Record<string, { maxGap: number; why: string; lag?: boolean }> = {
+  // `lag` marks a figure Spotrac has not caught up on yet. The check below
+  // fails when it does, so the entry is taken out and does not sit here
+  // allowing a gap nobody is looking at.
+  NOP: {
+    maxGap: 3_751_000,
+    lag: true,
+    why: "Jordan Poole's $3,750,000 of unlikely bonuses, counted twice by Spotrac on the day of the Dec 11 trade. He went to Brooklyn, and their Nets page and Brooklyn's apron figure carry the bonuses. Their Pelicans page no longer lists him, and its rows (active roster, dead money, Saddiq Bey's $232,804 of unlikely bonuses) add to $195,330,284, the sheet's figure. But the apron total printed on that page and on the tracker is still $199,080,284, the old figure with Poole's bonuses in it. Unlikely bonuses belong to the team holding the contract (Art. VII §2(e)(1)).",
+  },
   CHA: {
     maxGap: 300_000,
     why: "Spotrac's Charlotte apron carries $298,504 for Ryan Nembhard, waived Sep 26: the 0/1-YOS free-agent add-back (2026-27 two-year minimum $2,449,421 less his $2,150,917). The CBA does keep that add-back after a waive — §2(d)(1)(i)(F) reaches a contract that 'is terminated' — and the engine now does too. But it measures against the two-year minimum 'for the Salary Cap Year in which such Free Agent was signed', and his contract predates 2026-27 (Dallas exercised its 2026-27 option on Jun 29), which would make it $145,357. This sheet records no free-agent flag for a pre-2026 contract, so it books neither figure rather than guess between them.",
@@ -209,6 +214,14 @@ describe("our cap sheet against Spotrac's", () => {
       if (Math.abs(apronGap - salaryGap) > limit) off.push(`${t}: salary off by ${M(salaryGap)}, apron off by ${M(apronGap)}`);
     }
     expect(off).toEqual([]);
+  });
+
+  it("a figure Spotrac was behind on is still behind", () => {
+    for (const [t, e] of Object.entries(APRON_EXPLAINED)) {
+      if (!e.lag) continue;
+      const stillOff = Math.abs(ourApron(t) - theirApron(t) - (ourSalary(t) - theirSalary(t)));
+      expect(stillOff, `Spotrac's ${t} apron has caught up: remove ${t} from APRON_EXPLAINED`).toBeGreaterThan(ROUTINE_GAP);
+    }
   });
 
   it("the league-wide gap has not quietly grown", () => {

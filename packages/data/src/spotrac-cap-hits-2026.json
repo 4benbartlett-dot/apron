@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-11",
   "note": "Every 2026-27 active-roster row on Spotrac's cap tables: `cap` is their cap hit (base + likely incentives), `unlikely` the bonuses Art. VII §3(d) excludes from Salary and §2(e)(1)(i) adds back for Apron Team Salary, `type` their contract label, `nonGuaranteed` when the guarantee column is blank. league.ts reads two things from it: the incentives, stamped on each player's 2026-27 row so the engine's apronTeamSalary reproduces their apron figure; and the cap hit, which replaces a figure the sheet only back-solved from a reported total when the two are within 25% (a filing beats a raise-shape assumption — Coby White's 3yr/$74M descends from $26.8M, Trae Young's starts at the max). Curated stated salaries and deemed minimums are never replaced. A re-run of scrape-external-rosters.mjs rewrites this file.",
   "byName": {
     "jalen johnson": {
@@ -322,15 +322,15 @@
       "type": "RK-2ND",
       "nonGuaranteed": false
     },
-    "michael porter": {
-      "name": "Michael Porter Jr.",
+    "jordan poole": {
+      "name": "Jordan Poole",
       "team": "BKN",
-      "cap": 40806150,
-      "base": 40806150,
+      "cap": 34044642,
+      "base": 34044642,
       "likely": 0,
-      "unlikely": 0,
+      "unlikely": 3750000,
       "tradeBonus": 0,
-      "type": "DRK-EXT",
+      "type": "RK-EXT",
       "nonGuaranteed": false
     },
     "julius randle": {
@@ -344,15 +344,15 @@
       "type": "FA",
       "nonGuaranteed": false
     },
-    "terance mann": {
-      "name": "Terance Mann",
+    "trey murphy": {
+      "name": "Trey Murphy III",
       "team": "BKN",
-      "cap": 15500000,
-      "base": 15500000,
+      "cap": 27000000,
+      "base": 27000000,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
-      "type": "VET-EXT",
+      "type": "RK-EXT",
       "nonGuaranteed": false
     },
     "dayron sharpe": {
@@ -3446,6 +3446,17 @@
       "type": "FA",
       "nonGuaranteed": false
     },
+    "jordan goodwin": {
+      "name": "Jordan Goodwin",
+      "team": "PHX",
+      "cap": 5864198,
+      "base": 5864198,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "FA",
+      "nonGuaranteed": false
+    },
     "koa peat": {
       "name": "Koa Peat",
       "team": "PHX",
@@ -4293,6 +4304,17 @@
       "type": "DRK-EXT",
       "nonGuaranteed": false
     },
+    "michael porter": {
+      "name": "Michael Porter Jr.",
+      "team": "NOP",
+      "cap": 40806150,
+      "base": 40806150,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "DRK-EXT",
+      "nonGuaranteed": false
+    },
     "jalen green": {
       "name": "Jalen Green",
       "team": "NOP",
@@ -4304,26 +4326,15 @@
       "type": "RK-EXT",
       "nonGuaranteed": false
     },
-    "jordan poole": {
-      "name": "Jordan Poole",
+    "terance mann": {
+      "name": "Terance Mann",
       "team": "NOP",
-      "cap": 34044642,
-      "base": 34044642,
-      "likely": 0,
-      "unlikely": 3750000,
-      "tradeBonus": 0,
-      "type": "RK-EXT",
-      "nonGuaranteed": false
-    },
-    "trey murphy": {
-      "name": "Trey Murphy III",
-      "team": "NOP",
-      "cap": 27000000,
-      "base": 27000000,
+      "cap": 15500000,
+      "base": 15500000,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
-      "type": "RK-EXT",
+      "type": "VET-EXT",
       "nonGuaranteed": false
     },
     "herb jones": {
@@ -4776,18 +4787,6 @@
       "tradeBonus": 0,
       "type": "RK-2ND",
       "nonGuaranteed": false
-    },
-    "jordan goodwin": {
-      "name": "Jordan Goodwin",
-      "team": "PHX",
-      "cap": 5864198,
-      "base": 5864198,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "FA",
-      "nonGuaranteed": false,
-      "carriedFrom": "2026-12-07"
     }
   }
 }

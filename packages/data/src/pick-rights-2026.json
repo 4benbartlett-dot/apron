@@ -1,5 +1,5 @@
 {
-  "source": "Structured draft-pick rights parsed from the RealGM future-pick ledger (per-team agent pass, cross-verified) \u2014 accurate real-world owes, protections, and conditional swaps beyond the clean-outright set in pick-encumbrances. ownFirstObligations = encumbrances on a team's own future firsts (owed/protected/swap); holdings = extra assets it receives or can swap for.",
+  "source": "Structured draft-pick rights parsed from the RealGM future-pick ledger (per-team agent pass, cross-verified) — accurate real-world owes, protections, and conditional swaps beyond the clean-outright set in pick-encumbrances. ownFirstObligations = encumbrances on a team's own future firsts (owed/protected/swap); holdings = extra assets it receives or can swap for.",
   "byTeam": {
     "ATL": {
       "ownFirstObligations": [
@@ -88,25 +88,14 @@
         {
           "year": 2027,
           "round": 1,
-          "kind": "outright",
+          "kind": "conditional",
           "origin": "NYK",
           "counterparties": [
-            "NYK"
+            "NOP"
           ],
-          "note": "New York's 2027 first round pick, outright",
-          "source": "Brooklyn-New York, 7/6/2024"
-        },
-        {
-          "year": 2027,
-          "round": 2,
-          "kind": "conditional",
-          "origin": "LAL",
-          "counterparties": [
-            "LAL",
-            "MEM"
-          ],
-          "note": "Lakers' 2027 2nd to BKN only if the Lakers convey a 2027 first to Memphis; otherwise the obligation is extinguished and Memphis keeps this 2nd",
-          "source": "Brooklyn-L.A. Lakers, 12/29/2024"
+          "protection": "17-30",
+          "note": "New York's 2027 first: Brooklyn keeps it only if it lands 1-16. At 17-30 it conveys to New Orleans, with Michael Porter Jr. and Terance Mann, for Trey Murphy III and Jordan Poole. At 1-16 New Orleans gets nothing in its place (RealGM: the obligation is then extinguished).",
+          "source": "Brooklyn-New York, 7/6/2024; Brooklyn-New Orleans, 12/11/2026"
         },
         {
           "year": 2028,
@@ -157,19 +146,6 @@
           ],
           "note": "Memphis' 2028 2nd round pick (via Phoenix), outright",
           "source": "Memphis-Phoenix, 7/11/2023; Brooklyn-Memphis-Phoenix, 2/8/2024"
-        },
-        {
-          "year": 2029,
-          "round": 1,
-          "kind": "conditional",
-          "counterparties": [
-            "HOU",
-            "DAL",
-            "PHX"
-          ],
-          "favorable": "least",
-          "note": "BKN receives the least favorable of the HOU/DAL/PHX 2029 firsts (Houston takes the two most favorable); actual origin team varies by standings",
-          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024"
         },
         {
           "year": 2029,
@@ -765,8 +741,8 @@
           "year": 2029,
           "status": "owed",
           "to": "HOU",
-          "note": "DAL's 2029 1st is conveyed outright within a HOU/DAL/PHX pool: HOU gets the two most favorable, BKN gets the least favorable, so DAL's own first lands with HOU or BKN (unprotected).",
-          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024"
+          "note": "DAL's 2029 1st is conveyed outright within a HOU/DAL/PHX pool: HOU gets the two most favorable, NOP (via Brooklyn) gets the least favorable, so DAL's own first lands with HOU or NOP (unprotected).",
+          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024; Brooklyn-New Orleans, 12/11/2026"
         },
         {
           "year": 2030,
@@ -947,10 +923,10 @@
         {
           "year": 2029,
           "status": "swap",
-          "to": "BKN",
+          "to": "NOP",
           "favorable": "least",
-          "note": "Houston's own 2029 first is pooled with Dallas' and Phoenix's 2029 firsts; Brooklyn receives the LEAST favorable of the three, so Houston's own first conveys to Brooklyn only if it is the worst of the three. Houston is still guaranteed to keep two 2029 firsts (mirror of the 2029 holding). Conservative read: own 2029 first is not cleanly kept.",
-          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024"
+          "note": "Houston's own 2029 first is pooled with Dallas' and Phoenix's 2029 firsts; New Orleans (via Brooklyn) receives the LEAST favorable of the three, so Houston's own first conveys to New Orleans only if it is the worst of the three. Houston is still guaranteed to keep two 2029 firsts (mirror of the 2029 holding). Conservative read: own 2029 first is not cleanly kept.",
+          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024; Brooklyn-New Orleans, 12/11/2026"
         }
       ],
       "holdings": [
@@ -995,8 +971,8 @@
             "PHX"
           ],
           "favorable": "most",
-          "note": "Houston receives the two most favorable of its own, Dallas' and Phoenix's 2029 firsts; Brooklyn gets the least favorable of the three (Houston's own first could be the one conveyed to Brooklyn, but Houston is guaranteed two firsts).",
-          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024"
+          "note": "Houston receives the two most favorable of its own, Dallas' and Phoenix's 2029 firsts; New Orleans (via Brooklyn) gets the least favorable of the three (Houston's own first could be the one conveyed to New Orleans, but Houston is guaranteed two firsts).",
+          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024; Brooklyn-New Orleans, 12/11/2026"
         }
       ]
     },
@@ -1421,7 +1397,7 @@
           "status": "swap",
           "to": "POR",
           "favorable": "least",
-          "note": "MIL's own 2028 first is subject to POR's swap right (POR takes more favorable of POR/MIL) and WAS's swap right. MIL keeps a first but ends with the less favorable of (i) the WAS/BKN/PHI(prot 1-8)/PHX complex pick and (ii) the less favorable of MIL/POR \u2014 effectively the worst pick in the pool. Swap rights held by POR and WAS.",
+          "note": "MIL's own 2028 first is subject to POR's swap right (POR takes more favorable of POR/MIL) and WAS's swap right. MIL keeps a first but ends with the less favorable of (i) the WAS/BKN/PHI(prot 1-8)/PHX complex pick and (ii) the less favorable of MIL/POR — effectively the worst pick in the pool. Swap rights held by POR and WAS.",
           "source": "Milwaukee-Phoenix-Portland, 9/27/2023; Milwaukee-New York-Washington, 2/6/2025"
         },
         {
@@ -1589,6 +1565,18 @@
         },
         {
           "year": 2027,
+          "round": 1,
+          "kind": "conditional",
+          "origin": "NYK",
+          "counterparties": [
+            "BKN"
+          ],
+          "protection": "1-16",
+          "note": "New York's 2027 first (via Brooklyn), top-16 protected: it conveys to New Orleans only if it lands 17-30. At 1-16 Brooklyn keeps it and New Orleans gets nothing in its place (RealGM: the obligation is then extinguished).",
+          "source": "Brooklyn-New York, 7/6/2024; Brooklyn-New Orleans, 12/11/2026"
+        },
+        {
+          "year": 2027,
           "round": 2,
           "kind": "conditional",
           "counterparties": [
@@ -1599,6 +1587,42 @@
           ],
           "note": "NOP receives the second most favorable of OKC's, HOU's, IND's and MIA's 2027 2nd-round picks (PHI takes the most favorable, NYK the third; SAS and MIA split the remainder). Guaranteed receipt; specific origin depends on final favorability ordering.",
           "source": "Detroit-Houston, 11/24/2020; Detroit-Oklahoma City, 3/13/2021; Indiana-Oklahoma City, 11/25/2020; Miami-Oklahoma City, 3/17/2021; Oklahoma City-Utah, 7/30/2021; Portland-San Antonio-Utah, 2/9/2022; Cleveland-Miami-San Antonio, 7/6/2023; New York-Oklahoma City, 6/27/2024; Oklahoma City-Philadelphia, 2/4/2026; New Orleans-New York, 2/5/2026"
+        },
+        {
+          "year": 2027,
+          "round": 2,
+          "kind": "conditional",
+          "origin": "LAL",
+          "counterparties": [
+            "LAL",
+            "MEM"
+          ],
+          "note": "Lakers' 2027 2nd to NOP (via Brooklyn) only if the Lakers convey a 2027 first to Memphis; otherwise the obligation is extinguished and Memphis keeps this 2nd",
+          "source": "Brooklyn-L.A. Lakers, 12/29/2024; Brooklyn-New Orleans, 12/11/2026"
+        },
+        {
+          "year": 2028,
+          "round": 2,
+          "kind": "outright",
+          "origin": "BKN",
+          "counterparties": [
+            "BKN"
+          ],
+          "note": "Brooklyn's 2028 2nd to New Orleans, with Michael Porter Jr. and Terance Mann, for Trey Murphy III and Jordan Poole.",
+          "source": "Brooklyn-New Orleans, 12/11/2026"
+        },
+        {
+          "year": 2029,
+          "round": 1,
+          "kind": "conditional",
+          "counterparties": [
+            "HOU",
+            "DAL",
+            "PHX"
+          ],
+          "favorable": "least",
+          "note": "NOP receives the least favorable of the HOU/DAL/PHX 2029 firsts (via Brooklyn; Houston takes the two most favorable); actual origin team varies by standings",
+          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024; Brooklyn-New Orleans, 12/11/2026"
         },
         {
           "year": 2031,
@@ -1619,8 +1643,8 @@
           "year": 2027,
           "status": "owed",
           "to": "BKN",
-          "note": "Own 2027 first traded outright to Brooklyn",
-          "source": "Brooklyn-New York, 7/6/2024"
+          "note": "Own 2027 first traded outright to Brooklyn, which sent it on to New Orleans top-16 protected: it is New Orleans' at 17-30 and stays Brooklyn's at 1-16. New York keeps none.",
+          "source": "Brooklyn-New York, 7/6/2024; Brooklyn-New Orleans, 12/11/2026"
         },
         {
           "year": 2028,
@@ -2117,8 +2141,8 @@
           "year": 2029,
           "status": "owed",
           "to": "HOU",
-          "note": "Phoenix's own 2029 first is fully conveyed: Houston takes the two most favorable of {HOU, DAL, PHX} and Brooklyn takes the least favorable, so Phoenix keeps none (its pick goes to HOU or BKN depending on ranking).",
-          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024"
+          "note": "Phoenix's own 2029 first is fully conveyed: Houston takes the two most favorable of {HOU, DAL, PHX} and New Orleans (via Brooklyn) takes the least favorable, so Phoenix keeps none (its pick goes to HOU or NOP depending on ranking).",
+          "source": "Brooklyn-Dallas, 2/6/2023; Brooklyn-Indiana-Milwaukee-Phoenix, 2/9/2023; Brooklyn-Houston, 6/26/2024; Brooklyn-New Orleans, 12/11/2026"
         },
         {
           "year": 2030,
@@ -2538,7 +2562,7 @@
           "favorable": "less",
           "protection": "1-5",
           "overlapsPrior": true,
-          "note": "Utah receives the 2nd most favorable (median) of the Utah/Cleveland/Minnesota 2027 firsts; Memphis takes the most favorable, Phoenix the least. Utah's own pick barred from selections 1-5. Same pool as the 2027 ownFirstObligations entry \u2014 Utah nets a single 2027 first (the middle of three).",
+          "note": "Utah receives the 2nd most favorable (median) of the Utah/Cleveland/Minnesota 2027 firsts; Memphis takes the most favorable, Phoenix the least. Utah's own pick barred from selections 1-5. Same pool as the 2027 ownFirstObligations entry — Utah nets a single 2027 first (the middle of three).",
           "source": "Minnesota-Utah, 7/6/2022; Cleveland-Utah, 9/3/2022; Phoenix-Utah, 1/21/2025; Memphis-Utah, 2/3/2026"
         },
         {

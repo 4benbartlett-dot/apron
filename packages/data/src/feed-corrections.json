@@ -140,6 +140,34 @@
       "type": "Trade",
       "detail": "Traded to Phoenix (PHX) from New Orleans (NOP) with a 2032 2nd round pick [PHX right to swap; less favorable of HOU and PHX for NOP] and a 2033 2nd round pick [NOP pick] for Jalen Green and $3 million",
       "why": "The same two picks as on Jalen Green's row; see the note there."
+    },
+    {
+      "date": "Dec 11, 2026",
+      "player": "Jordan Poole",
+      "type": "Trade",
+      "detail": "Traded to Brooklyn (BKN) from New Orleans (NOP) with Trey Murphy III for Michael Porter Jr., Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick]",
+      "why": "Spotrac prints the four picks bare. NBA.com (Dec 11): New Orleans receives \"a top-16 protected pick in 2027 that originally belonged to the Knicks\", \"the least favorable 2029 pick of the Phoenix Suns, Houston Rockets and Dallas Mavericks\", and second-round picks \"in 2027 via the Los Angeles Lakers and in 2028, the Nets' own pick\". The Pelicans announced the trade complete on Dec 11. RealGM's ledger, re-pulled Dec 11, has the same four: New York's 2027 first to New Orleans at 17-30 and kept by Brooklyn at 1-16, with nothing owed after; the least favorable of Houston's, Dallas's and Phoenix's 2029 firsts; the Lakers' 2027 second, which conveys only if the Lakers send a 2027 first to Memphis; and Brooklyn's 2028 second."
+    },
+    {
+      "date": "Dec 11, 2026",
+      "player": "Trey Murphy III",
+      "type": "Trade",
+      "detail": "Traded to Brooklyn (BKN) from New Orleans (NOP) with Jordan Poole for Michael Porter Jr., Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick]",
+      "why": "The same four picks as on Jordan Poole's row; see the note there."
+    },
+    {
+      "date": "Dec 11, 2026",
+      "player": "Terance Mann",
+      "type": "Trade",
+      "detail": "Traded to New Orleans (NOP) from Brooklyn (BKN) with Michael Porter Jr., a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick] for Trey Murphy III and Jordan Poole",
+      "why": "The same four picks as on Jordan Poole's row; see the note there."
+    },
+    {
+      "date": "Dec 11, 2026",
+      "player": "Michael Porter Jr.",
+      "type": "Trade",
+      "detail": "Traded to New Orleans (NOP) from Brooklyn (BKN) with Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick] for Trey Murphy III and Jordan Poole",
+      "why": "The same four picks as on Jordan Poole's row; see the note there."
     }
   ]
 }

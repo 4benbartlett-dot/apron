@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-11",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
@@ -568,15 +568,15 @@
       "detail": "full",
       "active": [
         {
-          "name": "Michael Porter Jr.",
-          "pos": "SF",
-          "type": "DRK-EXT",
-          "cap": 40806150,
-          "base": 40806150,
+          "name": "Jordan Poole",
+          "pos": "SG",
+          "type": "RK-EXT",
+          "cap": 34044642,
+          "base": 34044642,
           "likely": 0,
-          "unlikely": 0,
+          "unlikely": 3750000,
           "tradeBonus": 0,
-          "guaranteed": 40806150,
+          "guaranteed": 34044642,
           "nonGuaranteed": false
         },
         {
@@ -592,15 +592,15 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Terance Mann",
-          "pos": "SG",
-          "type": "VET-EXT",
-          "cap": 15500000,
-          "base": 15500000,
+          "name": "Trey Murphy III",
+          "pos": "SF",
+          "type": "RK-EXT",
+          "cap": 27000000,
+          "base": 27000000,
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 15500000,
+          "guaranteed": 27000000,
           "nonGuaranteed": false
         },
         {
@@ -764,9 +764,9 @@
       ],
       "summary": {
         "hardCap": null,
-        "activeRoster": 160056358,
-        "capTotal": 160056358,
-        "apronTotal": 160056358
+        "activeRoster": 164794850,
+        "capTotal": 164794850,
+        "apronTotal": 168544850
       }
     },
     "CHA": {
@@ -5511,6 +5511,18 @@
           "nonGuaranteed": false
         },
         {
+          "name": "Jordan Goodwin",
+          "pos": "PG",
+          "type": "FA",
+          "cap": 5864198,
+          "base": 5864198,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 5864198,
+          "nonGuaranteed": false
+        },
+        {
           "name": "Koa Peat",
           "pos": "PF",
           "type": "RK-1ST",
@@ -5716,11 +5728,11 @@
       ],
       "summary": {
         "hardCap": "second_apron",
-        "activeRoster": 181248741,
+        "activeRoster": 187112939,
         "deadMoney": 23197051,
         "capHold": 26150716,
-        "capTotal": 230596508,
-        "apronTotal": 206881789
+        "capTotal": 236460706,
+        "apronTotal": 212745987
       }
     },
     "POR": {
@@ -7000,6 +7012,18 @@
           "nonGuaranteed": false
         },
         {
+          "name": "Michael Porter Jr.",
+          "pos": "SF",
+          "type": "DRK-EXT",
+          "cap": 40806150,
+          "base": 40806150,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 40806150,
+          "nonGuaranteed": false
+        },
+        {
           "name": "Jalen Green",
           "pos": "SG",
           "type": "RK-EXT",
@@ -7012,27 +7036,15 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Jordan Poole",
+          "name": "Terance Mann",
           "pos": "SG",
-          "type": "RK-EXT",
-          "cap": 34044642,
-          "base": 34044642,
-          "likely": 0,
-          "unlikely": 3750000,
-          "tradeBonus": 0,
-          "guaranteed": 34044642,
-          "nonGuaranteed": false
-        },
-        {
-          "name": "Trey Murphy III",
-          "pos": "SF",
-          "type": "RK-EXT",
-          "cap": 27000000,
-          "base": 27000000,
+          "type": "VET-EXT",
+          "cap": 15500000,
+          "base": 15500000,
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 27000000,
+          "guaranteed": 15500000,
           "nonGuaranteed": false
         },
         {
@@ -7263,11 +7275,11 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 199687144,
+        "activeRoster": 194948652,
         "deadMoney": 148828,
         "capHold": 15832689,
-        "capTotal": 215668661,
-        "apronTotal": 203818776
+        "capTotal": 210930169,
+        "apronTotal": 199080284
       }
     },
     "WAS": {

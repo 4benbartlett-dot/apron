@@ -202,7 +202,15 @@ describe("freezes a board move creates are dated like the feed's", () => {
     const c = applyMove(BASE_CONTRACTS, { kind: "trade", label: "t", players: [{ playerId: p.playerId, to: "UTA" }] }).find((x) => x.playerId === p.playerId)!;
     expect(c.teamId).toBe("UTA");
     expect(c.noAggregate).toBe(true);
-    expect(c.aggregateFrom).toBe(plusMonths(SIM_DATE, 2));
+    // Two months on, with the proviso in the same sentence of the agreement:
+    // a player acquired on or before Dec. 16 can be combined again from the
+    // day before the trade deadline (Art. VII §6(j)(4)(i)). This asserted a
+    // bare two months and failed on Dec 11, 2026, when two months is Feb. 11,
+    // the deadline, and the board rightly says Feb. 10.
+    const twoMonths = plusMonths(SIM_DATE, 2);
+    const eve = new Date(Date.parse(`${TRADE_DEADLINE}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
+    const dec16 = `${Number(TRADE_DEADLINE.slice(0, 4)) - 1}-12-16`;
+    expect(c.aggregateFrom).toBe(SIM_DATE <= dec16 && twoMonths > eve ? eve : twoMonths);
   });
 
   it("a matched offer sheet keeps the sheet's 5% raises, and the player a veto, not a freeze", () => {

@@ -101,9 +101,10 @@ describe("a pick has to be the sender's to send", () => {
   });
 
   it("refuses an own first that is owed, forfeited or frozen, each with its reason", () => {
-    // Phoenix's 2027 first is Houston's outright; its 2029 goes to Houston or Brooklyn, depending on the order.
+    // Phoenix's 2027 first is Houston's outright; its 2029 goes to Houston or New Orleans, depending on the order.
+    // (Brooklyn held the least favorable of the three until Dec 11, 2026, when it went to New Orleans with Michael Porter Jr.)
     expect(rule([{ id: "PHX|2027|1", from: "PHX", to: "CHA" }]).unheldPicks[0]!.text).toMatch(/already belongs to Houston Rockets/);
-    expect(rule([{ id: "PHX|2029|1", from: "PHX", to: "CHA" }]).unheldPicks[0]!.text).toMatch(/is already owed to Houston or Brooklyn/);
+    expect(rule([{ id: "PHX|2029|1", from: "PHX", to: "CHA" }]).unheldPicks[0]!.text).toMatch(/is already owed to Houston or New Orleans/);
     expect(rule([{ id: "LAC|2030|1", from: "LAC", to: "UTA" }]).unheldPicks[0]!.text).toMatch(/was forfeited to the league/);
     expect(rule([{ id: "BOS|2032|1", from: "BOS", to: "UTA" }]).unheldPicks[0]!.text).toMatch(/is frozen by a season over the second apron/);
   });

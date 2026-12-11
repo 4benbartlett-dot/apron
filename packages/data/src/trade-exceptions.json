@@ -546,6 +546,19 @@
       ]
     },
     {
+      "team": "NOP",
+      "player": "Trey Murphy III",
+      "amount": 11500000,
+      "expires": "2027-12-11",
+      "singleSource": true,
+      "sources": [
+        "curated"
+      ],
+      "added": {
+        "why": "New Orleans sent Trey Murphy III ($27,000,000) and Jordan Poole ($34,044,642) to Brooklyn on Dec 11 and took back Michael Porter Jr. ($40,806,150) and Terance Mann ($15,500,000). Porter fits against Poole alone (125% of $34,044,642 plus $250,000 is $42,805,803), which leaves Murphy for Mann, and the difference between those two Salaries is an exception good for one year (Art. VII §6(j)). Yossi Gozlan (The Third Apron) reported an $11.5 million exception on Dec 11; Spotrac's Pelicans page does not list it yet."
+      }
+    },
+    {
       "team": "NYK",
       "player": "Dalen Terry",
       "amount": 899118,

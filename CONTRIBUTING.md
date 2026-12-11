@@ -153,7 +153,8 @@ Each is a place to be careful, and a candidate for the same treatment:
   comparison names the player in `DROPPED_BY_THE_PAGE`
   (`externalCapCheck.test.ts`) with the reason. That test fails the day the
   page lists him again or the feed shows a waiver or trade, so the entry
-  cannot outlive its reason. Jordan Goodwin, Dec 8, 2026, is the first.
+  cannot outlive its reason. Jordan Goodwin, Dec 8, 2026, was the first;
+  Spotrac listed him again by Dec 11.
 - **Outside trackers are leads, not answers.** Adopt a figure when reporting
   or the agreement's arithmetic supports it; otherwise name the disagreement
   in the test that compares the two (`externalCapCheck.test.ts` keeps each one
