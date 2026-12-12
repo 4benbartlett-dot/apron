@@ -219,6 +219,32 @@ export interface EarlySeasonCalibration {
   bySeason: (EarlySeasonFit & { season: number })[];
   leaveOneSeasonOut: { season: number; M: number; rmse: number; priorOnly: number }[];
   priorSlope: number;
+  /** What three past seasons miss about a player's age: BPM added to his
+   * preseason read, `slopePerYear × (age − zeroAt)` with age held to
+   * `flatBelow`..`flatAbove`. `heldOut` is the rest-of-season error with one
+   * weight, without the curve and with it. */
+  ageCurve: {
+    slopePerYear: number;
+    zeroAt: number;
+    flatBelow: number;
+    flatAbove: number;
+    n: number;
+    heldOut: { oneWeight: number; withCurve: number };
+    byAge: { age: string; n: number; restAgainstPrior: number }[];
+  };
+  /** The minutes a veteran's read is worth, by how his season compares with
+   * it: `atRead` when he is playing to it, `hot` once he is `saturatesAt` BPM
+   * above, `cold` once he is that far below. */
+  startWeights: {
+    atRead: number;
+    hot: number;
+    cold: number;
+    saturatesAt: number;
+    oneWeightWithCurve: number;
+    heldOut: { withCurve: number; withCurveAndWeights: number };
+  };
+  /** Each season scored by a curve and weights fitted on the other four. */
+  heldOutBySeason: { season: number; oneWeight: number; withCurve: number; withCurveAndWeights: number; slopePerYear: number; atRead: number; hot: number; cold: number; saturatesAt: number }[];
   /** Rookies, fitted apart: their prior is what draft slot alone said.
    * `priorMinutes` is the weight the board uses, `pooled.M` the fit. */
   rookies: {

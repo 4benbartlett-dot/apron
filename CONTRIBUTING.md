@@ -247,6 +247,32 @@ one trade with three guesses and became five the next day.)
   the visitor's browser under `DAILY_KEY`, as the answer given to each trade
   and whether it was right.
 
+## Ratings and projections
+
+Every constant in a rating is a fit with a held-out score beside it, and the
+test that reads the fit fails when the number and the evidence part ways.
+
+- **A player's rating** is his last three seasons moved to his age now
+  (`ageShiftBpm`), blended with this season by minutes (`multiYearBpm`), at
+  a weight that depends on which way he is going (`priorMinutesAt`). The age
+  line and the weights are fitted by
+  `packages/data/scripts/calibrate-early-season.mjs` on five seasons of
+  Basketball-Reference pages and written to `early-season-calibration.json`
+  with each season scored by a fit on the other four. `earlySeason.test.ts`
+  holds a re-run to that.
+- **Past 32 a player is aged once.** `ageMult` already takes value from him,
+  so the age line gives way by that much. Change one and the other has to
+  follow.
+- **The team panel rates a player as the board does.**
+  `projectionCalibration.test.ts` and `rosterNeed.test.ts` build each past
+  season's players with the board's own aging functions. Until Dec 11, 2026
+  the panel aged nobody while the board did. After a change to how a player
+  is rated, re-run the panel, put what it prints into `calibration` in
+  `team-strength-2026.json`, and rebaseline.
+- **A change is reported with what it did not do.** The age line cut the
+  player error from 1.773 to 1.714 and left the team error where the age
+  multiplier alone had it (3.48). Both numbers are in the code beside it.
+
 ## Writing
 
 Site copy and commit messages are plain statements: what happened, what the

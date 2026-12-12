@@ -3222,11 +3222,15 @@ const BPM_TO_AV = 3.6; // av ≈ 50 + 3.6·BPM (Jokić ~+13 → ~97, replacement
 /**
  * His BPM for the games left: the preseason read below, moved by 2026-27 to
  * date at the weight five past seasons say it deserves. The prior is worth
- * EARLY_SEASON.priorMinutes (≈1,000) minutes of this season's play
+ * about a thousand minutes of this season's play
  * (scripts/calibrate-early-season.mjs: 8 to 39 games into 2021-22 → 2025-26,
  * against the rest of each season; it beat the prior alone in all five
  * seasons held out). So a 260-minute start is a fifth of his number, and
  * by midseason this season is most of it.
+ *
+ * How much a thousand is depends on which way he is going (priorMinutesAt):
+ * a player ahead of his read mostly stays ahead, and one behind it mostly
+ * comes back.
  *
  * Off (`_inSeason = false`) for the season simulator's prior only: BPM is
  * built to sum to the team's net rating, so a blended roster already carries
@@ -3237,8 +3241,9 @@ function multiYearBpm(playerId: string): number {
   const prior = preseasonBpm(playerId);
   const now = _inSeason ? PLAYER_STATS_2027[playerId] : undefined;
   if (!now?.mp || now.bpm == null || !Number.isFinite(now.bpm)) return prior;
-  const M = priorMinutesFor(playerId);
-  return (prior * M + fitClamp(now.bpm, -12, 15) * now.mp) / (M + now.mp);
+  const season = fitClamp(now.bpm, -12, 15);
+  const M = priorMinutesAt(playerId, season - prior);
+  return (prior * M + season * now.mp) / (M + now.mp);
 }
 
 /** A rookie here is what he was in the back-test: on a rookie projection,
@@ -3251,7 +3256,7 @@ function isRookie(playerId: string): boolean {
 
 /**
  * The minutes of this season's play a player's preseason read is worth. A
- * veteran's is three NBA seasons and is worth about 1,025. A rookie's is a
+ * veteran's is three NBA seasons and is worth about 1,000 at his read. A rookie's is a
  * projection from draft slot and college, and is worth less: on the rookies
  * of the same five seasons, with draft slot as the prior, the best fit was
  * 525 and the error was nearly flat from 400 to 750. The board's projection
@@ -3259,7 +3264,69 @@ function isRookie(playerId: string): boolean {
  * season is 40% of his number, a veteran's a third.
  */
 export function priorMinutesFor(playerId: string): number {
-  return isRookie(playerId) ? EARLY_SEASON.rookies.priorMinutes : EARLY_SEASON.priorMinutes;
+  return isRookie(playerId) ? EARLY_SEASON.rookies.priorMinutes : EARLY_SEASON.startWeights.atRead;
+}
+
+/**
+ * The same, for a player whose season is `gap` BPM from his preseason read.
+ *
+ * One weight treats a hot start and a cold one alike, and they are not alike.
+ * On the same five seasons, with the age curve on the read: a player ahead
+ * of it mostly stayed ahead, so his read is worth fewer minutes (700 once he
+ * is a point of BPM above it); a player behind it mostly came back, so his
+ * is worth more (2,500 once he is a point below). In between the weight
+ * slides, so nobody jumps on one game. Held out by season it cut the
+ * rest-of-season error from 1.714 to 1.697, and beat one weight in four of
+ * the five.
+ *
+ * At 700 minutes: a player on a hot start has this season as half his
+ * number, one on a cold start as a fifth. `cold / atRead` is under e, which
+ * is what keeps the blend monotone: playing worse never raises a rating
+ * (earlySeason.test.ts checks it). A rookie keeps one weight; his read is a
+ * projection of this season, and the fit did not cover him.
+ */
+export function priorMinutesAt(playerId: string, gap: number): number {
+  if (isRookie(playerId)) return EARLY_SEASON.rookies.priorMinutes;
+  const { atRead, hot, cold, saturatesAt } = EARLY_SEASON.startWeights;
+  const t = Math.min(Math.abs(gap), saturatesAt) / saturatesAt;
+  return atRead * Math.pow((gap >= 0 ? hot : cold) / atRead, t);
+}
+
+/**
+ * What three past seasons miss about a player's age, in BPM.
+ *
+ * The preseason read is the three seasons before this one, and a player is
+ * not the age he was in them. Over the rest of 2021-22 through 2025-26,
+ * players of 22 and 23 beat that read by 0.7 to 0.9 BPM and players of 31 to
+ * 34 fell short of it by 0.6 to 1.1. The fit is a line: 0.154 BPM a year,
+ * zero at 26.7, flat below 22 and above 34, and centered so the league's
+ * ratings add up to what they did. Held out by season it cut the
+ * rest-of-season error from 1.773 to 1.714, in all five seasons.
+ *
+ * It is a gain about players. On 240 team-seasons the team projection's
+ * error is 3.513 with no aging, 3.481 with ageMult alone and 3.484 with
+ * both, so for teams the line is a wash on top of what ageMult already did
+ * (projectionCalibration.test.ts ages players as the board does).
+ */
+export function ageLineBpm(age: number): number {
+  const { slopePerYear, zeroAt, flatBelow, flatAbove } = EARLY_SEASON.ageCurve;
+  return slopePerYear * (fitClamp(age, flatBelow, flatAbove) - zeroAt);
+}
+
+/** What ageMult takes from a player for each year past 32, in BPM: 1.7% of an
+ * Apron Value near 55, at 2.34 points of value to a point of BPM. */
+const AGE_MULT_AS_BPM = 0.4;
+
+/**
+ * The age line as the board applies it. Past 32 the board already ages a
+ * player (ageMult), so the line gives way by what that takes and is gone by
+ * 35; the two are never both charged in full. A typical player past 32 is
+ * aged by about the line in all, and nobody is aged less than he was before
+ * the line existed.
+ */
+export function ageShiftBpm(age: number): number {
+  const line = ageLineBpm(age);
+  return age <= 32 ? line : Math.min(0, line + AGE_MULT_AS_BPM * (age - 32));
 }
 
 /** A player's three-year weighted BPM — his recent body of work, so a single
@@ -3292,7 +3359,9 @@ function preseasonBpm(playerId: string): number {
     // a small sample without biasing the league aggregate down.
     const raw = num / den;
     const shrink = totalMp / (totalMp + 350);
-    return raw * shrink;
+    // Three past seasons, moved to the age he is now. Not for a projected
+    // player below: a rookie's projection is already a read on this season.
+    return raw * shrink + ageShiftBpm(ageOf(playerId));
   }
   // No qualifying NBA minutes (a rookie, or a returning vet) — fall back to his
   // projected BPM (draft slot + college + consensus, or the returning-vet read)
@@ -3317,7 +3386,7 @@ function accoladeBonus(playerId: string): number {
 
 /** Gentle forward-aging past ~32, so a 40+ great still declines (but the
  * multi-year BPM already carries most of the age signal, so this is light). */
-function ageMult(age: number): number {
+export function ageMult(age: number): number {
   return age <= 32 ? 1 : Math.max(0.84, 1 - (age - 32) * 0.017);
 }
 

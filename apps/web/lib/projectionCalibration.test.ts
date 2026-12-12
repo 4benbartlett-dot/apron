@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { Contract } from "@apron/cba-engine";
 import { TEAM_CALIBRATION } from "@apron/data";
 import {
-  allocateRotation, teamDimensions, teamFit, eligiblePositions, positionSharesOf,
+  allocateRotation, teamDimensions, teamFit, eligiblePositions, positionSharesOf, ageShiftBpm, ageMult,
   type SeasonCtx,
 } from "@/lib/league";
 
@@ -50,13 +50,18 @@ function priorForm(id: string, year: string) {
   ].filter((x) => x.s && Number.isFinite(x.s.bpm) && (x.s.mp ?? 0) > 200);
   if (!seasons.length) return { av: REPLACEMENT_AV, mpg: 12, d: LEAGUE_DIM, age: 23 };
   const ws = seasons.reduce((t, x) => t + x.w, 0);
-  const bpm = seasons.reduce((t, x) => t + x.s!.bpm! * x.w, 0) / ws;
+  // Two past seasons, aged as the board ages a player: the age line on his
+  // BPM and, past 32, the age multiplier on his value. Until Dec 11, 2026
+  // this panel aged nobody. CV-RMSE: 3.513 with no aging, 3.481 with the
+  // multiplier alone, 3.484 with both.
+  const age = (seasons[0]!.s!.age ?? 26) + 1;
+  const bpm = seasons.reduce((t, x) => t + x.s!.bpm! * x.w, 0) / ws + ageShiftBpm(age);
   const mp = seasons.reduce((t, x) => t + (x.s!.mp ?? 0) * x.w, 0) / ws;
   return {
-    av: REPLACEMENT_AV + (50 + BPM_TO_AV * bpm - REPLACEMENT_AV) * Math.min(1, mp / 1200),
+    av: REPLACEMENT_AV + ((50 + BPM_TO_AV * bpm) * ageMult(age) - REPLACEMENT_AV) * Math.min(1, mp / 1200),
     mpg: seasons[0]!.s!.mpg ?? 20,
     d: seasons[0]!.d ?? LEAGUE_DIM,
-    age: (seasons[0]!.s!.age ?? 26) + 1,
+    age,
   };
 }
 

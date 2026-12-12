@@ -1,6 +1,6 @@
 {
   "source": "Basketball-Reference advanced pages: final (bref) and season-to-date (Wayback Machine snapshots)",
-  "asOf": "2026-11-20",
+  "asOf": "2026-12-11",
   "seasons": [
     "2021-22",
     "2022-23",
@@ -13,7 +13,7 @@
   "pooled": {
     "M": 1025,
     "rmse": 1.7717,
-    "priorOnly": 1.8837,
+    "priorOnly": 1.8836,
     "seasonOnly": 3.2225,
     "n": 7002
   },
@@ -22,21 +22,21 @@
       "days": 13,
       "games": 10,
       "M": 1150,
-      "rmse": 1.7517,
-      "priorOnly": 1.8104,
-      "seasonOnly": 3.8473,
+      "rmse": 1.7516,
+      "priorOnly": 1.8103,
+      "seasonOnly": 3.8474,
       "n": 1748,
-      "atPooledM": 1.7523
+      "atPooledM": 1.7522
     },
     {
       "days": 27,
       "games": 14,
       "M": 1025,
-      "rmse": 1.7424,
-      "priorOnly": 1.8374,
+      "rmse": 1.7423,
+      "priorOnly": 1.8373,
       "seasonOnly": 3.274,
       "n": 1774,
-      "atPooledM": 1.7424
+      "atPooledM": 1.7423
     },
     {
       "days": 42,
@@ -44,17 +44,17 @@
       "M": 1075,
       "rmse": 1.7867,
       "priorOnly": 1.9062,
-      "seasonOnly": 2.8737,
+      "seasonOnly": 2.8738,
       "n": 1772,
-      "atPooledM": 1.7869
+      "atPooledM": 1.7868
     },
     {
       "days": 75,
       "games": 38,
       "M": 875,
       "rmse": 1.8224,
-      "priorOnly": 2.0276,
-      "seasonOnly": 2.4148,
+      "priorOnly": 2.0275,
+      "seasonOnly": 2.4149,
       "n": 1708,
       "atPooledM": 1.824
     }
@@ -95,9 +95,9 @@
     {
       "season": 2026,
       "M": 750,
-      "rmse": 1.778,
-      "priorOnly": 1.9408,
-      "seasonOnly": 3.007,
+      "rmse": 1.7778,
+      "priorOnly": 1.9404,
+      "seasonOnly": 3.0071,
       "n": 1415
     }
   ],
@@ -129,11 +129,179 @@
     {
       "season": 2026,
       "M": 1125,
-      "rmse": 1.7876,
-      "priorOnly": 1.9408
+      "rmse": 1.7874,
+      "priorOnly": 1.9404
     }
   ],
   "priorSlope": 0.931,
+  "ageCurve": {
+    "note": "Added to the three-season prior before the blend: slopePerYear × (age − zeroAt), with age held to flatBelow..flatAbove. Age is Basketball-Reference's season age (on Feb 1). byAge is what the rest of each season did against the prior, minutes-weighted and centered, for the record.",
+    "slopePerYear": -0.1538,
+    "zeroAt": 26.66,
+    "flatBelow": 22,
+    "flatAbove": 34,
+    "n": 7002,
+    "heldOut": {
+      "oneWeight": 1.7731,
+      "withCurve": 1.7139
+    },
+    "byAge": [
+      {
+        "age": "20 and under",
+        "n": 168,
+        "restAgainstPrior": 0.33
+      },
+      {
+        "age": "21",
+        "n": 400,
+        "restAgainstPrior": 0.67
+      },
+      {
+        "age": "22",
+        "n": 560,
+        "restAgainstPrior": 0.93
+      },
+      {
+        "age": "23",
+        "n": 632,
+        "restAgainstPrior": 0.7
+      },
+      {
+        "age": "24",
+        "n": 739,
+        "restAgainstPrior": 0.22
+      },
+      {
+        "age": "25",
+        "n": 722,
+        "restAgainstPrior": 0.18
+      },
+      {
+        "age": "26",
+        "n": 616,
+        "restAgainstPrior": 0.23
+      },
+      {
+        "age": "27",
+        "n": 548,
+        "restAgainstPrior": 0.06
+      },
+      {
+        "age": "28",
+        "n": 494,
+        "restAgainstPrior": -0.32
+      },
+      {
+        "age": "29",
+        "n": 427,
+        "restAgainstPrior": -0.41
+      },
+      {
+        "age": "30",
+        "n": 362,
+        "restAgainstPrior": -0.56
+      },
+      {
+        "age": "31",
+        "n": 327,
+        "restAgainstPrior": -0.95
+      },
+      {
+        "age": "32",
+        "n": 261,
+        "restAgainstPrior": -0.62
+      },
+      {
+        "age": "33",
+        "n": 227,
+        "restAgainstPrior": -0.91
+      },
+      {
+        "age": "34",
+        "n": 166,
+        "restAgainstPrior": -1.06
+      },
+      {
+        "age": "35",
+        "n": 127,
+        "restAgainstPrior": -1.32
+      },
+      {
+        "age": "36 and over",
+        "n": 226,
+        "restAgainstPrior": -0.85
+      }
+    ]
+  },
+  "startWeights": {
+    "note": "M by how far a player's season is from his read (early − prior, with the age curve on the prior): atRead at zero, hot at saturatesAt BPM or more above, cold at that far or more below, geometric in between. cold / atRead is held under e so the blend stays monotone.",
+    "atRead": 1000,
+    "hot": 700,
+    "cold": 2500,
+    "saturatesAt": 1,
+    "oneWeightWithCurve": 1250,
+    "heldOut": {
+      "withCurve": 1.7139,
+      "withCurveAndWeights": 1.6972
+    }
+  },
+  "heldOutBySeason": [
+    {
+      "season": 2022,
+      "oneWeight": 1.9487,
+      "withCurve": 1.8507,
+      "withCurveAndWeights": 1.801,
+      "slopePerYear": -0.1417,
+      "atRead": 900,
+      "hot": 700,
+      "cold": 2000,
+      "saturatesAt": 1
+    },
+    {
+      "season": 2023,
+      "oneWeight": 1.6396,
+      "withCurve": 1.5901,
+      "withCurveAndWeights": 1.5921,
+      "slopePerYear": -0.1595,
+      "atRead": 1200,
+      "hot": 700,
+      "cold": 3000,
+      "saturatesAt": 1
+    },
+    {
+      "season": 2024,
+      "oneWeight": 1.6313,
+      "withCurve": 1.5575,
+      "withCurveAndWeights": 1.5566,
+      "slopePerYear": -0.1516,
+      "atRead": 1200,
+      "hot": 600,
+      "cold": 3000,
+      "saturatesAt": 1
+    },
+    {
+      "season": 2025,
+      "oneWeight": 1.8515,
+      "withCurve": 1.789,
+      "withCurveAndWeights": 1.779,
+      "slopePerYear": -0.1514,
+      "atRead": 1200,
+      "hot": 700,
+      "cold": 3000,
+      "saturatesAt": 1
+    },
+    {
+      "season": 2026,
+      "oneWeight": 1.7874,
+      "withCurve": 1.7773,
+      "withCurveAndWeights": 1.7555,
+      "slopePerYear": -0.1646,
+      "atRead": 1200,
+      "hot": 800,
+      "cold": 3000,
+      "saturatesAt": 1
+    }
+  ],
   "rookies": {
     "note": "Prior is draft slot alone (a + b·ln(pick), fitted on the other four classes). The board's projection also reads college production, so its prior is somewhat better and this M is, if anything, low.",
     "players": 203,

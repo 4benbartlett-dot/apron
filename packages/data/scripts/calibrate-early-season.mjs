@@ -28,12 +28,36 @@
 // set between the fit and the veterans' M for that reason; the output reports
 // the error at all three.
 //
+// Two more things are fitted on the same samples (Dec 11, 2026), each scored
+// on a season it was not fitted on:
+//
+//   the age curve     The prior is three past seasons, and a player is not the
+//                     age he was in them. Over the rest of a season the young
+//                     beat that read and the old fall short of it: a line in
+//                     age, flat below 22 and above 34, centered so it adds
+//                     nothing league-wide. It goes on the prior before the
+//                     blend.
+//   the start weights One M for everyone treats a hot start and a cold one
+//                     alike. They are not alike: a player ahead of his read
+//                     mostly stays ahead, and one behind it mostly comes
+//                     back. M is a ramp in (early − prior): `atRead` when he
+//                     is playing to his read, down to `hot` once he is
+//                     `saturatesAt` BPM above it, up to `cold` once he is that
+//                     far below. cold / atRead is held under e, which keeps
+//                     the blend monotone: playing worse never raises a rating.
+//
+// Neither is fitted for rookies; a rookie's prior is a projection of his
+// rookie year, and he keeps one weight.
+//
 //   node scripts/calibrate-early-season.mjs
 //
-// Pages are cached in $TMPDIR/apron-bref-cache, so a re-run is offline.
+// Pages are cached in $TMPDIR/apron-bref-cache, so a re-run is offline. The
+// Wayback Machine refused this runtime's fetch on Dec 11, 2026 (429 on every
+// try) while answering curl, so its pages are pulled with curl.
 // Output: src/early-season-calibration.json
 
 import { load } from "cheerio";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -68,6 +92,19 @@ async function cached(key, fetcher) {
   return body;
 }
 
+/** A Wayback Machine page, by curl. A capture is stored compressed, so curl
+ * is told to decompress it, and a page without what was asked for is not kept. */
+async function getArchived(url, pause, mustHave) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const body = execFileSync("curl", ["-s", "-f", "-L", "--compressed", "--max-time", "90", "-A", UA, url], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+      if (body.includes(mustHave)) { await sleep(pause); return body; }
+    } catch { /* a refusal or a timeout: wait and try again */ }
+    await sleep(20000 * (attempt + 1));
+  }
+  throw new Error(`gave up on ${url}`);
+}
+
 async function get(url, pause) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(url, { headers: { "User-Agent": UA } });
@@ -94,7 +131,7 @@ function parse(html) {
     const id = (href.match(/\/players\/\w\/([^.]+)\.html/) || [])[1];
     if (!id) return;
     const n = (s) => Number($tr.find(`[data-stat="${s}"]`).first().text().trim() || NaN);
-    const row = { bpm: n("bpm"), mp: n("mp"), g: n("g") || n("games") };
+    const row = { bpm: n("bpm"), mp: n("mp"), g: n("g") || n("games"), age: n("age") };
     if (!Number.isFinite(row.mp)) return;
     const prev = out.get(id);
     if (!prev || row.mp > prev.mp) out.set(id, row);
@@ -112,17 +149,18 @@ async function snapshot(season, days) {
   const ymd = target.toISOString().slice(0, 10).replace(/-/g, "");
   const list = JSON.parse(
     await cached(`cdx-${season}.json`, () =>
-      get(
+      getArchived(
         `http://web.archive.org/cdx/search/cdx?url=basketball-reference.com/leagues/NBA_${season}_advanced.html` +
           `&from=${season - 1}1015&to=${season}0420&output=json&fl=timestamp&filter=statuscode:200`,
-        1000,
+        3000,
+        "timestamp",
       ),
     ),
   ).slice(1).map((r) => r[0]);
   // The snapshot nearest the target day.
   const ts = list.sort((a, b) => Math.abs(Number(a.slice(0, 8)) - Number(ymd)) - Math.abs(Number(b.slice(0, 8)) - Number(ymd)))[0];
   const html = await cached(`snap-${season}-${ts}.html`, () =>
-    get(`https://web.archive.org/web/${ts}id_/https://www.basketball-reference.com/leagues/NBA_${season}_advanced.html`, 1500),
+    getArchived(`https://web.archive.org/web/${ts}id_/https://www.basketball-reference.com/leagues/NBA_${season}_advanced.html`, 5000, 'data-stat="bpm"'),
   );
   return { ts, rows: parse(html) };
 }
@@ -200,7 +238,7 @@ for (const season of Object.keys(OPENERS).map(Number)) {
         if (pick) rookieSamples.push({ id, season, days, games, pick, early: clamp(e.bpm, -12, 15), mpEarly: e.mp, rest, mpRest });
         continue;
       }
-      samples.push({ season, days, games, prior: p.bpm, early: clamp(e.bpm, -12, 15), mpEarly: e.mp, rest, mpRest });
+      samples.push({ season, days, games, prior: p.bpm, early: clamp(e.bpm, -12, 15), mpEarly: e.mp, rest, mpRest, age: e.age });
       n++;
     }
     cutoffs.push({ season, days, snapshot: ts.slice(0, 8), games, players: n });
@@ -251,6 +289,104 @@ const loso = bySeason.map(({ season }) => {
 let sx = 0, sy = 0, sxx = 0, sxy = 0, sw = 0;
 for (const r of samples) { sw += r.mpRest; sx += r.mpRest * r.prior; sy += r.mpRest * r.rest; sxx += r.mpRest * r.prior ** 2; sxy += r.mpRest * r.prior * r.rest; }
 const priorSlope = (sxy - (sx * sy) / sw) / (sxx - (sx * sx) / sw);
+
+/* ---- The age curve and the start weights ---- */
+const SEASONS = Object.keys(OPENERS).map(Number);
+const aged = samples.filter((r) => Number.isFinite(r.age));
+const weight = (rows) => rows.reduce((s, r) => s + r.mpRest, 0);
+const AGE_FLAT_BELOW = 22, AGE_FLAT_ABOVE = 34;
+
+/** The minutes-weighted line of (rest − prior) on age, flat outside the two
+ * ages, and centered: it is zero at the minutes-weighted mean age, so the
+ * league's ratings sum to what they did. */
+function fitAgeLine(rows) {
+  let w = 0, x = 0, y = 0, xx = 0, xy = 0;
+  for (const r of rows) {
+    const a = clamp(r.age, AGE_FLAT_BELOW, AGE_FLAT_ABOVE), d = r.rest - r.prior;
+    w += r.mpRest; x += r.mpRest * a; y += r.mpRest * d; xx += r.mpRest * a * a; xy += r.mpRest * a * d;
+  }
+  const slope = (xy - (x * y) / w) / (xx - (x * x) / w), zeroAt = x / w;
+  return { slope, zeroAt, at: (age) => slope * (clamp(age, AGE_FLAT_BELOW, AGE_FLAT_ABOVE) - zeroAt) };
+}
+/** M for a player `gap` BPM from his read. */
+const ramp = ({ atRead, hot, cold, saturatesAt }) => (gap) =>
+  gap >= 0
+    ? atRead * Math.pow(hot / atRead, Math.min(gap, saturatesAt) / saturatesAt)
+    : atRead * Math.pow(cold / atRead, Math.min(-gap, saturatesAt) / saturatesAt);
+/** Squared error, minutes-weighted, with an age curve on the prior and M from `Mof(gap)`. */
+function sseWith(rows, curve, Mof) {
+  let e = 0;
+  for (const r of rows) {
+    const p = r.prior + curve(r.age), M = Mof(r.early - p);
+    e += r.mpRest * ((p * M + r.early * r.mpEarly) / (M + r.mpEarly) - r.rest) ** 2;
+  }
+  return e;
+}
+const noCurve = () => 0;
+function bestOneWeight(rows, curve) {
+  let best = { e: Infinity, M: 0 };
+  for (const M of GRID) { if (M < 100) continue; const e = sseWith(rows, curve, () => M); if (e < best.e) best = { e, M }; }
+  return best.M;
+}
+// The ramp is not allowed to saturate inside 1 BPM. The fit would take a
+// steeper one, but at a few hundred minutes a point of BPM is a game or two,
+// and a player near his read should not be thrown from one weight to the
+// other by them.
+const RAMP_GRID = [];
+for (const atRead of [900, 1000, 1100, 1200, 1300, 1400])
+  for (const hot of [400, 500, 600, 700, 800, 900])
+    for (const cold of [1500, 2000, 2500, 3000, 3500, 4000])
+      for (const saturatesAt of [1, 1.5, 2, 3, 4])
+        if (cold / atRead < Math.E && hot < atRead) RAMP_GRID.push({ atRead, hot, cold, saturatesAt });
+function bestRamp(rows, curve) {
+  let best = { e: Infinity };
+  for (const g of RAMP_GRID) { const e = sseWith(rows, curve, ramp(g)); if (e < best.e) best = { e, ...g }; }
+  const { e, ...shape } = best;
+  return shape;
+}
+const err = (rows, curve, Mof) => +Math.sqrt(sseWith(rows, curve, Mof) / weight(rows)).toFixed(4);
+
+// Each season scored by a curve and weights fitted on the other four.
+const heldOut = { oneWeight: 0, withCurve: 0, withCurveAndWeights: 0 };
+const ageBySeason = SEASONS.map((season) => {
+  const train = aged.filter((r) => r.season !== season), test = aged.filter((r) => r.season === season);
+  const M0 = bestOneWeight(train, noCurve), line = fitAgeLine(train), M1 = bestOneWeight(train, line.at), shape = bestRamp(train, line.at);
+  heldOut.oneWeight += sseWith(test, noCurve, () => M0);
+  heldOut.withCurve += sseWith(test, line.at, () => M1);
+  heldOut.withCurveAndWeights += sseWith(test, line.at, ramp(shape));
+  return {
+    season,
+    oneWeight: err(test, noCurve, () => M0),
+    withCurve: err(test, line.at, () => M1),
+    withCurveAndWeights: err(test, line.at, ramp(shape)),
+    slopePerYear: +line.slope.toFixed(4),
+    ...shape,
+  };
+});
+for (const k of Object.keys(heldOut)) heldOut[k] = +Math.sqrt(heldOut[k] / weight(aged)).toFixed(4);
+
+const ageLine = fitAgeLine(aged);
+const allMean = aged.reduce((s, r) => s + r.mpRest * (r.rest - r.prior), 0) / weight(aged);
+const ageCurve = {
+  note: "Added to the three-season prior before the blend: slopePerYear × (age − zeroAt), with age held to flatBelow..flatAbove. Age is Basketball-Reference's season age (on Feb 1). byAge is what the rest of each season did against the prior, minutes-weighted and centered, for the record.",
+  slopePerYear: +ageLine.slope.toFixed(4),
+  zeroAt: +ageLine.zeroAt.toFixed(2),
+  flatBelow: AGE_FLAT_BELOW,
+  flatAbove: AGE_FLAT_ABOVE,
+  n: aged.length,
+  heldOut: { oneWeight: heldOut.oneWeight, withCurve: heldOut.withCurve },
+  byAge: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36].map((age) => {
+    const rows = aged.filter((r) => (age === 20 ? r.age <= 20 : age === 36 ? r.age >= 36 : r.age === age));
+    return { age: age === 20 ? "20 and under" : age === 36 ? "36 and over" : String(age), n: rows.length, restAgainstPrior: +(rows.reduce((s, r) => s + r.mpRest * (r.rest - r.prior), 0) / weight(rows) - allMean).toFixed(2) };
+  }),
+};
+const shape = bestRamp(aged, ageLine.at);
+const startWeights = {
+  note: "M by how far a player's season is from his read (early − prior, with the age curve on the prior): atRead at zero, hot at saturatesAt BPM or more above, cold at that far or more below, geometric in between. cold / atRead is held under e so the blend stays monotone.",
+  ...shape,
+  oneWeightWithCurve: bestOneWeight(aged, ageLine.at),
+  heldOut: { withCurve: heldOut.withCurve, withCurveAndWeights: heldOut.withCurveAndWeights },
+};
 
 /* ---- Rookies ---- */
 // What draft slot said about a rookie season, from the other classes: a
@@ -312,6 +448,9 @@ const result = {
   bySeason,
   leaveOneSeasonOut: loso,
   priorSlope: +priorSlope.toFixed(3),
+  ageCurve,
+  startWeights,
+  heldOutBySeason: ageBySeason,
   rookies,
   cutoffs,
 };
@@ -322,6 +461,11 @@ for (const c of byCutoff) console.log(`  ~${String(c.games).padStart(2)} games: 
 for (const s of bySeason) console.log(`  ${s.season}: best M ${s.M}`);
 for (const l of loso) console.log(`  LOSO ${l.season}: M ${l.M}, prior-only ${l.priorOnly} → ${l.rmse}`);
 console.log(`  slope of rest-of-season BPM on the prior: ${priorSlope.toFixed(3)}`);
+console.log(`\nAge curve: ${ageCurve.slopePerYear} BPM a year, zero at ${ageCurve.zeroAt}, flat below ${AGE_FLAT_BELOW} and above ${AGE_FLAT_ABOVE}`);
+console.log(`  by age: ${ageCurve.byAge.map((a) => `${a.age}: ${a.restAgainstPrior}`).join(", ")}`);
+console.log(`Start weights: ${startWeights.atRead} at the read, ${startWeights.hot} when ${startWeights.saturatesAt}+ above, ${startWeights.cold} when that far below (one weight with the curve: ${startWeights.oneWeightWithCurve})`);
+console.log(`  held out: one weight ${heldOut.oneWeight} → with the age curve ${heldOut.withCurve} → and the start weights ${heldOut.withCurveAndWeights}`);
+for (const s of ageBySeason) console.log(`  ${s.season}: ${s.oneWeight} → ${s.withCurve} → ${s.withCurveAndWeights}  (slope ${s.slopePerYear}; ${s.atRead}/${s.hot}/${s.cold} at ${s.saturatesAt})`);
 console.log(`\nRookies (${rookies.players} rookie seasons, n=${rookiePooled.n}): fit M ${rookiePooled.M}, board uses ${ROOKIE_PRIOR_MINUTES}`);
 console.log(`  RMSE: slot only ${rookiePooled.priorOnly} → at veterans' M ${rookies.atVeteranM} → at ${ROOKIE_PRIOR_MINUTES} ${rookies.atPriorMinutes} → at the fit ${rookiePooled.rmse} (season only ${rookiePooled.seasonOnly})`);
 for (const c of rookies.byCutoff) console.log(`  +${c.days}d: best M ${c.M}, slot only ${c.priorOnly}, veterans' M ${c.atVeteranM}, rookie M ${c.atRookieM}, n=${c.n}`);
