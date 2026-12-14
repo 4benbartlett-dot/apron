@@ -2,6 +2,13 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Drew Peterson",
+      "pos": "F",
+      "date": "Dec 13, 2026",
+      "type": "Signing",
+      "detail": "Signed a Rest-of-Season contract with Chicago Bulls (CHI)"
+    },
+    {
       "player": "Jordan Poole",
       "pos": "SG",
       "date": "Dec 11, 2026",

@@ -135,16 +135,17 @@ describe("today versus the deadline", () => {
   // Jr. (Orlando, Nov. 25, free Feb. 25) and Cam Thomas (Utah, Nov. 30, free
   // Feb. 28). Anyone signed after Nov. 11 joins this list. (Orlando Robinson
   // was on it for a week: Chicago signed him Nov. 13 and waived him on the
-  // 23rd.)
-  it("by the deadline every summer free agent is eligible, and only the long freezes and the November signings are left", () => {
+  // 23rd.) Drew Peterson joined it Dec. 13, when Chicago gave him its 15th
+  // standard contract: free Mar. 13.
+  it("by the deadline every summer free agent is eligible, and only the long freezes and the in-season signings are left", () => {
     // A 10-day can't be traded at all, so whoever is on one today is set
     // aside: Lawson Lovering's with Memphis runs Nov. 27 to Dec. 6.
     const left = active
       .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !tradeableOn(c, TRADE_DEADLINE))
       .map((c) => c.playerName)
       .sort();
-    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"].sort());
-    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
+    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson"].sort());
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
     for (const c of active.filter((x) => x.restriction && /^10-day/.test(x.restriction))) expect(tradeableOn(c, TRADE_DEADLINE), c.playerName).toBe(false);
     expect(tradeableOn(named("Dillon Brooks"), TRADE_DEADLINE)).toBe(true);
   });
