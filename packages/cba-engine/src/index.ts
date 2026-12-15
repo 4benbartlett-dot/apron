@@ -13,7 +13,15 @@ export {
   type CapSheet,
 } from "./derive";
 export { MATCH_RULE_LABEL, matchRuleLabel, maxIncomingSalary, type MatchResult } from "./matching";
-export { validateTrade, tradeableOn, shortDate } from "./trade";
+export {
+  validateTrade,
+  tradeableOn,
+  shortDate,
+  ASSIGNMENT_EXCEPTIONS,
+  assignmentCharge,
+  matchableIncoming,
+  remainingSeasons,
+} from "./trade";
 export {
   spendingPower,
   validateSigning,

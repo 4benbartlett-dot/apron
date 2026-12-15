@@ -11,23 +11,21 @@
  * all. A block now says what it is.
  */
 
-import { validateTrade, violatesStepien, type Trade, type TradeVerdict } from "@apron/cba-engine";
+import { violatesStepien, type Trade, type TradeVerdict } from "@apron/cba-engine";
 import { ACQUIRED_PICKS, frozenFirstOf } from "@apron/data";
 import {
   BASE_CONTRACTS,
   C,
   PICK_YEARS,
-  currentSalary,
   feedStateOf,
-  fitTpePlan,
   freeAgentsOf,
   hardCapDetailFor,
   holdsByTeam,
+  judgeWithExceptions,
   leagueData,
   lockedFirstEncumbrance,
   stepienFindingFor,
   teamMeta,
-  tpeLedger,
   type HardCapDetail,
   type StepienFinding,
 } from "@/lib/league";
@@ -138,22 +136,13 @@ export function ruleOnBaseTrade(input: {
 }): BaseRuling {
   const { teams, players, picks } = input;
   const data = leagueData(BASE_CONTRACTS);
-  let trade: Trade = { teams, players, capHolds: baseHolds(), date: input.date, ...(input.cash?.length ? { cash: input.cash } : {}) };
-  let verdict = validateTrade(data, trade, C);
-  // If matching fails, try absorbing incoming players into a standing
-  // traded-player exception (whole players), and judge that.
-  if (!verdict.legal && verdict.violations.some((x) => x.ruleId === "salary_matching")) {
-    const incomingByTeam: Record<string, { playerId: string; salary: number }[]> = {};
-    for (const p of players) {
-      const c = BASE_CONTRACTS.find((x) => x.playerId === p.playerId);
-      (incomingByTeam[p.to] ??= []).push({ playerId: p.playerId, salary: c ? currentSalary(c) : 0 });
-    }
-    const plan = fitTpePlan(verdict.teams, incomingByTeam, tpeLedger([]));
-    if (plan) {
-      trade = { ...trade, tpeUse: plan };
-      verdict = validateTrade(data, trade, C);
-    }
-  }
+  // If matching fails, a standing traded-player exception or a signing
+  // exception may take the incoming players whole; judge that.
+  const { trade, verdict } = judgeWithExceptions(
+    data,
+    { teams, players, capHolds: baseHolds(), date: input.date, ...(input.cash?.length ? { cash: input.cash } : {}) },
+    [],
+  );
 
   // Stepien, against the real pick ledger.
   const stepien: StepienFinding[] = [];

@@ -16,7 +16,7 @@ import {
   type TeamTradeSummary,
   type MechanismId,
 } from "@apron/cba-engine";
-import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, fitTpePlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
+import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, judgeWithExceptions, EXCEPTION_LABEL, type ExceptionPlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
 import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEgg, rockCrackEgg, subwayEgg, chalkTossEgg, hawkDiveEgg, cigarEgg, swarmEgg, stampedeEgg, summitEgg, assemblyLineEgg, lightYearsEgg, launchEgg, brickyardEgg, theWallEgg, premiereEgg, gritGrindEgg, whiteHotEgg, antlersEgg, northernLightsEgg, beadThrowEgg, bingBongEgg, finaleEgg, bellTollEgg, valleySunriseEgg, dameTimeEgg, theNorthEgg, theRiffEgg, blossomsEgg, perfectionEgg, lotteryEgg, freezeEgg, auditEgg, commissionerEgg, heistEgg, complianceEgg, forfeitEgg, caseFileEgg, fourBouncesEgg, hornEgg, taffyEgg } from "@/components/teamEggs";
 import { forfeituresOf, rulingDateLabel } from "@apron/data";
 import { monitoringOn } from "@/lib/teamPage";
@@ -31,7 +31,7 @@ import { useLeague, dispatchMove, toggleRenounce, decodeMovesParam, useSessionSo
 import { BOARD_KEY } from "@/lib/storageKeys";
 import { provision, provisionForCheck, type Provision } from "@/lib/provisions";
 import { leagueData, SIM_DATE, TRADE_DEADLINE, tradeTiming, YEAR, IN_SEASON, ROSTER_LIMIT, rosterLimitOn, boardFirstYear, SEASON_LENGTH } from "@/lib/league";
-import { tradeableOn, shortDate } from "@apron/cba-engine";
+import { tradeableOn, shortDate, matchableIncoming } from "@apron/cba-engine";
 import { homeHeadline } from "@/lib/phase";
 
 const headline = homeHeadline();
@@ -677,24 +677,16 @@ export default function OffseasonSim() {
     const capHolds = Object.fromEntries(
       board.map((t) => [t, Math.max(0, lg.teamHolds(t) - (stStage?.fromTeam === t ? stStage.hold : 0))]),
     );
-    let tr: Trade = { teams: board, players, capHolds, date: tradeDate, timing: tradeTiming(tradeDate) };
-    let v = validateTrade(boardData, tr, C);
-    // If matching fails, try absorbing incoming players into standing TPEs
-    // (largest exception, whole players) and re-judge.
-    if (!v.legal && v.violations.some((x) => x.ruleId === "salary_matching")) {
-      const incomingByTeam: Record<string, { playerId: string; salary: number }[]> = {};
-      for (const p of players) {
-        const c = boardContracts.find((x) => x.playerId === p.playerId);
-        (incomingByTeam[p.to] ??= []).push({ playerId: p.playerId, salary: c ? currentSalary(c) : 0 });
-      }
-      const plan = fitTpePlan(v.teams, incomingByTeam, tpeLedger(lg.moves));
-      if (plan) {
-        tr = { ...tr, tpeUse: plan };
-        v = validateTrade(boardData, tr, C);
-      }
-    }
+    // If matching fails, a standing TPE (largest exception, whole players) or
+    // a signing exception that can take a contract by assignment absorbs the
+    // incoming players, and that is what gets judged.
+    const { trade: tr, verdict: v } = judgeWithExceptions(
+      boardData,
+      { teams: board, players, capHolds, date: tradeDate, timing: tradeTiming(tradeDate) },
+      lg.moves,
+    );
     return { trade: tr, verdict: v, byTeam: new Map(v.teams.map((t) => [t.teamId, t])) };
-  }, [board, sel, lg, boardData, boardContracts, stStage, tradeDate]);
+  }, [board, sel, lg, boardData, stStage, tradeDate]);
 
   const hasTrade = trade.players.length > 0 || Object.keys(pickSel).length > 0 || swapSel.length > 0;
 
@@ -770,6 +762,9 @@ export default function OffseasonSim() {
     for (const s of swapSel) row(s.favoredTo).labels.push(`’${s.year - 2000} ${s.round === 1 ? "1st" : "2nd"} swap w/ ${s.otherTeam}`);
     for (const [team, use] of Object.entries(trade.tpeUse ?? {})) {
       row(team).tools.push(use.label ?? "TPE");
+    }
+    for (const [team, use] of Object.entries(trade.exceptionUse ?? {})) {
+      row(team).tools.push(`${EXCEPTION_LABEL[use.exception]} exception`);
     }
     return Object.entries(m).map(([team, haul]) => ({ team, ...haul }));
   }, [trade, pickSel, swapSel, lg]);
@@ -976,6 +971,9 @@ export default function OffseasonSim() {
       // TPE plan chosen at staging rides along — the ledger and hard-cap
       // replay both read it back.
       tpeUse: trade.tpeUse,
+      // So does an exception that took a player: a later signing has that
+      // much less of it, and the hard-cap replay reads rows A and B off it.
+      ...(trade.exceptionUse ? { exceptionUse: trade.exceptionUse as Record<string, ExceptionPlan> } : {}),
       // The day it was judged on, so the ledger can be re-judged on that day
       // when an earlier move is taken out.
       ...(tradeDay === "deadline" ? { day: "deadline" as const } : {}),
@@ -1462,14 +1460,19 @@ function TradeVerdict({
   // The cap-nerd detail: on legal deals, how close did the tightest leg come?
   const margins = verdict.teams
     .filter((t) => t.incomingSalary > 0)
-    .map((t) => t.maxIncomingAllowed - (t.incomingSalary - (t.tpeAbsorbed ?? 0)));
+    .map((t) => t.maxIncomingAllowed - matchableIncoming(t));
   const minMargin = margins.length ? Math.min(...margins) : Infinity;
   const tpeDetails = verdict.teams
     .filter((t) => (t.tpeAbsorbed ?? 0) > 0)
     .map((t) => {
       const use = tpeUse?.[t.teamId];
       return `${t.teamId} uses ${fmtM(t.tpeAbsorbed!)} ${use?.label ?? "TPE"}`;
-    });
+    })
+    .concat(
+      verdict.teams
+        .filter((t) => (t.exceptionAbsorbed ?? 0) > 0 && t.exceptionUsed)
+        .map((t) => `${t.teamId} takes ${fmtM(t.exceptionAbsorbed!)} into its ${EXCEPTION_LABEL[t.exceptionUsed!]} exception`),
+    );
   const tpeSummary = legal && tpeDetails.length ? tpeDetails.join(" · ") : null;
   const clearedBy =
     legal && !tpeSummary && minMargin < 999_500

@@ -1,5 +1,5 @@
-import { matchRuleLabel, classifyTier, type ApronTier, type TeamTradeSummary } from "@apron/cba-engine";
-import { C, teamMeta, feedStateOf, isRowFCapped } from "@/lib/league";
+import { ASSIGNMENT_EXCEPTIONS, matchRuleLabel, matchableIncoming, classifyTier, type ApronTier, type AssignmentException, type TeamTradeSummary } from "@apron/cba-engine";
+import { C, EXCEPTION_LABEL, teamMeta, feedStateOf, isRowFCapped } from "@/lib/league";
 import { pickShareLabel, swapShareLabel, type DecodedSwap } from "@/lib/trade-share";
 import { fmtM, hardCapCause } from "@/lib/format";
 
@@ -26,6 +26,8 @@ export interface DocketTeam {
   gets: DocketLine[];
   sends: DocketLine[];
   tpeUse?: { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string };
+  /** A signing exception that took incoming salary by assignment. */
+  exception?: { used: AssignmentException; amount: number };
 }
 
 /** Assemble the docket from a staged trade — the ONE source for the board,
@@ -33,7 +35,14 @@ export interface DocketTeam {
 export function buildDocket(
   players: { playerId: string; from: string; to: string }[],
   picks: Record<string, { from: string; to: string }>,
-  verdictTeams: { teamId: string; incomingSalary: number; outgoingSalary: number; postTradeTier: ApronTier }[],
+  verdictTeams: {
+    teamId: string;
+    incomingSalary: number;
+    outgoingSalary: number;
+    postTradeTier: ApronTier;
+    exceptionAbsorbed?: number;
+    exceptionUsed?: AssignmentException;
+  }[],
   nameOf: (id: string) => string,
   salaryOf: (id: string) => number,
   tpeUse?: Record<string, { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }>,
@@ -67,6 +76,7 @@ export function buildDocket(
         gets: side("to"),
         sends: side("from"),
         tpeUse: tpeUse?.[t.teamId],
+        ...(t.exceptionUsed && t.exceptionAbsorbed ? { exception: { used: t.exceptionUsed, amount: t.exceptionAbsorbed } } : {}),
       };
     });
 }
@@ -99,15 +109,18 @@ export function buildChecks(opts: {
   return [
     ...involved
       // Only claim a matching rule when salary actually needed matching —
-      // a leg fully absorbed by a TPE is legal for a different reason.
-      .filter((t) => t.incomingSalary - (t.tpeAbsorbed ?? 0) > 0)
+      // a leg fully absorbed by an exception is legal for a different reason.
+      .filter((t) => matchableIncoming(t) > 0)
       .map((t) => {
         const absorbed = t.tpeAbsorbed ?? 0;
-        const matchable = t.incomingSalary - absorbed;
+        const viaException = t.exceptionAbsorbed ?? 0;
+        const matchable = matchableIncoming(t);
         const subject =
           absorbed > 0
             ? `${t.teamId} matches ${fmtM(matchable)} after ${fmtM(absorbed)} TPE absorption against ${fmtM(t.outgoingSalary)} out`
-            : `${t.teamId} takes back ${fmtM(t.incomingSalary)} against ${fmtM(t.outgoingSalary)} out`;
+            : viaException > 0
+              ? `${t.teamId} matches ${fmtM(matchable)} after its ${EXCEPTION_LABEL[t.exceptionUsed!]} exception takes ${fmtM(viaException)}, against ${fmtM(t.outgoingSalary)} out`
+              : `${t.teamId} takes back ${fmtM(t.incomingSalary)} against ${fmtM(t.outgoingSalary)} out`;
         return {
           ok: true,
           text: `${subject} — legal under ${matchRuleLabel(t.matchingRule, C)}`,
@@ -122,6 +135,19 @@ export function buildChecks(opts: {
         return {
           ok: true,
           text: `${t.teamId} absorbs ${fmtM(t.tpeAbsorbed!)} into ${label}${kind ? ` (${kind})` : ""} — no matching needed for that salary`,
+        };
+      }),
+    // A signing exception that took a contract by assignment (Art. VII
+    // §6(d)(1), §6(e)(1), §6(g)(1)), and the hard cap rows A and B set.
+    ...involved
+      .filter((t) => (t.exceptionAbsorbed ?? 0) > 0 && t.exceptionUsed)
+      .map((t) => {
+        const row = ASSIGNMENT_EXCEPTIONS[t.exceptionUsed!].row;
+        return {
+          ok: true,
+          text: `${t.teamId} takes ${fmtM(t.exceptionAbsorbed!)} into its ${EXCEPTION_LABEL[t.exceptionUsed!]} exception — no matching needed for that salary${
+            row ? `, and hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the league year` : ""
+          }`,
         };
       }),
     // Row F consequence: spending a Regular-Season-arisen TPE freezes the 1st
@@ -216,7 +242,7 @@ export function tradeConsequences(
   const poss = (t: string) => { const n = teamMeta(t).name; return n.endsWith("s") ? `${n}'` : `${n}'s`; };
   for (const t of teams) {
     const belowAprons = t.preTradeTier !== "first_apron" && t.preTradeTier !== "second_apron";
-    const matchable = t.incomingSalary - (t.tpeAbsorbed ?? 0);
+    const matchable = matchableIncoming(t);
     // Cap-room absorption (§6(j)(1)(v)) triggers no cap; the expanded formula
     // (row E) does — same test the session ledger uses.
     const absorption = Math.max(0, C.salaryCap - t.preTradeSalary - holdsOf(t.teamId)) + t.outgoingSalary + 250_000;
@@ -241,6 +267,23 @@ export function tradeConsequences(
         severity: "cap",
         text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) — they spent a traded-player exception that arose in the regular season (restriction row F).`,
       });
+    }
+    // Rows A and B: the bi-annual and the non-taxpayer mid-level hard-cap a
+    // team that acquires a player with one, as they do a team that signs one.
+    const viaRow = t.exceptionUsed && (t.exceptionAbsorbed ?? 0) > 0 ? ASSIGNMENT_EXCEPTIONS[t.exceptionUsed].row : null;
+    if (viaRow && !cappedNew.has(t.teamId)) {
+      cappedNew.add(t.teamId);
+      const why = `they acquired a player with the ${EXCEPTION_LABEL[t.exceptionUsed!]} exception (Art. VII §2(e), row ${viaRow})`;
+      const already = capped(t.teamId, C.firstApron, "first-apron", why);
+      out.push(
+        already.severity === "note"
+          ? already
+          : {
+              team: t.teamId,
+              severity: "cap",
+              text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the season — ${why}.`,
+            },
+      );
     }
     // Row H / row I: aggregating salaries or sending cash is LEGAL if the team
     // finishes at/below the second apron, but it hard-caps them there for the

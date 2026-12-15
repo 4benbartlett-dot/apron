@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { matchRuleLabel, classifyTier, type ApronTier, type TeamTradeSummary } from "@apron/cba-engine";
-import { C, teamMeta, feedStateOf, isRowFCapped } from "@/lib/league";
+import { ASSIGNMENT_EXCEPTIONS, matchRuleLabel, classifyTier, type ApronTier, type TeamTradeSummary } from "@apron/cba-engine";
+import { C, EXCEPTION_LABEL, teamMeta, feedStateOf, isRowFCapped } from "@/lib/league";
 import { pickShareLabel, swapShareLabel, type DecodedSwap } from "@/lib/trade-share";
 import { fmtM } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
@@ -152,6 +152,15 @@ export function TradeDocket({
               <span className="tabular">
                 {t.tpeUse.label ?? "Traded-player exception"} absorbs {fmtM(t.tpeUse.amount)} ·{" "}
                 {isRowFCapped(t.tpeUse) ? "pre-existing, first-apron hard cap" : "created this offseason"}
+              </span>
+            </div>
+          )}
+          {t.exception && (
+            <div className="border-t border-dashed border-[var(--border)] px-3 py-1.5 text-[10.5px] leading-snug text-[var(--muted)]">
+              <span className="font-semibold uppercase tracking-[0.08em] text-[var(--accent-ink)]">Exception</span>{" "}
+              <span className="tabular">
+                {EXCEPTION_LABEL[t.exception.used].replace(/^./, (ch) => ch.toUpperCase())} takes {fmtM(t.exception.amount)} · no matching needed
+                {ASSIGNMENT_EXCEPTIONS[t.exception.used].row ? " · first-apron hard cap" : ""}
               </span>
             </div>
           )}

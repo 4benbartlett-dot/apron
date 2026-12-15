@@ -1,7 +1,8 @@
-import { matchRuleLabel, shortDate, type ApronTier } from "@apron/cba-engine";
+import { matchRuleLabel, matchableIncoming, shortDate, type ApronTier } from "@apron/cba-engine";
 import { frozenFirstOf } from "@apron/data";
 import {
   BASE_CONTRACTS,
+  EXCEPTION_LABEL,
   teamMeta,
   C,
   lockedFirstEncumbrance,
@@ -201,14 +202,21 @@ export function summarizeTrade(t: string): TradeSummary | null {
     );
     // When the TPE swallows the whole incoming salary there is no "rest" to
     // match — citing a band computed for $0 would be noise.
-    const matchableIn = ts.incomingSalary - (ts.tpeAbsorbed ?? 0);
+    const matchableIn = matchableIncoming(ts);
+    // A signing exception that took a contract by assignment reads the same
+    // way a traded-player exception does: what it took, then the rest.
+    const viaException = ts.exceptionUsed && ts.exceptionAbsorbed ? `${EXCEPTION_LABEL[ts.exceptionUsed]} exception` : undefined;
     const rule =
       ts.incomingSalary > 0 && legPassed
         ? ts.tpeAbsorbed
           ? matchableIn > 0
             ? `${use?.label ?? "TPE"} absorbs ${fmtM(ts.tpeAbsorbed)}; rest ${matchRuleLabel(ts.matchingRule, C)}`
             : `${use?.label ?? "TPE"} absorbs the full ${fmtM(ts.tpeAbsorbed)} — no matching needed`
-          : matchRuleLabel(ts.matchingRule, C)
+          : viaException
+            ? matchableIn > 0
+              ? `${viaException} takes ${fmtM(ts.exceptionAbsorbed!)}; rest ${matchRuleLabel(ts.matchingRule, C)}`
+              : `${viaException} takes the full ${fmtM(ts.exceptionAbsorbed!)} — no matching needed`
+            : matchRuleLabel(ts.matchingRule, C)
         : undefined;
     return {
       team: ts.teamId,

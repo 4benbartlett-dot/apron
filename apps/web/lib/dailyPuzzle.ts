@@ -166,7 +166,7 @@ function whyNotFor(option: string, c: Candidate, j: Judged, date: string): strin
   // The engine ran this check and the trade passed: say so in its words.
   const passed = r.verdict.checks.filter((k) => k.ok && provisionForCheck(k)?.id === option).map((k) => spellOut(k.reason.replace(/\s*\(.*$/, "").replace(/\s+—\s+/, ": ")));
   if (option === "salary-matching") {
-    const absorbed = r.verdict.checks.filter((k) => k.ok && k.ruleId === "tpe_absorption").map((k) => spellOut(k.reason.replace(/\s+—\s+.*$/, ".")));
+    const absorbed = r.verdict.checks.filter((k) => k.ok && (k.ruleId === "tpe_absorption" || k.ruleId === "exception_absorption")).map((k) => spellOut(k.reason.replace(/\s+—\s+.*$/, ".")));
     return [...absorbed, ...passed.map((x) => `${x.replace(/[.:]$/, "")}.`)].join(" ") || "Each team takes back no more than it is allowed.";
   }
   const players = c.players.map((p) => BASE_CONTRACTS.find((x) => x.playerId === p.playerId && !x.deadMoney)!);

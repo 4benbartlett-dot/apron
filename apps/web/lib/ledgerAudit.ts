@@ -104,7 +104,7 @@ export function auditLedger(moves: Move[], base: Contract[] = BASE_CONTRACTS, to
         // broken only if it is blocked on both.
         const days = m.day === "deadline" ? [TRADE_DEADLINE] : [today, TRADE_DEADLINE];
         const verdicts = days.map((date) =>
-          validateTrade(leagueData(cs), { teams, players: moving, capHolds, tpeUse: m.tpeUse, cash: m.cash, date }, C),
+          validateTrade(leagueData(cs), { teams, players: moving, capHolds, tpeUse: m.tpeUse, exceptionUse: m.exceptionUse, cash: m.cash, date }, C),
         );
         if (verdicts.every((v) => !v.legal)) {
           issues.push({ index, text: verdicts[0]!.violations[0]?.reason ?? "The engine no longer clears this trade." });

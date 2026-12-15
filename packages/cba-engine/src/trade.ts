@@ -5,7 +5,7 @@ import type {
   TeamTradeSummary,
   Trade,
   TradeHardCap,
-  TradeVerdict, ApronTier, Contract } from "./types";
+  TradeVerdict, ApronTier, Contract, AssignmentException } from "./types";
 import {
   apronCommittedSalary,
   apronSalaryForYear,
@@ -111,17 +111,80 @@ const CITE = {
 
 type HardCapRow = TradeHardCap["row"];
 const ROW_LEVEL: Record<HardCapRow, TradeHardCap["level"]> = {
+  A: "first_apron",
+  B: "first_apron",
   E: "first_apron",
   F: "first_apron",
   H: "second_apron",
   I: "second_apron",
 };
 const ROW_CITE: Record<HardCapRow, string> = {
+  A: "2023 CBA · Art. VII §2(e)(4), row A — a team that signs or acquires a player with the Bi-annual Exception is hard-capped at the first apron.",
+  B: "2023 CBA · Art. VII §2(e)(4), row B — a team that signs or acquires a player with the Non-Taxpayer Mid-Level Salary Exception is hard-capped at the first apron.",
   E: CITE.hardCap,
   F: CITE.rowF,
   H: CITE.secondApronAggHardCap,
   I: CITE.secondApronCash,
 };
+
+/**
+ * What each signing exception allows when it takes a contract by assignment.
+ * The size is the app's to track; the remaining term and the hard cap are the
+ * agreement's: "the remaining term of a Player Contract acquired by
+ * assignment pursuant to the Bi-annual Exception may not exceed two (2)
+ * Seasons in length" (§6(d)(2)), four for the non-taxpayer mid-level
+ * (§6(e)(2)), three for the room mid-level (§6(g)(2)). The room mid-level is
+ * subject to §6(n) only, not §2(e): it sets no hard cap.
+ */
+export const ASSIGNMENT_EXCEPTIONS: Record<
+  AssignmentException,
+  { name: string; maxRemainingSeasons: number; row: "A" | "B" | null; citation: string }
+> = {
+  bae: {
+    name: "bi-annual exception",
+    maxRemainingSeasons: 2,
+    row: "A",
+    citation: "2023 CBA · Art. VII §6(d)(1)–(2) — the Bi-annual Exception may sign or acquire by assignment; an acquired contract may have no more than two seasons left.",
+  },
+  ntmle: {
+    name: "non-taxpayer mid-level exception",
+    maxRemainingSeasons: 4,
+    row: "B",
+    citation: "2023 CBA · Art. VII §6(e)(1)–(2) — the Non-Taxpayer Mid-Level Salary Exception may sign or acquire by assignment; an acquired contract may have no more than four seasons left.",
+  },
+  room_mle: {
+    name: "room mid-level exception",
+    maxRemainingSeasons: 3,
+    row: null,
+    citation: "2023 CBA · Art. VII §6(g)(1)–(2) — the Mid-Level Salary Exception for Room Teams may sign or acquire by assignment; an acquired contract may have no more than three seasons left.",
+  },
+};
+
+/** Seasons left on a contract, this one included. Option years are part of
+ * the term. */
+export function remainingSeasons(contract: Contract, leagueYear: string): number {
+  return contract.years.filter((y) => y.leagueYear >= leagueYear).length;
+}
+
+/**
+ * What an acquired contract counts against a signing exception: its
+ * "post-assignment Salaries and Unlikely Bonuses" for the current Salary Cap
+ * Year (§6(d)(1), §6(e)(1), §6(g)(1)). Post-assignment: a trade bonus is in.
+ */
+export function assignmentCharge(contract: Contract, c: LeagueConstants): number {
+  const row = contract.years.find((y) => y.leagueYear === c.leagueYear);
+  if (!row) return 0;
+  const salary = contract.tradeKickerPct
+    ? Math.min(c.maxSalary["10+"], row.salary * (1 + contract.tradeKickerPct))
+    : row.salary;
+  return salary + (row.excludedPerformanceBonus ?? 0);
+}
+
+/** Incoming salary that still has to be matched: what no traded-player
+ * exception and no signing exception took. */
+export function matchableIncoming(t: Pick<TeamTradeSummary, "incomingSalary" | "tpeAbsorbed" | "exceptionAbsorbed">): number {
+  return t.incomingSalary - (t.tpeAbsorbed ?? 0) - (t.exceptionAbsorbed ?? 0);
+}
 
 /**
  * Apron Team Salary for `leagueYear` after the trade, counted the way
@@ -150,6 +213,8 @@ function postTradeApronSalaryFor(
 interface TeamLegs {
   outgoingPlayerSalaries: number[];
   incomingPlayerSalaries: number[];
+  /** Who each incoming salary belongs to, in the same order. */
+  incomingPlayerIds: string[];
   /** The same legs valued for a cap-ROOM absorption: a rookie-scale extension
    * in its poison-pill window counts at its §8(g) average here, and only here. */
   incomingRoomSalaries: number[];
@@ -185,6 +250,7 @@ function legsFor(
   const ly = c.leagueYear;
   const outgoingPlayerSalaries: number[] = [];
   const incomingPlayerSalaries: number[] = [];
+  const incomingPlayerIds: string[] = [];
   const incomingRoomSalaries: number[] = [];
   const poisonPillPlayers: TeamLegs["poisonPillPlayers"] = [];
   const outgoingCapSalaries: number[] = [];
@@ -234,6 +300,7 @@ function legsFor(
         ? poisonPillValues(baseIncomingTrade, contract.poisonPillExtensionSalaries).acquiringValue
         : baseIncomingTrade;
       incomingPlayerSalaries.push(baseIncomingTrade);
+      incomingPlayerIds.push(m.playerId);
       incomingRoomSalaries.push(roomValue);
       incomingCapSalaries.push(incomingCap);
       incomingCount += 1;
@@ -246,6 +313,7 @@ function legsFor(
   return {
     outgoingPlayerSalaries,
     incomingPlayerSalaries,
+    incomingPlayerIds,
     incomingRoomSalaries,
     poisonPillPlayers,
     outgoingCapSalaries,
@@ -263,7 +331,8 @@ function legsFor(
  * Scope: salary matching by apron tier, the expanded-matching hard cap, the
  * second-apron no-aggregation (post-trade basis) and no-cash-out rules, trade
  * eligibility freezes, the 2-month post-acquisition aggregation freeze, BYC,
- * and trade kickers. Cap holds, sign-and-trade legality, TPE ledger selection,
+ * trade kickers, and a signing exception that takes a contract by assignment
+ * (size, remaining term, rows A and B). Cap holds, sign-and-trade legality, TPE ledger selection,
  * and the Stepien pick ledger are enforced by the app layer on top of this
  * verdict.
  */
@@ -285,6 +354,7 @@ export function validateTrade(
     const {
       outgoingPlayerSalaries,
       incomingPlayerSalaries,
+      incomingPlayerIds,
       incomingRoomSalaries,
       poisonPillPlayers,
       outgoingCapSalaries,
@@ -366,7 +436,76 @@ export function validateTrade(
     // it still counts fully toward post-trade (apron) salary.
     const tpe = trade.tpeUse?.[teamId];
     const tpeAbsorbed = Math.min(tpe?.amount ?? 0, incomingSalary);
-    const matchable = incomingSalary - tpeAbsorbed;
+
+    // A signing exception that takes contracts by assignment (§6(d)(1),
+    // §6(e)(1), §6(g)(1)). Eric Pincus's Dec 4, 2026 four-team Lakers trade
+    // sent Bronny James to Chicago and Jaden Hardy to Brooklyn for no player
+    // back, each into the room mid-level; until Dec 14 the engine only knew
+    // matching and traded-player exceptions and blocked both legs. The named
+    // players need no matching. They still count toward post-trade salary.
+    const viaException = trade.exceptionUse?.[teamId];
+    let exceptionAbsorbed = 0;
+    if (viaException) {
+      const spec = ASSIGNMENT_EXCEPTIONS[viaException.exception];
+      const taken: Contract[] = [];
+      const problems: string[] = [];
+      for (const id of new Set(viaException.playerIds)) {
+        const at = incomingPlayerIds.indexOf(id);
+        const k = at >= 0 ? findContract(data, id) : undefined;
+        if (!k) {
+          problems.push(`"${id}" is not coming to ${teamId} in this trade`);
+          continue;
+        }
+        taken.push(k);
+        // The value the matching test would have used for him.
+        exceptionAbsorbed +=
+          (incomingSalary === incomingRoom && incomingRoom !== incomingActual ? incomingRoomSalaries[at] : incomingPlayerSalaries[at]) ?? 0;
+      }
+      exceptionAbsorbed = Math.min(exceptionAbsorbed, incomingSalary - tpeAbsorbed);
+      const names = taken.map((k) => k.playerName).join(" and ");
+      const charge = taken.reduce((sum, k) => sum + assignmentCharge(k, c), 0);
+      // Each of these exceptions expires "at the start of the Team's last
+      // game of the Regular Season" (§6(d)(5), §6(e)(6), §6(g)(5)).
+      if (window) problems.push(`the ${spec.name} expired with the Regular Season`);
+      for (const k of taken) {
+        const left = remainingSeasons(k, c.leagueYear);
+        if (left > spec.maxRemainingSeasons) {
+          problems.push(
+            `${k.playerName} has ${left} seasons left on his contract, and the ${spec.name} can take one with no more than ${spec.maxRemainingSeasons}`,
+          );
+        }
+      }
+      if (charge > viaException.available + EPSILON) {
+        problems.push(
+          `${names || "the contracts named"} count${taken.length === 1 ? "s" : ""} ${fmt(charge)} against it (salary and unlikely bonuses) and ${teamId} has ${fmt(viaException.available)} of it left`,
+        );
+      }
+      checks.push({
+        ruleId: "exception_absorption",
+        ok: problems.length === 0,
+        teamId,
+        reason: problems.length === 0
+          ? `${teamId} takes ${names} into its ${spec.name} (${fmt(charge)} of the ${fmt(viaException.available)} it has left) — that salary needs no matching.`
+          : `${teamId} cannot use its ${spec.name} here: ${problems.join("; ")}.`,
+        citation: spec.citation,
+      });
+      // Rows A and B: the bi-annual and the non-taxpayer mid-level cannot
+      // leave the team over the first apron, and using one hard-caps it there.
+      if (spec.row) {
+        rows.add(spec.row);
+        const apronOk = post <= c.firstApron + EPSILON;
+        checks.push({
+          ruleId: "exception_first_apron",
+          ok: apronOk,
+          teamId,
+          reason: apronOk
+            ? `${teamId} acquires a player with its ${spec.name} and stays under the first apron (${fmt(post)} ≤ ${fmt(c.firstApron)}) — hard-capped there for the year.`
+            : `${teamId} cannot acquire a player with its ${spec.name}: it would finish at ${fmt(post)}, over the first apron (${fmt(c.firstApron)}) — restriction-table row ${spec.row}.`,
+          citation: ROW_CITE[spec.row],
+        });
+      }
+    }
+    const matchable = incomingSalary - tpeAbsorbed - exceptionAbsorbed;
 
     teams.push({
       teamId,
@@ -381,6 +520,7 @@ export function validateTrade(
       maxIncomingAllowed: match.maxIncoming,
       matchingRule: match.rule,
       ...(tpeAbsorbed > 0 ? { tpeAbsorbed } : {}),
+      ...(viaException && exceptionAbsorbed > 0 ? { exceptionAbsorbed, exceptionUsed: viaException.exception } : {}),
     });
 
     if (tpeAbsorbed > 0) {
@@ -427,12 +567,12 @@ export function validateTrade(
       reason: matchOk
         ? `${teamId} sends ${fmt(outgoingSalary)} and takes back ${fmt(
             matchable,
-          )}${tpeAbsorbed > 0 ? " (after TPE absorption)" : ""} — within its ${fmt(match.maxIncoming)} limit (${match.ruleLabel}${allowanceNote}).`
+          )}${tpeAbsorbed > 0 ? " (after TPE absorption)" : exceptionAbsorbed > 0 ? " (after what its exception takes)" : ""} — within its ${fmt(match.maxIncoming)} limit (${match.ruleLabel}${allowanceNote}).`
         : `${teamId} can take back at most ${fmt(match.maxIncoming)} for ${fmt(
             outgoingSalary,
           )} sent out (${match.ruleLabel}${allowanceNote}), but is acquiring ${fmt(
             matchable,
-          )}${tpeAbsorbed > 0 ? " outside its TPE" : ""} — over by ${fmt(matchable - match.maxIncoming)}.`,
+          )}${tpeAbsorbed > 0 ? " outside its TPE" : exceptionAbsorbed > 0 ? " outside its exception" : ""} — over by ${fmt(matchable - match.maxIncoming)}.`,
       citation: isApronTeam ? CITE.apronMatching : CITE.matching,
     });
 
@@ -546,25 +686,28 @@ export function validateTrade(
     }
 
     // --- Hard caps, and the §2(e)(2)(ii) Subsequent-Salary-Cap-Year test ---
+    // Rows A and B are not among rows E–J: they bind the trade's own year only.
+    const rowsEJ = new Set<HardCapRow>([...rows].filter((r) => r !== "A" && r !== "B"));
     for (const row of rows) {
+      const nextYearToo = window != null && rowsEJ.has(row);
       hardCaps.push({
         teamId,
         row,
         level: ROW_LEVEL[row],
-        leagueYears: window ? [c.leagueYear, window.subsequentYear] : [c.leagueYear],
-        citation: window ? CITE.subsequentYearHardCap : ROW_CITE[row],
+        leagueYears: nextYearToo ? [c.leagueYear, window.subsequentYear] : [c.leagueYear],
+        citation: nextYearToo ? CITE.subsequentYearHardCap : ROW_CITE[row],
       });
     }
-    if (window && rows.size > 0) {
+    if (window && rowsEJ.size > 0) {
       // (A): the team's Apron Team Salary for the Subsequent Salary Cap Year,
       // right after the trade, may not exceed the tightest apron it engaged.
       // §2(e)(3)(ii) takes that year's aprons at THIS year's amounts — the
       // real ones aren't set until July. (B), the cap itself, binds at the
       // Subsequent year's real apron and is reported in `hardCaps`.
-      const firstApronRow = rows.has("E") || rows.has("F");
+      const firstApronRow = rowsEJ.has("E") || rowsEJ.has("F");
       const line = firstApronRow ? c.firstApron : c.secondApron;
       const lineName = firstApronRow ? "first" : "second";
-      const engaged = [...rows].sort().join(", ");
+      const engaged = [...rowsEJ].sort().join(", ");
       const nextPost = postTradeApronSalaryFor(data, teamId, trade, {
         ...c,
         leagueYear: window.subsequentYear,

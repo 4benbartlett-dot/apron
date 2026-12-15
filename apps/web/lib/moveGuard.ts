@@ -42,6 +42,18 @@ const isTpeUse = (x: unknown) =>
     ([team, u]) => isTeam(team) && isObj(u) && isMoney(u.amount) && typeof u.preExisting === "boolean" && optBool(u.firstApronCap) && optStr(u.label),
   );
 
+const isExceptionUse = (x: unknown) =>
+  isObj(x) &&
+  Object.entries(x).every(
+    ([team, u]) =>
+      isTeam(team) &&
+      isObj(u) &&
+      (u.exception === "ntmle" || u.exception === "room_mle" || u.exception === "bae") &&
+      arrOf(u.playerIds, isStr) &&
+      isMoney(u.available) &&
+      isMoney(u.charged),
+  );
+
 function isMove(m: unknown): m is Move {
   if (!isObj(m) || typeof m.label !== "string") return false;
   switch (m.kind) {
@@ -51,6 +63,7 @@ function isMove(m: unknown): m is Move {
         optArr(m.picks, isPick) &&
         optArr(m.pickSwaps, isSwap) &&
         (none(m.tpeUse) || isTpeUse(m.tpeUse)) &&
+        (none(m.exceptionUse) || isExceptionUse(m.exceptionUse)) &&
         optArr(m.cash, isCash) &&
         (none(m.day) || m.day === "deadline")
       );

@@ -57,6 +57,14 @@ Rules that follow from them:
   `spendingPower` and `validateSigning`, not a bare `consumed`: after the
   trade deadline an unused mid-level or bi-annual is smaller by the day
   (Art. VII §6(n)(4)), and the engine needs the day to size it.
+- **A trade can spend a signing exception.** `judgeWithExceptions`
+  (`league.ts`) is what the board and `ruleOnBaseTrade` both call: the engine,
+  then a standing traded-player exception, then the non-taxpayer or room
+  mid-level taking whole contracts by assignment (Art. VII §6(e)(1),
+  §6(g)(1)). `assignmentSlots` sizes those with the same `spendingPower` call
+  the signing drawer makes, and a trade move records its `exceptionUse` so a
+  later signing sees less of the exception. The bi-annual is judged by the
+  engine and never offered: the data does not say who used one in 2025-26.
 - **The free-agent list is a function of the day.** `freeAgentsOf(contracts,
   today)` adds a player released in season once he clears waivers, and
   `isRowDSigning` says when signing him caps a team at the first apron.

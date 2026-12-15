@@ -320,6 +320,13 @@ export interface Trade {
     string,
     { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }
   >;
+  /** A signing exception a team uses to take contracts by assignment (Art. VII
+   * §6(d)(1), §6(e)(1), §6(g)(1)): the named incoming players need no
+   * matching. The app owns the ledger and says how much of the exception the
+   * team has `available` on the day; the engine holds the use to that amount,
+   * to the remaining-term limit, and to the first apron where the exception
+   * carries one (restriction-table rows A and B). */
+  exceptionUse?: Record<string, ExceptionUse>;
   /**
    * Timing bucket for the Art. VII §6(j)(4)(ii) minimum-player aggregation
    * restriction. Omitted, it is read off `date` and the year's calendar
@@ -332,6 +339,19 @@ export interface Trade {
    * the Subsequent Salary Cap Year (Art. VII §2(e)(2)(ii)). Omitted = no
    * date-gated rules. */
   date?: string;
+}
+
+/** The signing exceptions that can also take a contract in a trade. The
+ * taxpayer mid-level cannot: Art. VII §6(f)(1) says "sign" and nothing more. */
+export type AssignmentException = "ntmle" | "room_mle" | "bae";
+
+export interface ExceptionUse {
+  exception: AssignmentException;
+  /** The incoming players taken into it. Whole contracts: Art. VII §6(m)
+   * forbids combining exceptions to fit one player. */
+  playerIds: string[];
+  /** Dollars of the exception the team has left on the day of the trade. */
+  available: number;
 }
 
 /* ----------------------------- Verdicts ----------------------------- */
@@ -361,15 +381,21 @@ export interface TeamTradeSummary {
   matchingRule: string;
   /** Incoming salary absorbed into a traded-player exception (no matching). */
   tpeAbsorbed?: number;
+  /** Incoming salary taken into a signing exception by assignment (no
+   * matching), and which exception. */
+  exceptionAbsorbed?: number;
+  exceptionUsed?: AssignmentException;
 }
 
 /** A hard cap a trade triggers (Art. VII §2(e)(2), Transaction Restrictions
  * Table rows E–J). */
 export interface TradeHardCap {
   teamId: string;
-  /** Restriction-table row: E expanded TPE, F standing standard TPE, H
-   * aggregated standard TPE, I cash paid. (G and J are not modeled.) */
-  row: "E" | "F" | "H" | "I";
+  /** Restriction-table row: A bi-annual exception, B non-taxpayer mid-level,
+   * E expanded TPE, F standing standard TPE, H aggregated standard TPE,
+   * I cash paid. (G and J are not modeled; C and D are raised by the app's
+   * sign-and-trade and signing paths.) */
+  row: "A" | "B" | "E" | "F" | "H" | "I";
   level: "first_apron" | "second_apron";
   /** Every Salary Cap Year the cap binds in: the trade's own year, plus the
    * Subsequent Salary Cap Year for a trade made after the Regular Season. */

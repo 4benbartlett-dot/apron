@@ -57,6 +57,15 @@ export const PROVISIONS: Provision[] = [
     text: "no more than an amount equal to the Team’s room under the Salary Cap plus $250,000",
   },
   {
+    id: "exception-by-trade",
+    cite: "Art. VII §6(e)(1), §6(g)(1)",
+    name: "Taking a player into a mid-level exception",
+    group: "Trades",
+    plain:
+      "The mid-level exception is not only for signing free agents. A team can use what is left of its non-taxpayer or room mid-level to take a player in a trade without sending salary back, if his contract has no more than four seasons left (three for the room mid-level). Using the non-taxpayer one caps the team's payroll at the first apron for the rest of the season.",
+    text: "A Team may use the Non-Taxpayer Mid-Level Salary Exception to sign and/or acquire by assignment one (1) or more Player Contracts during each Salary Cap Year",
+  },
+  {
     id: "apron-allowance",
     cite: "Art. VII §6(j)(3)",
     name: "No cushion over the first apron",
@@ -270,6 +279,8 @@ const BY_RULE: Record<string, string> = {
   hard_cap_second_apron_cash: "second-apron-cash",
   second_apron_no_cash_out: "second-apron-cash",
   tpe_first_apron: "old-exception",
+  exception_absorption: "exception-by-trade",
+  exception_first_apron: "exception-by-trade",
   subsequent_year_first_apron: "post-season-trades",
   subsequent_year_second_apron: "post-season-trades",
   no_aggregate: "two-month-aggregation",

@@ -18,6 +18,14 @@ import {
   validateTrade,
   postSeasonWindow,
   shortDate,
+  ASSIGNMENT_EXCEPTIONS,
+  assignmentCharge,
+  matchableIncoming,
+  remainingSeasons,
+  spendingPower,
+  apronTeamSalary,
+  teamSalary,
+  tradeSalaryForYear,
   type BirdStatus,
   type Contract,
   type ContractYear,
@@ -27,6 +35,10 @@ import {
   type MechanismId,
   type Team,
   type TradeTiming,
+  type AssignmentException,
+  type ExceptionUse,
+  type Trade,
+  type TradeVerdict,
 } from "@apron/cba-engine";
 import { shortPlayerName } from "./names";
 import { feedIso, daysBetween, dayBefore } from "./feedDate";
@@ -3756,6 +3768,10 @@ export type Move =
         string,
         { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }
       >;
+      /** A signing exception that took incoming players by assignment (per
+       * team), chosen when the trade was staged. `charged` is what it cost
+       * the exception; a later signing sees that much less of it. */
+      exceptionUse?: Record<string, ExceptionPlan>;
       /** Optional cash sent in the trade; row I creates a second-apron hard cap. */
       cash?: { from: string; to: string; amount: number }[];
       /** Set when the trade was made with the board on deadline day: it was
@@ -4248,9 +4264,15 @@ export function sessionHardCapLevels(
         );
         const v = validateTrade(
           leagueData(cs),
-          { teams, players, capHolds: holds, tpeUse: m.tpeUse, cash: m.cash, date: today },
+          { teams, players, capHolds: holds, tpeUse: m.tpeUse, exceptionUse: m.exceptionUse, cash: m.cash, date: today },
           C,
         );
+        // Rows A and B: a player acquired with the bi-annual or the
+        // non-taxpayer mid-level hard-caps the team at the first apron, the
+        // same as a signing with one. This year only; they are not rows E–J.
+        for (const [team, use] of Object.entries(m.exceptionUse ?? {})) {
+          if (ASSIGNMENT_EXCEPTIONS[use.exception].row) capAt(team, "first_apron", thisYear);
+        }
         // Restriction-table row F: using a Regular-Season-arisen TPE hard-caps
         // the team at the first apron for the rest of the year. A TPE that
         // AROSE in the current offseason is exempt until after the following
@@ -4269,7 +4291,7 @@ export function sessionHardCapLevels(
           const sub = t.preTradeTier !== "first_apron" && t.preTradeTier !== "second_apron";
           // TPE-absorbed salary uses no matching at all — row E only cares
           // about what ran through the expanded formula.
-          const matchable = t.incomingSalary - (t.tpeAbsorbed ?? 0);
+          const matchable = matchableIncoming(t);
           if (!sub || matchable <= t.outgoingSalary + 1) continue;
           // Absorbing into genuine cap room (§6(j)(1)(v)) triggers no cap; the
           // expanded formula (row E) does. Assume the team takes the cap-free
@@ -4343,6 +4365,11 @@ export function sessionExceptionUse(
     if (m.kind === "sign" && m.teamId === team && m.mechanism) {
       used[m.mechanism] = (used[m.mechanism] ?? 0) + m.salary;
     }
+    // A contract taken into an exception by trade spends it like a signing:
+    // "sign and/or acquire by assignment one (1) or more Player Contracts
+    // that, in the aggregate" fit the amount (Art. VII §6(e)(1)).
+    const viaTrade = m.kind === "trade" ? m.exceptionUse?.[team] : undefined;
+    if (viaTrade) used[viaTrade.exception] = (used[viaTrade.exception] ?? 0) + viaTrade.charged;
   }
   return used;
 }
@@ -4536,6 +4563,141 @@ export function fitTpePlan(
     }
   }
   return Object.keys(plan).length ? plan : undefined;
+}
+
+/* ------------- Signing exceptions that take a contract by trade ---------- */
+
+/** One team's use of a signing exception in a trade, as the board records
+ * it: what the engine judges, plus what it cost the exception. */
+export type ExceptionPlan = ExceptionUse & { charged: number };
+
+export interface ExceptionSlot {
+  exception: AssignmentException;
+  /** Dollars of it left on the day. */
+  available: number;
+}
+
+export const EXCEPTION_LABEL: Record<AssignmentException, string> = {
+  ntmle: "non-taxpayer mid-level",
+  room_mle: "room mid-level",
+  bae: "bi-annual",
+};
+
+/**
+ * The exceptions a team could take a contract into on `date`, with what is
+ * left of each. Sized by `spendingPower`, the same call the signing drawer
+ * makes, so a trade and a signing never see two different amounts: a room
+ * team has the room mid-level and nothing else (Art. VII §6(g)(3)), and what
+ * July spent stays spent.
+ *
+ * Two things a trade adds. The taxpayer mid-level cannot acquire (§6(f)(1)
+ * says "sign"), and a team that has signed a player with it may not make a
+ * row A or B transaction at all (§2(e)(2)(iii)(B)). And each of these expires
+ * at the start of the team's last regular-season game, so there is nothing to
+ * use once the season is over.
+ *
+ * The bi-annual can take a contract too (§6(d)(1)) and the engine judges one
+ * that does. It is not offered here: it cannot be used in two straight years
+ * (§6(d)(3)), and the data does not say which teams used theirs in 2025-26.
+ * Reaching for it could rule a trade legal on an exception the team does not
+ * have.
+ */
+export function assignmentSlots(data: LeagueData, team: string, moves: Move[], holds: number, date: string): ExceptionSlot[] {
+  if (postSeasonWindow(date, C)) return [];
+  const clock = exceptionClock(moves, team);
+  const power = spendingPower(teamSalary(data, team) + holds, C, {
+    apronSalary: apronTeamSalary(data, team, C),
+    roomTeam: feedStateOf(team).roomTeam,
+    ...clock,
+    date,
+  });
+  const usedTaxpayer = (clock.consumed.tpmle ?? 0) > 0;
+  const order: AssignmentException[] = ["room_mle", "ntmle"];
+  return order.flatMap((exception) => {
+    const m = power.mechanisms.find((x) => x.id === exception);
+    if (!m || (usedTaxpayer && exception !== "room_mle")) return [];
+    return [{ exception, available: m.maxSalary }];
+  });
+}
+
+/**
+ * Pick the exception use that legalizes a failing leg: for each team whose
+ * matching fails, the cheapest set of whole incoming contracts that one of
+ * its exceptions can take (size, remaining term, and the first apron where
+ * the exception sets one) so that the rest fits its matching limit. A team a
+ * traded-player exception already covers is left alone. Returns undefined
+ * when no exception helps.
+ */
+export function fitExceptionPlan(
+  verdictTeams: { teamId: string; incomingSalary: number; tpeAbsorbed?: number; maxIncomingAllowed: number; postTradeSalary: number }[],
+  incoming: (team: string) => Contract[],
+  slotsOf: (team: string) => ExceptionSlot[],
+): Record<string, ExceptionPlan> | undefined {
+  const plan: Record<string, ExceptionPlan> = {};
+  for (const t of verdictTeams) {
+    if ((t.tpeAbsorbed ?? 0) > 0 || t.incomingSalary <= t.maxIncomingAllowed + 1) continue;
+    const need = t.incomingSalary - t.maxIncomingAllowed;
+    const arriving = incoming(t.teamId).slice(0, 12);
+    for (const slot of slotsOf(t.teamId)) {
+      const spec = ASSIGNMENT_EXCEPTIONS[slot.exception];
+      if (spec.row && t.postTradeSalary > C.firstApron + 1) continue;
+      const fits = arriving
+        .filter((k) => remainingSeasons(k, YEAR) <= spec.maxRemainingSeasons)
+        .map((k) => ({ id: k.playerId, charge: assignmentCharge(k, C), matching: tradeSalaryForYear(k, YEAR) }));
+      let best: { ids: string[]; charged: number } | null = null;
+      for (let mask = 1; mask < 1 << fits.length; mask++) {
+        const picked = fits.filter((_, i) => mask & (1 << i));
+        const charged = picked.reduce((n, x) => n + x.charge, 0);
+        if (charged > slot.available + 1) continue;
+        if (picked.reduce((n, x) => n + x.matching, 0) < need - 1) continue;
+        if (!best || charged < best.charged) best = { ids: picked.map((x) => x.id), charged };
+      }
+      if (best) {
+        plan[t.teamId] = { exception: slot.exception, playerIds: best.ids, available: slot.available, charged: best.charged };
+        break;
+      }
+    }
+  }
+  return Object.keys(plan).length ? plan : undefined;
+}
+
+/**
+ * Judge a trade, and where a leg fails matching try the two things that need
+ * none: a standing traded-player exception, then a signing exception that
+ * can take the contract by assignment. One place, so the board and a shared
+ * link reach for the same exceptions in the same order. A plan is kept only
+ * if the trade is better for it.
+ */
+export function judgeWithExceptions(data: LeagueData, proposed: Trade, moves: Move[]): { trade: Trade; verdict: TradeVerdict } {
+  let trade = proposed;
+  let verdict = validateTrade(data, trade, C);
+  const failsMatching = (v: TradeVerdict) => v.violations.some((x) => x.ruleId === "salary_matching");
+  if (verdict.legal || !failsMatching(verdict)) return { trade, verdict };
+
+  const arriving = (team: string) =>
+    trade.players.filter((p) => p.to === team && p.from !== team).flatMap((p) => data.contracts.find((c) => c.playerId === p.playerId) ?? []);
+  const incomingByTeam: Record<string, { playerId: string; salary: number }[]> = {};
+  for (const team of trade.teams) incomingByTeam[team] = arriving(team).map((c) => ({ playerId: c.playerId, salary: currentSalary(c) }));
+  const tpePlan = fitTpePlan(verdict.teams, incomingByTeam, tpeLedger(moves));
+  if (tpePlan) {
+    trade = { ...trade, tpeUse: tpePlan };
+    verdict = validateTrade(data, trade, C);
+  }
+  if (!failsMatching(verdict)) return { trade, verdict };
+
+  const date = trade.date ?? SIM_DATE;
+  const exceptionPlan = fitExceptionPlan(verdict.teams, arriving, (team) =>
+    assignmentSlots(data, team, moves, trade.capHolds?.[team] ?? 0, date),
+  );
+  if (exceptionPlan) {
+    const withIt = { ...trade, exceptionUse: exceptionPlan };
+    const retry = validateTrade(data, withIt, C);
+    if (retry.violations.length < verdict.violations.length) {
+      trade = withIt;
+      verdict = retry;
+    }
+  }
+  return { trade, verdict };
 }
 
 /* ------------------------ Structured rule findings ----------------------- */
