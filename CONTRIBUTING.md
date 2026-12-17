@@ -203,6 +203,18 @@ checks every one. Each page has one `<h1>`, and it has to be in the HTML the
 server sends: the homepage's is built in `OffseasonSim` before the wait for
 the saved session, for that reason.
 
+**The answer is in the page the server sends, and it comes first.** The
+standings table is simulated when the site is built (`standingsOutlook.ts`),
+so the page arrives with its numbers; the browser simulates only a session
+with moves in it. A term page can open with a `lead` (`seo.ts`), for a term
+whose searchers want today's fact before the definition: who is over the
+second apron, what the minimum pays. `answersFirst.test.ts` holds both.
+
+The projected cap for next season is `CAP_PROJECTION`
+(`packages/data/src/cap-projection.ts`), a reported figure with its date. When
+the league gives teams a new one, replace it there, and move `updated` on the
+post that prints it.
+
 ## The rules index
 
 `apps/web/lib/provisions.ts` lists each provision the board enforces: an

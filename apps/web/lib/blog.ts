@@ -1,19 +1,17 @@
-import { apronTeamSalary, classifyTier, type ApronTier } from "@apron/cba-engine";
-import { DATA_AS_OF } from "@apron/data";
+import type { ApronTier } from "@apron/cba-engine";
+import { CAP_PROJECTION, DATA_AS_OF, scaledToCap } from "@apron/data";
 import {
-  BASE_CONTRACTS,
   C,
   TEAM_IDS,
   YEAR,
   byNickname,
   feedStateOf,
-  leagueData,
   teamMeta,
   teamNickname,
   tpeLedger,
   type TpeSlot, hardCapLevelOf,
 } from "@/lib/league";
-import type { TermSection } from "@/lib/seo";
+import { minimumScale, teamLines, type TeamLine, type TermSection } from "@/lib/seo";
 import { TIER_LABEL, fmtM, fmtFull } from "@/lib/format";
 
 /* ---------------------------------------------------------------------------
@@ -48,21 +46,6 @@ const AUTHOR = "Ben Bartlett";
 export const BLOG_AUTHOR = AUTHOR;
 
 /* ------------------------------ data helpers ----------------------------- */
-
-interface TeamLine {
-  id: string;
-  name: string;
-  apron: number;
-  tier: ApronTier;
-}
-
-const teamLines = (): TeamLine[] => {
-  const data = leagueData(BASE_CONTRACTS);
-  return TEAM_IDS.map((id) => {
-    const apron = apronTeamSalary(data, id, C);
-    return { id, name: teamMeta(id).name, apron, tier: classifyTier(apron, C) };
-  }).sort((a, b) => b.apron - a.apron);
-};
 
 const inTier = (tier: ApronTier) => teamLines().filter((t) => t.tier === tier);
 
@@ -167,10 +150,7 @@ function salaryCapPost(): BlogPost {
       },
       {
         heading: "The minimum scale",
-        rows: [0, 1, 2, 3, 5, 7, 10].map((y) => ({
-          label: `${y === 10 ? "10+" : y} year${y === 1 ? "" : "s"} of service`,
-          value: fmtFull(C.minimumSalaries[y] ?? 0),
-        })),
+        rows: minimumScale(),
       },
     ],
     faq: [
@@ -197,6 +177,93 @@ function salaryCapPost(): BlogPost {
       { href: "/terms/mid-level-exception", label: "Mid-level exception" },
       { href: "/terms/minimum-contract", label: "Minimum contract" },
       { href: "/league", label: "League cap board" },
+      { href: "/blog/nba-salary-cap-2027-28-projection", label: "2027-28 projection" },
+    ],
+  };
+}
+
+/** Next season's lines, from the league's own projection of the cap. The aprons
+ * are ours: the agreement moves them by the same fraction as the cap. */
+function nextSeasonPost(): BlogPost {
+  const P = CAP_PROJECTION;
+  const at = (line: number, cap: number = P.salaryCap) => scaledToCap(line, C.salaryCap, cap);
+  const first = at(C.firstApron);
+  const second = at(C.secondApron);
+  const growth = ((P.salaryCap / C.salaryCap - 1) * 100).toFixed(1);
+  const cap = `$${P.salaryCap / 1e6} million`;
+  const reported = prettyDate(P.reported);
+  return {
+    slug: "nba-salary-cap-2027-28-projection",
+    title: `The ${P.leagueYear} NBA salary cap and aprons: what is projected`,
+    metaTitle: `NBA ${P.leagueYear} Salary Cap Projection: First & Second Apron`,
+    metaDescription: `The NBA projects a ${cap} salary cap for ${P.leagueYear}. That puts the first apron at about ${fmtM(first)} and the second apron at about ${fmtM(second)}. How it is worked out.`,
+    dek: `The league's ${cap} projection, and where it puts the tax line, both aprons and the max contracts.`,
+    answer: `The NBA has told teams to expect a ${cap} salary cap and a $${P.luxuryTaxLine / 1e6} million luxury tax line in ${P.leagueYear}. At that cap the first apron would be about ${fmtM(first)} and the second apron about ${fmtM(second)}. The apron figures are estimates from the agreement's formula. The real numbers are set at the end of June 2027.`,
+    published: "2026-12-16",
+    updated: "2026-12-16",
+    sections: [
+      {
+        heading: `${P.leagueYear} projected lines`,
+        body: [`The cap and tax line are the league's projection, reported by Fred Katz of The Athletic on ${reported}. The aprons are worked out from that cap.`],
+        rows: [
+          { label: "Salary cap (league projection)", value: cap },
+          { label: "Luxury tax line (league projection)", value: `$${P.luxuryTaxLine / 1e6} million` },
+          { label: "First apron (estimate)", value: fmtM(first) },
+          { label: "Second apron (estimate)", value: fmtM(second) },
+        ],
+      },
+      {
+        heading: `How that compares with ${YEAR}`,
+        body: [`A ${cap} cap is ${growth}% above this season's ${fmtFull(C.salaryCap)}, so each apron rises by ${growth}% too.`],
+        rows: [
+          { label: "Salary cap", value: `${fmtM(C.salaryCap)} to ${fmtM(P.salaryCap)}` },
+          { label: "First apron", value: `${fmtM(C.firstApron)} to ${fmtM(first)}` },
+          { label: "Second apron", value: `${fmtM(C.secondApron)} to ${fmtM(second)}` },
+        ],
+      },
+      {
+        heading: "How the aprons are set",
+        body: [
+          "The agreement fixes each apron's 2023-24 level and multiplies it by how much the cap has grown since (Art. VII §2(a)(4)(iii)). So the aprons move by the same percentage as the cap, and a cap projection is enough to place them.",
+          `Each $1 million on the cap moves the first apron by about $${(C.firstApron / C.salaryCap).toFixed(2)} million and the second by about $${(C.secondApron / C.salaryCap).toFixed(2)} million.`,
+          `The league's figures are rounded, so treat these as good to within about a million dollars. The tax line is 121.5% of the cap (§2(a)(4)(ii)), which is ${fmtM(P.salaryCap * 1.215)} at exactly ${cap}, a little above the $${P.luxuryTaxLine / 1e6} million the league gave.`,
+        ],
+      },
+      {
+        heading: `Max contracts at a ${cap} cap`,
+        body: ["A max contract starts at 25%, 30% or 35% of the cap, by years of service."],
+        rows: [
+          { label: "0–6 years of service (25%)", value: fmtM(P.salaryCap * 0.25) },
+          { label: "7–9 years of service (30%)", value: fmtM(P.salaryCap * 0.3) },
+          { label: "10+ years of service (35%)", value: fmtM(P.salaryCap * 0.35) },
+        ],
+      },
+      {
+        heading: "What has changed",
+        body: [
+          `On June 30, 2026 the league projected a $${P.previous.salaryCap / 1e6} million cap and a $${P.previous.secondApron / 1e6} million second apron for ${P.leagueYear}. It raised the cap by $${(P.salaryCap - P.previous.salaryCap) / 1e6} million on ${reported}.`,
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: `What is the second apron projected to be in ${P.leagueYear}?`,
+        a: `About ${fmtM(second)}, up from ${fmtM(C.secondApron)} in ${YEAR}. That is an estimate from the league's ${cap} cap projection.`,
+      },
+      {
+        q: `What is the first apron projected to be in ${P.leagueYear}?`,
+        a: `About ${fmtM(first)}, up from ${fmtM(C.firstApron)} in ${YEAR}.`,
+      },
+      {
+        q: `When is the ${P.leagueYear} salary cap announced?`,
+        a: `At the end of June 2027, just before the new league year begins. Until then every ${P.leagueYear} figure is a projection.`,
+      },
+    ],
+    related: [
+      { href: "/blog/nba-salary-cap-2026-27", label: `${YEAR} cap and aprons` },
+      { href: "/blog/nba-teams-over-the-apron-2026-27", label: "Teams over the aprons now" },
+      { href: "/terms/second-apron", label: "Second apron" },
+      { href: "/terms/first-apron", label: "First apron" },
     ],
   };
 }
@@ -557,6 +624,7 @@ export function blogPosts(): BlogPost[] {
     hardCapPost(),
     tpePost(),
     salaryCapPost(),
+    nextSeasonPost(),
     tradeChecklistPost(),
     aboutTheMachinePost(),
   ];

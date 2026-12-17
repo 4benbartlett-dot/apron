@@ -1,4 +1,4 @@
-import { spendingPower, classifyTier, apronTeamSalary } from "@apron/cba-engine";
+import { spendingPower, classifyTier, apronTeamSalary, type ApronTier } from "@apron/cba-engine";
 import { TRADE_EXCEPTIONS, DRAFT_PICKS } from "@apron/data";
 import {
   BASE_CONTRACTS,
@@ -35,6 +35,50 @@ const biggestTpes = (n: number) =>
     .slice(0, n)
     .map((x) => ({ team: x.team, player: x.player, amount: x.amount, expires: x.expires }));
 
+/** A team and where its apron salary puts it. */
+export interface TeamLine {
+  id: string;
+  name: string;
+  apron: number;
+  tier: ApronTier;
+}
+
+/** All thirty, the biggest payroll first. */
+export const teamLines = (): TeamLine[] => {
+  const data = leagueData(BASE_CONTRACTS);
+  return TEAM_IDS.map((id) => {
+    const apron = apronTeamSalary(data, id, C);
+    return { id, name: teamMeta(id).name, apron, tier: classifyTier(apron, C) };
+  }).sort((a, b) => b.apron - a.apron);
+};
+
+/** The minimum scale, every step of it. */
+export const minimumScale = () =>
+  Object.keys(C.minimumSalaries)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .map((y) => ({
+      label: `${y === 10 ? "10+" : y} year${y === 1 ? "" : "s"} of service`,
+      value: fmtFull(C.minimumSalaries[y]!),
+    }));
+
+/** Who is over the second apron today, and who is nearest to it. */
+const secondApronNow = () => {
+  const all = teamLines();
+  const over = all.filter((t) => t.tier === "second_apron");
+  const next = all.filter((t) => t.tier !== "second_apron").slice(0, 3);
+  const count = ["No team is", "One team is"][over.length] ?? `${over.length} teams are`;
+  const short = (t: TeamLine) => `the ${teamNickname(t.id)}`;
+  return {
+    count,
+    over,
+    names: listed(over.map(short)),
+    lead: `${count} over the ${YEAR} second apron of ${fmtFull(C.secondApron)}${
+      over.length ? `: ${listed(over.map((t) => `${short(t)} at ${fmtM(t.apron)}`))}` : ""
+    }. The nearest below it are ${listed(next.map((t) => `${short(t)} (${fmtM(C.secondApron - t.apron)} under)`))}.`,
+  };
+};
+
 /* ------------------------------- /terms data ----------------------------- */
 
 export interface TermSection {
@@ -51,6 +95,9 @@ export interface SeoTerm {
   question: string;
   metaTitle: string;
   metaDescription: string;
+  /** What most people searching the term want first, when that is a fact about
+   * today and not the definition. Printed above it. */
+  lead?: { text: string; href: string; label: string };
   sections: TermSection[];
   faq: { q: string; a: string }[];
   related: string[];
@@ -115,8 +162,13 @@ export const SEO_TERMS: SeoTerm[] = [
     slug: "second-apron",
     key: "second_apron",
     question: "What is the second apron?",
-    metaTitle: `Second Apron Explained — ${fmtM(C.secondApron)} in 2026-27 | NBA CBA`,
-    metaDescription: `The NBA second apron for 2026-27 is ${fmtFull(C.secondApron)}. The key restrictions — no aggregation, no cash, frozen picks — in plain English.`,
+    metaTitle: `NBA Second Apron ${YEAR}: The ${fmtM(C.secondApron)} Line and Who Is Over It`,
+    metaDescription: `${secondApronNow().count} over the ${YEAR} NBA second apron of ${fmtFull(C.secondApron)}${secondApronNow().over.length ? `: ${secondApronNow().names}` : ""}. What that rules out: combining salaries in a trade, sending cash, any mid-level.`,
+    lead: {
+      text: secondApronNow().lead,
+      href: "/blog/nba-teams-over-the-apron-2026-27",
+      label: "All 30 payrolls against both aprons",
+    },
     sections: [
       lines(),
       {
@@ -439,16 +491,16 @@ export const SEO_TERMS: SeoTerm[] = [
     key: "minimum",
     question: "How much is an NBA minimum contract?",
     metaTitle: "NBA Minimum Salaries 2026-27 — Scale by Years of Service",
-    metaDescription:
-      "Selected rows from the 2026-27 minimum-salary scale, the 2-YOS deemed charge on veteran one-year minimums, and why minimums remain available at any payroll.",
+    metaDescription: `The ${YEAR} NBA minimum salary runs from ${fmtFull(C.minimumSalaries[0]!)} for a rookie to ${fmtFull(C.minimumSalaries[10]!)} for a veteran of 10 or more years. The full scale, year by year.`,
+    lead: {
+      text: `In ${YEAR} a rookie on the minimum makes ${fmtFull(C.minimumSalaries[0]!)}. A player with 10 or more years of service makes ${fmtFull(C.minimumSalaries[10]!)}.`,
+      href: "/blog/nba-salary-cap-2026-27",
+      label: `Every ${YEAR} cap figure`,
+    },
     sections: [
       {
-        heading: "The 2026-27 minimum scale (selected rows)",
-        rows: [0, 1, 2, 3, 5, 7, 10]
-          .map((y) => ({
-            label: `${y === 10 ? "10+" : y} year${y === 1 ? "" : "s"} of service`,
-            value: fmtFull(C.minimumSalaries[y] ?? 0),
-          })),
+        heading: "The 2026-27 minimum scale",
+        rows: minimumScale(),
       },
       {
         heading: "The deemed-minimum quirk",
@@ -458,6 +510,14 @@ export const SEO_TERMS: SeoTerm[] = [
       },
     ],
     faq: [
+      {
+        q: `What is the NBA league minimum for ${YEAR}?`,
+        a: `${fmtFull(C.minimumSalaries[0]!)} for a player with no years of service. It rises with each year, to ${fmtFull(C.minimumSalaries[10]!)} at 10 or more.`,
+      },
+      {
+        q: "How much does a veteran on the minimum count against the cap?",
+        a: `On a one-year deal, a player with 3 or more years of service counts ${fmtFull(C.minimumSalaries[2]!)}, the figure for 2 years. The league pays his team the rest.`,
+      },
       {
         q: "Can hard-capped teams sign minimums?",
         a: "Yes — the minimum exception remains available regardless of cap, tax, or apron status.",

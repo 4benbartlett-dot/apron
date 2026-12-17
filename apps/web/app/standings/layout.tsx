@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/seo";
+import { teamNickname } from "@/lib/league";
+import { projectedFirst } from "@/lib/standingsOutlook";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${SITE}/standings` },
-  title: "NBA Playoff Odds & Projected Standings 2026-27 | Over the Apron",
-  description:
-    "Every team's 2026-27 record so far, projected finish and playoff, play-in and title odds, from the rest of the season simulated 5,000 times. Stage a trade or signing and the odds rerun with it.",
+  title: "NBA Standings Predictor 2026-27: Projected Standings & Playoff Odds",
+  description: `Projected 2026-27 NBA standings: every team's record, playoff odds and title odds, simulated 5,000 times. The ${teamNickname(projectedFirst("East"))} and ${teamNickname(projectedFirst("West"))} project to finish first.`,
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

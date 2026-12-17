@@ -69,6 +69,12 @@ export default async function TermPage({ params }: { params: Promise<{ slug: str
       </nav>
 
       <h1 className="text-[26px] font-bold leading-tight tracking-tight">{term.question}</h1>
+      {term.lead && (
+        <p className="mt-4 border-l-2 border-[var(--accent)] pl-3.5 text-[15px] leading-relaxed">
+          {term.lead.text}{" "}
+          <Link href={term.lead.href} className="font-semibold text-[var(--accent-ink)] hover:underline">{term.lead.label} →</Link>
+        </p>
+      )}
       <p className="mt-3 text-[15px] leading-relaxed">{g.body}</p>
       {g.cite && <p className="tabular mt-2 text-[11.5px] uppercase tracking-[0.08em] text-[var(--muted)]">{g.cite}</p>}
 

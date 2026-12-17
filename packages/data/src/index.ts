@@ -554,6 +554,7 @@ export {
   type FrozenFirst,
 } from "./second-apron";
 export { BI_ANNUAL_USES, biAnnualBarFor, type BiAnnualUse } from "./bi-annual";
+export { CAP_PROJECTION, scaledToCap } from "./cap-projection";
 export * from "./schema";
 
 export {
