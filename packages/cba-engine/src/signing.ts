@@ -22,6 +22,10 @@ export interface SigningOpts {
    * the team's mid-level and persists even after it climbs back over the
    * cap (§6(g)). */
   roomTeam?: boolean;
+  /** The team used some of its Bi-annual Exception last Salary Cap Year, so
+   * it has none this year: §6(d)(3) forbids using "all or any portion" of it
+   * in two consecutive years. */
+  usedBiAnnualLastYear?: boolean;
   /** Dollars of each exception already spent this league year (real-world
    * feed + earlier session moves). Reduces what's left; §6(g)(3): any Room
    * MLE use also kills the other MLEs/BAE for the year. */
@@ -85,7 +89,7 @@ const CITES: Record<MechanismId, string> = {
     "Non-Taxpayer MLE — teams under the first apron; using it hard-caps at the first apron.",
   tpmle:
     "Taxpayer MLE — teams over the first apron; using it hard-caps at the second apron.",
-  bae: "Bi-Annual Exception — teams under the first apron; hard-caps at the first apron.",
+  bae: "Bi-Annual Exception — teams under the first apron that did not use it last season; hard-caps at the first apron.",
   minimum: "Minimum-salary exception — available to any team.",
 };
 
@@ -160,13 +164,15 @@ export function spendingPower(
         hardCap: "first_apron",
         citation: CITES.ntmle,
       });
-      push({
-        id: "bae",
-        label: "Bi-Annual",
-        maxSalary: c.biAnnualException,
-        hardCap: "first_apron",
-        citation: CITES.bae,
-      });
+      if (!opts.usedBiAnnualLastYear) {
+        push({
+          id: "bae",
+          label: "Bi-Annual",
+          maxSalary: c.biAnnualException,
+          hardCap: "first_apron",
+          citation: CITES.bae,
+        });
+      }
       // Art. VII §6(f)(1) keys the Taxpayer MLE on where the team lands, not
       // where it starts: it may be used "provided that the Team's Apron Team
       // Salary immediately following the Team's use of such Exception exceeds

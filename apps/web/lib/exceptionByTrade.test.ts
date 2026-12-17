@@ -15,8 +15,10 @@ import {
   leagueData,
   rosterOf,
   sessionHardCaps,
+  tpeLedger,
   type Move,
 } from "@/lib/league";
+import { biAnnualBarFor } from "@apron/data";
 import { sanitizeMoves } from "@/lib/moveGuard";
 import { encodeTradeParam, summarizeTrade } from "@/lib/trade-share";
 import { baseHolds, ruleOnBaseTrade } from "@/lib/verdict";
@@ -122,13 +124,14 @@ describe("which exception a team can take a contract into", () => {
       for (const s of have) {
         expect(s.available, `${team} ${s.exception}`).toBeGreaterThan(0);
         const full = { ntmle: C.nonTaxpayerMLE, room_mle: C.roomMLE, bae: C.biAnnualException }[s.exception];
-        expect(s.exception).not.toBe("bae");
         expect(s.available, `${team} ${s.exception}`).toBe(full - (feed.consumed[s.exception] ?? 0));
       }
       if (feed.roomTeam) expect(have.every((s) => s.exception === "room_mle"), team).toBe(true);
       // Art. VII §2(e)(2)(iii)(B): a team that signed a player with the
       // taxpayer mid-level makes no row A or B transaction.
       if (feed.consumed.tpmle) expect(have, team).toEqual([]);
+      // §6(d)(3): used last season, so there is none to use this season.
+      if (biAnnualBarFor(team, YEAR)) expect(have.map((s) => s.exception), team).not.toContain("bae");
     }
     // The Lakers spent all of their room mid-level in July.
     expect(slots("LAL")).toEqual([]);
@@ -214,8 +217,27 @@ describe("on the board, a trade that used an exception is remembered", () => {
     expect(sessionHardCaps([move], BASE_CONTRACTS, TRADE_DEADLINE)[withMid]).toBe(C.firstApron);
   });
 
-  it("does not reach for the bi-annual: the data does not say who used one last season (Art. VII §6(d)(3))", () => {
-    for (const team of TEAM_IDS) expect(slots(team).map((s) => s.exception), team).not.toContain("bae");
+  it("reaches for the bi-annual when it is all a team has, and hard-caps it at the first apron: row A", () => {
+    // San Antonio: the whole non-taxpayer mid-level went to Tobias Harris, and
+    // it holds no traded-player exception, which would be tried first.
+    const team = TEAM_IDS.find((t) => {
+      const s = slots(t);
+      return s.length === 1 && s[0]!.exception === "bae" && !tpeLedger([])[t]?.length && oneFor(t, "bae", s[0]!.available) != null;
+    })!;
+    const k = oneFor(team, "bae", slots(team)[0]!.available)!;
+    const { trade, verdict, move } = stage(team, k);
+    expect(verdict.violations.filter((x) => x.teamId === team).map((x) => x.reason)).toEqual([]);
+    expect(trade.exceptionUse![team]!.exception).toBe("bae");
+    expect(verdict.hardCaps).toContainEqual(expect.objectContaining({ teamId: team, row: "A", level: "first_apron" }));
+    expect(sessionHardCaps([move], BASE_CONTRACTS, TRADE_DEADLINE)[team]).toBe(C.firstApron);
+    expect(slots(team, [move])[0]?.available ?? 0).toBeLessThan(slots(team)[0]!.available);
+  });
+
+  it("spends the non-taxpayer mid-level first: the bi-annual costs next season's too", () => {
+    for (const team of TEAM_IDS) {
+      const have = slots(team).map((s) => s.exception);
+      if (have.includes("bae") && have.includes("ntmle")) expect(have, team).toEqual(["ntmle", "bae"]);
+    }
   });
 
   it("a move saved before this existed still loads", () => {

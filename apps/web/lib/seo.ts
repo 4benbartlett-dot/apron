@@ -2,6 +2,7 @@ import { spendingPower, classifyTier, apronTeamSalary } from "@apron/cba-engine"
 import { TRADE_EXCEPTIONS, DRAFT_PICKS } from "@apron/data";
 import {
   BASE_CONTRACTS,
+  BI_ANNUAL_BARRED,
   C,
   TEAM_IDS,
   teamMeta,
@@ -15,7 +16,7 @@ import {
   rosterOf, YEAR, PICK_YEARS,
 } from "@/lib/league";
 import { GLOSSARY, type TermKey } from "@/lib/glossary";
-import { fmtM, fmtFull } from "@/lib/format";
+import { fmtM, fmtFull, listed } from "@/lib/format";
 
 /* ----------------------------- shared helpers ---------------------------- */
 
@@ -303,6 +304,10 @@ export const SEO_TERMS: SeoTerm[] = [
       {
         q: "Why 'bi-annual'?",
         a: "A team that uses it can't use it again the following season — it's available at most every other year.",
+      },
+      {
+        q: "Which teams can't use the bi-annual exception in 2026-27?",
+        a: `The ${listed(BI_ANNUAL_BARRED.map((u) => `${teamNickname(u.team)} (${u.player})`))} used theirs in ${BI_ANNUAL_BARRED[0]?.leagueYear}, so they have none this season (Art. VII §6(d)(3)). Teams that used cap room, and teams over the first apron, can't use it either.`,
       },
       {
         q: "Does the BAE hard-cap a team?",

@@ -165,3 +165,22 @@ describe("minimum exception is player-specific (not everyone gets the 10+ figure
     expect(v.mechanism?.id).toBe("minimum");
   });
 });
+
+// Art. VII §6(d)(3). Charlotte took Malaki Branham with its bi-annual in
+// 2025-26. Until Dec 16, 2026 nothing here knew that, and the board offered
+// Charlotte a 2026-27 bi-annual it does not have.
+describe("the bi-annual exception, every other season", () => {
+  const ids = (opts = {}) => spendingPower(190_000_000, C, opts).mechanisms.map((m) => m.id);
+
+  it("is gone for a team that used any of it last season, and nothing else is", () => {
+    expect(ids()).toContain("bae");
+    expect(ids({ usedBiAnnualLastYear: true })).toEqual(ids().filter((id) => id !== "bae"));
+  });
+
+  it("so a signing that only the bi-annual could pay for is refused", () => {
+    const spent = { consumed: { ntmle: C.nonTaxpayerMLE } };
+    const ask = C.biAnnualException;
+    expect(validateSigning(190_000_000, ask, C, spent).mechanism?.id).toBe("bae");
+    expect(validateSigning(190_000_000, ask, C, { ...spent, usedBiAnnualLastYear: true }).legal).toBe(false);
+  });
+});

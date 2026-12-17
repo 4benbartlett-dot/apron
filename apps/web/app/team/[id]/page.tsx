@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { spendingPower } from "@apron/cba-engine";
-import { DRAFT_PICKS, PICK_RIGHTS, type OwnFirstObligation } from "@apron/data";
-import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS } from "@/lib/league";
+import { DRAFT_PICKS, PICK_RIGHTS, biAnnualBarFor, type OwnFirstObligation } from "@apron/data";
+import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS, YEAR } from "@/lib/league";
 import { useLeague } from "@/lib/store";
 import { fmtM, fmtFull, hardCapCause } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
@@ -35,6 +35,7 @@ export default function TeamWarRoom() {
   const committed = lg.teamSalary(id);
   const feed = feedStateOf(id);
   const consumed = consumedFor(lg.moves, id);
+  const biAnnualBar = biAnnualBarFor(id, YEAR);
   // Match the offseason board: a team that operated under the cap has its
   // MLEs/BAE dead, and exceptions the real July already spent stay spent.
   // Exceptions and the aprons gate on APRON salary — signed money plus the
@@ -95,6 +96,8 @@ export default function TeamWarRoom() {
   // Why it's limited: what the audited July actually did.
   if (feed.roomTeam)
     canDo.push(`Operated under the cap this July${consumed.room_mle ? " (used its Room MLE)" : ""}, so the non-taxpayer MLE and bi-annual exception are gone for the season.`);
+  else if (biAnnualBar)
+    canDo.push(`Used its bi-annual exception last season (${biAnnualBar.player}), so it has none this season.`);
   if (Number.isFinite(liveHardCap)) {
     // A cap tighter than the real-July feed means the user's own staged move
     // triggered it; attribute it so the "why" stays honest.

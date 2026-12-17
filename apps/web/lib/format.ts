@@ -64,3 +64,7 @@ export function hardCapCause(source: string | undefined): string | undefined {
   }
   return s;
 }
+
+/** "A", "A and B", "A, B and C". */
+export const listed = (xs: string[]): string =>
+  xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;

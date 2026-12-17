@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DATA_AS_OF } from "@apron/data";
-import { C } from "@/lib/league";
-import { fmtFull } from "@/lib/format";
+import { BI_ANNUAL_BARRED, C, YEAR, teamNickname } from "@/lib/league";
+import { fmtFull, listed } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "What the Board Enforces and What It Estimates | Over the Apron",
@@ -18,7 +18,7 @@ const COVERED = [
   "What each apron actually costs you: over the first apron you lose expanded matching and can't bring a player in by sign-and-trade; over the second you also can't combine salaries or send cash.",
   "Every move that hard-caps a team, enforced for the rest of the season. Using the mid-level or bi-annual, taking a player by sign-and-trade, or taking back extra salary caps you at the first apron; the taxpayer mid-level, combining salaries in a trade, or sending cash caps you at the second.",
   "Traded-player exceptions — the real league-wide ledger, plus any your own lopsided trades create — applied for you to absorb an incoming salary.",
-  "A mid-level exception used in a trade. A team can take a player into what is left of its non-taxpayer or room mid-level without sending salary back (Art. VII §6(e)(1), §6(g)(1)); the board does it for you when matching alone would block the deal, and a later signing has that much less to spend.",
+  "A mid-level or bi-annual exception used in a trade. A team can take a player into what is left of its non-taxpayer mid-level, room mid-level or bi-annual without sending salary back (Art. VII §6(d)(1), §6(e)(1), §6(g)(1)); the board does it for you when matching alone would block the deal, and a later signing has that much less to spend.",
   "Sign-and-trades end to end: the acquiring team's hard cap, the contract length and structure limits, base-year compensation when you re-sign then trade a player, and poison-pill rookie extensions.",
   "Re-signing your own free agents at their real Bird, Early-Bird, or Non-Bird ceilings — and the cap holds those rights keep on your books until you re-sign or renounce them.",
   "Extensions, each with their own year limits, raise limits, and the extend-and-trade freeze window.",
@@ -26,6 +26,7 @@ const COVERED = [
   "Waive a player yourself and the guaranteed money sticks to your books as dead money — counting against the cap, tax, and apron — following the real guarantee. Choose to stretch it and it spreads evenly over 2N+1 years under the 15%-of-cap guardrail.",
   "Set-off on the real sheets: when a waived player signs elsewhere for more than the one-year minimum, his old team's charge drops by half the difference (Art. XXVII), after the season he earns it in. Milwaukee's charge for Damian Lillard is $21.3M and not $22.5M for that reason. Buyouts usually give the right up, and those are left alone. A waive you make on the board is not set off against a later signing.",
   "Your actual July 2026 starting point: which teams already spent an exception, who is hard-capped and why, and which cap-room teams gave up their mid-level and bi-annual for the year.",
+  `The bi-annual exception, every other season. The ${listed(BI_ANNUAL_BARRED.map((u) => teamNickname(u.team)))} used theirs in ${BI_ANNUAL_BARRED[0]?.leagueYear}, so none of them has one in ${YEAR} (Art. VII §6(d)(3)).`,
 ];
 
 const APPROXIMATE = [
@@ -41,7 +42,6 @@ const APPROXIMATE = [
   "Positions come from where a player actually logged his minutes; a real second position is any spot he played at least ~12% of the time. Players without enough tracked minutes fall back to their listed position.",
   "Draft-pick trade value is projected from each team's strength, discounted for risk and how far out the pick is — the fairness meter just adds it up per side.",
   "Some traded-player-exception details are simplified: one exception per team per trade, whole players only.",
-  "The bi-annual exception can take a player in a trade too (Art. VII §6(d)(1)), but the board never reaches for it. It can't be used two seasons running, and which teams used theirs in 2025-26 isn't in the data.",
   "Any use of the non-taxpayer mid-level hard-caps the team at the first apron here. The real rule is softer in one narrow case: a use within the taxpayer MLE's size and 2-year length can later be re-characterized as the taxpayer MLE (Art. VII §6(f)(5)), trading the first-apron cap for a second-apron one.",
   "A player who can veto a trade — a no-trade clause, a matched offer sheet, a one-year Bird re-sign — is marked on the board, but the board doesn't stop the trade; in real life it needs his yes. The one hard line: for a year, a matched offer-sheet player can't go to the team that made the offer.",
   "Apron salary is built the way the CBA builds it: signed salary, plus unlikely bonuses, plus the minimum add-back for a 0- or 1-year free agent signed for less than the two-year minimum (which survives a waive). Bonus figures come from public cap tables.",

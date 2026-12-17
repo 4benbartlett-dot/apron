@@ -1,4 +1,4 @@
-import { getLeagueData, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
+import { getLeagueData, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
 import { WAIVED_FREE_AGENTS, SUPPRESS_DEAD_CAP, RESOLVED_OFFER_SHEETS, PENDING_SIGNINGS } from "@apron/data";
 import {
   SEASON_2026_27,
@@ -4393,14 +4393,28 @@ export function consumedFor(
  * day: what has been spent, how much of that was spent today on the board,
  * and the date. After the trade deadline an unused mid-level or bi-annual is
  * smaller by the day (Art. VII §6(n)(4)); what the session spends comes off
- * what is left.
+ * what is left. And whether last season's use of the bi-annual leaves the team
+ * without one this season (§6(d)(3)).
  */
 export function exceptionClock(
   moves: Move[],
   team: string,
-): { consumed: Partial<Record<MechanismId, number>>; consumedOnDate: Partial<Record<MechanismId, number>>; date: string } {
-  return { consumed: consumedFor(moves, team), consumedOnDate: sessionExceptionUse(moves, team), date: SIM_DATE };
+): {
+  consumed: Partial<Record<MechanismId, number>>;
+  consumedOnDate: Partial<Record<MechanismId, number>>;
+  date: string;
+  usedBiAnnualLastYear: boolean;
+} {
+  return {
+    consumed: consumedFor(moves, team),
+    consumedOnDate: sessionExceptionUse(moves, team),
+    date: SIM_DATE,
+    usedBiAnnualLastYear: biAnnualBarFor(team, YEAR) != null,
+  };
 }
+
+/** Every team with no bi-annual this season because it used last season's. */
+export const BI_ANNUAL_BARRED = TEAM_IDS.flatMap((t) => biAnnualBarFor(t, YEAR) ?? []);
 
 /* ---------------------- Traded-player exceptions ------------------------- */
 
@@ -4596,11 +4610,11 @@ export const EXCEPTION_LABEL: Record<AssignmentException, string> = {
  * at the start of the team's last regular-season game, so there is nothing to
  * use once the season is over.
  *
- * The bi-annual can take a contract too (§6(d)(1)) and the engine judges one
- * that does. It is not offered here: it cannot be used in two straight years
- * (§6(d)(3)), and the data does not say which teams used theirs in 2025-26.
- * Reaching for it could rule a trade legal on an exception the team does not
- * have.
+ * The bi-annual comes last. It takes a contract with two seasons left at most
+ * (§6(d)(2)), and using any of it costs the team next season's as well
+ * (§6(d)(3)), so it is reached for only when the non-taxpayer mid-level can't
+ * do the job. A team that used one last season has none: `exceptionClock`
+ * says so and `spendingPower` leaves it out.
  */
 export function assignmentSlots(data: LeagueData, team: string, moves: Move[], holds: number, date: string): ExceptionSlot[] {
   if (postSeasonWindow(date, C)) return [];
@@ -4612,7 +4626,7 @@ export function assignmentSlots(data: LeagueData, team: string, moves: Move[], h
     date,
   });
   const usedTaxpayer = (clock.consumed.tpmle ?? 0) > 0;
-  const order: AssignmentException[] = ["room_mle", "ntmle"];
+  const order: AssignmentException[] = ["room_mle", "ntmle", "bae"];
   return order.flatMap((exception) => {
     const m = power.mechanisms.find((x) => x.id === exception);
     if (!m || (usedTaxpayer && exception !== "room_mle")) return [];

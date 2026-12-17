@@ -553,6 +553,7 @@ export {
   type SecondApronSeason,
   type FrozenFirst,
 } from "./second-apron";
+export { BI_ANNUAL_USES, biAnnualBarFor, type BiAnnualUse } from "./bi-annual";
 export * from "./schema";
 
 export {

@@ -58,11 +58,11 @@ export const PROVISIONS: Provision[] = [
   },
   {
     id: "exception-by-trade",
-    cite: "Art. VII §6(e)(1), §6(g)(1)",
-    name: "Taking a player into a mid-level exception",
+    cite: "Art. VII §6(e)(1), §6(g)(1), §6(d)(1)",
+    name: "Taking a player into a mid-level or bi-annual exception",
     group: "Trades",
     plain:
-      "The mid-level exception is not only for signing free agents. A team can use what is left of its non-taxpayer or room mid-level to take a player in a trade without sending salary back, if his contract has no more than four seasons left (three for the room mid-level). Using the non-taxpayer one caps the team's payroll at the first apron for the rest of the season.",
+      "These exceptions are not only for signing free agents. A team can use what is left of its non-taxpayer mid-level, room mid-level or bi-annual to take a player in a trade without sending salary back, if his contract has no more than four seasons left (three for the room mid-level, two for the bi-annual). Using the non-taxpayer mid-level or the bi-annual caps the team's payroll at the first apron for the rest of the season.",
     text: "A Team may use the Non-Taxpayer Mid-Level Salary Exception to sign and/or acquire by assignment one (1) or more Player Contracts during each Salary Cap Year",
   },
   {
@@ -237,6 +237,15 @@ export const PROVISIONS: Provision[] = [
     plain:
       "A player released during the season from a contract paying more than the mid-level amount can sign only with a team under the first apron, and signing him caps that team there for the season.",
     text: "Team signs a Contract during the Regular Season with a player who was previously under a Contract that: (i) was terminated during such Regular Season",
+  },
+  {
+    id: "bi-annual-every-other-year",
+    cite: "Art. VII §6(d)(3)",
+    name: "The bi-annual exception, every other season",
+    group: "Signings",
+    plain:
+      "A team that uses any part of its bi-annual exception, on a free agent or in a trade, goes without one the next season.",
+    text: "A Team may not use all or any portion of the Bi-annual Exception … in any two (2) consecutive Salary Cap Years",
   },
   {
     id: "exception-shrink",
