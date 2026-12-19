@@ -19,7 +19,13 @@
 // renounced its outstanding TPEs. We do NOT filter those rows here — the app
 // decides with FEED_TEAM_STATE. Every scraped, unexpired row is included.
 //
+// Spotrac's page is read from its HTML by column name
+// (parse-trade-exceptions.mjs) and refused if any row of its table does not
+// come out as an exception. Both pages are kept in the page cache, so a
+// reader is fixed and re-run with --offline.
+//
 //   node packages/data/scripts/scrape-tpes.mjs
+//   node packages/data/scripts/scrape-tpes.mjs --offline
 
 import "./firecrawl-throttle.mjs";
 import { writeFileSync, readFileSync } from "node:fs";
@@ -27,6 +33,8 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localToday } from "./today.mjs";
+import { CACHE, OFFLINE, fetchPage } from "./spotrac-page.mjs";
+import { parseSpotracExceptions } from "./parse-trade-exceptions.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC = join(__dirname, "..", "src");
@@ -122,32 +130,6 @@ function salariesFor(player, leagueYear) {
   return out;
 }
 
-// ---- parse Spotrac -----------------------------------------------------------
-// | 02/05/2027 | [![](img) BOS](url) | Anfernee Simons trade with CHI<br>(offsets) | $27,678,571 | **$27,678,571** |
-function parseSpotrac(md) {
-  const re =
-    /^\|\s*(\d{2}\/\d{2}\/\d{4})\s*\|\s*\[!\[\]\([^)]*\)\s*([A-Z]{2,4})\]\([^)]*\)\s*\|\s*([^|]*?)\s*\|\s*\$([\d,]+)\s*\|\s*\*\*\$([\d,]+)\*\*\s*\|/;
-  const rows = [];
-  for (const line of md.split("\n")) {
-    const m = line.match(re);
-    if (!m) continue;
-    const [, expRaw, teamRaw, notes, origRaw, availRaw] = m;
-    const first = notes.split("<br>")[0].trim();
-    // "Peyton Watson trade with CLE - unusable if over 2nd Apron": the note can
-    // run on past the partner, and a name with the tail still on it matched
-    // nothing on the other tracker, so Denver's exception was filed twice.
-    const player = first.replace(/\s+trade with\s+[A-Z]{2,4}\b.*$/, "").trim();
-    rows.push({
-      team: normTeam(teamRaw),
-      player,
-      expires: isoFromSlash(expRaw),
-      original: money(origRaw),
-      amount: money(availRaw),
-    });
-  }
-  return rows;
-}
-
 // ---- parse SalarySwish --------------------------------------------------------
 // | [![Logo...](img)Atlanta HawksATL](url) | [Clint Capela](url) | [$6,700,000](url) | $5,158,080 ![..] | $1,541,920 | Jul 6, 2025 | Jul 6, 2026 |
 function parseSwish(md) {
@@ -177,9 +159,22 @@ function parseSwish(md) {
 }
 
 // ---- scrape both -------------------------------------------------------------
-const key = getKey();
-const [spotracMd, swishMd] = await Promise.all([scrape(SPOTRAC_URL, key), scrape(SWISH_URL, key)]);
-const spotrac = parseSpotrac(spotracMd);
+const SWISH_CACHE = join(CACHE, "salaryswish-trade-exception.md");
+const spotracHtml = await fetchPage(SPOTRAC_URL, "trade-exceptions");
+if (!spotracHtml) throw new Error(`Spotrac's trade-exception page could not be had${OFFLINE ? " from the cache" : ""}`);
+let swishMd;
+if (OFFLINE) swishMd = readFileSync(SWISH_CACHE, "utf8");
+else {
+  swishMd = await scrape(SWISH_URL, getKey());
+  writeFileSync(SWISH_CACHE, swishMd);
+}
+const read = parseSpotracExceptions(spotracHtml);
+if (read.problems.length) {
+  console.error(`Spotrac's trade-exception page was not read whole. The page is in ${CACHE}; fix scripts/parse-trade-exceptions.mjs and re-run with --offline.`);
+  for (const p of read.problems) console.error(`  ${p}`);
+  process.exit(1);
+}
+const spotrac = read.rows;
 const swish = parseSwish(swishMd);
 if (spotrac.length < 10) throw new Error(`Spotrac parse suspiciously small: ${spotrac.length}`);
 if (swish.length < 10) throw new Error(`SalarySwish parse suspiciously small: ${swish.length}`);

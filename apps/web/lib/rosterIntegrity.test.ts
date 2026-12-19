@@ -49,7 +49,9 @@ describe("Jul 6 moves (same-day ingest)", () => {
     expect(teamOf("Bobby Portis")).toBe("MIA");
     expect(teamOf("Tyler Herro")).toBe("MIL");
     expect(teamOf("Kel'el Ware")).toBe("MIL");
-    expect(teamOf("Rui Hachimura")).toBe("LAC");
+    // Hachimura signed with the Clippers that day and was traded to Denver
+    // on Dec 16, the day after a July signee can first be traded.
+    expect(teamOf("Rui Hachimura")).toBe("DEN");
     // Post's offer sheet resolved Jul 7: Golden State declined to match Memphis'
     // 3yr/$30M sheet, so he joins the Grizzlies — no lingering GSW cap hold.
     const post = BASE_CONTRACTS.filter((c) => c.playerName === "Quinten Post" && !c.deadMoney);

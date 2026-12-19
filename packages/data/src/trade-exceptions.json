@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-09",
+  "asOf": "2026-12-18",
   "source": "Spotrac (spotrac.com/nba/transactions/trade-exceptions) + SalarySwish (salaryswish.com/trade-exception)",
   "availabilityNote": "Per CBA §6(n)(2), a team that used cap room this offseason has renounced its outstanding TPEs. Rows are NOT filtered for that here — the app decides with FEED_TEAM_STATE.",
   "rows": [
@@ -323,12 +323,32 @@
     },
     {
       "team": "DEN",
+      "player": "Zeke Nnaji",
+      "amount": 7466667,
+      "expires": "2027-12-16",
+      "singleSource": true,
+      "sources": [
+        "spotrac"
+      ]
+    },
+    {
+      "team": "DEN",
       "player": "Hunter Tyson",
       "amount": 2221677,
       "expires": "2027-02-05",
       "sources": [
         "spotrac",
         "salaryswish"
+      ]
+    },
+    {
+      "team": "DEN",
+      "player": "Aaron Gordon",
+      "amount": 1464830,
+      "expires": "2027-12-16",
+      "singleSource": true,
+      "sources": [
+        "spotrac"
       ]
     },
     {
@@ -527,6 +547,19 @@
     },
     {
       "team": "NOP",
+      "player": "Trey Murphy III",
+      "amount": 11500000,
+      "expires": "2027-12-11",
+      "singleSource": true,
+      "sources": [
+        "curated"
+      ],
+      "added": {
+        "why": "New Orleans sent Trey Murphy III ($27,000,000) and Jordan Poole ($34,044,642) to Brooklyn on Dec 11 and took back Michael Porter Jr. ($40,806,150) and Terance Mann ($15,500,000). Porter fits against Poole alone (125% of $34,044,642 plus $250,000 is $42,805,803), which leaves Murphy for Mann, and the difference between those two Salaries is an exception good for one year (Art. VII §6(j)). Yossi Gozlan (The Third Apron) reported an $11.5 million exception on Dec 11; Spotrac's Pelicans page does not list it yet."
+      }
+    },
+    {
+      "team": "NOP",
       "player": "Jordan Hawkins",
       "amount": 7021895,
       "expires": "2027-09-08",
@@ -544,19 +577,6 @@
         "spotrac",
         "salaryswish"
       ]
-    },
-    {
-      "team": "NOP",
-      "player": "Trey Murphy III",
-      "amount": 11500000,
-      "expires": "2027-12-11",
-      "singleSource": true,
-      "sources": [
-        "curated"
-      ],
-      "added": {
-        "why": "New Orleans sent Trey Murphy III ($27,000,000) and Jordan Poole ($34,044,642) to Brooklyn on Dec 11 and took back Michael Porter Jr. ($40,806,150) and Terance Mann ($15,500,000). Porter fits against Poole alone (125% of $34,044,642 plus $250,000 is $42,805,803), which leaves Murphy for Mann, and the difference between those two Salaries is an exception good for one year (Art. VII §6(j)). Yossi Gozlan (The Third Apron) reported an $11.5 million exception on Dec 11; Spotrac's Pelicans page does not list it yet."
-      }
     },
     {
       "team": "NYK",
@@ -603,15 +623,15 @@
       "player": "Aaron Wiggins",
       "amount": 5764638,
       "expires": "2027-07-06",
+      "original": 9028038,
       "sources": [
         "spotrac",
         "salaryswish"
       ],
       "corrected": {
-        "from": 9224300,
+        "from": 5960900,
         "why": "Oklahoma City sent Wiggins to Atlanta on Jul 6 for two seconds, creating an exception of his Salary: base ($8,831,776) plus the $196,262 likely bonus, $9,028,038, because Art. VII §3(d) keeps unlikely bonuses out of Salary. On Nov 8 the Thunder absorbed Nique Clifford's $3,263,400 into it (ESPN, Hoops Rumors), leaving $5,764,638. Spotrac now prints both figures; SalarySwish still shows $9,224,300 (base plus both bonuses) with nothing used."
-      },
-      "original": 9028038
+      }
     },
     {
       "team": "OKC",
@@ -688,13 +708,10 @@
       "player": "Jalen Green",
       "amount": 3466095,
       "expires": "2027-12-03",
-      "singleSource": true,
       "sources": [
-        "curated"
-      ],
-      "added": {
-        "why": "Phoenix sent Jalen Green ($36,251,166) to New Orleans on Dec 3 and took back Dejounte Murray, whose Salary is $32,785,071: his base and likely bonuses, without the $2,435,997 of unlikely bonuses Art. VII §3(d) keeps out of Salary. The difference is an exception good for one year (Art. VII §6(j)). Spotrac’s Suns page lists it at $3,466,095, expiring Dec 3, 2027; the ledger’s last pull of the exception trackers was Nov 9."
-      }
+        "spotrac",
+        "salaryswish"
+      ]
     },
     {
       "team": "PHX",
@@ -743,11 +760,8 @@
       "expires": "2027-11-08",
       "singleSource": true,
       "sources": [
-        "curated"
-      ],
-      "added": {
-        "why": "Sacramento sent Clifford ($3,263,400) to Oklahoma City on Nov 8 for two second-round picks and took back no salary, which creates an exception of his Salary good for one year (Art. VII §6(j)). Spotrac's Keith Smith reported it at roughly $3.3 million; neither tracker's exception page listed it as of Nov 9."
-      }
+        "salaryswish"
+      ]
     },
     {
       "team": "TOR",

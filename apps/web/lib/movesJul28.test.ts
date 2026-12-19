@@ -9,6 +9,7 @@ import {
 import { BASE_CONTRACTS, C, YEAR, leagueData, freeAgentsOf, normName } from "@/lib/league";
 import { getLeagueData, TRANSACTIONS, TRADE_EXCEPTIONS } from "@apron/data";
 import { rewind } from "@/lib/replayRewind";
+import { teamLines } from "@/lib/seo";
 
 // ---------------------------------------------------------------------------
 // REPLAY HARNESS — the Jul 11 → Jul 28, 2026 wave.
@@ -320,7 +321,12 @@ describe("the wave's reported apron consequences hold on our sheet", () => {
   // (a documented simplification — see /accuracy), so this test asserts what
   // the model can actually defend and pins the hold arithmetic that explains
   // the rest, rather than asserting a number our model doesn't produce.
-  it("DEN matching Spencer Jones' offer sheet is a first-apron team on signed salary, second-apron with holds", () => {
+  // Dec 16, 2026: Denver traded Aaron Gordon and Zeke Nnaji to the Clippers
+  // for Rui Hachimura, Derrick Jones Jr. and Kris Dunn and came out of the
+  // second apron, the only team that was in it. This asserted the July
+  // position until then. Signed salary is still over the first apron, and the
+  // same holds no longer reach the second.
+  it("DEN matched Spencer Jones' offer sheet into the second apron, and traded out of it on Dec 16", () => {
     const s = sal("DEN");
     const holds = freeAgentsOf(BASE_CONTRACTS)
       .filter((f) => f.priorTeam === "DEN")
@@ -329,7 +335,8 @@ describe("the wave's reported apron consequences hold on our sheet", () => {
       `  DEN signed ${M(s)} (${classifyTier(s, C)}) | + unrenounced holds ${M(holds)} = ${M(s + holds)} | second apron ${M(C.secondApron)}`,
     );
     expect(s).toBeGreaterThan(C.firstApron);
-    expect(s + holds).toBeGreaterThan(C.secondApron);
+    expect(s + holds).toBeLessThan(C.secondApron);
+    expect(teamLines().filter((t) => t.tier === "second_apron")).toEqual([]);
   });
 
   it("PHI stays under BOTH aprons after LeBron + Caldwell-Pope + the Broome dump", () => {

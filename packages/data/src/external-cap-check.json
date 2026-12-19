@@ -1,18 +1,13 @@
 {
   "source": "Spotrac NBA Team Apron Tracker (via Firecrawl)",
   "url": "https://www.spotrac.com/nba/apron/_/year/2026",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-18",
   "note": "An INDEPENDENT answer to the same question our sheet computes, for all 30 teams. Nothing in the app reads this; externalCapCheck.test.ts diffs against it so a disagreement is a number rather than a surprise. Their figure is not automatically correct — ours has reproduced beat-writer numbers Spotrac lagged on — but an unexplained gap is a lead.",
   "lines": {
     "firstApron": 209015000,
     "secondApron": 221686000
   },
   "byTeam": {
-    "DEN": {
-      "apronSalary": 224836337,
-      "firstApronHardCapped": false,
-      "secondApronHardCapped": false
-    },
     "ORL": {
       "apronSalary": 221621520,
       "firstApronHardCapped": false,
@@ -37,6 +32,11 @@
       "apronSalary": 216680954,
       "firstApronHardCapped": false,
       "secondApronHardCapped": true
+    },
+    "DEN": {
+      "apronSalary": 214221829,
+      "firstApronHardCapped": false,
+      "secondApronHardCapped": false
     },
     "PHX": {
       "apronSalary": 212745987,
@@ -103,6 +103,11 @@
       "firstApronHardCapped": true,
       "secondApronHardCapped": false
     },
+    "LAC": {
+      "apronSalary": 195271792,
+      "firstApronHardCapped": true,
+      "secondApronHardCapped": false
+    },
     "DET": {
       "apronSalary": 194498178,
       "firstApronHardCapped": true,
@@ -133,18 +138,13 @@
       "firstApronHardCapped": true,
       "secondApronHardCapped": false
     },
-    "LAC": {
-      "apronSalary": 183467497,
-      "firstApronHardCapped": true,
-      "secondApronHardCapped": false
-    },
     "CHA": {
       "apronSalary": 171530614,
       "firstApronHardCapped": true,
       "secondApronHardCapped": false
     },
     "CHI": {
-      "apronSalary": 169985713,
+      "apronSalary": 170046475,
       "firstApronHardCapped": true,
       "secondApronHardCapped": false
     },

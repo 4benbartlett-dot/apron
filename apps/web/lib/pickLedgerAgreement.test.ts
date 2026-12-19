@@ -90,9 +90,12 @@ describe("the structured pick ledger against the scraped one", () => {
     expect(owner("DET|2031|2")).toBe("OKC"); // Detroit-Oklahoma City, Jul 6
     expect(owner("HOU|2029|2")).toBe("MEM"); // six-team trade, Jul 8
     expect(owner("LAL|2029|2")).toBe("MEM");
-    expect(owner("SAC|2032|2")).toBe("DEN"); // five-team trade, Aug 20
-    expect(owner("CLE|2031|1")).toBe("DEN");
-    expect(hasAcquiredFirst("DEN", 2031)).toBe(true);
+    // The five-team trade of Aug 20 sent these two to Denver, and Denver sent
+    // both to the Clippers with Aaron Gordon on Dec 16.
+    expect(owner("SAC|2032|2")).toBe("LAC");
+    expect(owner("CLE|2031|1")).toBe("LAC");
+    expect(hasAcquiredFirst("DEN", 2031)).toBe(false);
+    expect(hasAcquiredFirst("LAC", 2031)).toBe(true);
   });
 
   it("the Clippers' 2028 first is no longer Philadelphia's to count on", () => {

@@ -279,7 +279,7 @@ function apronTeamsPost(): BlogPost {
     metaTitle: `NBA Teams Over the First & Second Apron (${YEAR}) — All 30 Payrolls`,
     metaDescription: `Every NBA team's ${YEAR} apron salary, ranked: which teams are over the second apron (${fmtM(C.secondApron)}), the first apron (${fmtM(C.firstApron)}), and the tax line. Updated with current rosters.`,
     dek: "All 30 payrolls against the tax line and both aprons, from current signed contracts.",
-    answer: `As of ${prettyDate(DATA_AS_OF)}, ${second.length} team${second.length === 1 ? " is" : "s are"} over the ${YEAR} second apron of ${fmtM(C.secondApron)}${second.length ? ` (${nicknames(second)})` : ""}, and ${first.length} more ${first.length === 1 ? "is" : "are"} over the first apron of ${fmtM(C.firstApron)}${first.length ? ` (${nicknames(first)})` : ""}. Another ${tax.length} ${tax.length === 1 ? "sits" : "sit"} above the luxury tax line but below the aprons.`,
+    answer: `As of ${prettyDate(DATA_AS_OF)}, ${second.length ? `${second.length} team${second.length === 1 ? " is" : "s are"}` : "no team is"} over the ${YEAR} second apron of ${fmtM(C.secondApron)}${second.length ? ` (${nicknames(second)})` : ""}, and ${first.length}${second.length ? " more" : ""} ${first.length === 1 ? "is" : "are"} over the first apron of ${fmtM(C.firstApron)}${first.length ? ` (${nicknames(first)})` : ""}. Another ${tax.length} ${tax.length === 1 ? "sits" : "sit"} above the luxury tax line but below the aprons.`,
     published: PUBLISHED,
     updated: DATA_AS_OF,
     sections: [

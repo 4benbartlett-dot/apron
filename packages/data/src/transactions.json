@@ -2,11 +2,88 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Brad Stevens",
+      "pos": "GM",
+      "date": "Dec 17, 2026",
+      "type": "Signing",
+      "detail": "Signed a multi-year contract extension with Boston Celtics (BOS)"
+    },
+    {
+      "player": "Ja Morant",
+      "pos": "PG",
+      "date": "Dec 17, 2026",
+      "type": "Other",
+      "detail": "Fined $25,000 for Fighting against Denver (DEN) - for role in on-court altercation with Nikola Jokic during DEN-POR game"
+    },
+    {
+      "player": "Nikola Jokic",
+      "pos": "C",
+      "date": "Dec 17, 2026",
+      "type": "Other",
+      "detail": "Fined $25,000 for Fighting against Portland (POR) - for role in on-court altercation with Ja Morant during DEN-POR game"
+    },
+    {
+      "player": "Kris Dunn",
+      "pos": "PG",
+      "date": "Dec 16, 2026",
+      "type": "Trade",
+      "detail": "Traded to Denver (DEN) from LA (LAC) with Rui Hachimura and Derrick Jones Jr. for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]"
+    },
+    {
+      "player": "Derrick Jones Jr.",
+      "pos": "SF",
+      "date": "Dec 16, 2026",
+      "type": "Trade",
+      "detail": "Traded to Denver (DEN) from LA (LAC) with Rui Hachimura and Kris Dunn for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]"
+    },
+    {
+      "player": "Rui Hachimura",
+      "pos": "PF",
+      "date": "Dec 16, 2026",
+      "type": "Trade",
+      "detail": "Traded to Denver (DEN) from LA (LAC) with Derrick Jones Jr. and Kris Dunn for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]"
+    },
+    {
+      "player": "Zeke Nnaji",
+      "pos": "C",
+      "date": "Dec 16, 2026",
+      "type": "Trade",
+      "detail": "Traded to LA (LAC) from Denver (DEN) with Aaron Gordon, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick] for Rui Hachimura, Derrick Jones Jr. and Kris Dunn"
+    },
+    {
+      "player": "Aaron Gordon",
+      "pos": "PF",
+      "date": "Dec 16, 2026",
+      "type": "Trade",
+      "detail": "Traded to LA (LAC) from Denver (DEN) with Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick] for Rui Hachimura, Derrick Jones Jr. and Kris Dunn"
+    },
+    {
+      "player": "Ime Udoka",
+      "pos": "COA",
+      "date": "Dec 16, 2026",
+      "type": "Other",
+      "detail": "Fined $50,000 for Verbal or other Non-Physical Offense Against Official against New York (NYK) - for directing profane and derogatory language toward game officials and failing to leave the court in a timely manner following his ejection during NYK-HOU game"
+    },
+    {
+      "player": "PJ Washington",
+      "pos": "PF",
+      "date": "Dec 16, 2026",
+      "type": "Other",
+      "detail": "Fined $25,000 for Unnecessarily Entering Fight Area (active involvement) against Milwaukee (MIL) - for their roles in escalating an on-court altercation that spilled over into the spectator stands during MIL-DAL game"
+    },
+    {
+      "player": "Ryan Rollins",
+      "pos": "PG",
+      "date": "Dec 16, 2026",
+      "type": "Other",
+      "detail": "Fined $25,000 for Unnecessarily Entering Fight Area (active involvement) against Dallas (DAL) - for their roles in escalating an on-court altercation that spilled over into the spectator stands during MIL-DAL game"
+    },
+    {
       "player": "Drew Peterson",
       "pos": "F",
       "date": "Dec 13, 2026",
       "type": "Signing",
-      "detail": "Signed a Rest-of-Season contract with Chicago Bulls (CHI)"
+      "detail": "Signed a 2 year Rest-of-Season contract with Chicago Bulls (CHI)"
     },
     {
       "player": "Jordan Poole",

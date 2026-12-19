@@ -121,11 +121,30 @@ for (const t of teams) {
         if (!was) moved.push(r.name);
         return was ? { ...was } : r;
       });
-    page.active = carry(page.active, before.active);
+    // A player who arrived by trade was on another team's last full page, and
+    // a trade changes neither his base salary nor his incentives. He keeps
+    // those and takes this page's cap hit, so a hit that rose with the trade
+    // (Derrick Jones Jr., $10,476,190 with the Clippers and $10,825,396 with
+    // Denver after Dec 16, 2026: his trade bonus) still shows its base.
+    const elsewhere = (r) =>
+      Object.entries(prior)
+        .filter(([team]) => team !== t)
+        .flatMap(([, p]) => p.active ?? [])
+        .find((o) => o.name === r.name && o.base > 0 && o.base <= r.cap);
+    const arrived = [];
+    const carryActive = (rows, old) =>
+      carry(rows, old).map((r) => {
+        const was = moved.includes(r.name) ? elsewhere(r) : undefined;
+        if (!was) return r;
+        moved.splice(moved.indexOf(r.name), 1);
+        arrived.push(r.name);
+        return { ...was, cap: r.cap };
+      });
+    page.active = carryActive(page.active, before.active);
     page.holds = carry(page.holds, before.holds);
     page.dead = carry(page.dead, before.dead);
     page.exceptions = before.exceptions ?? [];
-    carriedNote = `  (cap hits only; detail carried from the last full page${moved.length ? `, none for: ${moved.join(", ")}` : ""})`;
+    carriedNote = `  (cap hits only; detail carried from the last full page${arrived.length ? `, from another team's page for: ${arrived.join(", ")}` : ""}${moved.length ? `, none for: ${moved.join(", ")}` : ""})`;
   }
   const n = page.active.length;
   // A team page that yields almost nothing parsed wrong; keep what we had.

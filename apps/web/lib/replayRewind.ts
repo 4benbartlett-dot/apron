@@ -1,6 +1,6 @@
 import type { Contract } from "@apron/cba-engine";
 import { TRANSACTIONS, getLeagueData } from "@apron/data";
-import { YEAR, normName } from "@/lib/league";
+import { ADOPTED_FILINGS, CALENDAR, YEAR, aggregateFromFor, normName } from "@/lib/league";
 
 // ---------------------------------------------------------------------------
 // REWIND — put a team's sheet back the way it looked on a given day.
@@ -101,7 +101,25 @@ export function rewind(contracts: Contract[], iso: string, teams: string[]): Con
     if (t.type === "Trade") {
       const ends = tradeEnds(t.detail);
       if (!ends || (!scope.has(ends.to) && !scope.has(ends.from))) continue;
-      if (c.teamId === ends.to) c.teamId = ends.from;
+      if (c.teamId !== ends.to) continue;
+      c.teamId = ends.from;
+      // What the trade did to him goes back with it. A trade bonus it paid
+      // comes off every season it was spread over: the day before, Aaron
+      // Gordon was Denver's at $31,978,037, not the $32,818,618 the Clippers
+      // carry. And he was not yet "acquired by trade": the two-month wait on
+      // combining his salary (Art. VII §6(j)(4)(i)) starts with this trade, so
+      // a replay of the trade itself must not find it already running. From
+      // Dec 11 to Dec 18, 2026 it did, and the card for a real four-player
+      // trade read Blocked for that reason alone. An earlier trade to the team
+      // he goes back to still counts.
+      const paid = ADOPTED_FILINGS.find((a) => a.tradeBonus && a.team === ends.to && normName(a.player) === k)?.tradeBonus;
+      if (paid) c.years = c.years.map((y) => (y.leagueYear >= YEAR && y.salary > paid ? { ...y, salary: y.salary - paid } : y));
+      const before = TRANSACTIONS.find((x) => {
+        const xd = isoDate(x.date);
+        return x.type === "Trade" && normName(x.player) === k && !!xd && xd <= iso && xd > CALENDAR.leagueYearOpens && tradeEnds(x.detail)?.to === ends.from;
+      });
+      c.noAggregate = before ? true : undefined;
+      c.aggregateFrom = before ? aggregateFromFor(isoDate(before.date)!) : undefined;
     } else if (t.type === "Signing" || t.type === "Re-sign") {
       const team = signedWith(t.detail);
       if (!team || !scope.has(team) || c.teamId !== team) continue;

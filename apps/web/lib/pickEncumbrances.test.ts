@@ -233,12 +233,18 @@ describe("the Clippers' forfeited firsts (league-rulings.json overlay)", () => {
     expect(s.legal).toBe(true);
   });
 
-  it("trading Toronto's 2031 first is blocked: 2030 is forfeited, so 2030 + 2031 would both be uncovered", () => {
-    const token = encodeTradeParam(["LAC", "CHA"], [], [{ id: "TOR|2031|1", from: "LAC", to: "CHA" }]);
-    const s = summarizeTrade(token)!;
-    expect(s.legal).toBe(false);
-    expect(s.reason).toMatch(/Stepien/);
-    expect(s.reason).toMatch(/forfeited to the league/);
+  // 2030 is forfeited, so the Clippers need a first in 2031. Until Dec 16,
+  // 2026 Toronto's was the only one they had, and trading it was blocked. That
+  // day Denver sent them Cleveland's 2031 first with Aaron Gordon, so either
+  // one can go and the other covers the year; the two together cannot.
+  it("the Clippers can trade one of their two 2031 firsts and not both: 2030 is forfeited", () => {
+    const send = (...ids: string[]) => summarizeTrade(encodeTradeParam(["LAC", "CHA"], [], ids.map((id) => ({ id, from: "LAC", to: "CHA" }))))!;
+    expect(send("TOR|2031|1").legal).toBe(true);
+    expect(send("CLE|2031|1").legal).toBe(true);
+    const both = send("TOR|2031|1", "CLE|2031|1");
+    expect(both.legal).toBe(false);
+    expect(both.reason).toMatch(/Stepien/);
+    expect(both.reason).toMatch(/forfeited to the league/);
   });
 });
 

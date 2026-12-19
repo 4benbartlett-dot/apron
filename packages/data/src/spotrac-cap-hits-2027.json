@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-18",
   "note": "Every 2027-28 active-roster row on Spotrac's cap tables: `cap` is their cap hit (base + likely incentives), `unlikely` the bonuses Art. VII §3(d) excludes from Salary and §2(e)(1)(i) adds back for Apron Team Salary, `type` their contract label, `nonGuaranteed` when the guarantee column is blank. league.ts reads two things from it: the incentives, stamped on each player's 2026-27 row so the engine's apronTeamSalary reproduces their apron figure; and the cap hit, which replaces a figure the sheet only back-solved from a reported total when the two are within 25% (a filing beats a raise-shape assumption — Coby White's 3yr/$74M descends from $26.8M, Trae Young's starts at the max). Curated stated salaries and deemed minimums are never replaced. A re-run of scrape-external-rosters.mjs rewrites this file.",
   "byName": {
     "jalen johnson": {
@@ -652,6 +652,17 @@
       "type": "RK-1ST",
       "nonGuaranteed": false
     },
+    "drew peterson": {
+      "name": "Drew Peterson",
+      "team": "CHI",
+      "cap": 2756912,
+      "base": 2756912,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "ROS",
+      "nonGuaranteed": true
+    },
     "donovan mitchell": {
       "name": "Donovan Mitchell",
       "team": "CLE",
@@ -927,17 +938,6 @@
       "type": "VET-EXT",
       "nonGuaranteed": false
     },
-    "aaron gordon": {
-      "name": "Aaron Gordon",
-      "team": "DEN",
-      "cap": 34536280,
-      "base": 34536280,
-      "likely": 0,
-      "unlikely": 1814400,
-      "tradeBonus": 0,
-      "type": "VET-EXT",
-      "nonGuaranteed": false
-    },
     "christian braun": {
       "name": "Christian Braun",
       "team": "DEN",
@@ -949,16 +949,16 @@
       "type": "RK-EXT",
       "nonGuaranteed": false
     },
-    "zeke nnaji": {
-      "name": "Zeke Nnaji",
+    "rui hachimura": {
+      "name": "Rui Hachimura",
       "team": "DEN",
-      "cap": 7466667,
-      "base": 7466667,
+      "cap": 14000000,
+      "base": 14000000,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
-      "type": "RK-EXT",
-      "nonGuaranteed": false
+      "type": "FA",
+      "nonGuaranteed": true
     },
     "spencer jones": {
       "name": "Spencer Jones",
@@ -1455,16 +1455,16 @@
       "type": "VET-EXT",
       "nonGuaranteed": false
     },
-    "rui hachimura": {
-      "name": "Rui Hachimura",
+    "aaron gordon": {
+      "name": "Aaron Gordon",
       "team": "LAC",
-      "cap": 14000000,
-      "base": 14000000,
+      "cap": 35376861,
+      "base": 34536280,
       "likely": 0,
-      "unlikely": 0,
+      "unlikely": 1814400,
       "tradeBonus": 0,
-      "type": "FA",
-      "nonGuaranteed": true
+      "type": "VET-EXT",
+      "nonGuaranteed": false
     },
     "keaton wagler": {
       "name": "Keaton Wagler",
@@ -1475,6 +1475,17 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "RK-1ST",
+      "nonGuaranteed": false
+    },
+    "zeke nnaji": {
+      "name": "Zeke Nnaji",
+      "team": "LAC",
+      "cap": 7466667,
+      "base": 7466667,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "RK-EXT",
       "nonGuaranteed": false
     },
     "bradley beal": {

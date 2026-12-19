@@ -19,6 +19,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchRetry } from "./retry-fetch.mjs";
+import { recordsOf, regularSeasonGames } from "./season-games.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SEASON = 2027;
@@ -38,7 +39,7 @@ async function fetchDoc(url) {
   return load((await res.text()).replace(/<!--/g, "").replace(/-->/g, ""));
 }
 
-const games = [];
+const rows = [];
 for (const m of MONTHS) {
   const $ = await fetchDoc(`${BASE}_games-${m}.html`);
   await sleep(3500);
@@ -52,9 +53,9 @@ for (const m of MONTHS) {
     const date = `${csk.slice(0, 4)}-${csk.slice(4, 6)}-${csk.slice(6, 8)}`;
     const ap = Number($tr.find('[data-stat="visitor_pts"]').text().trim());
     const hp = Number($tr.find('[data-stat="home_pts"]').text().trim());
-    const g = { date, away: team(away), home: team(home) };
+    const g = { date, away: team(away), home: team(home), remarks: $tr.find('[data-stat="game_remarks"]').text().trim() };
     if (ap > 0 && hp > 0) Object.assign(g, { awayPts: ap, homePts: hp });
-    games.push(g);
+    rows.push(g);
   });
 }
 
@@ -69,11 +70,22 @@ $r?.("#ratings tbody tr").each((_, tr) => {
   ratings[team(code)] = { w: n("wins"), l: n("losses"), ortg: n("off_rtg"), drtg: n("def_rtg"), nrtg: n("net_rtg"), nrtgAdj: n("net_rtg_adj") };
 });
 
+// The page is held to itself: 82 games a team once the Cup final is set
+// aside, and each team's record from the scores is the record in the ratings
+// table.
+const { games, dropped, problems } = regularSeasonGames(rows);
+const rec = recordsOf(games);
+for (const [t, r] of Object.entries(ratings)) {
+  const mine = rec[t] ?? { w: 0, l: 0 };
+  if (mine.w !== r.w || mine.l !== r.l) problems.push(`${t} is ${mine.w}-${mine.l} by the scores and ${r.w}-${r.l} in the ratings table`);
+}
 const played = games.filter((g) => g.homePts != null).length;
-if (games.length < 1000 || Object.keys(ratings).length !== 30) {
+if (games.length < 1000 || Object.keys(ratings).length !== 30 || problems.length) {
   console.error(`ABORT: ${games.length} games, ${Object.keys(ratings).length}/30 rating rows. ${OUT} left untouched.`);
+  for (const p of problems) console.error(`  ${p}`);
   process.exit(1);
 }
+for (const g of dropped) console.log(`Set aside the NBA Cup final, which is in no team's record: ${g.date} ${g.away} ${g.awayPts ?? ""} at ${g.home} ${g.homePts ?? ""}`);
 games.sort((a, b) => a.date.localeCompare(b.date) || a.home.localeCompare(b.home));
 const asOf = games.filter((g) => g.homePts != null).map((g) => g.date).pop() ?? null;
 writeFileSync(

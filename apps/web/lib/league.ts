@@ -608,7 +608,7 @@ function applySignings(contracts: Contract[]): { contracts: Contract[]; signed: 
     const aav =
       total > 0 ? Math.round(total / yrs) : (C.minimumSalaries[5] ?? 2_800_000);
     const raise = raiseFor(c.playerName, c.teamId, team, aav, yrs);
-    c.teamId = team;
+    c.teamId = TRADED_AFTER_SIGNING.get(normName(c.playerName)) ?? team;
     const prior = c.years.find((y) => y.leagueYear === "2025-26")?.salary ?? 0;
     const rows =
       /via 2nd-round exception/i.test(t.detail) && total > 0
@@ -754,6 +754,36 @@ const OFFER_SHEET_DEALS = new Set<string>();
   }
 }
 
+/**
+ * Where a player went by trade after his newest signing. The signed-deals
+ * pass puts a player on the team he signed with, and until Dec 16, 2026 that
+ * was always where he still was: nobody who signs in July can be traded before
+ * Dec 15. Rui Hachimura signed with the Clippers on Jul 6 and went to Denver
+ * in the Aaron Gordon trade the day after his freeze lifted, and the sheet
+ * left him, and his $14 million, in Los Angeles. A trade on the day of the
+ * signing is a sign-and-trade, which the signed deal already files with the
+ * team that got him.
+ */
+const TRADED_AFTER_SIGNING = (() => {
+  const day = (t: Transaction) => Date.parse(t.date);
+  const signedOn = new Map<string, number>();
+  for (const t of TRANSACTIONS) {
+    if (t.type !== "Signing" && t.type !== "Re-sign") continue;
+    const k = normName(t.player);
+    if (!signedOn.has(k)) signedOn.set(k, day(t)); // newest first
+  }
+  const out = new Map<string, string>();
+  for (const t of TRANSACTIONS) {
+    if (t.type !== "Trade") continue;
+    const k = normName(t.player);
+    const signed = signedOn.get(k);
+    if (out.has(k) || signed == null || !(day(t) > signed)) continue;
+    const dest = stdTeam(t.detail.match(/Traded to [^(]*\(([A-Za-z]{2,4})\)/)?.[1] ?? "");
+    if (VALID_TEAMS.has(dest)) out.set(k, dest);
+  }
+  return out;
+})();
+
 function applySignedFA(contracts: Contract[]): { contracts: Contract[]; signed: string[] } {
   const signed: string[] = [];
   const out = contracts.map((c) => {
@@ -768,8 +798,9 @@ function applySignedFA(contracts: Contract[]): { contracts: Contract[]; signed: 
     // replacing YEAR-forward would overwrite his real current salary.
     const hasCurrent = c.years.some((y) => y.leagueYear === YEAR && y.salary > 0);
     if (hasCurrent && EXTENSION_DEALS.has(normName(c.playerName))) return c;
-    const team = stdTeam(s.team);
-    if (!VALID_TEAMS.has(team)) return c;
+    const signedWith = stdTeam(s.team);
+    if (!VALID_TEAMS.has(signedWith)) return c;
+    const team = TRADED_AFTER_SIGNING.get(normName(c.playerName)) ?? signedWith;
     signed.push(`${c.playerName} → ${team}`);
     // The signed-FA page carries a second-round-exception deal as a plain
     // term and total; the transactions row says what it is (Marković's
@@ -780,7 +811,7 @@ function applySignedFA(contracts: Contract[]): { contracts: Contract[]; signed: 
       : dealFromAav(
           s.aav,
           s.years,
-          raiseFor(c.playerName, c.teamId, team, s.aav, s.years),
+          raiseFor(c.playerName, c.teamId, signedWith, s.aav, s.years),
         );
     if (rows.length === 1)
       rows[0] = { ...rows[0]!, salary: deemedMinSalary(c.playerId, rows[0]!.salary, 1) };
@@ -1609,7 +1640,7 @@ function applyIncentives(contracts: Contract[]): Contract[] {
 }
 
 /** What applyFiledSalaries replaced, for the tests and the commit log. */
-export const ADOPTED_FILINGS: { player: string; team: string; from: number; to: number }[] = [];
+export const ADOPTED_FILINGS: { player: string; team: string; from: number; to: number; tradeBonus?: number }[] = [];
 
 /**
  * A FILED first-year figure beats a back-solved one. The feed reports a deal
@@ -1658,7 +1689,9 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
       if (Math.abs(cur.salary - v.cap) > 0.25 * v.cap) return c;
       if (cur.salary === C.minimumSalaries[2] && vetMinScale.has(v.cap)) return c;
     }
-    ADOPTED_FILINGS.push({ player: c.playerName, team: c.teamId, from: cur.salary, to: v.cap });
+    // A trade bonus is named as one, so a replay of the trade that paid it can
+    // take it back off (replayRewind.ts).
+    ADOPTED_FILINGS.push({ player: c.playerName, team: c.teamId, from: cur.salary, to: v.cap, ...(proration ? { tradeBonus: v.cap - cur.salary } : {}) });
     // What the later seasons do depends on why this one moved. An identity
     // is a fact about THIS season — a likely bonus the sheet left out, or
     // unlikely money it folded in — and says nothing about the next, except

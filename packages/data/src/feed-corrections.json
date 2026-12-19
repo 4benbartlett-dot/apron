@@ -168,6 +168,41 @@
       "type": "Trade",
       "detail": "Traded to New Orleans (NOP) from Brooklyn (BKN) with Terance Mann, a 2027 1st round pick [NYK pick; top-16 protected], a 2029 1st round pick [least favorable of HOU/DAL/PHX pick], a 2027 2nd round pick [LAL pick] and a 2028 2nd round pick [BKN pick] for Trey Murphy III and Jordan Poole",
       "why": "The same four picks as on Jordan Poole's row; see the note there."
+    },
+    {
+      "date": "Dec 16, 2026",
+      "player": "Aaron Gordon",
+      "type": "Trade",
+      "detail": "Traded to LA (LAC) from Denver (DEN) with Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick] for Rui Hachimura, Derrick Jones Jr. and Kris Dunn",
+      "why": "Spotrac prints the two picks bare. ESPN (Dec 17): the first is \"via Cleveland\" and the second \"via Sacramento\", both \"acquired from the Cavaliers this summer in a sign-and-trade for wing Peyton Watson\". RealGM's ledger, re-pulled Dec 18, has the same two: \"Cleveland's 2031 1st round pick to L.A. Clippers (via Denver)\" and \"Sacramento's 2032 2nd round pick to L.A. Clippers (via Cleveland to Denver)\", neither protected."
+    },
+    {
+      "date": "Dec 16, 2026",
+      "player": "Zeke Nnaji",
+      "type": "Trade",
+      "detail": "Traded to LA (LAC) from Denver (DEN) with Aaron Gordon, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick] for Rui Hachimura, Derrick Jones Jr. and Kris Dunn",
+      "why": "The same two picks as on Aaron Gordon's row; see the note there."
+    },
+    {
+      "date": "Dec 16, 2026",
+      "player": "Rui Hachimura",
+      "type": "Trade",
+      "detail": "Traded to Denver (DEN) from LA (LAC) with Derrick Jones Jr. and Kris Dunn for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]",
+      "why": "The same two picks as on Aaron Gordon's row; see the note there."
+    },
+    {
+      "date": "Dec 16, 2026",
+      "player": "Derrick Jones Jr.",
+      "type": "Trade",
+      "detail": "Traded to Denver (DEN) from LA (LAC) with Rui Hachimura and Kris Dunn for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]",
+      "why": "The same two picks as on Aaron Gordon's row; see the note there."
+    },
+    {
+      "date": "Dec 16, 2026",
+      "player": "Kris Dunn",
+      "type": "Trade",
+      "detail": "Traded to Denver (DEN) from LA (LAC) with Rui Hachimura and Derrick Jones Jr. for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]",
+      "why": "The same two picks as on Aaron Gordon's row; see the note there."
     }
   ]
 }

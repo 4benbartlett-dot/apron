@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-18",
   "note": "Every 2026-27 active-roster row on Spotrac's cap tables: `cap` is their cap hit (base + likely incentives), `unlikely` the bonuses Art. VII §3(d) excludes from Salary and §2(e)(1)(i) adds back for Apron Team Salary, `type` their contract label, `nonGuaranteed` when the guarantee column is blank. league.ts reads two things from it: the incentives, stamped on each player's 2026-27 row so the engine's apronTeamSalary reproduces their apron figure; and the cap hit, which replaces a figure the sheet only back-solved from a reported total when the two are within 25% (a filing beats a raise-shape assumption — Coby White's 3yr/$74M descends from $26.8M, Trae Young's starts at the max). Curated stated salaries and deemed minimums are never replaced. A re-run of scrape-external-rosters.mjs rewrites this file.",
   "byName": {
     "jalen johnson": {
@@ -809,13 +809,13 @@
     "drew peterson": {
       "name": "Drew Peterson",
       "team": "CHI",
-      "cap": 1689256,
-      "base": 1689256,
+      "cap": 1750018,
+      "base": 1750018,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
-      "type": "",
-      "nonGuaranteed": false
+      "type": "ROS",
+      "nonGuaranteed": true
     },
     "evan mobley": {
       "name": "Evan Mobley",
@@ -1158,17 +1158,6 @@
       "type": "VET-EXT",
       "nonGuaranteed": false
     },
-    "aaron gordon": {
-      "name": "Aaron Gordon",
-      "team": "DEN",
-      "cap": 31978037,
-      "base": 31978037,
-      "likely": 0,
-      "unlikely": 1680000,
-      "tradeBonus": 0,
-      "type": "VET-EXT",
-      "nonGuaranteed": false
-    },
     "cameron johnson": {
       "name": "Cameron Johnson",
       "team": "DEN",
@@ -1191,15 +1180,26 @@
       "type": "RK-EXT",
       "nonGuaranteed": false
     },
-    "zeke nnaji": {
-      "name": "Zeke Nnaji",
+    "rui hachimura": {
+      "name": "Rui Hachimura",
       "team": "DEN",
-      "cap": 7466667,
-      "base": 7466667,
+      "cap": 14000000,
+      "base": 14000000,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
-      "type": "RK-EXT",
+      "type": "FA",
+      "nonGuaranteed": false
+    },
+    "derrick jones": {
+      "name": "Derrick Jones Jr.",
+      "team": "DEN",
+      "cap": 10825396,
+      "base": 10476190,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "FA",
       "nonGuaranteed": false
     },
     "spencer jones": {
@@ -1211,6 +1211,17 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "FA",
+      "nonGuaranteed": false
+    },
+    "kris dunn": {
+      "name": "Kris Dunn",
+      "team": "DEN",
+      "cap": 5684800,
+      "base": 5684800,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "S&T",
       "nonGuaranteed": false
     },
     "julian strawther": {
@@ -1235,11 +1246,11 @@
       "type": "RK-1ST",
       "nonGuaranteed": false
     },
-    "marvin bagley": {
-      "name": "Marvin Bagley III",
+    "demar derozan": {
+      "name": "DeMar DeRozan",
       "team": "DEN",
       "cap": 2449421,
-      "base": 3506659,
+      "base": 3876529,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
@@ -1257,11 +1268,22 @@
       "type": "FA",
       "nonGuaranteed": false
     },
-    "demar derozan": {
-      "name": "DeMar DeRozan",
+    "marvin bagley": {
+      "name": "Marvin Bagley III",
       "team": "DEN",
       "cap": 2449421,
-      "base": 3876529,
+      "base": 3506659,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "FA",
+      "nonGuaranteed": false
+    },
+    "alpha diallo": {
+      "name": "Alpha Diallo",
+      "team": "DEN",
+      "cap": 1357763,
+      "base": 1357763,
       "likely": 0,
       "unlikely": 0,
       "tradeBonus": 0,
@@ -1277,17 +1299,6 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "RK-2ND",
-      "nonGuaranteed": false
-    },
-    "alpha diallo": {
-      "name": "Alpha Diallo",
-      "team": "DEN",
-      "cap": 1357763,
-      "base": 1357763,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "FA",
       "nonGuaranteed": false
     },
     "cade cunningham": {
@@ -4656,6 +4667,17 @@
       "type": "VET-EXT",
       "nonGuaranteed": false
     },
+    "aaron gordon": {
+      "name": "Aaron Gordon",
+      "team": "LAC",
+      "cap": 32818618,
+      "base": 31978037,
+      "likely": 0,
+      "unlikely": 1680000,
+      "tradeBonus": 0,
+      "type": "VET-EXT",
+      "nonGuaranteed": false
+    },
     "max strus": {
       "name": "Max Strus",
       "team": "LAC",
@@ -4665,28 +4687,6 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "S&T",
-      "nonGuaranteed": false
-    },
-    "rui hachimura": {
-      "name": "Rui Hachimura",
-      "team": "LAC",
-      "cap": 14000000,
-      "base": 14000000,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "FA",
-      "nonGuaranteed": false
-    },
-    "derrick jones": {
-      "name": "Derrick Jones Jr.",
-      "team": "LAC",
-      "cap": 10476190,
-      "base": 10476190,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "FA",
       "nonGuaranteed": false
     },
     "keaton wagler": {
@@ -4709,6 +4709,17 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "FA",
+      "nonGuaranteed": false
+    },
+    "zeke nnaji": {
+      "name": "Zeke Nnaji",
+      "team": "LAC",
+      "cap": 7466667,
+      "base": 7466667,
+      "likely": 0,
+      "unlikely": 0,
+      "tradeBonus": 0,
+      "type": "RK-EXT",
       "nonGuaranteed": false
     },
     "gradey dick": {
@@ -4742,17 +4753,6 @@
       "unlikely": 0,
       "tradeBonus": 0,
       "type": "FA",
-      "nonGuaranteed": false
-    },
-    "kris dunn": {
-      "name": "Kris Dunn",
-      "team": "LAC",
-      "cap": 5684800,
-      "base": 5684800,
-      "likely": 0,
-      "unlikely": 0,
-      "tradeBonus": 0,
-      "type": "S&T",
       "nonGuaranteed": false
     },
     "jordan miller": {

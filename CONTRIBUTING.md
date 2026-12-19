@@ -48,6 +48,14 @@ Rules that follow from them:
 - **Anything a rule decides by date takes the date.** `validateTrade` reads the
   timing bucket off `trade.date`; pass the date, not just the bucket. An
   undated trade treats every dated freeze as permanent.
+- **A player is on the team the feed last sent him to.** The signed-deals
+  passes put a signee on the team he signed with, then on the team a later
+  trade row sends him to (`TRADED_AFTER_SIGNING`, `league.ts`). July signees
+  can be traded from Dec 15, and the first one was, on Dec 16, 2026.
+- **A replay of a trade starts the day before it.** `rewind` puts a traded
+  player back on his old team at his old salary, without the trade bonus the
+  trade paid and without the two-month wait it started. A card that finds
+  either already there is judging the trade against its own result.
 - **A freeze has a date.** `restriction` text with no `tradeableFrom` never
   lifts. Session moves stamp both (`freeAgentFreeze` and friends in
   `league.ts`), the same way `stampTradeEligibility` does for the feed.
@@ -114,6 +122,16 @@ Each is a place to be careful, and a candidate for the same treatment:
   verdicts.** They judge against session or replay state, which
   `ruleOnBaseTrade` does not take. The board's blocks are typed; the other two
   raise none of their own.
+- **A team's side of a trade is matched as one sum.** `validateTrade` adds up
+  what a team sends and tests what it takes back against that. Two teams can
+  make two trades at once, each matched on its own (Art. VII §6(j)(1)), and
+  the Clippers needed that to take Aaron Gordon and Zeke Nnaji on Dec 16,
+  2026. The news card tries a two-team trade as two when one team's sum is
+  all that is in the way (`buildTrade`, `newsDay.ts`) and says so. The board,
+  the share card and the Daily do not: they would block that trade.
+- **A trade bonus on file stays on file after it is paid.** Gordon's 3% is
+  in his cap hit with the Clippers and still on his contract, so the board
+  adds it again if he is traded again.
 - **The row-E trigger is derived three ways** (engine, session replay, docket).
 - **A signing is not re-judged by `auditLedger`** beyond the hard cap and the
   roster limit: which exception paid for it is the drawer's choice, and the
@@ -151,6 +169,15 @@ Each is a place to be careful, and a candidate for the same treatment:
     the same apron line in every row.
   - `parse-transactions.mjs`: every row of the table comes out as a
     transaction, in the form the feed already holds.
+  - `parse-trade-exceptions.mjs` (the fourth, Dec 18, 2026): every row of
+    the table comes out as an exception, with a team, an expiry, and no more
+    left than it arose at.
+
+  Basketball-Reference's schedule is held to itself the same way
+  (`season-games.mjs`): 82 games a team once the NBA Cup final is set aside,
+  and each record counted from the scores is the one in its ratings table.
+  The final is marked like the Cup games that count, so it is told by being
+  both teams' 83rd.
 
   Pulled pages are cached outside the repo (`$TMPDIR/apron-spotrac-pages`,
   `spotrac-page.mjs`), so a reader is fixed and re-run with `--offline`
@@ -168,6 +195,12 @@ Each is a place to be careful, and a candidate for the same treatment:
   page lists him again or the feed shows a waiver or trade, so the entry
   cannot outlive its reason. Jordan Goodwin, Dec 8, 2026, was the first;
   Spotrac listed him again by Dec 11.
+- **A short page keeps what a trade cannot change.** When a team page gives
+  cap hits only, a player who arrived by trade takes his base salary and
+  incentives from his old team's last full page, and this page's cap hit. A
+  hit above his base is his trade bonus, and the sheet books it
+  (`applyFiledSalaries`, which records it in `ADOPTED_FILINGS` as
+  `tradeBonus`).
 - **Outside trackers are leads, not answers.** Adopt a figure when reporting
   or the agreement's arithmetic supports it; otherwise name the disagreement
   in the test that compares the two (`externalCapCheck.test.ts` keeps each one

@@ -98,6 +98,10 @@ export function buildChecks(opts: {
   /** An outright FIRST moved — Stepien only governs firsts, so a 2nds-only
    * deal must not claim the rule was checked. */
   hasFirsts: boolean;
+  /** A trade ruled on as two made together (newsDay.ts): each piece's own
+   * summaries. The matching lines are written per piece, since that is where
+   * each was matched; everything else is said once, of the whole trade. */
+  pieces?: TeamTradeSummary[][];
 }): DocketCheck[] {
   const { legal, involved, tpeUse, violationReasons, extraViolations, hasFirsts } = opts;
   if (!legal) {
@@ -107,7 +111,8 @@ export function buildChecks(opts: {
     ];
   }
   return [
-    ...involved
+    ...(opts.pieces ?? [involved])
+      .flat()
       // Only claim a matching rule when salary actually needed matching —
       // a leg fully absorbed by an exception is legal for a different reason.
       .filter((t) => matchableIncoming(t) > 0)

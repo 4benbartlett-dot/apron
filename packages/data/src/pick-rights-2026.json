@@ -712,9 +712,9 @@
         {
           "year": 2031,
           "status": "owed",
-          "to": "DEN",
-          "note": "Own 2031 first traded outright to Denver.",
-          "source": "Charlotte-Cleveland-Denver-L.A. Clippers-Washington, 8/20/2026"
+          "to": "LAC",
+          "note": "Own 2031 first traded outright to Denver, and by Denver to the L.A. Clippers.",
+          "source": "Charlotte-Cleveland-Denver-L.A. Clippers-Washington, 8/20/2026; Denver-L.A. Clippers, 12/16/2026"
         }
       ],
       "holdings": []
@@ -814,28 +814,12 @@
         },
         {
           "year": 2031,
-          "round": 1,
-          "kind": "outright",
-          "origin": "CLE",
-          "note": "Cleveland's 2031 first to Denver, unprotected.",
-          "source": "Charlotte-Cleveland-Denver-L.A. Clippers-Washington, 8/20/2026"
-        },
-        {
-          "year": 2031,
           "round": 2,
           "kind": "outright",
           "origin": "SAC",
           "counterparties": [],
           "note": "Sacramento's 2031 second round pick, acquired via San Antonio.",
           "source": "Sacramento-San Antonio, 10/15/2024; Denver-San Antonio, 6/23/2026"
-        },
-        {
-          "year": 2032,
-          "round": 2,
-          "kind": "outright",
-          "origin": "SAC",
-          "note": "Sacramento's 2032 2nd to Denver (via Cleveland).",
-          "source": "Cleveland-Sacramento, 6/24/2026; Charlotte-Cleveland-Denver-L.A. Clippers-Washington, 8/20/2026"
         }
       ]
     },
@@ -1094,6 +1078,22 @@
           "origin": "TOR",
           "note": "Toronto's 2031 first to LAC outright.",
           "source": "L.A. Clippers-Toronto, pending"
+        },
+        {
+          "year": 2031,
+          "round": 1,
+          "kind": "outright",
+          "origin": "CLE",
+          "note": "Cleveland's 2031 first to LAC, unprotected (via Denver).",
+          "source": "Charlotte-Cleveland-Denver-L.A. Clippers-Washington, 8/20/2026; Denver-L.A. Clippers, 12/16/2026"
+        },
+        {
+          "year": 2032,
+          "round": 2,
+          "kind": "outright",
+          "origin": "SAC",
+          "note": "Sacramento's 2032 2nd to LAC (via Cleveland and Denver).",
+          "source": "Cleveland-Sacramento, 6/24/2026; Charlotte-Cleveland-Denver-L.A. Clippers-Washington, 8/20/2026; Denver-L.A. Clippers, 12/16/2026"
         },
         {
           "year": 2033,
