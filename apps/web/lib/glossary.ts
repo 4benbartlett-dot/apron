@@ -129,13 +129,13 @@ export const GLOSSARY = {
   // ---- trade rules ---------------------------------------------------------
   matching: {
     title: "Salary matching",
-    body: "In a trade, each over-the-cap team's incoming salary is capped by a formula on its outgoing salary — expanded bands (200% + $250k on small salaries, outgoing + ~$9.1M in the middle, 125% + $250k on big ones) for teams below the first apron, and a strict 100% for teams above it. The middle figure is the CBA's \"$7.5M\" grown with the cap since 2023-24. Each team in a trade is judged under its own band.",
+    body: "In a trade, each over-the-cap team's incoming salary is capped by a formula on its outgoing salary — expanded bands (200% + $250k on small salaries, outgoing + ~$9.1M in the middle, 125% + $250k on big ones) for teams below the first apron, and a strict 100% for teams above it. The middle figure is the CBA's \"$7.5M\" grown with the cap since 2023-24. Each team in a trade is judged under its own band, and one that stays under the first apron can match its players in parts.",
     cite: "2023 CBA · Art. VII §6(j)(1)(iv)",
   },
   tpe: {
     title: "Traded-player exception",
-    body: "When a team trades a player away without taking equal salary back, it can keep a credit — a TPE — good for one year, to absorb an incoming player without salary matching. The catch: a TPE from a past season can't be used if it would leave the team above the first apron, and using one hard-caps the team there (a TPE minted this offseason dodges that until next year). Your biggest usable TPE is applied automatically when a trade needs it.",
-    cite: "2023 CBA · Art. VII §6(j)(1)(i); §2(e) row F",
+    body: "When a team trades a player away without taking equal salary back, it can keep a credit — a TPE — good for one year, to absorb an incoming player without salary matching. The catch: a TPE from a past season can't be used if it would leave the team above the first apron, and using one hard-caps the team there (a TPE minted this offseason dodges that until next year). One that came from a sign-and-trade can't be used above the second apron. Your biggest usable TPE is applied automatically when a trade needs it.",
+    cite: "2023 CBA · Art. VII §6(j)(1)(i); §2(e) rows F and J",
   },
   hard_cap: {
     title: "Hard cap",

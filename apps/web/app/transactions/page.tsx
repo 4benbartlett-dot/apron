@@ -37,8 +37,11 @@ function feedDate(iso: string): string {
  */
 const RULING_ROWS = LEAGUE_RULINGS.flatMap((r) =>
   r.penalties.map((p) => ({
-    player: p.kind === "suspension" || p.kind === "restitution" ? p.person : teamMeta(r.team).name,
-    pos: p.kind === "suspension" ? p.role : p.kind === "restitution" ? "player" : "team",
+    player:
+      p.kind === "suspension" || p.kind === "restitution" || p.kind === "contract"
+        ? p.person
+        : ((p.kind === "fine" && p.payer) || teamMeta(r.team).name),
+    pos: p.kind === "suspension" ? p.role : p.kind === "restitution" || p.kind === "contract" ? "player" : p.kind === "fine" && p.payer ? "agency" : "team",
     date: feedDate(r.date),
     type: "Ruling",
     // A pick row's text describes the pick; on its own line it needs the verb.

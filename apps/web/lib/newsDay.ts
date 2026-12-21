@@ -1,11 +1,15 @@
 import {
+  arrivalSalary,
   validateTrade,
   validateSigning,
   classifyTier,
   violatesStepien,
   teamSalary as engTeamSalary,
   type Contract,
-  type TeamTradeSummary, apronTeamSalary } from "@apron/cba-engine";
+  type TeamTradeSummary,
+  type TpeUse,
+  apronTeamSalary,
+} from "@apron/cba-engine";
 import {
   TRANSACTIONS,
   LEAGUE_RULINGS,
@@ -27,6 +31,7 @@ import {
   BASE_CONTRACTS,
   C,
   YEAR,
+  currentSalary,
   leagueData,
   normName,
   teamMeta,
@@ -401,9 +406,8 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
   // a freeze reads as frozen whatever day it is, so from Dec. 15 on a real
   // trade of a player signed last summer would have been stamped Blocked.
   const trade = { teams, players, date: iso, ...(cash.length ? { cash } : {}) };
-  let v = validateTrade(leagueData(pre), trade, C);
-  type TpeUse = Record<string, { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }>;
-  let appliedTpe: TpeUse | undefined;
+  let v = validateTrade(leagueData(pre), { ...trade, oneSum: true }, C);
+  let appliedTpe: Record<string, TpeUse> | undefined;
 
   // A team that took back salary it plainly cannot match usually absorbed it
   // into a standing traded-player exception — the deal is real, so the
@@ -413,7 +417,7 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
   // covers the whole unmatched amount; a partial guess would be fiction.
   if (!v.legal) {
     const ledger = tpeLedger([]);
-    const tpeUse: TpeUse = {};
+    const tpeUse: Record<string, TpeUse> = {};
     for (const t of v.teams) {
       const short = v.violations.some((x) => x.teamId === t.teamId && /take back at most/i.test(x.reason));
       if (!short) continue;
@@ -433,6 +437,7 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
         amount: t.incomingSalary,
         preExisting: slot.preExisting,
         firstApronCap: slot.firstApronCap,
+        ...(slot.signAndTrade ? { signAndTrade: true } : {}),
         label: slot.label,
       };
 
@@ -445,37 +450,16 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
       }
     }
   }
+  // No exception explains it: the engine may match a side in parts, which is
+  // how the Clippers took Aaron Gordon and Zeke Nnaji on Dec 16, 2026.
+  if (!v.legal) v = validateTrade(leagueData(pre), trade, C);
   const nameOf = (id: string) => pre.find((c) => c.playerId === id)?.playerName ?? id;
   const nameAfter = (id: string) => post.find((c) => c.playerId === id)?.playerName ?? nameOf(id);
 
-  // Two teams can make two trades at once, and each is matched on its own:
-  // an exception replaces "a Traded Player" or an aggregated group of them
-  // (Art. VII §6(j)(1)), and nothing makes one announcement one group. The
-  // Clippers could not take Aaron Gordon and Zeke Nnaji for the three players
-  // they sent as a single sum on Dec 16, 2026, and could as Nnaji for Kris
-  // Dunn beside Gordon for the other two. Denver's side is on record as two
-  // as well: Spotrac lists a separate exception for each of the players it
-  // sent. So when the only thing in the way is one team's sum, try the trade
-  // as two, the second judged on the sheet the first leaves. The engine rules
-  // on each piece; this only chooses the pieces.
-  let pieces: { players: typeof players; teams: TeamTradeSummary[] }[] | undefined;
-  if (!v.legal && teams.length === 2 && !cash.length && players.length >= 3 && players.length <= 8 && v.violations.every((x) => x.ruleId === "salary_matching")) {
-    for (let mask = 1; mask < (1 << players.length) - 1 && !pieces; mask++) {
-      if (!(mask & 1)) continue; // each split once: the first player is always in the first piece
-      const a = players.filter((_, i) => mask & (1 << i));
-      const b = players.filter((_, i) => !(mask & (1 << i)));
-      const va = validateTrade(leagueData(pre), { teams, players: a, date: iso }, C);
-      if (!va.legal) continue;
-      const moved = new Map(a.map((x) => [x.playerId, x.to] as const));
-      const mid = pre.map((c) => (!c.deadMoney && moved.has(c.playerId) ? { ...c, teamId: moved.get(c.playerId)! } : c));
-      const vb = validateTrade(leagueData(mid), { teams, players: b, date: iso }, C);
-      if (vb.legal) pieces = [{ players: a, teams: va.teams as TeamTradeSummary[] }, { players: b, teams: vb.teams as TeamTradeSummary[] }];
-    }
-  }
-  const legal = v.legal || !!pieces;
-  const side = (ps: typeof players, team: string) => list(ps.filter((x) => x.from === team).map((x) => nameOf(x.playerId)));
-  const salaryOf = (id: string) =>
-    pre.find((c) => c.playerId === id)?.years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+  const salaryOf = (id: string, side: "to" | "from") => {
+    const c = pre.find((x) => x.playerId === id);
+    return c ? (side === "to" ? arrivalSalary(c, C) : currentSalary(c)) : 0;
+  };
 
   const docket = buildDocket(players, {}, v.teams, nameOf, salaryOf, appliedTpe);
   // Picks and cash aren't sheet rows, so buildDocket can't see them — append
@@ -495,27 +479,14 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
   }
 
   const hasFirsts = legs.some((l) => l.kind === "pick" && /1st/i.test(l.asset));
-  const checks = [
-    ...(pieces
-      ? [
-          {
-            ok: true,
-            text: `Works as two trades made together, each matched on its own: ${pieces
-              .map((p) => `${side(p.players, teams[0]!) || "nothing"} for ${side(p.players, teams[1]!) || "nothing"}`)
-              .join(", and ")}`,
-          },
-        ]
-      : []),
-    ...buildChecks({
-      legal,
-      tpeUse: appliedTpe,
-      involved: v.teams.filter((t) => t.incomingSalary > 0 || t.outgoingSalary > 0) as TeamTradeSummary[],
-      pieces: pieces?.map((p) => p.teams),
-      violationReasons: v.violations.map((x) => x.reason),
-      extraViolations: [],
-      hasFirsts,
-    }),
-  ];
+  const checks = buildChecks({
+    legal: v.legal,
+    tpeUse: appliedTpe,
+    involved: v.teams.filter((t) => t.incomingSalary > 0 || t.outgoingSalary > 0) as TeamTradeSummary[],
+    violationReasons: v.violations.map((x) => x.reason),
+    extraViolations: [],
+    hasFirsts,
+  });
   const consequences = tradeConsequences(v.teams, appliedTpe, holdsOf(pre), v.checks as never, (team) =>
     players.filter((p) => p.to === team).map((p) => nameOf(p.playerId)),
   );
@@ -549,7 +520,7 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
       .filter(Boolean)
       .join(" · "),
     teams,
-    legal,
+    legal: v.legal,
     docket,
     checks,
     consequences,
@@ -1046,10 +1017,32 @@ export function buildRulingCard(r: LeagueRuling): NewsMove {
         text: `${list(loadBearing)} ${loadBearing.length === 1 ? "is" : "are"} locked in practice: the board will block any trade that sends ${loadBearing.length === 1 ? "it" : "one"} out.`,
       });
   }
-  checks.push({
-    ok: true,
-    text: `No cap-sheet change for ${name}: a fine is not team salary, and the suspensions sit outside the CBA's cap machinery.`,
-  });
+  // A contract the league cut short stays on the books for the seasons it
+  // takes away. What those come to with the rest of the team's dead money is
+  // read off the sheet.
+  const amended = r.penalties.filter((p): p is Extract<RulingPenalty, { kind: "contract" }> => p.kind === "contract");
+  for (const p of amended) {
+    const seasons = Object.keys(p.charges).sort();
+    const dead = seasons.map((y) =>
+      BASE_CONTRACTS.filter((c) => c.teamId === team && c.deadMoney).reduce((sum, c) => sum + (c.years.find((x) => x.leagueYear === y)?.salary ?? 0), 0),
+    );
+    const own = BASE_CONTRACTS.find((c) => c.playerId === p.playerId && c.teamId === team && !c.deadMoney);
+    checks.push({
+      ok: true,
+      text: `Nothing changes on the ${teamPossessive(name)} ${YEAR} cap sheet${own ? `, where ${p.person} still counts ${fmt(currentSalary(own))}` : ""}. After that he is dead money: ${list(
+        seasons.map((y) => `${fmt(p.charges[y]!)} in ${y}`),
+      )}.`,
+    });
+    checks.push({
+      ok: true,
+      text: `With what the team already owed players it waived, dead money is ${list(seasons.map((y, i) => `${fmt(dead[i]!)} in ${y}`))}.`,
+    });
+  }
+  if (!amended.length)
+    checks.push({
+      ok: true,
+      text: `No cap-sheet change for ${name}: a fine is not team salary, and the suspensions sit outside the CBA's cap machinery.`,
+    });
 
   for (const p of r.penalties) {
     if (p.kind === "pick_forfeiture") continue;

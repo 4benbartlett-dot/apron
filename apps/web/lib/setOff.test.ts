@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { DATA_AS_OF, SET_OFFS, SET_OFFS_NOT_APPLIED } from "@apron/data";
+import { AMENDED_CONTRACTS, DATA_AS_OF, SET_OFFS, SET_OFFS_NOT_APPLIED } from "@apron/data";
 import { salaryForYear } from "@apron/cba-engine";
 import { BASE_CONTRACTS, CALENDAR, SET_OFF_LEDGER, YEAR, deadMoneyOf, normName } from "@/lib/league";
 import pages from "../../../packages/data/src/external-roster-check.json";
@@ -72,7 +72,12 @@ describe("right of set-off on the sheet", () => {
     // A two-way pays less than the minimum, so it can never set anything off.
     const accounted = new Set([...SET_OFFS, ...SET_OFFS_NOT_APPLIED].map((e) => `${normName(e.player)}|${e.firstTeam}`));
     const open: string[] = [];
-    for (const d of BASE_CONTRACTS.filter((c) => c.deadMoney && c.years.some((y) => y.leagueYear >= YEAR && y.salary > 0))) {
+    // Nobody waived Gary Trent Jr.: his dead money is what the league left on
+    // the Bucks' books when it cut his contract short.
+    const cutShort = new Set(AMENDED_CONTRACTS.map((a) => `${normName(a.person)}|${a.team}`));
+    // A 10-day that ran out was never terminated, so there is nothing to set
+    // off: the Clippers paid Blake Wesley's in October, before Indiana.
+    for (const d of BASE_CONTRACTS.filter((c) => c.deadMoney && c.signedUsing !== "10-Day" && !cutShort.has(`${normName(c.playerName)}|${c.teamId}`) && c.years.some((y) => y.leagueYear >= YEAR && y.salary > 0))) {
       const paid = BASE_CONTRACTS.some(
         (c) => !c.deadMoney && !c.twoWay && normName(c.playerName) === normName(d.playerName) && salaryForYear(c, YEAR) > 0,
       );

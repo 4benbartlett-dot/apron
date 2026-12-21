@@ -40,7 +40,7 @@ export function ShareCardModal({
   extraViolations: ExtraBlock[];
   holdsOf?: (team: string) => number;
   nameOf: (id: string) => string;
-  salaryOf: (id: string) => number;
+  salaryOf: (id: string, side: "to" | "from") => number;
   onClose: () => void;
 }) {
   const legal = verdict.legal && extraViolations.length === 0;
@@ -165,7 +165,7 @@ export function ShareCardModal({
   const linesFor = (teamId: string, dir: "in" | "out") => {
     const players: PlayerLine[] = trade.players
       .filter((p) => (dir === "in" ? p.to : p.from) === teamId)
-      .map((p) => ({ name: nameOf(p.playerId), salary: salaryOf(p.playerId) }));
+      .map((p) => ({ name: nameOf(p.playerId), salary: salaryOf(p.playerId, dir === "in" ? "to" : "from") }));
     const pickLabels = picks
       .filter((p) => (dir === "in" ? p.to : p.from) === teamId)
       .map((p) => pickShareLabel(p.id));

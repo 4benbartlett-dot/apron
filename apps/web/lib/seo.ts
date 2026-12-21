@@ -221,6 +221,10 @@ export const SEO_TERMS: SeoTerm[] = [
         a: "Yes — taking back more salary than you send by using the expanded trade-matching rules hard-caps the team at the first apron for the rest of the season.",
       },
       {
+        q: "Does a team have to match all its players as one group?",
+        a: "No. A team that finishes under the first apron can match them in parts, each part on its own. The Clippers did on Dec 16, 2026: Kris Dunn for Zeke Nnaji, and Derrick Jones Jr. and Rui Hachimura for Aaron Gordon. Added together, their three players could not have brought both back.",
+      },
+      {
         q: "What is aggregation?",
         a: "Combining multiple outgoing contracts into one matching calculation. Second-apron teams can't do it at all, and recently acquired players sometimes can't be aggregated for two months.",
       },

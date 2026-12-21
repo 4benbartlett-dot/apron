@@ -12,7 +12,7 @@ export {
   capSheet,
   type CapSheet,
 } from "./derive";
-export { MATCH_RULE_LABEL, matchRuleLabel, maxIncomingSalary, type MatchResult } from "./matching";
+export { MATCH_RULE_LABEL, matchRuleLabel, maxIncomingSalary, splitSide, type MatchResult, type SidePiece } from "./matching";
 export {
   validateTrade,
   tradeableOn,
@@ -21,6 +21,8 @@ export {
   assignmentCharge,
   matchableIncoming,
   remainingSeasons,
+  usesExpandedPiece,
+  arrivalSalary,
 } from "./trade";
 export {
   spendingPower,

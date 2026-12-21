@@ -39,7 +39,7 @@ const isCash = (x: unknown) => isObj(x) && isTeam(x.from) && isTeam(x.to) && isM
 const isTpeUse = (x: unknown) =>
   isObj(x) &&
   Object.entries(x).every(
-    ([team, u]) => isTeam(team) && isObj(u) && isMoney(u.amount) && typeof u.preExisting === "boolean" && optBool(u.firstApronCap) && optStr(u.label),
+    ([team, u]) => isTeam(team) && isObj(u) && isMoney(u.amount) && typeof u.preExisting === "boolean" && optBool(u.firstApronCap) && optBool(u.signAndTrade) && optStr(u.label),
   );
 
 const isExceptionUse = (x: unknown) =>

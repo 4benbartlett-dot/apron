@@ -45,7 +45,7 @@ export const PROVISIONS: Provision[] = [
     name: "Taking back more than you send",
     group: "Trades",
     plain:
-      "A team that stays under the first apron can take back more than it sends: 125% of the outgoing salary plus $250,000, and more than that on smaller deals. Doing so caps the team's payroll at the first apron for the rest of the season.",
+      "A team that stays under the first apron can take back more than it sends: 125% of the outgoing salary plus $250,000, and more than that on smaller deals. In a trade of several players it can match them in parts, each part on its own. Doing so caps the team's payroll at the first apron for the rest of the season.",
     text: "one hundred twenty-five percent (125%) of the aggregated pre-trade Salaries of the Traded Player(s), plus $250,000",
   },
   {
@@ -145,6 +145,15 @@ export const PROVISIONS: Provision[] = [
     plain:
       "A team that sends out more salary than it takes back keeps a credit, a trade exception, for a year. Once a regular season has ended since the credit was created, only a team under the first apron can use it.",
     text: "Team acquires a player using a Standard Traded Player Exception … after the end of the Regular Season in which such Traded Player Exception arose",
+  },
+  {
+    id: "sign-and-trade-exception",
+    cite: "Art. VII §2(e)(4), row J",
+    name: "A trade exception from a sign-and-trade",
+    group: "Aprons and hard caps",
+    plain:
+      "A trade exception a team got by signing its own free agent and trading him can't be used over the second apron, and using it caps the team there for the season.",
+    text: "Team acquires a player using a Traded Player Exception … which Traded Player Exception is in respect of a Player Contract signed and traded pursuant to Section 8(e)(1) below",
   },
   {
     id: "post-season-trades",
@@ -288,6 +297,7 @@ const BY_RULE: Record<string, string> = {
   hard_cap_second_apron_cash: "second-apron-cash",
   second_apron_no_cash_out: "second-apron-cash",
   tpe_first_apron: "old-exception",
+  tpe_second_apron: "sign-and-trade-exception",
   exception_absorption: "exception-by-trade",
   exception_first_apron: "exception-by-trade",
   subsequent_year_first_apron: "post-season-trades",

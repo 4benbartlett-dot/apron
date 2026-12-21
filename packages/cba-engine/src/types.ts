@@ -291,6 +291,22 @@ export interface ApronTeamSalaryAdjustments {
   incompleteRosterCharges?: number;
 }
 
+/** A traded-player exception a team uses in a trade. */
+export interface TpeUse {
+  /** Incoming salary it absorbs. */
+  amount: number;
+  /** Standing before this trade's session. */
+  preExisting: boolean;
+  /** Restriction-table row F: unusable over the first apron, and using it
+   * hard-caps the team there. */
+  firstApronCap?: boolean;
+  /** Restriction-table row J: it arose when the team sent out a player in a
+   * sign-and-trade, so it is unusable over the second apron, and using it
+   * hard-caps the team there. */
+  signAndTrade?: boolean;
+  label?: string;
+}
+
 export interface Trade {
   /** All teams party to the trade. */
   teams: string[];
@@ -316,10 +332,7 @@ export interface Trade {
    * layer owns the TPE ledger (amounts, expiry, §6(n)(2) room-team
    * renunciation) and sets both flags; the engine enforces the apron
    * consequences and carves the absorbed salary out of matching. */
-  tpeUse?: Record<
-    string,
-    { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }
-  >;
+  tpeUse?: Record<string, TpeUse>;
   /** A signing exception a team uses to take contracts by assignment (Art. VII
    * §6(d)(1), §6(e)(1), §6(g)(1)): the named incoming players need no
    * matching. The app owns the ledger and says how much of the exception the
@@ -339,6 +352,9 @@ export interface Trade {
    * the Subsequent Salary Cap Year (Art. VII §2(e)(2)(ii)). Omitted = no
    * date-gated rules. */
   date?: string;
+  /** Match each side as one sum and look no further. For a caller choosing
+   * between ways to make a trade work, never for a ruling. */
+  oneSum?: boolean;
 }
 
 /** The signing exceptions that can also take a contract in a trade. The
@@ -385,6 +401,24 @@ export interface TeamTradeSummary {
    * matching), and which exception. */
   exceptionAbsorbed?: number;
   exceptionUsed?: AssignmentException;
+  /** Set when the side only works as several exceptions used together (Art.
+   * VII §6(j)(1)): who was matched against whom, and each part's limit. Then
+   * `maxIncomingAllowed` is the parts' limits added up. */
+  pieces?: MatchedPiece[];
+}
+
+/** One part of a team's side, matched on its own. */
+export interface MatchedPiece {
+  /** playerIds the team sent, and took back for them. */
+  out: string[];
+  in: string[];
+  /** The same, by name: "Kris Dunn" for "Zeke Nnaji". */
+  outNames: string[];
+  inNames: string[];
+  outgoingSalary: number;
+  incomingSalary: number;
+  maxIncoming: number;
+  matchingRule: string;
 }
 
 /** A hard cap a trade triggers (Art. VII §2(e)(2), Transaction Restrictions
@@ -395,7 +429,7 @@ export interface TradeHardCap {
    * E expanded TPE, F standing standard TPE, H aggregated standard TPE,
    * I cash paid. (G and J are not modeled; C and D are raised by the app's
    * sign-and-trade and signing paths.) */
-  row: "A" | "B" | "E" | "F" | "H" | "I";
+  row: "A" | "B" | "E" | "F" | "H" | "I" | "J";
   level: "first_apron" | "second_apron";
   /** Every Salary Cap Year the cap binds in: the trade's own year, plus the
    * Subsequent Salary Cap Year for a trade made after the Regular Season. */

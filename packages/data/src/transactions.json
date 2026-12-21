@@ -2,6 +2,48 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Jon Horst",
+      "pos": "GM",
+      "date": "Dec 19, 2026",
+      "type": "Other",
+      "detail": "Suspended 8.5 months for cap circumvention for an improper contract with Gary Trent Jr."
+    },
+    {
+      "player": "Gary Trent Jr.",
+      "pos": "SG",
+      "date": "Dec 19, 2026",
+      "type": "Other",
+      "detail": "Contract amended due to cap circumvention; will now be 1 year $15.2 million with remaining years counting for cap purposes but not paid out."
+    },
+    {
+      "player": "Blake Wesley",
+      "pos": "SG",
+      "date": "Dec 19, 2026",
+      "type": "Signing",
+      "detail": "Signed a Rest-of-Season contract with Indiana Pacers (IND)"
+    },
+    {
+      "player": "Tyreke Key",
+      "pos": "G",
+      "date": "Dec 19, 2026",
+      "type": "Signing",
+      "detail": "Signed a Two-Way contract with Toronto Raptors (TOR)"
+    },
+    {
+      "player": "Kevin McCullar Jr.",
+      "pos": "SG",
+      "date": "Dec 19, 2026",
+      "type": "Release",
+      "detail": "Waived by Toronto Raptors (TOR)"
+    },
+    {
+      "player": "Ajay Mitchell",
+      "pos": "PG",
+      "date": "Dec 19, 2026",
+      "type": "Other",
+      "detail": "Will miss the remainder of the 2026-27 season with Oklahoma City Thunder (OKC) due to knee injury (torn ACL/MCL)"
+    },
+    {
       "player": "Brad Stevens",
       "pos": "GM",
       "date": "Dec 17, 2026",

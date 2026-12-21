@@ -1,4 +1,4 @@
-import { getLeagueData, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
+import { getLeagueData, AMENDED_CONTRACTS, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
 import { WAIVED_FREE_AGENTS, SUPPRESS_DEAD_CAP, RESOLVED_OFFER_SHEETS, PENDING_SIGNINGS } from "@apron/data";
 import {
   SEASON_2026_27,
@@ -21,6 +21,7 @@ import {
   ASSIGNMENT_EXCEPTIONS,
   assignmentCharge,
   matchableIncoming,
+  usesExpandedPiece,
   remainingSeasons,
   spendingPower,
   apronTeamSalary,
@@ -37,6 +38,7 @@ import {
   type TradeTiming,
   type AssignmentException,
   type ExceptionUse,
+  type TpeUse,
   type Trade,
   type TradeVerdict,
 } from "@apron/cba-engine";
@@ -1168,6 +1170,23 @@ const TEN_DAY = (() => {
   return out;
 })();
 
+/** 10-day contracts that ran out before the player signed somewhere else. The
+ * map above holds each player's newest signing, so when Indiana signed Blake
+ * Wesley on Dec. 19 his October ten days fell off the Clippers' books. The
+ * team that signed a 10-day paid for ten days whatever he does next. */
+const PAST_TEN_DAYS = (() => {
+  const out = new Map<string, { team: string; date: string }[]>();
+  for (const t of TRANSACTIONS) {
+    if (t.type !== "Signing" && t.type !== "Re-sign") continue;
+    const m = t.detail.match(/10-day contract with [^(]*\(([A-Za-z]{2,4})\)/i);
+    const date = feedIso(t.date);
+    const k = normName(t.player);
+    if (!m || !date || date < CALENDAR.openingNight || TEN_DAY.get(k)?.date === date) continue;
+    out.set(k, [...(out.get(k) ?? []), { team: stdTeam(m[1]!), date }]);
+  }
+  return out;
+})();
+
 /** "New York Knicks (NYK) converted Exhibit 9 contract to Standard contract":
  * a camp invite who made the team. The camp row kept him off the sheet
  * (CAMP_INVITES); the conversion is what puts him on it, at his minimum,
@@ -1233,126 +1252,153 @@ function waivedOneYearMinimum(ownMin: number, countedAt: number, daysPaid: numbe
   return Math.min(Math.round((ownMin / SEASON_DAYS) * daysPaid), countedAt);
 }
 
-function applyInSeasonDeals(contracts: Contract[]): Contract[] {
-  return contracts.map((c) => {
-    if (c.deadMoney) return c;
+/** What a team paid a player for a 10-day that has run out, as dead money. */
+function pastTenDays(contracts: Contract[]): Contract[] {
+  const seen = new Set<string>();
+  return contracts.flatMap((c) => {
     const k = normName(c.playerName);
-    const cut = LAST_RELEASE.get(k);
-    const ownMin = C.minimumSalaries[Math.min(experienceOf(c.playerId), 10)] ?? C.minimumSalaries[10]!;
-    const past = c.years.filter((y) => y.leagueYear < YEAR);
-    const ten = TEN_DAY.get(k);
-    if (ten && VALID_TEAMS.has(ten.team)) {
-      // Cap hit: the §3(f) deemed figure where it applies (a 3+ YOS vet on a
-      // one-year minimum counts at the 2-YOS scale — Spotrac's $14,077 a day
-      // for Wesley is $2,449,421 / 174), prorated. The whole 10 days are
-      // guaranteed, so the charge is all ten even on day one; Spotrac prints
-      // the days accrued so far. Once the ten days run out, or he is waived
-      // inside them, he is off the roster and what he was paid stays on the
-      // books. (A waive used to hand him back to the row he had before the
-      // 10-day, and the waive then charged that stale contract in full.)
-      const capDaily = deemedMinSalary(c.playerId, ownMin, 1) / SEASON_DAYS;
-      const expires = isoPlusDays(ten.date, 9);
-      const over = expires < DATA_AS_OF || (!!cut && cut > ten.date);
-      return {
-        ...cloneContract(c),
-        teamId: ten.team,
-        years: [...past, { leagueYear: YEAR, salary: Math.round(capDaily * 10), guarantee: "full" as const }],
-        // Ten days of the season: what the apron addback for a 0/1-YOS free
-        // agent is measured against (Art. I §1(kk)(iii)).
+    if (c.deadMoney || seen.has(k)) return [];
+    seen.add(k);
+    const yearsOfService = experienceOf(c.playerId);
+    const ownMin = C.minimumSalaries[Math.min(yearsOfService, 10)] ?? C.minimumSalaries[10]!;
+    return (PAST_TEN_DAYS.get(k) ?? [])
+      .filter((d) => VALID_TEAMS.has(d.team))
+      .map((d) => ({
+        playerId: `${c.playerId}::10day-${d.date}`,
+        playerName: c.playerName,
+        teamId: d.team,
+        years: [{ leagueYear: YEAR, salary: Math.round((deemedMinSalary(c.playerId, ownMin, 1) / SEASON_DAYS) * 10), guarantee: "full" as const }],
         paidDays: 10,
         signedUsing: "10-Day",
-        restriction: `10-day contract, expires ${expires}`,
-        deadMoney: over ? true : undefined,
+        deadMoney: true,
         signedAsFreeAgent: true,
-      };
-    }
-    const ros = REST_OF_SEASON.get(k);
-    if (ros && VALID_TEAMS.has(ros.team)) {
-      // One season counts at the §3(f) deemed figure like any one-year
-      // minimum; two or more count at his own scale. Terry (4 YOS, two years):
-      // $2,625,627 × 159/174 = $2,399,280, the hit Spotrac carried.
-      const daily = (ros.years === 1 ? deemedMinSalary(c.playerId, ownMin, 1) : ownMin) / SEASON_DAYS;
-      const paidDays = seasonDaysFrom(ros.date);
-      if (cut && cut > ros.date) {
-        // Waived before the Jan. 10 guarantee date, a rest-of-season minimum
-        // is non-guaranteed unless reporting says otherwise (Terry's was:
-        // HoopsHype, Nov. 4), so he is owed the days he was on the roster plus
-        // the two on waivers. Signed Nov. 4, waived Nov. 8: seven days,
-        // $105,629, which is Spotrac's dead-cap row to the dollar. A one-year
-        // deal pays those days at his own scale (waivedOneYearMinimum). A
-        // waive row that states its own dead cap wins.
-        const served = Math.min(paidDays, Math.round(daysBetween(ros.date, cut)) + 1 + WAIVER_DAYS);
-        const owed =
-          STATED_RELEASE.get(k) ?? (ros.years === 1 ? waivedOneYearMinimum(ownMin, Math.round(daily * paidDays), served) : Math.round(daily * served));
-        noteTermination(c, ros.team, Math.round(daily * paidDays));
-        return {
-          ...cloneContract(c),
-          teamId: ros.team,
-          years: [...past, ...(owed > 0 ? [{ leagueYear: YEAR, salary: owed, guarantee: "full" as const }] : [])],
-          // The days he was paid for: a terminated contract's addback is
-          // "reduced pro rata to reflect the player's post-termination
-          // Salary" (Art. VII §2(d)(1)(i)(F)).
-          paidDays: served,
-          signedUsing: "Rest of season",
-          restriction: undefined,
-          deadMoney: true,
-          signedAsFreeAgent: true,
-        };
-      }
-      // Later seasons at next year's rung of his scale, grown with the cap: an
-      // estimate until a filed figure replaces it (applyFiledFutureSalaries).
-      const future = Array.from({ length: Math.max(0, ros.years - 1) }, (_, i) => {
-        const leagueYear = `${2027 + i}-${String(28 + i).padStart(2, "0")}`;
-        const rung = C.minimumSalaries[Math.min(experienceOf(c.playerId) + 1 + i, 10)] ?? C.minimumSalaries[10]!;
-        return { leagueYear, salary: Math.round((rung * projectedCap(leagueYear)) / C.salaryCap), guarantee: "non_guaranteed" as const };
-      });
+        yearsOfService,
+      }));
+  });
+}
+
+function applyInSeasonDeals(contracts: Contract[]): Contract[] {
+  return [...contracts.map(inSeasonDeal), ...pastTenDays(contracts)];
+}
+
+function inSeasonDeal(c: Contract): Contract {
+  if (c.deadMoney) return c;
+  const k = normName(c.playerName);
+  const cut = LAST_RELEASE.get(k);
+  const ownMin = C.minimumSalaries[Math.min(experienceOf(c.playerId), 10)] ?? C.minimumSalaries[10]!;
+  const past = c.years.filter((y) => y.leagueYear < YEAR);
+  const ten = TEN_DAY.get(k);
+  if (ten && VALID_TEAMS.has(ten.team)) {
+    // Cap hit: the §3(f) deemed figure where it applies (a 3+ YOS vet on a
+    // one-year minimum counts at the 2-YOS scale — Spotrac's $14,077 a day
+    // for Wesley is $2,449,421 / 174), prorated. The whole 10 days are
+    // guaranteed, so the charge is all ten even on day one; Spotrac prints
+    // the days accrued so far. Once the ten days run out, or he is waived
+    // inside them, he is off the roster and what he was paid stays on the
+    // books. (A waive used to hand him back to the row he had before the
+    // 10-day, and the waive then charged that stale contract in full.)
+    const capDaily = deemedMinSalary(c.playerId, ownMin, 1) / SEASON_DAYS;
+    const expires = isoPlusDays(ten.date, 9);
+    const over = expires < DATA_AS_OF || (!!cut && cut > ten.date);
+    return {
+      ...cloneContract(c),
+      teamId: ten.team,
+      years: [...past, { leagueYear: YEAR, salary: Math.round(capDaily * 10), guarantee: "full" as const }],
+      // Ten days of the season: what the apron addback for a 0/1-YOS free
+      // agent is measured against (Art. I §1(kk)(iii)).
+      paidDays: 10,
+      signedUsing: "10-Day",
+      restriction: `10-day contract, expires ${expires}`,
+      deadMoney: over ? true : undefined,
+      signedAsFreeAgent: true,
+    };
+  }
+  const ros = REST_OF_SEASON.get(k);
+  if (ros && VALID_TEAMS.has(ros.team)) {
+    // One season counts at the §3(f) deemed figure like any one-year
+    // minimum; two or more count at his own scale. Terry (4 YOS, two years):
+    // $2,625,627 × 159/174 = $2,399,280, the hit Spotrac carried.
+    const daily = (ros.years === 1 ? deemedMinSalary(c.playerId, ownMin, 1) : ownMin) / SEASON_DAYS;
+    const paidDays = seasonDaysFrom(ros.date);
+    if (cut && cut > ros.date) {
+      // Waived before the Jan. 10 guarantee date, a rest-of-season minimum
+      // is non-guaranteed unless reporting says otherwise (Terry's was:
+      // HoopsHype, Nov. 4), so he is owed the days he was on the roster plus
+      // the two on waivers. Signed Nov. 4, waived Nov. 8: seven days,
+      // $105,629, which is Spotrac's dead-cap row to the dollar. A one-year
+      // deal pays those days at his own scale (waivedOneYearMinimum). A
+      // waive row that states its own dead cap wins.
+      const served = Math.min(paidDays, Math.round(daysBetween(ros.date, cut)) + 1 + WAIVER_DAYS);
+      const owed =
+        STATED_RELEASE.get(k) ?? (ros.years === 1 ? waivedOneYearMinimum(ownMin, Math.round(daily * paidDays), served) : Math.round(daily * served));
+      noteTermination(c, ros.team, Math.round(daily * paidDays));
       return {
         ...cloneContract(c),
         teamId: ros.team,
-        years: [...past, { leagueYear: YEAR, salary: Math.round(daily * paidDays), guarantee: "non_guaranteed" as const }, ...future],
-        paidDays,
-        signedUsing: "Rest of season",
-        restriction: FA_RESTRICTION,
-        signedAsFreeAgent: true,
-      };
-    }
-    const conv = CONVERTED_TO_STANDARD.get(k);
-    if (conv && cut && cut > conv.date && cut >= CALENDAR.openingNight && VALID_TEAMS.has(conv.team)) {
-      // A converted camp deal waived once the season is on. It was not
-      // guaranteed, so he is owed the days from opening night (or the
-      // conversion, if later) through the two on waivers. Utah converted
-      // Tony Bradley on Oct. 19 and waived him on Nov. 30: 44 days at his
-      // own eight-year minimum, $886,741 (waivedOneYearMinimum says why it
-      // is his own scale). Before this he fell through to the contract he
-      // had the season before and Utah was charged nothing.
-      const start = conv.date > CALENDAR.openingNight ? conv.date : CALENDAR.openingNight;
-      const deemed = deemedMinSalary(c.playerId, ownMin, 1);
-      const served = Math.min(seasonDaysFrom(start), Math.round(daysBetween(start, cut)) + 1 + WAIVER_DAYS);
-      const owed = STATED_RELEASE.get(k) ?? waivedOneYearMinimum(ownMin, deemed, served);
-      noteTermination(c, conv.team, deemed);
-      return {
-        ...cloneContract(c),
-        teamId: conv.team,
         years: [...past, ...(owed > 0 ? [{ leagueYear: YEAR, salary: owed, guarantee: "full" as const }] : [])],
+        // The days he was paid for: a terminated contract's addback is
+        // "reduced pro rata to reflect the player's post-termination
+        // Salary" (Art. VII §2(d)(1)(i)(F)).
         paidDays: served,
+        signedUsing: "Rest of season",
         restriction: undefined,
         deadMoney: true,
         signedAsFreeAgent: true,
       };
     }
-    if (conv && !(cut && cut > conv.date) && VALID_TEAMS.has(conv.team)) {
-      const cur = c.years.find((y) => y.leagueYear === YEAR);
-      if (cur && cur.salary > 0 && c.teamId === conv.team) return c; // a priced deal already booked
-      return {
-        ...cloneContract(c),
-        teamId: conv.team,
-        years: [...past, { leagueYear: YEAR, salary: deemedMinSalary(c.playerId, ownMin, 1), guarantee: "non_guaranteed" as const }],
-        restriction: FA_RESTRICTION,
-        signedAsFreeAgent: true,
-      };
-    }
-    return c;
-  });
+    // Later seasons at next year's rung of his scale, grown with the cap: an
+    // estimate until a filed figure replaces it (applyFiledFutureSalaries).
+    const future = Array.from({ length: Math.max(0, ros.years - 1) }, (_, i) => {
+      const leagueYear = `${2027 + i}-${String(28 + i).padStart(2, "0")}`;
+      const rung = C.minimumSalaries[Math.min(experienceOf(c.playerId) + 1 + i, 10)] ?? C.minimumSalaries[10]!;
+      return { leagueYear, salary: Math.round((rung * projectedCap(leagueYear)) / C.salaryCap), guarantee: "non_guaranteed" as const };
+    });
+    return {
+      ...cloneContract(c),
+      teamId: ros.team,
+      years: [...past, { leagueYear: YEAR, salary: Math.round(daily * paidDays), guarantee: "non_guaranteed" as const }, ...future],
+      paidDays,
+      signedUsing: "Rest of season",
+      restriction: FA_RESTRICTION,
+      signedAsFreeAgent: true,
+    };
+  }
+  const conv = CONVERTED_TO_STANDARD.get(k);
+  if (conv && cut && cut > conv.date && cut >= CALENDAR.openingNight && VALID_TEAMS.has(conv.team)) {
+    // A converted camp deal waived once the season is on. It was not
+    // guaranteed, so he is owed the days from opening night (or the
+    // conversion, if later) through the two on waivers. Utah converted
+    // Tony Bradley on Oct. 19 and waived him on Nov. 30: 44 days at his
+    // own eight-year minimum, $886,741 (waivedOneYearMinimum says why it
+    // is his own scale). Before this he fell through to the contract he
+    // had the season before and Utah was charged nothing.
+    const start = conv.date > CALENDAR.openingNight ? conv.date : CALENDAR.openingNight;
+    const deemed = deemedMinSalary(c.playerId, ownMin, 1);
+    const served = Math.min(seasonDaysFrom(start), Math.round(daysBetween(start, cut)) + 1 + WAIVER_DAYS);
+    const owed = STATED_RELEASE.get(k) ?? waivedOneYearMinimum(ownMin, deemed, served);
+    noteTermination(c, conv.team, deemed);
+    return {
+      ...cloneContract(c),
+      teamId: conv.team,
+      years: [...past, ...(owed > 0 ? [{ leagueYear: YEAR, salary: owed, guarantee: "full" as const }] : [])],
+      paidDays: served,
+      restriction: undefined,
+      deadMoney: true,
+      signedAsFreeAgent: true,
+    };
+  }
+  if (conv && !(cut && cut > conv.date) && VALID_TEAMS.has(conv.team)) {
+    const cur = c.years.find((y) => y.leagueYear === YEAR);
+    if (cur && cur.salary > 0 && c.teamId === conv.team) return c; // a priced deal already booked
+    return {
+      ...cloneContract(c),
+      teamId: conv.team,
+      years: [...past, { leagueYear: YEAR, salary: deemedMinSalary(c.playerId, ownMin, 1), guarantee: "non_guaranteed" as const }],
+      restriction: FA_RESTRICTION,
+      signedAsFreeAgent: true,
+    };
+  }
+  return c;
 }
 
 // Options first (a declined option makes a player a FA), then trades, then the
@@ -1706,6 +1752,9 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
       const add = proration ? v.cap - cur.salary : 0;
       return {
         ...c,
+        // Paid, and "in no event shall a trade bonus in a Contract be payable
+        // more than once" (Art. XXIV §2(a)(vi)): his next trade adds nothing.
+        ...(proration ? { tradeKickerPct: undefined } : {}),
         years: c.years.map((y) =>
           y.leagueYear === YEAR ? { ...y, salary: v.cap } : y.leagueYear > YEAR && add ? { ...y, salary: y.salary + add } : y,
         ),
@@ -2048,8 +2097,39 @@ function applySetOffs(contracts: Contract[]): Contract[] {
   });
 }
 
+/**
+ * Contracts the league cut short under a circumvention ruling
+ * (league-rulings.json). On Dec 19, 2026 it made Gary Trent Jr.'s four-year
+ * Bucks contract a one-year contract the Bucks may not trade, and kept the
+ * other three seasons on their books. So his row ends with 2026-27, his
+ * freeze has no end date, and a dead-money row beside it carries the charges.
+ */
+function applyAmendedContracts(contracts: Contract[]): Contract[] {
+  return AMENDED_CONTRACTS.reduce((cs, a) => {
+    const i = cs.findIndex((c) => c.playerId === a.playerId && !c.deadMoney && c.teamId === a.team);
+    if (i < 0) return cs;
+    const day = new Date(`${a.date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+    const out = [...cs];
+    out[i] = {
+      ...cs[i]!,
+      years: cs[i]!.years.filter((y) => y.leagueYear <= a.lastSeason),
+      restriction: `the league's ${day} ruling on how he was signed bars the ${teamMeta(a.team).name} from trading this contract`,
+      restrictionCite: `NBA ruling, ${day} (2023 CBA Art. XIII)`,
+      tradeableFrom: undefined,
+    };
+    out.push({
+      playerId: `${a.playerId}::dead-${a.team}`,
+      playerName: cs[i]!.playerName,
+      teamId: a.team,
+      deadMoney: true,
+      years: Object.entries(a.charges).map(([leagueYear, salary]) => ({ leagueYear, salary, guarantee: "full" as const })),
+    });
+    return out;
+  }, contracts);
+}
+
 /** Base working roster set: trades + signings applied, rookies added. */
-export const BASE_CONTRACTS: Contract[] = stampTradeEligibility(stampYearsOfService(applySetOffs(
+export const BASE_CONTRACTS: Contract[] = applyAmendedContracts(stampTradeEligibility(stampYearsOfService(applySetOffs(
   applyFiledFutureSalaries(applyFiledSalaries(
     applyIncentives(
       deemVetMinimums(
@@ -2061,7 +2141,7 @@ export const BASE_CONTRACTS: Contract[] = stampTradeEligibility(stampYearsOfServ
       ),
     )),
   )),
-));
+)));
 export const TRADES_APPLIED = [...afterTrades.moved, ...rookiesAfterTrades.moved];
 export const SIGNINGS_APPLIED = [...afterSignings.signed, ...afterSignedFA.signed];
 
@@ -3797,10 +3877,7 @@ export type Move =
        *  therefore Stepien coverage) is unchanged, so applyMove ignores these. */
       pickSwaps?: { year: number; round: 1 | 2; favoredTo: string; otherTeam: string }[];
       /** TPE absorption chosen when the trade was staged (per team). */
-      tpeUse?: Record<
-        string,
-        { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }
-      >;
+      tpeUse?: Record<string, TpeUse>;
       /** A signing exception that took incoming players by assignment (per
        * team), chosen when the trade was staged. `charged` is what it cost
        * the exception; a later signing sees that much less of it. */
@@ -4313,6 +4390,8 @@ export function sessionHardCapLevels(
         // "pre-existing".
         for (const [team, use] of Object.entries(m.tpeUse ?? {})) {
           if (isRowFCapped(use) && use.amount > 0) capAt(team, "first_apron", rowsEJ);
+          // Row J: one that came from a sign-and-trade caps at the second.
+          if (use.signAndTrade && use.amount > 0) capAt(team, "second_apron", rowsEJ);
         }
         for (const check of v.checks) {
           if (!check.ok || !check.teamId) continue;
@@ -4325,6 +4404,12 @@ export function sessionHardCapLevels(
           // TPE-absorbed salary uses no matching at all — row E only cares
           // about what ran through the expanded formula.
           const matchable = matchableIncoming(t);
+          // Matched in parts, one of them past what a standard exception
+          // allows: that part used the expanded one, whatever the totals say.
+          if (usesExpandedPiece(t)) {
+            capAt(t.teamId, "first_apron", rowsEJ);
+            continue;
+          }
           if (!sub || matchable <= t.outgoingSalary + 1) continue;
           // Absorbing into genuine cap room (§6(j)(1)(v)) triggers no cap; the
           // expanded formula (row E) does. Assume the team takes the cap-free
@@ -4464,7 +4549,21 @@ export interface TpeSlot {
    * false for current-offseason-arisen ones (row-F dormant until after the
    * following Regular Season) and session-minted ones. See {@link isRowFCapped}. */
   firstApronCap: boolean;
+  /** Restriction-table row J applies: it arose from a sign-and-trade, so using
+   * it can't leave the team over the second apron and hard-caps it there. */
+  signAndTrade?: boolean;
   expires: string;
+}
+
+/** Whether a standing exception came from sending `player` out in a
+ * sign-and-trade: the feed has him signing with this team "as part of a
+ * Sign-and-Trade" in the week before the exception arose. */
+function fromSignAndTrade(player: string, team: string, arose: string): boolean {
+  return TRANSACTIONS.some((t) => {
+    if (t.type !== "Signing" || !/Sign-and-Trade/i.test(t.detail) || normName(t.player) !== normName(player)) return false;
+    const days = (Date.parse(arose) - Date.parse(feedIso(t.date))) / 864e5;
+    return days >= 0 && days <= 7 && new RegExp(`contract with [^(]*\\(${team}\\)`).test(t.detail);
+  });
 }
 
 /** Each team's usable TPEs right now: the dual-source real ledger (minus
@@ -4491,6 +4590,7 @@ export function tpeLedger(moves: Move[]): Record<string, TpeSlot[]> {
       label: `${r.player} TPE`,
       preExisting: true,
       firstApronCap: arose <= ROW_F_ATTACHED_THROUGH,
+      ...(fromSignAndTrade(r.player, r.team, arose) ? { signAndTrade: true } : {}),
       expires: r.expires,
     });
   }
@@ -4584,12 +4684,15 @@ export function fitTpePlan(
   }[],
   incomingByTeam: Record<string, { playerId: string; salary: number }[]>,
   ledger: Record<string, TpeSlot[]>,
-): Record<string, { amount: number; preExisting: boolean; firstApronCap: boolean; label?: string }> | undefined {
-  const plan: Record<string, { amount: number; preExisting: boolean; firstApronCap: boolean; label?: string }> = {};
+): Record<string, TpeUse> | undefined {
+  const plan: Record<string, TpeUse> = {};
   for (const t of verdictTeams) {
     if (t.incomingSalary <= t.maxIncomingAllowed + 1) continue;
     const overFirstApron = t.postTradeSalary > C.firstApron + 1;
-    const candidates = (ledger[t.teamId] ?? []).filter((s) => !overFirstApron || !isRowFCapped(s));
+    const overSecondApron = t.postTradeSalary > C.secondApron + 1;
+    const candidates = (ledger[t.teamId] ?? []).filter(
+      (s) => (!overFirstApron || !isRowFCapped(s)) && (!overSecondApron || !s.signAndTrade),
+    );
     const incoming = [...(incomingByTeam[t.teamId] ?? [])].sort((a, b) => b.salary - a.salary);
     for (const tpe of candidates) {
       let absorbed = 0;
@@ -4603,6 +4706,7 @@ export function fitTpePlan(
           amount: absorbed,
           preExisting: tpe.preExisting,
           firstApronCap: tpe.firstApronCap,
+          ...(tpe.signAndTrade ? { signAndTrade: true } : {}),
           label: tpe.label,
         };
         break;
@@ -4708,26 +4812,64 @@ export function fitExceptionPlan(
   return Object.keys(plan).length ? plan : undefined;
 }
 
+const currentSalaryById = (data: LeagueData, playerId: string) => {
+  const c = data.contracts.find((x) => x.playerId === playerId && !x.deadMoney);
+  return c ? currentSalary(c) : 0;
+};
+
 /**
- * Judge a trade, and where a leg fails matching try the two things that need
- * none: a standing traded-player exception, then a signing exception that
- * can take the contract by assignment. One place, so the board and a shared
- * link reach for the same exceptions in the same order. A plan is kept only
- * if the trade is better for it.
+ * Judge a trade, and where a leg fails as one sum try, in order:
+ *
+ *   1. a standing traded-player exception, which needs no matching and often
+ *      sets no hard cap. This is tried too when the sum matches but the team
+ *      may not make it (a player acquired inside two months, a team over the
+ *      second apron): a player taken into an exception is matched to nobody;
+ *   2. the team's players matched in parts (Art. VII §6(j)(1); the engine's
+ *      `splitSide`), which costs no exception but caps the team at the first
+ *      apron;
+ *   3. a signing exception that can take the contract by assignment.
+ *
+ * One place, so the board and a shared link reach for the same thing in the
+ * same order. A plan is kept only if the trade is better for it.
  */
 export function judgeWithExceptions(data: LeagueData, proposed: Trade, moves: Move[]): { trade: Trade; verdict: TradeVerdict } {
   let trade = proposed;
-  let verdict = validateTrade(data, trade, C);
   const failsMatching = (v: TradeVerdict) => v.violations.some((x) => x.ruleId === "salary_matching");
-  if (verdict.legal || !failsMatching(verdict)) return { trade, verdict };
+  // Salaries that match only as a sum the team may not make. A player taken
+  // into an exception needs no matching, so nothing is combined for him.
+  const NO_SUM = new Set(["no_aggregate", "second_apron_no_aggregation", "minimum_traded_player_aggregation"]);
+  const asOneSum = validateTrade(data, { ...proposed, oneSum: true }, C);
+  if (asOneSum.legal) return { trade, verdict: asOneSum };
+  let verdict = asOneSum;
 
   const arriving = (team: string) =>
     trade.players.filter((p) => p.to === team && p.from !== team).flatMap((p) => data.contracts.find((c) => c.playerId === p.playerId) ?? []);
   const incomingByTeam: Record<string, { playerId: string; salary: number }[]> = {};
   for (const team of trade.teams) incomingByTeam[team] = arriving(team).map((c) => ({ playerId: c.playerId, salary: currentSalary(c) }));
-  const tpePlan = fitTpePlan(verdict.teams, incomingByTeam, tpeLedger(moves));
+  const cantSum = new Set(asOneSum.violations.flatMap((x) => (NO_SUM.has(x.ruleId) && x.teamId ? [x.teamId] : [])));
+  const largestOut = (team: string) =>
+    Math.max(0, ...trade.players.filter((p) => p.from === team && p.to !== team).map((p) => currentSalaryById(data, p.playerId)));
+  const ledger = tpeLedger(moves);
+  // What a team that can't combine may take back without an exception: one
+  // player's worth, and if that isn't enough, nothing.
+  const planWith = (ceiling: (team: string) => number) =>
+    fitTpePlan(
+      asOneSum.teams.map((t) => (cantSum.has(t.teamId) ? { ...t, maxIncomingAllowed: Math.min(t.maxIncomingAllowed, ceiling(t.teamId)) } : t)),
+      incomingByTeam,
+      ledger,
+    );
+  const plans = failsMatching(asOneSum) || cantSum.size ? [planWith(largestOut), ...(cantSum.size ? [planWith(() => 0)] : [])] : [];
+  for (const plan of plans) {
+    if (!plan) continue;
+    const withTpe = validateTrade(data, { ...proposed, tpeUse: plan, oneSum: true }, C);
+    if (withTpe.legal) return { trade: { ...proposed, tpeUse: plan }, verdict: withTpe };
+  }
+  const tpePlan = failsMatching(asOneSum) ? plans[0] : undefined;
+  const inParts = validateTrade(data, proposed, C);
+  if (inParts.legal) return { trade: proposed, verdict: inParts };
+  verdict = inParts;
   if (tpePlan) {
-    trade = { ...trade, tpeUse: tpePlan };
+    trade = { ...proposed, tpeUse: tpePlan };
     verdict = validateTrade(data, trade, C);
   }
   if (!failsMatching(verdict)) return { trade, verdict };

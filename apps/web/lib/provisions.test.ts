@@ -30,7 +30,7 @@ describe("the rules index", () => {
   it("every rule the engine can block a trade with has a provision, or deliberately none", () => {
     const withProvision = [
       "salary_matching", "hard_cap_first_apron", "hard_cap_second_apron_aggregation", "second_apron_no_aggregation",
-      "hard_cap_second_apron_cash", "second_apron_no_cash_out", "tpe_first_apron", "subsequent_year_first_apron",
+      "hard_cap_second_apron_cash", "second_apron_no_cash_out", "tpe_first_apron", "tpe_second_apron", "subsequent_year_first_apron",
       "subsequent_year_second_apron", "no_aggregate", "minimum_traded_player_aggregation", "poison_pill_incoming_value",
       "exception_absorption", "exception_first_apron",
     ];

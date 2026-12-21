@@ -16,6 +16,8 @@ export interface MatchOptions {
    * exceed the first apron.
    */
   addOn?: number;
+  /** For a side matched in pieces: says no to a piece another rule forbids. */
+  allow?: (piece: SidePiece) => boolean;
 }
 
 /** Display names for the matching rules — what users see in verdicts.
@@ -31,6 +33,7 @@ export const MATCH_RULE_LABEL: Record<string, string> = {
   // composed ("legal under cap-room absorption") — the old "absorbed into cap
   // room" broke the latter.
   cap_room_absorption: "cap-room absorption",
+  expanded_split: "expanded matching, each part of its side on its own",
 };
 
 /** Rule label with the year's exact escalated dollar figure filled in. */
@@ -101,4 +104,106 @@ export function maxIncomingSalary(
     }
   }
   return { maxIncoming: expanded, rule, ruleLabel: matchRuleLabel(rule, c) };
+}
+
+/** One Traded Player Exception within a team's side of a trade: which of the
+ * players it sent (by position in the list given), which it replaced them
+ * with, and the most that exception could take. */
+export interface SidePiece {
+  out: number[];
+  in: number[];
+  maxIncoming: number;
+  rule: string;
+}
+
+/** Past this many players sent, a side is judged as one sum only. Five
+ * players split 52 ways and seven split 877; no real trade has needed more. */
+const MAX_SPLIT = 7;
+
+/**
+ * Match a team's side of a trade as several exceptions used at once.
+ *
+ * Art. VII §6(j)(1)(iv) lets a team use the Expanded Traded Player Exception
+ * "to replace one (1) or more Traded Players with one (1) or more Replacement
+ * Players", and nothing in §6(j) makes every player a team sends one group.
+ * So a team sending two players may match each on its own, and what fits is
+ * more than one sum allows: each group has its own flat add-on. On Dec 16,
+ * 2026 the Clippers sent $30.2M and took back $39.4M, over the $39.3M one sum
+ * allows, as Kris Dunn for Zeke Nnaji beside Rui Hachimura and Derrick Jones
+ * Jr. for Aaron Gordon.
+ *
+ * Each player sent is in one group and each player coming back is taken by
+ * one group whole. A player marked `alone` was acquired inside two months and
+ * cannot be aggregated (§6(j)(4)(i)), so he is a group of one. Returns the
+ * arrangement with the fewest groups, or null when none works. The caller
+ * decides whether the expanded exception is open to the team at all
+ * (§2(e)(2), row E: not if it finishes over the first apron).
+ */
+export function splitSide(
+  outgoing: { salary: number; alone?: boolean }[],
+  incoming: number[],
+  c: LeagueConstants,
+  opts: MatchOptions = {},
+): SidePiece[] | null {
+  const n = outgoing.length;
+  if (n === 0 || n > MAX_SPLIT) return null;
+  const limit = (salary: number) => maxIncomingSalary(salary, "over_cap", 0, c, opts);
+  const total = incoming.reduce((a, b) => a + b, 0);
+  // The most any arrangement allows is every player on his own.
+  if (total > outgoing.reduce((sum, o) => sum + limit(o.salary).maxIncoming, 0) + 1) return null;
+
+  const items = incoming.map((salary, i) => ({ salary, i })).sort((a, b) => b.salary - a.salary);
+  /** Put each incoming player in one group, or say it can't be done. */
+  const fit = (groups: number[][]): SidePiece[] | null => {
+    const pieces: SidePiece[] = groups.map((out) => {
+      const m = limit(out.reduce((sum, i) => sum + outgoing[i]!.salary, 0));
+      return { out: [...out], in: [], maxIncoming: m.maxIncoming, rule: m.rule };
+    });
+    const left = pieces.map((p) => p.maxIncoming);
+    const place = (k: number): boolean => {
+      if (k === items.length) return !opts.allow || pieces.every(opts.allow);
+      const tried = new Set<number>();
+      for (let g = 0; g < pieces.length; g++) {
+        if (tried.has(left[g]!) || items[k]!.salary > left[g]! + 1) continue;
+        tried.add(left[g]!);
+        left[g]! -= items[k]!.salary;
+        pieces[g]!.in.push(items[k]!.i);
+        if (place(k + 1)) return true;
+        left[g]! += items[k]!.salary;
+        pieces[g]!.in.pop();
+      }
+      return false;
+    };
+    return place(0) ? pieces : null;
+  };
+
+  // Every way to group the players sent, fewest groups first.
+  for (let size = 1; size <= n; size++) {
+    let found: SidePiece[] | null = null;
+    const groups: number[][] = [];
+    const assign = (i: number): boolean => {
+      if (i === n) {
+        if (groups.length !== size) return false;
+        found = fit(groups);
+        return found !== null;
+      }
+      if (groups.length + (n - i) < size) return false;
+      if (!outgoing[i]!.alone) {
+        for (const g of groups) {
+          if (outgoing[g[0]!]!.alone) continue;
+          g.push(i);
+          if (assign(i + 1)) return true;
+          g.pop();
+        }
+      }
+      if (groups.length < size) {
+        groups.push([i]);
+        if (assign(i + 1)) return true;
+        groups.pop();
+      }
+      return false;
+    };
+    if (assign(0)) return found;
+  }
+  return null;
 }

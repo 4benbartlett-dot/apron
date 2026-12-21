@@ -20,7 +20,28 @@ export type RulingPenalty =
       note?: string;
       source?: string;
     }
-  | { kind: "fine"; team: string; amount: number; text: string; source?: string }
+  | {
+      kind: "fine";
+      team: string;
+      /** Who pays, when it isn't the team (a player's agency). */
+      payer?: string;
+      amount: number;
+      text: string;
+      source?: string;
+    }
+  | {
+      /** A contract the league cut short. `league.ts` applies it to the sheet:
+       * the player's own row ends with `lastSeason` and can't be traded, and
+       * `charges` stay on the team's books as dead money. */
+      kind: "contract";
+      team: string;
+      person: string;
+      playerId: string;
+      lastSeason: string;
+      charges: Record<string, number>;
+      text: string;
+      source?: string;
+    }
   | {
       kind: "suspension";
       team: string;
@@ -60,6 +81,11 @@ export interface LeagueRuling {
 }
 
 export const LEAGUE_RULINGS: LeagueRuling[] = (raw as { rulings: LeagueRuling[] }).rulings;
+
+/** Contracts the league has cut short, with the day it did. */
+export const AMENDED_CONTRACTS = LEAGUE_RULINGS.flatMap((r) =>
+  r.penalties.flatMap((p) => (p.kind === "contract" ? [{ ...p, date: r.date, rulingId: r.id }] : [])),
+);
 
 /** One forfeited pick, flattened out of its ruling. */
 export interface PickForfeiture {

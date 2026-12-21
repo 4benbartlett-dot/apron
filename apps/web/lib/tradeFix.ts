@@ -245,7 +245,9 @@ export function explainBlocked(
       const who = v.reason.match(/^([A-ZÀ-ž][\w'.\- À-ž]+?) cannot be traded/)?.[1];
       push(
         v.teamId ?? null,
-        `${who ?? "That player"} is inside a trade freeze — drop him from the deal, or wait out the date in the verdict.`,
+        /tradeable [A-Z]/.test(v.reason)
+          ? `${who ?? "That player"} is inside a trade freeze — drop him from the deal, or wait out the date in the verdict.`
+          : `Drop ${who ?? "that player"} from the deal: this freeze has no date when it lifts.`,
       );
     }
   }

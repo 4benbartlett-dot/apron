@@ -158,6 +158,113 @@
           "source": "Hoops Rumors, Sep 21 2026; KTLA; Boston Globe"
         }
       ]
+    },
+    {
+      "id": "2026-12-19-mil-circumvention",
+      "date": "2026-12-19",
+      "team": "MIL",
+      "headline": "NBA takes two first-round picks from the Bucks over Gary Trent Jr.'s contract",
+      "summary": "The league found that Milwaukee agreed in June 2025 to pay Gary Trent Jr. a bigger contract a year later if he first signed for less, and then paid it. Two firsts, a $15 million fine, a suspended general manager, and three seasons of a contract Trent will not be paid for.",
+      "findings": [
+        "In June 2025 the Bucks and Trent's side agreed he would take a discounted 2025-26 contract in exchange for a larger four-year deal the next summer.",
+        "The Bucks signed him to that deal, four years and $64 million, in July 2026.",
+        "The agreement bars a team and a player from any understanding about a contract they have not signed yet (Art. XIII §2(a)(i)).",
+        "The penalties are final and binding on everyone involved."
+      ],
+      "penalties": [
+        {
+          "kind": "pick_forfeiture",
+          "team": "MIL",
+          "year": 2031,
+          "round": 1,
+          "origin": "MIL",
+          "text": "2031 first-round pick (own). Miami's unprotected 2031 first, from the Antetokounmpo trade, stays with the Bucks.",
+          "source": "NBA ruling, Dec 19 2026; RealGM's pick ledger; Bleacher Report, Dec 20 2026"
+        },
+        {
+          "kind": "pick_forfeiture",
+          "team": "MIL",
+          "year": 2032,
+          "round": 1,
+          "origin": "MIL",
+          "text": "2032 first-round pick (own).",
+          "source": "NBA ruling, Dec 19 2026; RealGM's pick ledger; Bleacher Report, Dec 20 2026"
+        },
+        {
+          "kind": "contract",
+          "team": "MIL",
+          "person": "Gary Trent Jr.",
+          "playerId": "trentga02",
+          "lastSeason": "2026-27",
+          "charges": {
+            "2027-28": 16400000,
+            "2028-29": 16400000,
+            "2029-30": 16000000
+          },
+          "text": "Gary Trent Jr.'s four-year contract becomes a one-year contract for 2026-27 at $15.2 million. The Bucks may not trade it, and may not sign or acquire him again. The other three seasons go unpaid and still count as Bucks team salary: $16.4 million, $16.4 million and $16 million through 2029-30.",
+          "source": "NBA ruling, Dec 19 2026 (the terms); ESPN, Dec 19 2026 ($15.2 million); RealGM, Dec 19 2026 (the three charges, which add up to the $48.8 million left of $64 million). Spotrac's 2027-28 Bucks page lists $16,400,000 as dead money, and Keith Smith's $37.7M, $37.7M and $37.3M totals are these on top of Lillard's $21.3 million."
+        },
+        {
+          "kind": "fine",
+          "team": "MIL",
+          "amount": 15000000,
+          "text": "A $15 million fine for the team.",
+          "source": "NBA ruling, Dec 19 2026"
+        },
+        {
+          "kind": "suspension",
+          "team": "MIL",
+          "person": "Jon Horst",
+          "role": "General Manager",
+          "length": "through August 31, 2027",
+          "unpaid": true,
+          "text": "Jon Horst, General Manager: suspended without pay through August 31, 2027, for proposing, negotiating and entering into the agreement.",
+          "source": "NBA ruling, Dec 19 2026"
+        },
+        {
+          "kind": "suspension",
+          "team": "MIL",
+          "person": "Lucas Newton",
+          "role": "Trent's agent",
+          "length": "through June 30, 2027",
+          "text": "Lucas Newton, Trent's agent: certification suspended by the players' union through June 30, 2027.",
+          "source": "NBA ruling, Dec 19 2026"
+        },
+        {
+          "kind": "fine",
+          "team": "MIL",
+          "payer": "Klutch Sports Group",
+          "amount": 750000,
+          "text": "Klutch Sports Group, Newton's agency: a $750,000 fine, its fees on the contracts.",
+          "source": "NBA ruling, Dec 19 2026"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "NBA",
+          "url": "https://www.nba.com/news/nba-announces-penalties-milwaukee-bucks",
+          "note": "The league's release: the picks, the amended contract, the fines and the suspensions.",
+          "date": "2026-12-19"
+        },
+        {
+          "outlet": "ESPN",
+          "url": "https://www.espn.com/nba/story/_/id/50832043/sources-nba-finds-bucks-guilty-salary-cap-circumvention",
+          "note": "The $15.2 million salary, and what the league's investigators had.",
+          "date": "2026-12-19"
+        },
+        {
+          "outlet": "Hoops Rumors",
+          "url": "https://www.hoopsrumors.com/2026/12/bucks-found-guilty-of-salary-cap-circumvention.html",
+          "note": "What the two dead charges come to by season with Lillard's.",
+          "date": "2026-12-19"
+        },
+        {
+          "outlet": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/25547151-bucks-updated-nba-draft-picks-salary-cap-outlook-after-gary-trent-jr-contract-probe-punishments",
+          "note": "Which firsts Milwaukee has left. The league has not said whether a forfeited year counts under the Stepien rule; this site counts it as a year without a first.",
+          "date": "2026-12-20"
+        }
+      ]
     }
   ]
 }

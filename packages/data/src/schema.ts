@@ -38,7 +38,7 @@ export const HARD_CAP_LINES = ["first_apron", "second_apron", "none"] as const;
 export const OBLIGATION_STATUSES = ["owed", "protected", "swap", "forfeited"] as const;
 export const HOLDING_KINDS = ["outright", "swap_right", "conditional"] as const;
 export const FAVORABLES = ["more", "most", "less", "least"] as const;
-export const PENALTY_KINDS = ["pick_forfeiture", "fine", "suspension", "monitoring", "restitution"] as const;
+export const PENALTY_KINDS = ["pick_forfeiture", "fine", "suspension", "monitoring", "restitution", "contract"] as const;
 
 export const LEAGUE_YEAR_RE = /^\d{4}-\d{2}$/;
 /** The feed's own date shape: "Sep 02, 2026". */
@@ -437,8 +437,9 @@ export function validateLeagueRulings(x: unknown, ctx: SchemaCtx): Issue[] {
             c.str(pen.note, `${q}.note`);
             break;
           case "fine":
-            c.object(pen, q, ["kind", "team", "amount", "text", "source"]);
+            c.object(pen, q, ["kind", "team", "payer", "amount", "text", "source"]);
             c.team(pen.team, `${q}.team`, ctx);
+            c.str(pen.payer, `${q}.payer`);
             c.num(pen.amount, `${q}.amount`, { required: true, int: true, min: 0 });
             break;
           case "suspension":
@@ -453,6 +454,19 @@ export function validateLeagueRulings(x: unknown, ctx: SchemaCtx): Issue[] {
             c.object(pen, q, ["kind", "team", "years", "text", "source"]);
             c.team(pen.team, `${q}.team`, ctx);
             c.num(pen.years, `${q}.years`, { required: true, int: true, min: 1 });
+            break;
+          case "contract":
+            c.object(pen, q, ["kind", "team", "person", "playerId", "lastSeason", "charges", "text", "source"]);
+            c.team(pen.team, `${q}.team`, ctx);
+            c.str(pen.person, `${q}.person`, { required: true });
+            c.str(pen.playerId, `${q}.playerId`, { required: true });
+            c.str(pen.lastSeason, `${q}.lastSeason`, { required: true, re: /^20\d\d-\d\d$/ });
+            if (isRec(pen.charges))
+              for (const [year, amount] of Object.entries(pen.charges)) {
+                c.str(year, `${q}.charges`, { re: /^20\d\d-\d\d$/ });
+                c.num(amount, `${q}.charges.${year}`, { required: true, int: true, min: 0 });
+              }
+            else c.fail(`${q}.charges`, "must be an object of season to dollars");
             break;
           case "restitution":
             c.object(pen, q, ["kind", "person", "amount", "text", "source"]);

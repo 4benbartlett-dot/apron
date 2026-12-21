@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { AMENDED_CONTRACTS } from "@apron/data";
 import { validateTrade, tradeableOn } from "@apron/cba-engine";
 import { BASE_CONTRACTS, C, JAN15_SHAPED, TRADE_DEADLINE, leagueData, currentSalary as currentSalaryOf } from "@/lib/league";
 
@@ -9,9 +10,13 @@ const named = (n: string) => {
   return c;
 };
 
+/** The league barred the Bucks from trading Gary Trent Jr.'s contract on Dec 19,
+ * 2026, for as long as it runs: a freeze with no date to give. */
+const BARRED = new Set(AMENDED_CONTRACTS.map((a) => a.playerId));
+
 describe("when each frozen player can be traded", () => {
-  it("dates every freeze on the sheet but a 10-day contract", () => {
-    const undated = active.filter((c) => c.restriction && !c.tradeableFrom && !/^10-day/.test(c.restriction));
+  it("dates every freeze on the sheet but a 10-day contract and one the league barred from trade", () => {
+    const undated = active.filter((c) => c.restriction && !c.tradeableFrom && !/^10-day/.test(c.restriction) && !BARRED.has(c.playerId));
     expect(undated.map((c) => `${c.teamId} ${c.playerName}: ${c.restriction}`)).toEqual([]);
     for (const c of active.filter((x) => x.tradeableFrom)) expect(c.restrictionCite, c.playerName).toMatch(/^2023 CBA Art\./);
   });
@@ -47,6 +52,7 @@ describe("when each frozen player can be traded", () => {
     "Jock Landale": "not on the reported list: re-signed without Bird or Early Bird rights",
     "De'Anthony Melton": "not on the reported list: re-signed without Bird or Early Bird rights",
     "Precious Achiuwa": "not on the reported list: re-signed without Bird or Early Bird rights",
+    "Gary Trent Jr.": "was Jan. 15 until the league's Dec. 19 ruling barred any trade of his contract",
   };
   it("every re-sign shaped like the Jan. 15 rule is on the reported list or named", () => {
     const unexplained = [...JAN15_SHAPED].filter((n) => named(n).tradeableFrom !== "2027-01-15" && !NOT_JAN15[n]);
@@ -136,16 +142,17 @@ describe("today versus the deadline", () => {
   // Feb. 28). Anyone signed after Nov. 11 joins this list. (Orlando Robinson
   // was on it for a week: Chicago signed him Nov. 13 and waived him on the
   // 23rd.) Drew Peterson joined it Dec. 13, when Chicago gave him its 15th
-  // standard contract: free Mar. 13.
+  // standard contract: free Mar. 13. Blake Wesley joined it Dec. 19 with
+  // Indiana: free Mar. 19.
   it("by the deadline every summer free agent is eligible, and only the long freezes and the in-season signings are left", () => {
     // A 10-day can't be traded at all, so whoever is on one today is set
     // aside: Lawson Lovering's with Memphis runs Nov. 27 to Dec. 6.
     const left = active
-      .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !tradeableOn(c, TRADE_DEADLINE))
+      .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !BARRED.has(c.playerId) && !tradeableOn(c, TRADE_DEADLINE))
       .map((c) => c.playerName)
       .sort();
-    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson"].sort());
-    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
+    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson", "Blake Wesley"].sort());
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson", "Blake Wesley"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
     for (const c of active.filter((x) => x.restriction && /^10-day/.test(x.restriction))) expect(tradeableOn(c, TRADE_DEADLINE), c.playerName).toBe(false);
     expect(tradeableOn(named("Dillon Brooks"), TRADE_DEADLINE)).toBe(true);
   });

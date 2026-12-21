@@ -1,4 +1,4 @@
-import { ASSIGNMENT_EXCEPTIONS, matchRuleLabel, matchableIncoming, classifyTier, type ApronTier, type AssignmentException, type TeamTradeSummary } from "@apron/cba-engine";
+import { ASSIGNMENT_EXCEPTIONS, matchRuleLabel, matchableIncoming, usesExpandedPiece, classifyTier, type ApronTier, type AssignmentException, type TeamTradeSummary, type TpeUse } from "@apron/cba-engine";
 import { C, EXCEPTION_LABEL, teamMeta, feedStateOf, isRowFCapped } from "@/lib/league";
 import { pickShareLabel, swapShareLabel, type DecodedSwap } from "@/lib/trade-share";
 import { fmtM, hardCapCause } from "@/lib/format";
@@ -25,7 +25,7 @@ export interface DocketTeam {
   sendsTotal: number;
   gets: DocketLine[];
   sends: DocketLine[];
-  tpeUse?: { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string };
+  tpeUse?: TpeUse;
   /** A signing exception that took incoming salary by assignment. */
   exception?: { used: AssignmentException; amount: number };
 }
@@ -44,8 +44,10 @@ export function buildDocket(
     exceptionUsed?: AssignmentException;
   }[],
   nameOf: (id: string) => string,
-  salaryOf: (id: string) => number,
-  tpeUse?: Record<string, { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }>,
+  /** His salary: what he counts for the team sending him, or for the team
+   * getting him, which pays any trade bonus. */
+  salaryOf: (id: string, side: "to" | "from") => number,
+  tpeUse?: Record<string, TpeUse>,
   swaps: DecodedSwap[] = [],
 ): DocketTeam[] {
   const touched = (t: string) =>
@@ -62,7 +64,7 @@ export function buildDocket(
       const side = (dir: "to" | "from"): DocketLine[] => [
         ...players
           .filter((p) => p[dir] === t.teamId)
-          .map((p) => ({ label: nameOf(p.playerId), amount: salaryOf(p.playerId), playerId: p.playerId })),
+          .map((p) => ({ label: nameOf(p.playerId), amount: salaryOf(p.playerId, dir), playerId: p.playerId })),
         ...Object.entries(picks)
           .filter(([, m]) => m[dir] === t.teamId)
           .map(([id]) => ({ label: pickShareLabel(id), pick: true })),
@@ -81,6 +83,16 @@ export function buildDocket(
     });
 }
 
+const nameList = (names: string[]) => (names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
+/** "Kris Dunn for Zeke Nnaji, and Rui Hachimura for Aaron Gordon": who a team
+ * matched against whom, when its side only works in parts. A player sent for
+ * nobody is said to be. */
+export function piecesText(t: Pick<TeamTradeSummary, "pieces">): string {
+  const parts = (t.pieces ?? []).map((p) => (p.inNames.length ? `${nameList(p.outNames)} for ${nameList(p.inNames)}` : `${nameList(p.outNames)} for no one`));
+  return parts.length <= 2 ? parts.join(", and ") : `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
+}
+
 export interface DocketCheck {
   ok: boolean;
   text: string;
@@ -92,16 +104,12 @@ export interface DocketCheck {
 export function buildChecks(opts: {
   legal: boolean;
   involved: TeamTradeSummary[];
-  tpeUse?: Record<string, { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }>;
+  tpeUse?: Record<string, TpeUse>;
   violationReasons: string[];
   extraViolations: string[];
   /** An outright FIRST moved — Stepien only governs firsts, so a 2nds-only
    * deal must not claim the rule was checked. */
   hasFirsts: boolean;
-  /** A trade ruled on as two made together (newsDay.ts): each piece's own
-   * summaries. The matching lines are written per piece, since that is where
-   * each was matched; everything else is said once, of the whole trade. */
-  pieces?: TeamTradeSummary[][];
 }): DocketCheck[] {
   const { legal, involved, tpeUse, violationReasons, extraViolations, hasFirsts } = opts;
   if (!legal) {
@@ -111,8 +119,7 @@ export function buildChecks(opts: {
     ];
   }
   return [
-    ...(opts.pieces ?? [involved])
-      .flat()
+    ...involved
       // Only claim a matching rule when salary actually needed matching —
       // a leg fully absorbed by an exception is legal for a different reason.
       .filter((t) => matchableIncoming(t) > 0)
@@ -128,7 +135,7 @@ export function buildChecks(opts: {
               : `${t.teamId} takes back ${fmtM(t.incomingSalary)} against ${fmtM(t.outgoingSalary)} out`;
         return {
           ok: true,
-          text: `${subject} — legal under ${matchRuleLabel(t.matchingRule, C)}`,
+          text: t.pieces ? `${subject}, matched in ${t.pieces.length} parts: ${piecesText(t)}` : `${subject} — legal under ${matchRuleLabel(t.matchingRule, C)}`,
         };
       }),
     ...involved
@@ -166,6 +173,13 @@ export function buildChecks(opts: {
         ok: true,
         text: `${t.teamId} used a traded-player exception that arose in the regular season — hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the league year`,
       })),
+    // Row J: an exception that came from a sign-and-trade caps at the second.
+    ...involved
+      .filter((t) => (t.tpeAbsorbed ?? 0) > 0 && tpeUse?.[t.teamId]?.signAndTrade)
+      .map((t) => ({
+        ok: true,
+        text: `${t.teamId} used a traded-player exception that came from a sign-and-trade — hard-capped at the second apron (${fmtM(C.secondApron)}) for the rest of the league year`,
+      })),
     // Real-July hard caps the deal respects — named so readers can check.
     ...involved
       .filter((t) => t.incomingSalary > 0 && Number.isFinite(feedStateOf(t.teamId).hardCap))
@@ -200,7 +214,7 @@ export interface MoveConsequence {
  * aggregation freeze on everyone acquired. */
 export function tradeConsequences(
   teams: TeamTradeSummary[],
-  tpeUse: Record<string, { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }> | undefined,
+  tpeUse: Record<string, TpeUse> | undefined,
   holdsOf: (t: string) => number,
   /** Engine rule checks — used to surface the row-H aggregation / row-I cash
    * second-apron hard caps, which finish at/below 2A so no tier change shows. */
@@ -251,16 +265,19 @@ export function tradeConsequences(
     // Cap-room absorption (§6(j)(1)(v)) triggers no cap; the expanded formula
     // (row E) does — same test the session ledger uses.
     const absorption = Math.max(0, C.salaryCap - t.preTradeSalary - holdsOf(t.teamId)) + t.outgoingSalary + 250_000;
-    if (belowAprons && matchable > t.outgoingSalary + 1 && matchable > absorption + 1) {
+    if (usesExpandedPiece(t) || (belowAprons && matchable > t.outgoingSalary + 1 && matchable > absorption + 1)) {
       cappedNew.add(t.teamId);
-      const already = capped(t.teamId, C.firstApron, "first-apron", "they used expanded matching, taking back more than 100% + $250k of what they sent out");
+      // In parts, a team can take back less than it sends overall and still
+      // have used the expanded exception for one of them.
+      const used = `they used expanded matching, taking back more than 100% + $250k of what they sent out${matchable > t.outgoingSalary + 1 ? "" : " in one part of the deal"}`;
+      const already = capped(t.teamId, C.firstApron, "first-apron", used);
       out.push(
         already.severity === "note"
           ? already
           : {
               team: t.teamId,
               severity: "cap",
-              text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the season — they used expanded matching, taking back more than 100% + $250k of what they sent out.`,
+              text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) for the rest of the season — ${used}.`,
             },
       );
     }
@@ -272,6 +289,20 @@ export function tradeConsequences(
         severity: "cap",
         text: `${name(t.teamId)} are now hard-capped at the first apron (${fmtM(C.firstApron)}) — they spent a traded-player exception that arose in the regular season (restriction row F).`,
       });
+    }
+    if (!cappedNew.has(t.teamId) && (t.tpeAbsorbed ?? 0) > 0 && use?.signAndTrade) {
+      cappedNew.add(t.teamId);
+      const why = "they spent a traded-player exception that came from a sign-and-trade (restriction row J)";
+      const already = capped(t.teamId, C.secondApron, "second-apron", why);
+      out.push(
+        already.severity === "note"
+          ? already
+          : {
+              team: t.teamId,
+              severity: "cap",
+              text: `${name(t.teamId)} are now hard-capped at the second apron (${fmtM(C.secondApron)}) for the rest of the season — ${why}.`,
+            },
+      );
     }
     // Rows A and B: the bi-annual and the non-taxpayer mid-level hard-cap a
     // team that acquires a player with one, as they do a team that signs one.

@@ -65,13 +65,32 @@ Rules that follow from them:
   `spendingPower` and `validateSigning`, not a bare `consumed`: after the
   trade deadline an unused mid-level or bi-annual is smaller by the day
   (Art. VII §6(n)(4)), and the engine needs the day to size it.
+- **A team's side of a trade is not one sum.** Each exception replaces "one
+  (1) or more Traded Players with one (1) or more Replacement Players" (Art.
+  VII §6(j)(1)(iv)), and a team can use several in one trade. `splitSide`
+  (`packages/cba-engine/src/matching.ts`) finds the fewest parts that work,
+  and `validateTrade` tries it when one sum fails, or when one sum would
+  combine a player acquired inside two months. It takes the expanded
+  exception, so the team has to finish under the first apron and is capped
+  there (row E). The summary lists the `pieces`, and every card and the board
+  say which players were matched for which. `Trade.oneSum` turns it off, for
+  a caller that has something cheaper to try first; it is never a ruling. On
+  Dec 21, 2026, over 24,000 random trades, it made 326 legal that had read
+  Blocked and none the other way.
 - **A trade can spend a signing exception.** `judgeWithExceptions`
-  (`league.ts`) is what the board and `ruleOnBaseTrade` both call: the engine,
-  then a standing traded-player exception, then the room mid-level, the
+  (`league.ts`) is what the board and `ruleOnBaseTrade` both call: one sum,
+  then a standing traded-player exception, then the side in parts, then the
+  room mid-level, the
   non-taxpayer mid-level or the bi-annual, in that order, taking whole
   contracts by assignment (Art. VII §6(d)(1), §6(e)(1), §6(g)(1)). `assignmentSlots` sizes those with the same `spendingPower` call
   the signing drawer makes, and a trade move records its `exceptionUse` so a
   later signing sees less of the exception.
+- **A trade exception is tried when the salaries match and can't be added
+  up, too**: a player acquired inside two months, a team over the second
+  apron. Until Dec 21, 2026 it was tried only when they didn't match, and
+  trades that could use one read Blocked. An exception that came from a
+  sign-and-trade is marked `signAndTrade` from the feed and stops at the
+  second apron (row J).
 - **A bi-annual used last season is gone this season** (Art. VII §6(d)(3)).
   `BI_ANNUAL_USES` (`packages/data/src/bi-annual.ts`) lists each use by season
   with its source, and `exceptionClock` carries the bar into every
@@ -122,16 +141,10 @@ Each is a place to be careful, and a candidate for the same treatment:
   verdicts.** They judge against session or replay state, which
   `ruleOnBaseTrade` does not take. The board's blocks are typed; the other two
   raise none of their own.
-- **A team's side of a trade is matched as one sum.** `validateTrade` adds up
-  what a team sends and tests what it takes back against that. Two teams can
-  make two trades at once, each matched on its own (Art. VII §6(j)(1)), and
-  the Clippers needed that to take Aaron Gordon and Zeke Nnaji on Dec 16,
-  2026. The news card tries a two-team trade as two when one team's sum is
-  all that is in the way (`buildTrade`, `newsDay.ts`) and says so. The board,
-  the share card and the Daily do not: they would block that trade.
-- **A trade bonus on file stays on file after it is paid.** Gordon's 3% is
-  in his cap hit with the Clippers and still on his contract, so the board
-  adds it again if he is traded again.
+- **A team that signs and trades its own free agent is not capped at the
+  second apron** by what it takes back for him (row J). The board's
+  sign-and-trade caps the sender only by row E. It can't come up in season:
+  sign-and-trades are over until July.
 - **The row-E trigger is derived three ways** (engine, session replay, docket).
 - **A signing is not re-judged by `auditLedger`** beyond the hard cap and the
   roster limit: which exception paid for it is the drawer's choice, and the
@@ -186,6 +199,18 @@ Each is a place to be careful, and a candidate for the same treatment:
   refused and why, fix the reader, re-run with `--offline`. The direct
   fetches (scores, stats, injuries) retry a dropped connection
   (`retry-fetch.mjs`).
+- **A league ruling is data, and the sheet follows it.** `league-rulings.json`
+  holds one record per ruling. A `pick_forfeiture` changes the pick ledger;
+  a `contract` penalty (`AMENDED_CONTRACTS`) ends the player's contract where
+  the league ended it, bars it from trade with no date, and books what stays
+  on the team's sheet as dead money (`applyAmendedContracts`). Gary Trent
+  Jr.'s, Dec 19, 2026, is the first. `signings.json` keeps the contract he
+  signed.
+- **A trade bonus is paid once** (Art. XXIV §2(a)(vi)). When the sheet books
+  one a trade paid, it takes the bonus off the contract; `rewind` puts it
+  back when it undoes that trade.
+- **A 10-day stays on the books of the team that paid it** when the player
+  signs somewhere else (`PAST_TEN_DAYS`).
 - **A tracker can lose a row, and the sheet reads one of its files.**
   `spotrac-cap-hits-*.json` is an input: a player's filed salary and
   incentives come from it. If a guaranteed figure on file is on no Spotrac

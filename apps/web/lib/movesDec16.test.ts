@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { arrivalSalary } from "@apron/cba-engine";
 import { TRADE_EXCEPTIONS, TRANSACTIONS } from "@apron/data";
 import { ADOPTED_FILINGS, BASE_CONTRACTS, C, YEAR, normName } from "@/lib/league";
 import { buildTradeCard } from "@/lib/newsDay";
@@ -95,25 +96,49 @@ describe("the card for a real trade", () => {
   });
 
   // One sum does not work for the Clippers: $30,160,990 out allows $39.26M
-  // back, and Gordon and Nnaji are $39.44M before Gordon's bonus. Nnaji for
-  // Dunn and Gordon for the other two each fit.
-  it("rules on the Gordon trade as the two trades it works as, and says so", () => {
+  // back, and Gordon and Nnaji are $39.44M before Gordon's bonus. Dunn for
+  // Nnaji and the other two for Gordon each fit. Denver's side is one sum.
+  it("matches the Clippers' side of the Gordon trade in two parts, and says so", () => {
     const card = buildTradeCard(tradeRows("2026-12-16"), "2026-12-16")!;
-    expect(card.checks[0]!.text).toBe(
-      "Works as two trades made together, each matched on its own: Zeke Nnaji for Kris Dunn, and Aaron Gordon for Derrick Jones Jr. and Rui Hachimura",
+    const sides = card.checks.filter((c) => /takes back/.test(c.text)).map((c) => c.text);
+    expect(sides).toHaveLength(2);
+    expect(sides.find((t) => t.startsWith("LAC"))).toBe(
+      "LAC takes back $40.3M against $30.2M out, matched in 2 parts: Kris Dunn for Zeke Nnaji, and Derrick Jones Jr. and Rui Hachimura for Aaron Gordon",
     );
-    expect(card.checks.filter((c) => /takes back/.test(c.text))).toHaveLength(4);
+    expect(sides.find((t) => t.startsWith("DEN"))).not.toMatch(/parts/);
     // Said once, of the whole trade: Denver does not finish over the second apron.
     expect(card.checks.some((c) => /finish over the second apron/.test(c.text))).toBe(false);
     const den = card.docket!.find((d) => d.teamId === "DEN")!;
     expect(den.sends.find((s) => s.label === "Aaron Gordon")!.amount).toBe(31_978_037);
     expect(den.tier).toBe("first_apron");
     expect(den.sendsTotal).toBeGreaterThan(den.getsTotal);
+    // What arrives is listed at what it costs the team it goes to, so the
+    // lines add up to the total: Gordon with the bonus the trade paid him.
+    const lac = card.docket!.find((d) => d.teamId === "LAC")!;
+    expect(lac.gets.find((s) => s.label === "Aaron Gordon")!.amount).toBe(32_818_618);
+    for (const side of card.docket!) expect(side.gets.reduce((n, l) => n + (l.amount ?? 0), 0), side.teamId).toBe(side.getsTotal);
   });
 
   it("a trade that fits as one sum is not split", () => {
     const card = buildTradeCard(tradeRows("2026-12-11"), "2026-12-11")!;
-    expect(card.checks.some((c) => /two trades made together/.test(c.text))).toBe(false);
+    expect(card.checks.some((c) => /matched in \d parts/.test(c.text))).toBe(false);
+  });
+});
+
+// "In no event shall a trade bonus in a Contract be payable more than once"
+// (Art. XXIV §2(a)(vi)). The bonus the trade paid is in Gordon's cap hit, and
+// the 3% on his contract would have been added to it again.
+describe("a trade bonus is paid once", () => {
+  it("nobody whose bonus a trade has paid still carries one", () => {
+    const paid = ADOPTED_FILINGS.filter((a) => a.tradeBonus);
+    expect(paid.map((a) => normName(a.player))).toContain("aaron gordon");
+    for (const a of paid) expect(live(a.player).tradeKickerPct, a.player).toBeUndefined();
+    expect(arrivalSalary(live("Aaron Gordon"), C)).toBe(now("Aaron Gordon"));
+  });
+
+  it("and he has it back when the trade is undone, because then it has not been paid", () => {
+    const was = rewind(BASE_CONTRACTS, "2026-12-15", ["DEN", "LAC"]).find((c) => c.playerName === "Aaron Gordon")!;
+    expect(arrivalSalary(was, C)).toBe(32_818_618);
   });
 });
 

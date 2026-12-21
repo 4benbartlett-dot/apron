@@ -17,10 +17,11 @@ import {
   type DocketTeam,
   type DocketCheck,
   type MoveConsequence,
+  piecesText,
 } from "@/lib/docket";
 
 // Re-exported so existing call sites keep importing the docket from one place.
-export { buildDocket, buildChecks, tradeConsequences };
+export { buildDocket, buildChecks, piecesText, tradeConsequences };
 export type { DocketLine, DocketTeam, DocketCheck, MoveConsequence };
 
 export function MoveTriggers({ items }: { items: MoveConsequence[] }) {
@@ -151,7 +152,7 @@ export function TradeDocket({
               <span className="font-semibold uppercase tracking-[0.08em] text-[var(--accent-ink)]">TPE</span>{" "}
               <span className="tabular">
                 {t.tpeUse.label ?? "Traded-player exception"} absorbs {fmtM(t.tpeUse.amount)} ·{" "}
-                {isRowFCapped(t.tpeUse) ? "pre-existing, first-apron hard cap" : "created this offseason"}
+                {isRowFCapped(t.tpeUse) ? "pre-existing, first-apron hard cap" : t.tpeUse.signAndTrade ? "from a sign-and-trade, second-apron hard cap" : "created this offseason"}
               </span>
             </div>
           )}

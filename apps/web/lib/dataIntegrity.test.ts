@@ -58,7 +58,7 @@ describe("data integrity", () => {
   // year would silently forfeit nothing — or the wrong team's pick.
   it("every league ruling is well-formed and dated inside the data", () => {
     const valid = new Set(TEAM_IDS);
-    const kinds = new Set(["pick_forfeiture", "fine", "suspension", "monitoring", "restitution"]);
+    const kinds = new Set(["pick_forfeiture", "fine", "suspension", "monitoring", "restitution", "contract"]);
     const ids = new Set<string>();
     for (const r of LEAGUE_RULINGS) {
       expect(ids.has(r.id), `duplicate ruling id ${r.id}`).toBe(false);

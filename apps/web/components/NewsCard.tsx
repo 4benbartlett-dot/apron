@@ -15,6 +15,7 @@ const PENALTY_LABEL: Record<string, string> = {
   suspension: "Suspended",
   monitoring: "Oversight",
   restitution: "Restitution",
+  contract: "Contract",
 };
 
 /**

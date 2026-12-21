@@ -113,7 +113,13 @@ export function rewind(contracts: Contract[], iso: string, teams: string[]): Con
       // trade read Blocked for that reason alone. An earlier trade to the team
       // he goes back to still counts.
       const paid = ADOPTED_FILINGS.find((a) => a.tradeBonus && a.team === ends.to && normName(a.player) === k)?.tradeBonus;
-      if (paid) c.years = c.years.map((y) => (y.leagueYear >= YEAR && y.salary > paid ? { ...y, salary: y.salary - paid } : y));
+      if (paid) {
+        c.years = c.years.map((y) => (y.leagueYear >= YEAR && y.salary > paid ? { ...y, salary: y.salary - paid } : y));
+        // And it is still to be paid, at what this trade paid. Gordon's is 3%
+        // of the pay he had left on Dec 16, which is 2.6% of his salary.
+        const before = c.years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+        if (before > 0) c.tradeKickerPct = paid / before;
+      }
       const before = TRANSACTIONS.find((x) => {
         const xd = isoDate(x.date);
         return x.type === "Trade" && normName(x.player) === k && !!xd && xd <= iso && xd > CALENDAR.leagueYearOpens && tradeEnds(x.detail)?.to === ends.from;

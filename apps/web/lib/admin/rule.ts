@@ -4,6 +4,7 @@ import {
   classifyTier,
   teamSalary as engTeamSalary,
   type TeamTradeSummary,
+  type TpeUse,
   type MechanismId,
   type ContractYear,
 } from "@apron/cba-engine";
@@ -52,7 +53,7 @@ export interface TradeRuling {
   consequences: MoveConsequence[];
   /** Rule findings outside the engine's verdict: Stepien, standing hard caps. */
   problems: string[];
-  tpeUse?: Record<string, { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }>;
+  tpeUse?: Record<string, TpeUse>;
 }
 
 export function ruleTrade(input: TradeInput): TradeRuling | null {

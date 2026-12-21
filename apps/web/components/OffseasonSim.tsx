@@ -31,7 +31,7 @@ import { useLeague, dispatchMove, toggleRenounce, decodeMovesParam, useSessionSo
 import { BOARD_KEY } from "@/lib/storageKeys";
 import { provision, provisionForCheck, type Provision } from "@/lib/provisions";
 import { leagueData, SIM_DATE, TRADE_DEADLINE, tradeTiming, YEAR, IN_SEASON, ROSTER_LIMIT, rosterLimitOn, boardFirstYear, SEASON_LENGTH } from "@/lib/league";
-import { tradeableOn, shortDate, matchableIncoming } from "@apron/cba-engine";
+import { arrivalSalary, tradeableOn, shortDate, matchableIncoming } from "@apron/cba-engine";
 import { homeHeadline } from "@/lib/phase";
 
 const headline = homeHeadline();
@@ -46,7 +46,7 @@ import { OffseasonRecapModal } from "@/components/OffseasonRecapModal";
 import { decodeTradeParam, pickShareLabel, tradeDateOf, type DecodedPick, type TradeDay } from "@/lib/trade-share";
 import { shortPlayerName } from "@/lib/names";
 import { TradeTray, useTrayVisible, type TrayHaul } from "@/components/TradeTray";
-import { TradeDocket, buildDocket, buildChecks, DocketWhy, MoveTriggers, tradeConsequences } from "@/components/TradeDocket";
+import { TradeDocket, buildDocket, piecesText, buildChecks, DocketWhy, MoveTriggers, tradeConsequences } from "@/components/TradeDocket";
 import { TierBadge } from "@/components/TierBadge";
 import { TeamLogo } from "@/components/TeamLogo";
 
@@ -736,9 +736,11 @@ export default function OffseasonSim() {
   // Sticky tray: the deal summary follows you while you scroll rosters.
   const verdictRef = useRef<HTMLDivElement>(null);
   const trayVisible = useTrayVisible(verdictRef, hasTrade);
-  const salaryOf = (id: string) => {
+  /** His salary, plus the trade bonus on the side of the team that pays it,
+   * so a side's lines add up to its total. */
+  const salaryOf = (id: string, side: "to" | "from" = "from") => {
     const c = boardContracts.find((x) => x.playerId === id);
-    return c ? currentSalary(c) : 0;
+    return c ? (side === "to" ? arrivalSalary(c, C) : currentSalary(c)) : 0;
   };
   const docketTeams = useMemo(
     () =>
@@ -1460,7 +1462,7 @@ function TradeVerdict({
   // The cap-nerd detail: on legal deals, how close did the tightest leg come?
   const margins = verdict.teams
     .filter((t) => t.incomingSalary > 0)
-    .map((t) => t.maxIncomingAllowed - matchableIncoming(t));
+    .flatMap((t) => (t.pieces ? t.pieces.filter((p) => p.in.length).map((p) => p.maxIncoming - p.incomingSalary) : [t.maxIncomingAllowed - matchableIncoming(t)]));
   const minMargin = margins.length ? Math.min(...margins) : Infinity;
   const tpeDetails = verdict.teams
     .filter((t) => (t.tpeAbsorbed ?? 0) > 0)
@@ -1472,7 +1474,8 @@ function TradeVerdict({
       verdict.teams
         .filter((t) => (t.exceptionAbsorbed ?? 0) > 0 && t.exceptionUsed)
         .map((t) => `${t.teamId} takes ${fmtM(t.exceptionAbsorbed!)} into its ${EXCEPTION_LABEL[t.exceptionUsed!]} exception`),
-    );
+    )
+    .concat(verdict.teams.filter((t) => t.pieces).map((t) => `${t.teamId} matches in ${t.pieces!.length} parts: ${piecesText(t)}`));
   const tpeSummary = legal && tpeDetails.length ? tpeDetails.join(" · ") : null;
   const clearedBy =
     legal && !tpeSummary && minMargin < 999_500
@@ -1512,7 +1515,7 @@ function TradeVerdict({
           {(tpeSummary || clearedBy) && (
             <span
               className="tabular min-w-0 truncate text-[11px] font-semibold text-[var(--tier-taxpayer)]"
-              title={tpeSummary ? "Traded-player exception applied to this legal deal" : "Smallest salary-matching margin in the deal"}
+              title={tpeSummary ?? "Smallest salary-matching margin in the deal"}
             >
               {tpeSummary ?? clearedBy}
             </span>
@@ -1831,6 +1834,8 @@ function TeamColumn({
             extra={`${fmtM(tpe.amount)} absorbable · expires ${tpe.expires}${
               tpe.firstApronCap
                 ? " · using it hard-caps at the first apron (row F)"
+                : tpe.signAndTrade
+                  ? " · came from a sign-and-trade, so using it hard-caps at the second apron (row J)"
                 : tpe.preExisting
                   ? " · arose this offseason — no first-apron hard cap until next season"
                   : " · minted this offseason"

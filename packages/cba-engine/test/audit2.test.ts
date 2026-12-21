@@ -63,13 +63,13 @@ describe("recently-acquired (noAggregate) player: freeze blocks only real combin
     expect(v.legal).toBe(true);
   });
 
-  it("ILLEGAL: frozen player genuinely combined with another to match one bigger incoming", () => {
+  const twoForOne = (z: number) => {
     const data = league([
       filler("BOS", 150_000_000),
       frozen("acq", "BOS", 15_000_000),
       contract("x", "BOS", 10_000_000), // BOS 175M
       filler("LAL", 150_000_000),
-      contract("z", "LAL", 22_000_000),
+      contract("z", "LAL", z),
     ]);
     const trade: Trade = {
       teams: ["BOS", "LAL"],
@@ -79,9 +79,26 @@ describe("recently-acquired (noAggregate) player: freeze blocks only real combin
         { playerId: "z", from: "LAL", to: "BOS" },
       ],
     };
-    const v = validateTrade(data, trade, C);
+    return validateTrade(data, trade, C);
+  };
+
+  it("ILLEGAL: frozen player genuinely combined with another to match one bigger incoming", () => {
+    // $15M alone brings back $24.1M at most, $10M alone $19.1M.
+    const v = twoForOne(27_000_000);
     expect(v.legal).toBe(false);
     expect(v.violations.map((x) => x.ruleId)).toContain("no_aggregate");
+  });
+
+  // This was written as the illegal case with a $22M player. $15M brings back
+  // $22M by itself under the expanded exception, so nothing is combined; the
+  // engine had given a frozen player's own exception 100% and no more.
+  it("LEGAL: the frozen player alone matches him, and the other is only sent out", () => {
+    const v = twoForOne(22_000_000);
+    expect(v.legal).toBe(true);
+    expect(v.teams[0]!.pieces!.map((p) => [p.out, p.in])).toEqual([[["acq"], ["z"]], [["x"], []]]);
+    // It took the expanded exception, so row E caps Boston, though it took
+    // back less than it sent. (The Lakers took back more than they sent.)
+    expect(v.hardCaps.map((h) => [h.teamId, h.row])).toEqual([["BOS", "E"], ["LAL", "E"]]);
   });
 });
 

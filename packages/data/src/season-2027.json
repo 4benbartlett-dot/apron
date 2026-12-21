@@ -1,6 +1,6 @@
 {
  "source": "Basketball-Reference NBA_2027 schedule + ratings",
- "asOf": "2026-12-17",
+ "asOf": "2026-12-20",
  "games": [
   {
    "date": "2026-10-20",
@@ -2791,132 +2791,184 @@
   {
    "date": "2026-12-18",
    "away": "ORL",
-   "home": "BKN"
+   "home": "BKN",
+   "awayPts": 101,
+   "homePts": 97
   },
   {
    "date": "2026-12-18",
    "away": "UTA",
-   "home": "BOS"
+   "home": "BOS",
+   "awayPts": 129,
+   "homePts": 144
   },
   {
    "date": "2026-12-18",
    "away": "OKC",
-   "home": "CHA"
+   "home": "CHA",
+   "awayPts": 109,
+   "homePts": 121
   },
   {
    "date": "2026-12-18",
    "away": "CLE",
-   "home": "DET"
+   "home": "DET",
+   "awayPts": 109,
+   "homePts": 118
   },
   {
    "date": "2026-12-18",
    "away": "HOU",
-   "home": "MEM"
+   "home": "MEM",
+   "awayPts": 131,
+   "homePts": 104
   },
   {
    "date": "2026-12-18",
    "away": "LAC",
-   "home": "MIA"
+   "home": "MIA",
+   "awayPts": 106,
+   "homePts": 117
   },
   {
    "date": "2026-12-18",
    "away": "PHX",
-   "home": "MIL"
+   "home": "MIL",
+   "awayPts": 119,
+   "homePts": 113
   },
   {
    "date": "2026-12-18",
    "away": "LAL",
-   "home": "MIN"
+   "home": "MIN",
+   "awayPts": 131,
+   "homePts": 116
   },
   {
    "date": "2026-12-18",
    "away": "SAC",
-   "home": "NOP"
+   "home": "NOP",
+   "awayPts": 123,
+   "homePts": 112
   },
   {
    "date": "2026-12-18",
    "away": "CHI",
-   "home": "SAS"
+   "home": "SAS",
+   "awayPts": 111,
+   "homePts": 107
   },
   {
    "date": "2026-12-18",
    "away": "GSW",
-   "home": "TOR"
+   "home": "TOR",
+   "awayPts": 112,
+   "homePts": 115
   },
   {
    "date": "2026-12-18",
    "away": "NYK",
-   "home": "WAS"
+   "home": "WAS",
+   "awayPts": 105,
+   "homePts": 108
   },
   {
    "date": "2026-12-19",
    "away": "ORL",
-   "home": "ATL"
+   "home": "ATL",
+   "awayPts": 91,
+   "homePts": 99
   },
   {
    "date": "2026-12-19",
    "away": "POR",
-   "home": "CHA"
+   "home": "CHA",
+   "awayPts": 119,
+   "homePts": 108
   },
   {
    "date": "2026-12-19",
    "away": "CHI",
-   "home": "DAL"
+   "home": "DAL",
+   "awayPts": 107,
+   "homePts": 128
   },
   {
    "date": "2026-12-19",
    "away": "LAL",
-   "home": "DEN"
+   "home": "DEN",
+   "awayPts": 114,
+   "homePts": 106
   },
   {
    "date": "2026-12-20",
    "away": "OKC",
-   "home": "ATL"
+   "home": "ATL",
+   "awayPts": 120,
+   "homePts": 110
   },
   {
    "date": "2026-12-20",
    "away": "WAS",
-   "home": "BKN"
+   "home": "BKN",
+   "awayPts": 102,
+   "homePts": 105
   },
   {
    "date": "2026-12-20",
    "away": "DET",
-   "home": "BOS"
+   "home": "BOS",
+   "awayPts": 115,
+   "homePts": 118
   },
   {
    "date": "2026-12-20",
    "away": "UTA",
-   "home": "CLE"
+   "home": "CLE",
+   "awayPts": 115,
+   "homePts": 119
   },
   {
    "date": "2026-12-20",
    "away": "IND",
-   "home": "LAC"
+   "home": "LAC",
+   "awayPts": 132,
+   "homePts": 124
   },
   {
    "date": "2026-12-20",
    "away": "PHX",
-   "home": "MEM"
+   "home": "MEM",
+   "awayPts": 105,
+   "homePts": 96
   },
   {
    "date": "2026-12-20",
    "away": "SAC",
-   "home": "MIA"
+   "home": "MIA",
+   "awayPts": 107,
+   "homePts": 119
   },
   {
    "date": "2026-12-20",
    "away": "GSW",
-   "home": "MIL"
+   "home": "MIL",
+   "awayPts": 116,
+   "homePts": 101
   },
   {
    "date": "2026-12-20",
    "away": "SAS",
-   "home": "NOP"
+   "home": "NOP",
+   "awayPts": 109,
+   "homePts": 96
   },
   {
    "date": "2026-12-20",
    "away": "HOU",
-   "home": "TOR"
+   "home": "TOR",
+   "awayPts": 106,
+   "homePts": 108
   },
   {
    "date": "2026-12-21",
@@ -6951,156 +7003,156 @@
  ],
  "ratings": {
   "SAS": {
-   "w": 23,
-   "l": 5,
-   "ortg": 118.44,
-   "drtg": 107.93,
-   "nrtg": 10.51,
-   "nrtgAdj": 9.85
+   "w": 24,
+   "l": 6,
+   "ortg": 117.84,
+   "drtg": 107.73,
+   "nrtg": 10.11,
+   "nrtgAdj": 9.19
   },
   "HOU": {
-   "w": 20,
-   "l": 7,
-   "ortg": 121.53,
-   "drtg": 112.92,
-   "nrtg": 8.61,
-   "nrtgAdj": 8.45
+   "w": 21,
+   "l": 8,
+   "ortg": 121.69,
+   "drtg": 112.76,
+   "nrtg": 8.94,
+   "nrtgAdj": 9.02
   },
   "BOS": {
-   "w": 19,
+   "w": 21,
    "l": 8,
-   "ortg": 117.26,
-   "drtg": 107.57,
-   "nrtg": 9.69,
-   "nrtgAdj": 7.87
+   "ortg": 118.01,
+   "drtg": 108.39,
+   "nrtg": 9.62,
+   "nrtgAdj": 8.1
   },
   "MIN": {
    "w": 20,
-   "l": 8,
-   "ortg": 116.03,
-   "drtg": 107.71,
-   "nrtg": 8.32,
-   "nrtgAdj": 7.77
+   "l": 9,
+   "ortg": 116.27,
+   "drtg": 108.78,
+   "nrtg": 7.49,
+   "nrtgAdj": 7.03
+  },
+  "LAL": {
+   "w": 22,
+   "l": 6,
+   "ortg": 119.12,
+   "drtg": 113.22,
+   "nrtg": 5.9,
+   "nrtgAdj": 5.17
   },
   "MEM": {
    "w": 19,
-   "l": 9,
-   "ortg": 118.82,
-   "drtg": 111.54,
-   "nrtg": 7.28,
-   "nrtgAdj": 6.14
-  },
-  "LAL": {
-   "w": 20,
-   "l": 6,
-   "ortg": 118.46,
-   "drtg": 113.03,
-   "nrtg": 5.43,
-   "nrtgAdj": 4.49
+   "l": 11,
+   "ortg": 118.03,
+   "drtg": 112.51,
+   "nrtg": 5.51,
+   "nrtgAdj": 4.71
   },
   "POR": {
-   "w": 16,
+   "w": 17,
    "l": 11,
-   "ortg": 114.92,
-   "drtg": 111.69,
-   "nrtg": 3.23,
-   "nrtgAdj": 4.25
+   "ortg": 115.05,
+   "drtg": 111.55,
+   "nrtg": 3.51,
+   "nrtgAdj": 4.11
   },
   "DET": {
-   "w": 15,
-   "l": 11,
-   "ortg": 114.13,
-   "drtg": 110.3,
-   "nrtg": 3.83,
-   "nrtgAdj": 3.13
+   "w": 16,
+   "l": 12,
+   "ortg": 114.58,
+   "drtg": 110.79,
+   "nrtg": 3.79,
+   "nrtgAdj": 3.45
   },
   "DAL": {
-   "w": 15,
+   "w": 16,
    "l": 11,
-   "ortg": 115.71,
-   "drtg": 114.28,
-   "nrtg": 1.43,
-   "nrtgAdj": 2.49
+   "ortg": 116.19,
+   "drtg": 114.03,
+   "nrtg": 2.16,
+   "nrtgAdj": 3
+  },
+  "MIA": {
+   "w": 19,
+   "l": 9,
+   "ortg": 117.15,
+   "drtg": 114.25,
+   "nrtg": 2.9,
+   "nrtgAdj": 2.08
+  },
+  "ATL": {
+   "w": 17,
+   "l": 11,
+   "ortg": 113.22,
+   "drtg": 111.17,
+   "nrtg": 2.05,
+   "nrtgAdj": 2.02
   },
   "NYK": {
    "w": 15,
-   "l": 12,
-   "ortg": 114.58,
-   "drtg": 111.2,
-   "nrtg": 3.37,
-   "nrtgAdj": 2.23
+   "l": 13,
+   "ortg": 114.48,
+   "drtg": 111.34,
+   "nrtg": 3.14,
+   "nrtgAdj": 1.93
   },
   "OKC": {
-   "w": 14,
-   "l": 12,
-   "ortg": 115.55,
-   "drtg": 112.75,
-   "nrtg": 2.79,
-   "nrtgAdj": 2.01
-  },
-  "ATL": {
-   "w": 16,
-   "l": 10,
-   "ortg": 113.12,
-   "drtg": 110.85,
-   "nrtg": 2.27,
-   "nrtgAdj": 2
-  },
-  "MIA": {
-   "w": 17,
-   "l": 9,
-   "ortg": 117.31,
-   "drtg": 115.06,
-   "nrtg": 2.26,
-   "nrtgAdj": 1.92
+   "w": 15,
+   "l": 13,
+   "ortg": 116.28,
+   "drtg": 113.79,
+   "nrtg": 2.49,
+   "nrtgAdj": 1.65
   },
   "GSW": {
-   "w": 14,
-   "l": 12,
-   "ortg": 115.01,
-   "drtg": 115.46,
-   "nrtg": -0.45,
-   "nrtgAdj": 0.34
+   "w": 15,
+   "l": 13,
+   "ortg": 115.24,
+   "drtg": 115.23,
+   "nrtg": 0.02,
+   "nrtgAdj": 0.28
   },
   "TOR": {
-   "w": 10,
+   "w": 12,
    "l": 16,
-   "ortg": 115.68,
-   "drtg": 115.75,
-   "nrtg": -0.08,
-   "nrtgAdj": -0.44
+   "ortg": 115.71,
+   "drtg": 115.59,
+   "nrtg": 0.12,
+   "nrtgAdj": 0.11
   },
   "IND": {
-   "w": 11,
+   "w": 12,
    "l": 16,
-   "ortg": 113.81,
-   "drtg": 113.94,
-   "nrtg": -0.13,
-   "nrtgAdj": -0.57
+   "ortg": 114.63,
+   "drtg": 114.46,
+   "nrtg": 0.17,
+   "nrtgAdj": -0.42
+  },
+  "PHX": {
+   "w": 14,
+   "l": 14,
+   "ortg": 115.68,
+   "drtg": 116.77,
+   "nrtg": -1.09,
+   "nrtgAdj": -0.67
   },
   "DEN": {
    "w": 14,
-   "l": 11,
-   "ortg": 116.24,
-   "drtg": 117.07,
-   "nrtg": -0.83,
-   "nrtgAdj": -0.63
+   "l": 12,
+   "ortg": 115.94,
+   "drtg": 117.06,
+   "nrtg": -1.11,
+   "nrtgAdj": -0.69
   },
   "ORL": {
-   "w": 13,
-   "l": 12,
-   "ortg": 114.15,
-   "drtg": 114.11,
-   "nrtg": 0.04,
-   "nrtgAdj": -1.03
-  },
-  "PHX": {
-   "w": 12,
-   "l": 14,
-   "ortg": 115.68,
-   "drtg": 117.46,
-   "nrtg": -1.78,
-   "nrtgAdj": -1.18
+   "w": 14,
+   "l": 13,
+   "ortg": 113.31,
+   "drtg": 113.46,
+   "nrtg": -0.15,
+   "nrtgAdj": -1.12
   },
   "PHI": {
    "w": 19,
@@ -7108,87 +7160,87 @@
    "ortg": 114.19,
    "drtg": 115.36,
    "nrtg": -1.17,
-   "nrtgAdj": -1.25
+   "nrtgAdj": -1.17
   },
   "CLE": {
-   "w": 11,
-   "l": 16,
-   "ortg": 116.28,
-   "drtg": 118.76,
-   "nrtg": -2.49,
-   "nrtgAdj": -2.51
+   "w": 12,
+   "l": 17,
+   "ortg": 116.4,
+   "drtg": 118.91,
+   "nrtg": -2.5,
+   "nrtgAdj": -2.6
   },
   "CHI": {
-   "w": 11,
-   "l": 15,
-   "ortg": 113.96,
-   "drtg": 117.65,
-   "nrtg": -3.69,
-   "nrtgAdj": -3.9
+   "w": 12,
+   "l": 16,
+   "ortg": 113.65,
+   "drtg": 117.69,
+   "nrtg": -4.04,
+   "nrtgAdj": -3.74
   },
   "UTA": {
    "w": 7,
-   "l": 21,
-   "ortg": 109.73,
-   "drtg": 116.05,
-   "nrtg": -6.32,
-   "nrtgAdj": -4
+   "l": 23,
+   "ortg": 110.41,
+   "drtg": 116.92,
+   "nrtg": -6.51,
+   "nrtgAdj": -4.25
   },
   "LAC": {
    "w": 5,
-   "l": 20,
-   "ortg": 109.77,
-   "drtg": 116.52,
-   "nrtg": -6.75,
-   "nrtgAdj": -5.07
+   "l": 22,
+   "ortg": 110.1,
+   "drtg": 117.05,
+   "nrtg": -6.94,
+   "nrtgAdj": -5.33
   },
   "BKN": {
+   "w": 10,
+   "l": 18,
+   "ortg": 113.37,
+   "drtg": 118.56,
+   "nrtg": -5.19,
+   "nrtgAdj": -5.62
+  },
+  "CHA": {
    "w": 9,
-   "l": 17,
-   "ortg": 114.13,
-   "drtg": 119.68,
-   "nrtg": -5.55,
-   "nrtgAdj": -5.79
+   "l": 18,
+   "ortg": 110.55,
+   "drtg": 115.8,
+   "nrtg": -5.26,
+   "nrtgAdj": -5.78
+  },
+  "WAS": {
+   "w": 10,
+   "l": 19,
+   "ortg": 110.85,
+   "drtg": 117.35,
+   "nrtg": -6.5,
+   "nrtgAdj": -6.33
   },
   "NOP": {
    "w": 8,
-   "l": 20,
-   "ortg": 112.38,
-   "drtg": 118.09,
-   "nrtg": -5.71,
-   "nrtgAdj": -6.02
-  },
-  "CHA": {
-   "w": 8,
-   "l": 17,
-   "ortg": 109.58,
-   "drtg": 115.36,
-   "nrtg": -5.78,
-   "nrtgAdj": -6.73
-  },
-  "WAS": {
-   "w": 9,
-   "l": 18,
-   "ortg": 110.92,
-   "drtg": 117.9,
-   "nrtg": -6.98,
-   "nrtgAdj": -6.86
+   "l": 22,
+   "ortg": 112,
+   "drtg": 118.15,
+   "nrtg": -6.15,
+   "nrtgAdj": -6.54
   },
   "MIL": {
    "w": 5,
-   "l": 23,
-   "ortg": 110.92,
-   "drtg": 121.76,
-   "nrtg": -10.84,
-   "nrtgAdj": -8.96
+   "l": 25,
+   "ortg": 110.7,
+   "drtg": 121.53,
+   "nrtg": -10.83,
+   "nrtgAdj": -9.03
   },
   "SAC": {
-   "w": 3,
-   "l": 22,
-   "ortg": 107.14,
-   "drtg": 119.39,
-   "nrtg": -12.25,
-   "nrtgAdj": -9.68
+   "w": 4,
+   "l": 23,
+   "ortg": 107.89,
+   "drtg": 119.26,
+   "nrtg": -11.37,
+   "nrtgAdj": -9.38
   }
  }
 }
