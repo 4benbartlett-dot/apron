@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { TEAM_IDS } from "@/lib/league";
 import { SEO_TERMS, teamSlug, SITE } from "@/lib/seo";
 import { blogPosts } from "@/lib/blog";
+import { DAILY_ON } from "@/lib/dailyOn";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/terms", 0.8),
     page("/teams", 0.8, "daily"),
     page("/rules", 0.8),
-    page("/daily", 0.8, "daily"),
+    ...(DAILY_ON ? [page("/daily", 0.8, "daily")] : []),
     page("/accuracy", 0.7),
     page("/guide", 0.6),
     page("/league", 0.6, "daily"),

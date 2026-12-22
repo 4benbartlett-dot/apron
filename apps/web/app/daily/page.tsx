@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { DAILY_DAYS, DAILY_LINES } from "@apron/data";
 import { SITE } from "@/lib/seo";
 import { TRADES_PER_DAY, dayFor, leagueDay } from "@/lib/dailyShared";
+import { DAILY_ON } from "@/lib/dailyOn";
 import { DailyGame } from "@/components/DailyGame";
 
 type Search = Promise<{ d?: string | string[] }>;
@@ -21,6 +23,7 @@ const DESCRIPTION =
 // address carries the day. A shared result links to its own day (?d=), and a
 // friend opens the five the sender played.
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
+  if (!DAILY_ON) redirect("/");
   const asked = askedDay((await searchParams).d);
   const day = dayFor(DAILY_DAYS, asked ?? leagueDay());
   const title = asked && day ? `The Daily No. ${day.n}: five NBA trades. Are they legal?` : "The Daily: five NBA trades. Is each one legal? — Over the Apron";
@@ -35,6 +38,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 }
 
 export default async function DailyPage({ searchParams }: { searchParams: Search }) {
+  // A temporary redirect: links people shared still open the site, and the
+  // address is kept for when the Daily is back.
+  if (!DAILY_ON) redirect("/");
   const asked = askedDay((await searchParams).d);
   // Only the day on screen is sent to the browser, so tomorrow's answers are
   // not in the page for anyone who looks. The page is rendered per request.

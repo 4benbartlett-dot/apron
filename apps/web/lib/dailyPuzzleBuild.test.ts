@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { DATA_AS_OF, type DailyDay, type DailyPuzzle } from "@apron/data";
 import { addDays, buildDay, reruled, DAILY_LAUNCH, PUZZLE_LINES } from "@/lib/dailyPuzzle";
 import { TRADES_PER_DAY, leagueDay } from "@/lib/dailyShared";
+import { DAILY_ON } from "@/lib/dailyOn";
 
 // ---------------------------------------------------------------------------
 // BUILD the Daily.
@@ -34,7 +35,8 @@ function stored(): DailyDay[] {
   return (file.puzzles ?? []).map(({ hints: _hints, ...p }) => ({ date: p.date, n: p.n, puzzles: [p] }));
 }
 
-describe("the Daily: build", () => {
+// Off the site, no days are made: a refresh calls this and nothing happens.
+describe.skipIf(!DAILY_ON)("the Daily: build", () => {
   it("keeps what has been played, and makes or remakes every day from today on", () => {
     const had = stored();
     // What has been played is decided by the clock, not by the data's date:

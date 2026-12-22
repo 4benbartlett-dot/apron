@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { summarizeTrade, filingNo, decodeTradeParam, verdictLine } from "@/lib/trade-share";
 import { DAILY_DAYS, type DailyDay, type DailyPuzzle } from "@apron/data";
 import { dayFor, leagueDay } from "@/lib/dailyShared";
+import { DAILY_ON } from "@/lib/dailyOn";
 
 const truncate = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 /** Verdict color that reads on the dark seal strip. */
@@ -493,7 +494,7 @@ export async function GET(req: Request) {
   // come yet, or was never made, gets today's: the card must not show a
   // trade before its day.
   const dailyParam = url.searchParams.get("daily");
-  if (dailyParam) {
+  if (dailyParam && DAILY_ON) {
     const today = leagueDay();
     const day = DAILY_DAYS.find((x) => x.date === dailyParam && x.date <= today) ?? dayFor(DAILY_DAYS, today);
     if (day?.puzzles.length) return new ImageResponse(<DailyCard day={day} />, DIMS.feed);

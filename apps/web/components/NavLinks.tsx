@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { DAILY_ON } from "@/lib/dailyOn";
 
-// Seven items, deliberately. Transactions, Draft picks and Deadlines moved to the
+// Six items, deliberately. Transactions, Draft picks and Deadlines moved to the
 // footer — they're reference pages you go looking for, not places you navigate
 // mid-build, and the header was too crowded to read at a glance. The Daily is
-// here because it is the one page meant to be opened every day.
+// a seventh when it is on: the one page meant to be opened every day.
 const NAV = [
   { href: "/", label: "Trade board" },
-  { href: "/daily", label: "Daily" },
+  ...(DAILY_ON ? [{ href: "/daily", label: "Daily" }] : []),
   { href: "/guide", label: "How to play" },
   { href: "/glossary", label: "Glossary" },
   { href: "/league", label: "League" },
@@ -17,7 +18,7 @@ const NAV = [
   // "About", not "Contact": it is where someone looks to learn what this is
   // and who made it. The contact lines are still on it.
   { href: "/about", label: "About" },
-] as const;
+];
 
 /** Header nav with a real active state: the accent rule sits fully drawn
  * under the current page and sketches in on hover elsewhere. */

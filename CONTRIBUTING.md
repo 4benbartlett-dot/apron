@@ -291,6 +291,18 @@ the engine gains a rule id, give it an entry, or `provisions.test.ts` fails.
 
 ## The Daily
 
+**Off the site since Dec 21, 2026.** `DAILY_ON` (`apps/web/lib/dailyOn.ts`) is
+the one switch. While it is false the Daily is in no menu and not in the
+sitemap, `/daily` redirects to the board, and a refresh makes no new days;
+the tests that need new days are skipped. The page, the stored days and
+visitors' saved results are kept. To bring it back, set it to true and run
+the build below. Five stored answers are wrong and have to be corrected
+first: the Oklahoma City trades of Dec 8, 11, 15 and 19 were legal with a
+trade exception, and Portland's of Dec 10 with the mid-level. The board
+blocked all five until its rules on both were fixed.
+
+What follows is how it works when it is on.
+
 `/daily` is five trades a day and the board's question about each: is it
 legal, and if not, which rule stops it. One answer per trade, then the
 ruling, so a day is five squares, green or red. (It launched Dec 8, 2026 as

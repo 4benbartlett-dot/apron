@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { DAILY_DAYS, DATA_AS_OF } from "@apron/data";
 import { addDays, buildDay, dayStands, reruled, spellOut, stillStands, ALL_CHOICES } from "@/lib/dailyPuzzle";
 import { DAILY_LAUNCH, EMPTY, LEGAL, TRADES_PER_DAY, answer, dayFor, isOver, leagueDay, optionLabel, puzzleNumber, readResult, scoreOf, shareText, tally, untilNext } from "@/lib/dailyShared";
+import { DAILY_ON } from "@/lib/dailyOn";
 import { TEAM_IDS } from "@/lib/league";
 import { provision } from "@/lib/provisions";
 
@@ -15,13 +16,17 @@ import { provision } from "@/lib/provisions";
 // next day: "it should be like 5 of those per day. makes the sending w
 // green/red emojis make more sense."
 
+/** Tests that need days made from today's rosters. While the Daily is off the
+ * site nobody makes them, and it must not hold up a refresh. */
+const whileOn = it.skipIf(!DAILY_ON);
+
 const today = DATA_AS_OF < DAILY_LAUNCH ? DAILY_LAUNCH : DATA_AS_OF;
 const upcoming = DAILY_DAYS.filter((d) => d.date >= today);
 const allPuzzles = DAILY_DAYS.flatMap((d) => d.puzzles);
 const namesIn = (p: (typeof allPuzzles)[number]) => p.sides.flatMap((s) => s.sends.filter((a) => a.salary != null).map((a) => a.name));
 
 describe("the stored days", () => {
-  it("cover the next two weeks, five trades a day, numbered from the launch", () => {
+  whileOn("cover the next two weeks, five trades a day, numbered from the launch", () => {
     for (let i = 0; i < 14; i++) {
       const date = addDays(today, i);
       const d = DAILY_DAYS.find((x) => x.date === date);
@@ -37,7 +42,7 @@ describe("the stored days", () => {
     expect(puzzleNumber(DAILY_LAUNCH)).toBe(1);
   });
 
-  it("every trade not yet played still gets the ruling it was stored with", () => {
+  whileOn("every trade not yet played still gets the ruling it was stored with", () => {
     // A player traded since the trade was made, a freeze that lifted, a team
     // that crossed a line: the build replaces it. This fails until it is run.
     const stale = upcoming.filter((d) => !dayStands(d)).map((d) => `${d.date} (No. ${d.n})`);
@@ -138,7 +143,7 @@ describe("the stored days", () => {
     }
   });
 
-  it("a month has variety, and \"legal\" is a real possibility without being the usual answer", () => {
+  whileOn("a month has variety, and \"legal\" is a real possibility without being the usual answer", () => {
     const answers = upcoming.flatMap((d) => d.puzzles.map((p) => p.answer));
     expect(new Set(answers).size).toBeGreaterThanOrEqual(7);
     const legal = answers.filter((a) => a === LEGAL).length / answers.length;
@@ -156,7 +161,7 @@ describe("making a day", () => {
     expect(dayStands(a!)).toBe(true);
   });
 
-  it("keeps the trades a day already has and makes the rest around them", () => {
+  whileOn("keeps the trades a day already has and makes the rest around them", () => {
     const d = upcoming[2]!;
     const kept = d.puzzles.slice(0, 2);
     const made = buildDay(d.date, [], kept)!;
@@ -164,7 +169,7 @@ describe("making a day", () => {
     for (const p of kept) expect(made.puzzles.map((x) => x.token)).toContain(p.token);
   });
 
-  it("a stored trade whose answer was tampered with does not stand, and cannot be ruled back in", () => {
+  whileOn("a stored trade whose answer was tampered with does not stand, and cannot be ruled back in", () => {
     const p = upcoming.flatMap((d) => d.puzzles).find((x) => x.answer !== LEGAL)!;
     expect(stillStands({ ...p, answer: LEGAL })).toBe(false);
     expect(reruled({ ...p, answer: LEGAL })).toBeNull();

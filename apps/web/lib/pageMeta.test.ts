@@ -5,6 +5,7 @@ import { TEAM_IDS, teamMeta, teamNickname } from "@/lib/league";
 import { SEO_TERMS, SITE, teamSheetMeta, teamSlug } from "@/lib/seo";
 import { blogPosts } from "@/lib/blog";
 import sitemap from "@/app/sitemap";
+import { DAILY_ON } from "@/lib/dailyOn";
 
 // Bing Webmaster Tools, Nov 14, 2026: "There are too many pages with
 // identical titles" and "identical meta descriptions". The thirty team pages
@@ -93,6 +94,10 @@ describe("the homepage headline", () => {
 });
 
 describe("the sitemap", () => {
+  it("lists the Daily only while it is on the site", () => {
+    expect(urls.some((u) => u.endsWith("/daily"))).toBe(DAILY_ON);
+  });
+
   const urls = sitemap().map((e) => e.url);
 
   it("lists every team's cap sheet and every team's trade machine, once each", () => {
