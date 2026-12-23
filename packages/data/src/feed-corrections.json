@@ -203,6 +203,14 @@
       "type": "Trade",
       "detail": "Traded to Denver (DEN) from LA (LAC) with Rui Hachimura and Derrick Jones Jr. for Aaron Gordon, Zeke Nnaji, a 2031 1st round pick [CLE pick] and a 2032 2nd round pick [SAC pick]",
       "why": "The same two picks as on Aaron Gordon's row; see the note there."
+    },
+    {
+      "date": "Dec 19, 2026",
+      "player": "Blake Wesley",
+      "type": "Signing",
+      "newDate": "Dec 20, 2026",
+      "detail": "Signed a Rest-of-Season contract with Indiana Pacers (IND)",
+      "why": "Rick Carlisle announced the signing on Saturday, Dec 19, and the feed filed it that day. It was signed on Sunday: \"Wesley's deal wasn't formally signed until Sunday, the Pacers stated in a press release\" (Hoops Rumors, Dec 20). Basketball-Reference and CBS date it Dec 20, and Spotrac now has a second row for that day. The figure says so as well: $2,449,421 times 113 days left of 174 is $1,590,716, which is what Spotrac's Pacers page carries, and 113 days are left on Dec 20. One signing, one row."
     }
   ]
 }

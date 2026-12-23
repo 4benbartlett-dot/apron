@@ -4,6 +4,20 @@
     {
       "player": "Jon Horst",
       "pos": "GM",
+      "date": "Dec 22, 2026",
+      "type": "Other",
+      "detail": "Fired by Milwaukee Bucks (MIL)"
+    },
+    {
+      "player": "Blake Wesley",
+      "pos": "SG",
+      "date": "Dec 20, 2026",
+      "type": "Signing",
+      "detail": "Signed a Rest-of-Season contract with Indiana Pacers (IND)"
+    },
+    {
+      "player": "Jon Horst",
+      "pos": "GM",
       "date": "Dec 19, 2026",
       "type": "Other",
       "detail": "Suspended 8.5 months for cap circumvention for an improper contract with Gary Trent Jr."
@@ -14,13 +28,6 @@
       "date": "Dec 19, 2026",
       "type": "Other",
       "detail": "Contract amended due to cap circumvention; will now be 1 year $15.2 million with remaining years counting for cap purposes but not paid out."
-    },
-    {
-      "player": "Blake Wesley",
-      "pos": "SG",
-      "date": "Dec 19, 2026",
-      "type": "Signing",
-      "detail": "Signed a Rest-of-Season contract with Indiana Pacers (IND)"
     },
     {
       "player": "Tyreke Key",

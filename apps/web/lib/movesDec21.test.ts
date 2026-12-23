@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { salaryForYear, tradeableOn } from "@apron/cba-engine";
-import { AMENDED_CONTRACTS, LEAGUE_RULINGS, PICK_FORFEITURES, firstEncumbranceOf, hasAcquiredFirst } from "@apron/data";
+import { AMENDED_CONTRACTS, LEAGUE_RULINGS, PICK_FORFEITURES, TRANSACTIONS, firstEncumbranceOf, hasAcquiredFirst } from "@apron/data";
 import { BASE_CONTRACTS, C, YEAR, deadMoneyOf, judgeWithExceptions, leagueData, normName, sessionHardCapLevels, tpeLedger, type Move } from "@/lib/league";
 import { buildRulingCard } from "@/lib/newsDay";
 import { explainBlocked } from "@/lib/tradeFix";
@@ -79,12 +79,16 @@ describe("the Bucks ruling", () => {
   });
 });
 
-// Indiana signed Blake Wesley on Dec 19 for the rest of the season. The sheet
+// Indiana signed Blake Wesley on Dec 20 for the rest of the season. The sheet
 // read each player's newest signing only, so the Clippers' charge for the ten
 // days they paid him in October went away the same day.
 describe("a 10-day stays on the books when the player signs somewhere else", () => {
   it("Wesley is Indiana's, and the Clippers still carry his ten days", () => {
     expect(live("Blake Wesley").teamId).toBe("IND");
+    // His coach announced it on the 19th and he signed on the 20th, with 113
+    // of the season's 174 days left. The feed had it once for each day.
+    expect(salaryForYear(live("Blake Wesley"), YEAR)).toBe(Math.round((C.minimumSalaries[2]! / 174) * 113));
+    expect(TRANSACTIONS.filter((t) => t.player === "Blake Wesley" && /Indiana/.test(t.detail)).map((t) => t.date)).toEqual(["Dec 20, 2026"]);
     const ten = deadMoneyOf(BASE_CONTRACTS, "LAC").filter((c) => c.playerName === "Blake Wesley");
     expect(ten.map((c) => salaryForYear(c, YEAR))).toEqual([Math.round((C.minimumSalaries[2]! / 174) * 10)]);
   });

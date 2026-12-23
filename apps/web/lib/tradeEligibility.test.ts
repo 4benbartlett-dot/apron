@@ -142,8 +142,8 @@ describe("today versus the deadline", () => {
   // Feb. 28). Anyone signed after Nov. 11 joins this list. (Orlando Robinson
   // was on it for a week: Chicago signed him Nov. 13 and waived him on the
   // 23rd.) Drew Peterson joined it Dec. 13, when Chicago gave him its 15th
-  // standard contract: free Mar. 13. Blake Wesley joined it Dec. 19 with
-  // Indiana: free Mar. 19.
+  // standard contract: free Mar. 13. Blake Wesley joined it Dec. 20 with
+  // Indiana: free Mar. 20.
   it("by the deadline every summer free agent is eligible, and only the long freezes and the in-season signings are left", () => {
     // A 10-day can't be traded at all, so whoever is on one today is set
     // aside: Lawson Lovering's with Memphis runs Nov. 27 to Dec. 6.

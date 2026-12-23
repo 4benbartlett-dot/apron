@@ -244,6 +244,13 @@ Each is a place to be careful, and a candidate for the same treatment:
   team pages (`externalCapCheck.test.ts`) and Hoops Rumors' hard-cap article
   (`feedState.test.ts`, re-read on Nov 14, 2026). When they disagree, the
   arithmetic of the move decides, and the loser is named in the test.
+- **An injury report's timeline is read from its sentence**
+  (`scripts/injury-timeline.mjs`). When a player who is out for weeks shows as
+  healthy, look at his report's wording first, and add the sentence to
+  `injuryTimeline.test.ts` as it was printed. Until Dec 23, 2026 "at least 2
+  more months" read as no timeline.
+- A Spotrac team page and the apron tracker are compared to the dollar, so
+  pull both on the same day. An in-season signing moves by a day's pay.
 - Scripts stamp the local date (`scripts/today.mjs`), not the UTC one.
 - Who finished a season over the second apron is a reported fact
   (`packages/data/src/second-apron.ts`, each with its source). The frozen
