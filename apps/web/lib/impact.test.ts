@@ -69,7 +69,9 @@ describe("team strength (hardened, current-roster)", () => {
       if (s && s.av > best) { best = s.av; top = t; }
     }
     expect(top).toBe("OKC");
-    expect(teamStrengthOf("OKC")!.projNrtg).toBeGreaterThan(8);
+    // 8.8 until Dec 23, 2026, when Cason Wallace (labrum surgery, out into the
+    // spring) stopped counting as healthy; 7.3 with him and Jalen Williams out.
+    expect(teamStrengthOf("OKC")!.projNrtg).toBeGreaterThan(6);
   });
 });
 
@@ -438,10 +440,21 @@ describe("real injury facts (not injury-prone tags)", () => {
     expect(minutesOf("Damian Lillard")).toBeGreaterThan(1500);
   });
 
-  it("an April Achilles wipes out essentially the whole season", () => {
-    // DiVincenzo tore his on Apr 25, 2026; a twelve-month window returns him
-    // after the 2026-27 season is over.
-    expect(minutesOf("Donte DiVincenzo")).toBeLessThan(200);
+  it("a reported return beats the twelve months an Achilles usually takes", () => {
+    // DiVincenzo tore his on Apr 25, 2026, and a twelve-month window kept him
+    // out for the season through Dec 23, three days after he was a full
+    // participant in practice. While he is listed, he is out for what the
+    // report has him missing and no more.
+    const c = BASE_CONTRACTS.find((x) => x.playerName === "Donte DiVincenzo" && !x.deadMoney)!;
+    const row = PLAYER_INJURIES_2026[c.playerId];
+    if (row) expect(row.status).not.toBe("out (season)");
+    expect(minutesOf("Donte DiVincenzo")).toBeGreaterThan(500);
+  });
+
+  it("a player out for the season has no minutes", () => {
+    const gone = BASE_CONTRACTS.filter((c) => !c.deadMoney && PLAYER_INJURIES_2026[c.playerId]?.status === "out (season)");
+    expect(gone.length).toBeGreaterThan(0);
+    for (const c of gone) expect(teamRotationMinutes(c.playerId, c.teamId), c.playerName).toBe(0);
   });
 
   it("injuryOf reflects the reported facts (a torn ACL reads as one)", () => {

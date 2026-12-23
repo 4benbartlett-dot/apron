@@ -1,0 +1,75 @@
+{
+  "source": "This repo's in-season pulls of the Basketball-Reference injury report, from git",
+  "from": "2026-11-02",
+  "through": "2026-12-23",
+  "pulls": 18,
+  "players": 210,
+  "statedFloor": 16,
+  "noTimeline": [
+    {
+      "to": 3,
+      "more": 2
+    },
+    {
+      "to": 10,
+      "more": 4
+    },
+    {
+      "to": 24,
+      "more": 5
+    },
+    {
+      "to": 999,
+      "more": 28
+    }
+  ],
+  "evidence": {
+    "statedFloor": {
+      "players": 53,
+      "returned": 29,
+      "median": 16
+    },
+    "noTimeline": [
+      {
+        "to": 3,
+        "players": 130,
+        "returned": 119,
+        "median": 1.5,
+        "stillOutAt14": 0.08,
+        "stillOutAt28": 0.05
+      },
+      {
+        "to": 10,
+        "players": 72,
+        "returned": 61,
+        "median": 3.5,
+        "stillOutAt14": 0.17,
+        "stillOutAt28": 0.14
+      },
+      {
+        "to": 24,
+        "players": 49,
+        "returned": 37,
+        "median": 5,
+        "stillOutAt14": 0.3,
+        "stillOutAt28": 0.24
+      },
+      {
+        "to": 999,
+        "players": 34,
+        "returned": 16,
+        "median": null,
+        "stillOutAt14": 0.58,
+        "stillOutAt28": 0.5
+      }
+    ]
+  },
+  "heldOut": {
+    "unit": "games a player's absence was wrong by, over every day he was listed out",
+    "rows": 1135,
+    "before": 4.31,
+    "after": 3.2,
+    "saidHealthyBefore": 306,
+    "saidHealthyAfter": 0
+  }
+}

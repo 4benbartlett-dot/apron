@@ -2462,23 +2462,29 @@ const LONG_RECOVERY: [RegExp, number][] = [
  * resolves over the summer.
  */
 function projectedGames(playerId: string): number {
-  // A duration the wire STATED beats one inferred from the injury type.
-  const stated = STATED_ABSENCE.get(playerId);
-  if (stated) return gamesAfter(stated.date, stated.months);
   const inj = PLAYER_INJURIES_2026[playerId];
-  if (!inj?.date) return HEALTHY_GAMES;
-  // In season the report is about THIS season, and the scraper reads its
-  // stated timeline ("6-8 weeks", "up to two months") into games missed from
-  // the day of the pull (`basis` marks a row it estimated that way). Edwards's
-  // two-month knee and Jalen Williams's fractured fibula are not ACLs, and the
-  // offseason rule below would have played them all year. `gamesOut` counts
+  const inSeason = DATA_AS_OF >= CALENDAR.openingNight;
+  // In season the report is about THIS season, and the scraper turns it into
+  // games missed from the day of the pull (`basis` says from what: a reported
+  // return, the sentence's own timeline, or how long players in his position
+  // have stayed out). Jalen Williams's fractured fibula is not an ACL, and the
+  // offseason rule below would have played him all year. `gamesOut` counts
   // from the pull, so it is a share of the games LEFT, put back on an 82-game
   // pace: the projection is the roster for the rest of the season, which is
   // all the simulator plays.
-  if (inj.basis && DATA_AS_OF >= CALENDAR.openingNight) {
+  //
+  // It answers before the wire does, unless the wire is newer (the rule
+  // injuryOf follows). Until Dec 23, 2026 an old wire row won: Sharpe's
+  // August one spread his absence over all 82 games in December.
+  const stated = STATED_ABSENCE.get(playerId);
+  const wireIsNewer = !!stated && (!inj?.date || new Date(inj.date) < stated.date);
+  if (inSeason && inj?.basis && !wireIsNewer) {
     const left = Math.max(1, PLAYER_INJURIES_GAMES_LEFT);
     return Math.max(0, Math.round(HEALTHY_GAMES * (1 - Math.min(1, inj.gamesOut / left))));
   }
+  // A duration the wire STATED beats one inferred from the injury type.
+  if (stated) return gamesAfter(stated.date, stated.months);
+  if (!inj?.date) return HEALTHY_GAMES;
   // Match on TYPE as well as prose: Butler's row reads "Out For Season (Knee)"
   // and only names the torn ACL mid-sentence, while `type` says it outright.
   const text = `${inj.type ?? ""} ${inj.desc ?? ""}`;
@@ -2489,17 +2495,23 @@ function projectedGames(playerId: string): number {
   return gamesAfter(hurt, months);
 }
 
-/** Games available once a recovery of `months` from `hurt` is served. */
+/** The games, on an 82-game pace, a player is projected to play from here. The
+ * minutes on a rotation slot are over these games, so per-game minutes divide
+ * by this and by nothing else. */
+export const gamesProjectedFor = (playerId: string): number => projectedGames(playerId);
+
+/** Games available once a recovery of `months` from `hurt` is served, on an
+ * 82-game pace over what is left of the season (all of it, before it starts). */
 function gamesAfter(hurt: Date, months: number): number {
   const back = new Date(hurt);
   back.setMonth(back.getMonth() + Math.floor(months));
   back.setDate(back.getDate() + Math.round((months % 1) * 30.44));
-  if (back <= SEASON_START) return HEALTHY_GAMES; // cleared before opening night
+  const [y, m, d] = DATA_AS_OF.split("-").map(Number);
+  const from = Math.max(SEASON_START.getTime(), new Date(y!, m! - 1, d!).getTime());
+  if (back.getTime() <= from) return HEALTHY_GAMES; // cleared before the games being projected
   // Season runs ~5.5 months; pro-rate the games he's still rehabbing through.
-  const missedShare = Math.min(
-    1,
-    (back.getTime() - SEASON_START.getTime()) / (5.5 * 30.44 * 864e5),
-  );
+  const end = SEASON_START.getTime() + 5.5 * 30.44 * 864e5;
+  const missedShare = Math.min(1, (back.getTime() - from) / Math.max(864e5, end - from));
   return Math.max(0, Math.round(HEALTHY_GAMES * (1 - missedShare)));
 }
 
@@ -3200,11 +3212,14 @@ export interface TeamAvailability {
   rawMean: number;
 }
 
-/** Games a player is expected to miss from today, at the league's games left.
- * Read off the same availability the projection uses, so the two can't differ. */
-function gamesOutFromToday(playerId: string): number {
+/** Games a player is expected to miss of the `gamesLeft` his team has. Read off
+ * the same availability the projection uses, so the two can't differ, and as a
+ * share: the injury report counts one number of games left for the league (51
+ * on Dec 23, 2026) and a team can have 53. Counted as games, a player out for
+ * the season came back for the last two and for the playoffs. */
+function gamesOutFromToday(playerId: string, gamesLeft: number): number {
   if (DATA_AS_OF < CALENDAR.openingNight) return 0;
-  return Math.round((1 - projectedGames(playerId) / HEALTHY_GAMES) * Math.max(1, PLAYER_INJURIES_GAMES_LEFT));
+  return Math.round((1 - projectedGames(playerId) / HEALTHY_GAMES) * gamesLeft);
 }
 
 function availabilityOf(roster: Contract[], gamesLeft: number): TeamAvailability {
@@ -3213,7 +3228,7 @@ function availabilityOf(roster: Contract[], gamesLeft: number): TeamAvailability
   const live = roster.filter((c) => !c.deadMoney && currentSalary(c) > 0);
   const away = new Map<string, number>();
   for (const c of live) {
-    const n = Math.min(gamesLeft, gamesOutFromToday(c.playerId));
+    const n = Math.min(gamesLeft, gamesOutFromToday(c.playerId, gamesLeft));
     if (n >= MIN_STRETCH) away.set(c.playerId, n);
   }
   if (!away.size) return flat;

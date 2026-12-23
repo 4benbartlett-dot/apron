@@ -244,11 +244,33 @@ Each is a place to be careful, and a candidate for the same treatment:
   team pages (`externalCapCheck.test.ts`) and Hoops Rumors' hard-cap article
   (`feedState.test.ts`, re-read on Nov 14, 2026). When they disagree, the
   arithmetic of the move decides, and the loser is named in the test.
-- **An injury report's timeline is read from its sentence**
-  (`scripts/injury-timeline.mjs`). When a player who is out for weeks shows as
-  healthy, look at his report's wording first, and add the sentence to
-  `injuryTimeline.test.ts` as it was printed. Until Dec 23, 2026 "at least 2
-  more months" read as no timeline.
+- **How long a player is out comes from three places, in this order**
+  (`scripts/injury-timeline.mjs`): a reported return filed in
+  `injury-returns.json`, the timeline in the injury report's own sentence, and
+  what has happened to players in his position (`injury-calibration.json`).
+  Each row of `player-injuries-2026.json` says which (`basis`) and the day it
+  comes to (`back`). Nobody listed out is ever read as available: until
+  Dec 23, 2026 a player whose week or date had run out was, and eighteen were,
+  Anthony Edwards and Cade Cunningham among them.
+  - When a player's row looks wrong, look at his report's wording first. If
+    the reader missed something, fix it and add the sentence to
+    `injuryTimeline.test.ts` as it was printed.
+  - If the report has not caught up with the reporting, file the return: the
+    day, the day of the report (`filed`), the source and a `why`. A
+    re-evaluation is not a return. ESPN's and CBS's dates are leads, and for a
+    player with no timeline they are only his next game. An entry applies
+    while he is listed with that injury; a newer report with its own timeline
+    replaces it; the scraper lists the ones nobody needs any more.
+  - With no date, or a date that has passed or is close, the days are the
+    median of what this repo's own pulls show (`calibrate-injuries.mjs`, 18
+    pulls and 210 players from Nov 2 to Dec 23, 2026). On players it was not
+    fitted on, it is wrong by 3.20 games a player where the old rules were
+    wrong by 4.31. More pulls make it better: re-run it now and then.
+- **Games out are a share of the games left.** The injury report counts one
+  number for the league and a team can have two more, so a player out for the
+  season was back for the last two games and for the playoffs, which lifted
+  Oklahoma City's title odds with Ajay Mitchell. `gamesOutFromToday` takes the
+  team's own count.
 - A Spotrac team page and the apron tracker are compared to the dollar, so
   pull both on the same day. An in-season signing moves by a day's pay.
 - Scripts stamp the local date (`scripts/today.mjs`), not the UTC one.

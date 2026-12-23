@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { SEASON_2027 } from "@apron/data";
+import { PLAYER_INJURIES_2026, SEASON_2027 } from "@apron/data";
 import { BASE_CONTRACTS, TEAM_IDS, seasonAvailability, seasonOutlook } from "@/lib/league";
 
 // Oklahoma City on Nov 20, 2026: Chet Holmgren out about 23 of the 67 games
@@ -62,6 +62,25 @@ describe("who plays, and when", () => {
       expect(a.stretches[0]?.adj ?? 0, t).toBe(0);
       expect(a.playoffAdj, t).toBe(0);
     }
+  });
+
+  // The injury report counts 51 games left on Dec 23 and Oklahoma City has 53,
+  // so Ajay Mitchell, out for the season with a torn ACL, was back for the last
+  // two games and for the playoffs, and the Thunder's April was 6.9 points
+  // better than their average.
+  it("a player out for the season is out of every game and of the playoffs", () => {
+    let seen = 0;
+    for (const t of TEAM_IDS) {
+      const a = AVAIL[t]!;
+      const gone = BASE_CONTRACTS.filter((c) => c.teamId === t && !c.deadMoney && /season|indefinitely/.test(PLAYER_INJURIES_2026[c.playerId]?.status ?? ""));
+      const out = new Set(a.stretches.flatMap((s) => s.out));
+      for (const c of gone) {
+        if (!out.has(c.playerId)) continue; // paid nothing this season
+        seen++;
+        for (const s of a.stretches) expect(s.out, `${t} ${c.playerName}`).toContain(c.playerId);
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   it("a short absence stays averaged: no stretch is shorter than three games out", () => {

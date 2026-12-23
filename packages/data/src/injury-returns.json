@@ -1,0 +1,181 @@
+{
+  "note": "Reported returns the injury report leaves out, gets wrong or has not caught up with. `back` is the day he is expected to play, \"season\" when he is out for it, or \"none\" when he is out indefinitely and nothing points to a return this season. An entry applies while he is listed with that injury and the listing began on or before `filed`; a report printed after `filed` with its own timeline replaces it.",
+  "byId": {
+    "divindo01": {
+      "name": "Donte DiVincenzo",
+      "injury": "Achilles",
+      "back": "2027-01-03",
+      "filed": "2026-12-20",
+      "source": "The Athletic (Jon Krawczynski) and ESPN (Shams Charania) via Hoops Rumors, Nov 2026; ESPN, Dec 20, 2026",
+      "url": "https://www.hoopsrumors.com/2026/11/wolves-donte-divincenzo-targeting-january-return.html",
+      "why": "Tore his right Achilles on Apr 25. Aiming for January, shortly after the New Year; a full participant in practice on Dec 20. The report's row stops at being cleared for team work in November."
+    },
+    "wiggiaa01": {
+      "name": "Aaron Wiggins",
+      "injury": "Achilles",
+      "back": "2027-01-10",
+      "filed": "2026-12-19",
+      "source": "Hawks, Dec 19, 2026, via Hoops Rumors; ESPN and CBS list Jan 10",
+      "why": "Achilles tendinitis, not a tear. Re-evaluated in 10 to 14 days, so Jan 2 at the latest, and a re-evaluation is not a return: both injury pages have him out until at least Jan 10."
+    },
+    "sharpsh01": {
+      "name": "Shaedon Sharpe",
+      "injury": "Knee",
+      "back": "2027-03-02",
+      "filed": "2026-08-27",
+      "source": "Trail Blazers, Aug 27, 2026; ESPN and CBS list Mar 2",
+      "url": "https://www.blazersedge.com/trail-blazers-news/115496/shaedon-sharpe-injury-update-latest-portland-trail-blazers-news",
+      "why": "Meniscus surgery in late August, re-evaluated in six months, which is Feb 27. The team said that is not a return date."
+    },
+    "willija06": {
+      "name": "Jalen Williams",
+      "injury": "Leg",
+      "back": "2027-03-20",
+      "filed": "2026-12-08",
+      "source": "Hoops Rumors, Dec 3, 2026; Andrew Schlecht via Heavy, Dec 8, 2026",
+      "url": "https://heavy.com/sports/nba/oklahoma-city-thunder/okc-thunder-jalen-williams-return-injury/",
+      "why": "Fractured fibula and dislocated ankle, surgery Oct 28, re-evaluated before the end of the regular season. The team has not ruled him out for the year; the reporting is a return at some point in the spring, taken here at its first day."
+    },
+    "wallaca01": {
+      "name": "Cason Wallace",
+      "injury": "Shoulder",
+      "back": "2027-03-20",
+      "filed": "2026-12-08",
+      "source": "Hoops Rumors, Dec 3, 2026; Andrew Schlecht via Heavy, Dec 8, 2026",
+      "url": "https://heavy.com/sports/nba/oklahoma-city-thunder/okc-thunder-jalen-williams-return-injury/",
+      "why": "Labrum surgery Oct 30, re-evaluated before the end of the regular season. The same reporting as Jalen Williams: some point in the spring, taken at its first day."
+    },
+    "willima07": {
+      "name": "Mark Williams",
+      "injury": "Shoulder",
+      "back": "2027-02-10",
+      "filed": "2026-12-18",
+      "source": "John Gambadoro (Arizona Sports), Sep 2026; Hoops Rumors, Nov 14, 2026; Suns, Dec 18, 2026",
+      "url": "https://roundtable.io/sports/nba/suns/news/phoenix-suns-injury-update-jordan-ott-gives-positive-news-on-mark-williams",
+      "why": "Labrum surgery Sep 10 with at least five months of recovery, and later reports of a return around February. His coach gave no date on Dec 18."
+    },
+    "edwaran01": {
+      "name": "Anthony Edwards",
+      "injury": "Knee",
+      "back": "2027-01-20",
+      "filed": "2026-12-23",
+      "source": "The Athletic (Jon Krawczynski) via Hoops Rumors, Dec 23, 2026",
+      "url": "https://www.hoopsrumors.com/2026/12/wolves-anthony-edwards-aiming-to-return-in-3-4-weeks.html",
+      "why": "Arthroscopic knee surgery in late October. Three to four weeks away, in mid-to-late January; the upper end of the range."
+    },
+    "halibty01": {
+      "name": "Tyrese Haliburton",
+      "injury": "Leg",
+      "back": "2027-01-09",
+      "filed": "2026-12-18",
+      "source": "Pacers, Dec 18, 2026; ESPN and CBS list Jan 9",
+      "why": "Re-aggravated his left hamstring strain. Re-evaluated in about three weeks."
+    },
+    "porzikr01": {
+      "name": "Kristaps Porziņģis",
+      "injury": "Illness",
+      "back": "none",
+      "filed": "2026-12-22",
+      "source": "Heavy, Dec 22, 2026",
+      "url": "https://heavy.com/sports/nba/golden-state-warriors/injury-report-vs-mavericks-december-22",
+      "why": "Stepped away from basketball on Nov 6 with no timetable. Listed as not with the team and not expected to play for the Warriors again. If he is traded, look again."
+    },
+    "leonaka01": {
+      "name": "Kawhi Leonard",
+      "injury": "Knee",
+      "back": "2027-02-26",
+      "filed": "2026-12-18",
+      "source": "Raptors, Dec 17, 2026, via Hoops Rumors",
+      "url": "https://www.hoopsrumors.com/2026/12/raptors-notes-leonard-barnes-poeltl-murray-boyles.html",
+      "why": "At least two more months, to be re-evaluated after the All-Star break. Games start again Feb 25; ESPN and CBS list Feb 26."
+    },
+    "butleji01": {
+      "name": "Jimmy Butler",
+      "injury": "Knee",
+      "back": "2027-02-18",
+      "filed": "2026-12-18",
+      "source": "Hoops Rumors, Dec 18, 2026",
+      "url": "https://www.hoopsrumors.com/2026/12/pacific-notes-booker-clippers-green-butler.html",
+      "why": "Tore his right ACL in January. Likely still a month or two from returning; the upper end. The team's next update is in January."
+    },
+    "moodymo01": {
+      "name": "Moses Moody",
+      "injury": "Knee",
+      "back": "2027-01-15",
+      "filed": "2026-12-11",
+      "source": "Warriors, Dec 10, 2026; ESPN (Anthony Slater) via Hoops Rumors, Dec 12, 2026",
+      "why": "Ruptured his left patellar tendon in March. Some point in January is the aim, with a team update that month: the middle of it."
+    },
+    "sorbeth01": {
+      "name": "Thomas Sorber",
+      "injury": "Knee",
+      "back": "2027-01-31",
+      "filed": "2026-11-17",
+      "source": "Thunder, Nov 17, 2026; ESPN and CBS list Jan 31",
+      "url": "https://www.hoopsrumors.com/2026/11/thunders-thomas-sorber-undergoes-another-knee-surgery.html",
+      "why": "The six to eight weeks in the report are to his return to on-court activities, Jan 12, and not to a game. He has not played an NBA game."
+    },
+    "sheppbe01": {
+      "name": "Ben Sheppard",
+      "injury": "Meniscus",
+      "back": "season",
+      "filed": "2026-11-07",
+      "source": "Hoops Rumors, Nov 7, 2026",
+      "why": "Full repair of a torn left meniscus on Oct 27. Likely to miss most, if not all, of the season."
+    },
+    "livelde01": {
+      "name": "Dereck Lively II",
+      "injury": "Foot",
+      "back": "2027-01-15",
+      "filed": "2026-12-21",
+      "source": "Mavericks, Dec 21, 2026; Marc Stein via SI, Dec 21, 2026",
+      "url": "https://www.si.com/nba/mavericks/onsi/dallas-mavericks-dereck-lively-ii-takes-another-step-forward-injury-recovery-",
+      "why": "Cleared for full-contact practice for the first time in 13 months. The team hoped for a return in January: the middle of it."
+    },
+    "banchpa01": {
+      "name": "Paolo Banchero",
+      "injury": "Ankle",
+      "back": "2027-01-03",
+      "filed": "2026-12-20",
+      "source": "Heavy, Dec 20, 2026; Orlando Sentinel (Jason Beede) via Hoops Rumors, Dec 23, 2026",
+      "url": "https://sports.yahoo.com/nba/articles/magic-star-paolo-banchero-drops-204504857.html",
+      "why": "High ankle sprain in the second game of the season. Nearing a return, and on Dec 20 wanted a week or two of live work first; the upper end."
+    },
+    "wagnefr01": {
+      "name": "Franz Wagner",
+      "injury": "Ankle",
+      "back": "2027-01-04",
+      "filed": "2026-12-23",
+      "source": "Orlando Sentinel (Jason Beede) via Hoops Rumors, Dec 23, 2026",
+      "url": "https://www.hoopsrumors.com/2026/12/magic-notes-wagner-banchero-isaac-penda-vucevic-richardson.html",
+      "why": "Resumes basketball activities in the week of Dec 28; the return itself depends on how the ankle responds. The day after that week."
+    },
+    "knuepko01": {
+      "name": "Kon Knueppel",
+      "injury": "Hamstring",
+      "back": "2026-12-20",
+      "filed": "2026-12-14",
+      "source": "Jake Fischer (The Stein Line) via Hoops Rumors, Dec 12, 2026",
+      "url": "https://www.hoopsrumors.com/2026/12/fischers-latest-pelicans-sabonis-reid-knueppel-sharpe.html",
+      "why": "A return as early as the following week was possible. That week went by and he is still out with no timetable."
+    },
+    "saundri01": {
+      "name": "Richie Saunders",
+      "injury": "Knee",
+      "back": "2027-01-18",
+      "filed": "2026-12-23",
+      "source": "Grizzlies, Nov 7 and Dec 23, 2026; ESPN and CBS list Jan 18",
+      "url": "https://sports.yahoo.com/articles/grizzlies-finally-big-decision-2025-202830395.html",
+      "why": "Tore his right ACL in February at BYU. No timetable from the team; eleven months is the middle of January, and both injury pages have Jan 18."
+    },
+    "tysonja01": {
+      "name": "Jaylon Tyson",
+      "injury": "Ankle",
+      "back": "2027-01-02",
+      "filed": "2026-12-23",
+      "source": "Cavaliers, Dec 23, 2026, via Hoops Rumors",
+      "url": "https://www.hoopsrumors.com/2026/12/cavs-jaylon-tyson-right-ankle-to-miss-at-least-7-10-days.html",
+      "why": "At least the next 7 to 10 days; the upper end."
+    }
+  }
+}

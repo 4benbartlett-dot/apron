@@ -337,7 +337,9 @@ export const PLAYER_DIMENSIONS_2026: Record<string, PlayerDims> =
  * says where that came from (a stated timeline, the injury type, …); `onset`
  * is the earliest date seen for an ongoing injury, since bref's date is the
  * latest update. */
-export interface PlayerInjury { name: string; team: string; date: string; onset?: string; desc: string; type: string; status: string; gamesOut: number; basis?: string; }
+/** `gamesOut` is what he misses from the day of the pull, `back` the day that
+ * comes to, and `basis` what it rests on (scripts/injury-timeline.mjs). */
+export interface PlayerInjury { name: string; team: string; date: string; onset?: string; until?: string; desc: string; type: string; status: string; gamesOut: number; basis?: string; back?: string; }
 export const PLAYER_INJURIES_2026: Record<string, PlayerInjury> =
   (playerInjuriesRaw as { byId: Record<string, PlayerInjury> }).byId;
 /** Games a healthy player has left from the day of the pull (82 before

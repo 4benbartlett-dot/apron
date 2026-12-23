@@ -2,6 +2,7 @@
 
 import type { Contract } from "@apron/cba-engine";
 import { teamDimensions, teamFit, dimensionGrade, injuryOf } from "@/lib/league";
+import type { PlayerInjury } from "@apron/data";
 
 const DIMS: { key: "off" | "def" | "play" | "space" | "reb" | "rim" | "perd"; label: string }[] = [
   { key: "off", label: "Offense" },
@@ -19,6 +20,11 @@ function gradeColor(grade: string): string {
   if (grade.startsWith("C")) return "var(--muted)";
   return "var(--tier-second_apron)";
 }
+
+/** How long he is out, from the row's status: by December a season-ending
+ * injury is 51 games, so the count alone can't say it. */
+const outFor = (inj: PlayerInjury) =>
+  inj.status === "out (season)" ? " (out for season)" : inj.status === "out (indefinitely)" ? " (out indefinitely)" : ` (~${inj.gamesOut}g)`;
 
 /**
  * The team's on-court identity: minutes-weighted dimensional grades from the
@@ -75,7 +81,7 @@ export function TeamProfile({ roster }: { roster: Contract[] }) {
               <span key={c.playerId} title={inj!.desc}>
                 {i > 0 && " · "}
                 <span className="font-semibold text-[var(--text)]">{c.playerName}</span> {inj!.type}
-                {inj!.gamesOut >= 70 ? " (out for season)" : ` (~${inj!.gamesOut}g)`}
+                {outFor(inj!)}
               </span>
             ))}
           </span>

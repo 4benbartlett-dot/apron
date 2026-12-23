@@ -13,180 +13,180 @@
   "byTeam": {
     "ATL": {
       "av": 56.2,
-      "projNrtg": 0.3,
+      "projNrtg": 0.9,
       "nrtg": 2.4,
       "w": 42
     },
     "BKN": {
       "av": 51.2,
-      "projNrtg": -5.6,
+      "projNrtg": -5.5,
       "nrtg": -10.3,
       "w": 27
     },
     "BOS": {
       "av": 61.6,
-      "projNrtg": 6.7,
+      "projNrtg": 7.1,
       "nrtg": 8.2,
       "w": 55
     },
     "CHA": {
-      "av": 54,
-      "projNrtg": -2.5,
+      "av": 53.8,
+      "projNrtg": -2.4,
       "nrtg": 5,
       "w": 40
     },
     "CHI": {
       "av": 52,
-      "projNrtg": -4.5,
+      "projNrtg": -4.3,
       "nrtg": -5.1,
       "w": 30
     },
     "CLE": {
       "av": 61.2,
-      "projNrtg": 3.6,
+      "projNrtg": 3.9,
       "nrtg": 4,
       "w": 46
     },
     "DAL": {
-      "av": 54,
+      "av": 53.9,
       "projNrtg": -2.3,
       "nrtg": -5.4,
       "w": 34
     },
     "DEN": {
       "av": 60.7,
-      "projNrtg": 3.4,
+      "projNrtg": 3.7,
       "nrtg": 5.2,
       "w": 50
     },
     "DET": {
-      "av": 59.6,
-      "projNrtg": 6.3,
+      "av": 59,
+      "projNrtg": 5.9,
       "nrtg": 8.2,
       "w": 46
     },
     "GSW": {
-      "av": 58.6,
-      "projNrtg": 2.8,
+      "av": 57.1,
+      "projNrtg": 1.7,
       "nrtg": -0.6,
       "w": 42
     },
     "HOU": {
-      "av": 61.2,
-      "projNrtg": 5.1,
+      "av": 61.3,
+      "projNrtg": 5.4,
       "nrtg": 5.4,
       "w": 50
     },
     "IND": {
-      "av": 55.4,
-      "projNrtg": -2.7,
+      "av": 54.8,
+      "projNrtg": -3.1,
       "nrtg": -8,
       "w": 35
     },
     "LAC": {
-      "av": 48.9,
+      "av": 48.8,
       "projNrtg": -9.8,
       "nrtg": 1.1,
       "w": 28
     },
     "LAL": {
       "av": 58.8,
-      "projNrtg": 5.2,
+      "projNrtg": 5.6,
       "nrtg": 1.7,
       "w": 50
     },
     "MEM": {
       "av": 53.8,
-      "projNrtg": -3.1,
+      "projNrtg": -3,
       "nrtg": -5.9,
       "w": 36
     },
     "MIA": {
       "av": 59.1,
-      "projNrtg": 3,
+      "projNrtg": 3.3,
       "nrtg": 2.2,
       "w": 49
     },
     "MIL": {
       "av": 50.2,
-      "projNrtg": -6.7,
+      "projNrtg": -6.6,
       "nrtg": -6.5,
       "w": 31
     },
     "MIN": {
-      "av": 60.2,
-      "projNrtg": 3.4,
+      "av": 59.9,
+      "projNrtg": 3.7,
       "nrtg": 3.1,
       "w": 46
     },
     "NOP": {
       "av": 50.7,
-      "projNrtg": -5.8,
+      "projNrtg": -5.7,
       "nrtg": -4.7,
       "w": 28
     },
     "NYK": {
       "av": 58.9,
-      "projNrtg": 3.6,
+      "projNrtg": 4,
       "nrtg": 6.5,
       "w": 50
     },
     "OKC": {
-      "av": 63.1,
-      "projNrtg": 8.8,
+      "av": 62.5,
+      "projNrtg": 7.3,
       "nrtg": 11.1,
       "w": 65
     },
     "ORL": {
-      "av": 56.2,
-      "projNrtg": 0.8,
+      "av": 56,
+      "projNrtg": 1,
       "nrtg": 0.6,
       "w": 41
     },
     "PHI": {
-      "av": 60.2,
-      "projNrtg": 3.4,
+      "av": 60,
+      "projNrtg": 3.6,
       "nrtg": -0.2,
       "w": 44
     },
     "PHX": {
-      "av": 54.5,
-      "projNrtg": -0.5,
+      "av": 53.9,
+      "projNrtg": -1,
       "nrtg": 1.4,
       "w": 41
     },
     "POR": {
-      "av": 57.5,
+      "av": 57.2,
       "projNrtg": 0,
       "nrtg": -0.2,
       "w": 38
     },
     "SAC": {
       "av": 47.5,
-      "projNrtg": -11.7,
+      "projNrtg": -11.8,
       "nrtg": -10.1,
       "w": 18
     },
     "SAS": {
       "av": 61.1,
-      "projNrtg": 6.1,
+      "projNrtg": 6.5,
       "nrtg": 8.3,
       "w": 51
     },
     "TOR": {
-      "av": 56.6,
-      "projNrtg": 2.6,
+      "av": 56,
+      "projNrtg": 2.2,
       "nrtg": 2.6,
       "w": 50
     },
     "UTA": {
-      "av": 51.7,
-      "projNrtg": -6.1,
+      "av": 51.6,
+      "projNrtg": -6.3,
       "nrtg": -8.2,
       "w": 36
     },
     "WAS": {
-      "av": 51.4,
+      "av": 51.3,
       "projNrtg": -5.6,
       "nrtg": -11.8,
       "w": 31

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Contract } from "@apron/cba-engine";
-import { allocateRotation, secondaryPositionsOf, injuryOf, type RotationSlot } from "@/lib/league";
+import { allocateRotation, secondaryPositionsOf, injuryOf, gamesProjectedFor, type RotationSlot } from "@/lib/league";
 import { ImpactPill } from "@/components/PlayerTags";
 
 const SLOTS: { pos: string; label: string }[] = [
@@ -13,11 +13,11 @@ const SLOTS: { pos: string; label: string }[] = [
 ];
 
 // Per-game minutes at a spot. A player's slot total is SEASON minutes = mpg ×
-// the games he's projected to play, so an injured player (games = 82 − gamesOut)
-// must be divided by HIS games, not a flat 82 — otherwise a 31-mpg star out 28
-// games reads as a 20-minute role player.
-const gamesFor = (id: string) => { const inj = injuryOf(id); return inj && inj.gamesOut >= 5 ? Math.max(1, 82 - inj.gamesOut) : 82; };
-const mpgOf = (minutes: number, id: string) => Math.round(minutes / gamesFor(id));
+// the games he's projected to play, so an injured player must be divided by HIS
+// games, not a flat 82 — otherwise a 31-mpg star out 28 games reads as a
+// 20-minute role player. And by the games the projection gave him: 82 − gamesOut
+// is not that once the season is on, when gamesOut is out of the games left.
+const mpgOf = (minutes: number, id: string) => Math.round(minutes / Math.max(1, gamesProjectedFor(id)));
 
 /**
  * Projected rotation, laid out by position. Each of the five on-court spots has
@@ -112,7 +112,7 @@ export function DepthChart({ roster }: { roster: Contract[] }) {
                     >
                       <ImpactPill c={c} />
                       <span className="min-w-0 flex-1 truncate">{s.playerName}</span>
-                      {(() => { const inj = injuryOf(s.playerId); return inj && inj.gamesOut >= 5 ? <span className="shrink-0 text-[8px] font-bold uppercase text-[var(--tier-second_apron)]" title={`${inj.type} — ~${inj.gamesOut} games out to start`}>INJ</span> : null; })()}
+                      {(() => { const inj = injuryOf(s.playerId); return inj && inj.gamesOut >= 5 ? <span className="shrink-0 text-[8px] font-bold uppercase text-[var(--tier-second_apron)]" title={`${inj.type} — ~${inj.gamesOut} games out`}>INJ</span> : null; })()}
                       {startsAt(s.playerId, pos) && <span className="shrink-0 text-[8px] font-bold uppercase tracking-wide text-[var(--tier-below_cap)]">ST</span>}
                       <span className="tabular shrink-0 text-[9px] text-[var(--muted)]">{s.age}y</span>
                       <span className="tabular shrink-0 font-semibold">
