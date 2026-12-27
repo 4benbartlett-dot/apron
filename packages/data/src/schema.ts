@@ -114,7 +114,7 @@ class Checker {
 
 /* -------------------------------- contracts ------------------------------- */
 
-const CONTRACT_YEAR_KEYS = ["leagueYear", "salary", "guarantee", "excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "estimated", "guaranteed"];
+const CONTRACT_YEAR_KEYS = ["leagueYear", "salary", "guarantee", "excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "estimated", "guaranteed", "fullOn", "pays"];
 const CONTRACT_KEYS = [
   "playerId", "playerName", "teamId", "years", "tradeKickerPct", "noTradeClause", "birdStatus", "signedUsing",
   "yearsOfService", "signedAsFreeAgent", "twoWay", "minimumSalary", "deadMoney", "restriction", "noAggregate",
@@ -140,8 +140,9 @@ export function validateContractRow(x: unknown, path: string, ctx: SchemaCtx, ex
       }
       c.num(y.salary, `${p}.salary`, { required: true, int: true, min: 0, max: 100_000_000 });
       c.str(y.guarantee, `${p}.guarantee`, { required: true, oneOf: GUARANTEE_TYPES });
-      for (const k of ["excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "guaranteed"])
+      for (const k of ["excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "guaranteed", "pays"])
         c.num(y[k], `${p}.${k}`, { int: true, min: 0 });
+      c.str(y.fullOn, `${p}.fullOn`, { re: ISO_DATE_RE });
       c.bool(y.estimated, `${p}.estimated`);
     });
   }
@@ -389,6 +390,36 @@ export function validatePickRights(x: unknown, ctx: SchemaCtx): Issue[] {
   return c.issues;
 }
 
+/* ------------------------------- guarantees ------------------------------ */
+
+export function validateGuarantees(x: unknown, ctx: SchemaCtx): Issue[] {
+  const c = new Checker();
+  if (!c.object(x, "$", ["note", "seasons", "notApplied"])) return c.issues;
+  c.str(x.note, "$.note", { required: true });
+  const seen = new Set<string>();
+  const row = (r: unknown, p: string, keys: string[]): r is Record<string, unknown> => {
+    if (!c.object(r, p, ["player", "team", "season", "why", ...keys])) return false;
+    c.str(r.player, `${p}.player`, { required: true });
+    c.team(r.team, `${p}.team`, ctx);
+    c.str(r.season, `${p}.season`, { required: true, re: LEAGUE_YEAR_RE });
+    c.str(r.why, `${p}.why`, { required: true });
+    const key = `${String(r.player)}|${String(r.season)}`;
+    if (seen.has(key)) c.fail(p, `${key.replace("|", " ")} is listed twice`);
+    seen.add(key);
+    return true;
+  };
+  if (c.array(x.seasons, "$.seasons"))
+    x.seasons.forEach((r, i) => {
+      const p = `$.seasons[${i}]`;
+      if (!row(r, p, ["guaranteed", "fullOn", "pays"])) return;
+      c.num(r.guaranteed, `${p}.guaranteed`, { required: true, int: true, min: 0 });
+      c.str(r.fullOn, `${p}.fullOn`, { re: ISO_DATE_RE });
+      c.num(r.pays, `${p}.pays`, { int: true, min: 0 });
+    });
+  if (c.array(x.notApplied, "$.notApplied")) x.notApplied.forEach((r, i) => void row(r, `$.notApplied[${i}]`, []));
+  return c.issues;
+}
+
 /* -------------------------------- rulings -------------------------------- */
 
 export function validateLeagueRulings(x: unknown, ctx: SchemaCtx): Issue[] {
@@ -572,6 +603,7 @@ export type SchemaId =
   | "leagueRulings"
   | "faOverrides"
   | "retired"
+  | "guarantees"
   | "spotracCapHits"
   | "spotracCapHits2027"
   | "meta";
@@ -595,6 +627,7 @@ export const DATA_SCHEMAS: Record<SchemaId, DataSchema> = {
   pickRights: { id: "pickRights", file: "pick-rights-2026.json", title: "Pick rights", validate: validatePickRights },
   leagueRulings: { id: "leagueRulings", file: "league-rulings.json", title: "League rulings", validate: validateLeagueRulings },
   faOverrides: { id: "faOverrides", file: "fa-overrides.json", title: "Free-agent overrides", validate: (x) => validateFaOverrides(x) },
+  guarantees: { id: "guarantees", file: "guarantees.json", title: "Guarantees", validate: validateGuarantees },
   retired: { id: "retired", file: "retired-2026.json", title: "Retirements", validate: (x) => validateRetired(x) },
   spotracCapHits: { id: "spotracCapHits", file: "spotrac-cap-hits-2026.json", title: "Spotrac cap hits", validate: validateSpotracCapHits },
   spotracCapHits2027: { id: "spotracCapHits2027", file: "spotrac-cap-hits-2027.json", title: "Spotrac cap hits, 2027-28", validate: validateSpotracCapHits },

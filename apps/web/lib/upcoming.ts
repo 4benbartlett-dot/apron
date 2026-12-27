@@ -1,6 +1,6 @@
-import { EXTENSION_ELIGIBLE, TRANSACTIONS, UPCOMING_DEADLINES, DATA_AS_OF, type DeadlineRow } from "@apron/data";
+import { EXTENSION_ELIGIBLE, GUARANTEES_NOT_APPLIED, TRANSACTIONS, UPCOMING_DEADLINES, DATA_AS_OF, type DeadlineRow } from "@apron/data";
 import { extensionRoutes, type Contract, type ContractYear } from "@apron/cba-engine";
-import { BASE_CONTRACTS, CALENDAR, EXTENDED_THIS_YEAR, YEAR, normName, onRookieScale, positionOf, spotracKey } from "@/lib/league";
+import { BASE_CONTRACTS, CALENDAR, EXTENDED_THIS_YEAR, YEAR, isOpenOn, normName, onRookieScale, positionOf, spotracKey } from "@/lib/league";
 import { fmtFull } from "@/lib/format";
 
 /** "10/15/2026" → "2026-10-15". */
@@ -66,20 +66,45 @@ function optionsDue(): UpcomingDecision[] {
   );
 }
 
+/** Seasons the tracker still gives a guarantee date that are guaranteed
+ * already (guarantees.json says why). */
+const GUARANTEED_ALREADY = new Set(GUARANTEES_NOT_APPLIED.map((g) => `${spotracKey(g.player)}|${g.season}`));
+
+/** The day each season on the sheet that isn't fully guaranteed will be, when
+ * it is known and in the next year: what the season pays him, and how much of
+ * it is his until then. What the tracker says beyond the date ("50 games or
+ * the date") is kept. */
+function guaranteesDue(): UpcomingDecision[] {
+  return [...ON_A_ROSTER].flatMap(([k, c]) =>
+    c.years.flatMap((y) => {
+      const on = y.fullOn ?? (y.leagueYear === YEAR ? CALENDAR.guaranteeDate : "");
+      if (y.leagueYear < YEAR || !on || on < DATA_AS_OF || on > aYearFrom(DATA_AS_OF)) return [];
+      if (!isOpenOn(c, y, DATA_AS_OF) && !(y.fullOn && y.guaranteed != null)) return [];
+      const [year, month, day] = on.split("-").map(Number);
+      const said = UPCOMING_DEADLINES.find((r) => r.kind === "GUARANTEED" && r.season === y.leagueYear && spotracKey(r.player) === k)?.note.match(/^Guaranteed — (.+)$/)?.[1];
+      const note = `${y.guaranteed ? `${fmtFull(y.guaranteed)} is guaranteed` : "Not guaranteed"} until then${said ? ` (${said})` : ""}`;
+      return [{ date: `${month}/${day}/${year}`, on, player: c.playerName, team: c.teamId, kind: "GUARANTEED", season: y.leagueYear, amount: y.pays ?? y.salary, note }];
+    }),
+  );
+}
+
 /** Option, guarantee and qualifying-offer dates still ahead, for players on a
- * roster, each with the team he is on now. Options are the sheet's; the other
- * dates are the tracker's. The sheet does not carry every two-way player, so
+ * roster, each with the team he is on now. Options and guarantees are the
+ * sheet's where it has them; the other dates are the tracker's. The sheet does not carry every two-way player, so
  * one it has no row for keeps the tracker's team, unless the feed's last word
  * on him is a release. */
 export function upcomingDecisions(): UpcomingDecision[] {
+  const guarantees = guaranteesDue();
+  const ours = new Set([...guarantees.map((g) => `${spotracKey(g.player)}|${g.season}`), ...GUARANTEED_ALREADY]);
   const dates = UPCOMING_DEADLINES.flatMap((r) => {
     const c = ON_A_ROSTER.get(spotracKey(r.player));
     const on = mdyIso(r.date);
     if (/EXTENSION ELIGIBLE|CLUB|PLAYER/.test(r.kind) || on < DATA_AS_OF) return [];
+    if (r.kind === "GUARANTEED" && ours.has(`${spotracKey(r.player)}|${r.season}`)) return [];
     if (!c && (!/two-way/i.test(r.note) || RELEASED.has(spotracKey(r.player)))) return [];
     return [{ ...r, team: c?.teamId ?? r.team, on }];
   });
-  return [...dates, ...optionsDue()].sort((a, b) => a.on.localeCompare(b.on) || a.player.localeCompare(b.player));
+  return [...dates, ...guarantees, ...optionsDue()].sort((a, b) => a.on.localeCompare(b.on) || a.player.localeCompare(b.player));
 }
 
 export interface ExtensionWindow { player: string; team: string; pos: string; opens: string; now: boolean }

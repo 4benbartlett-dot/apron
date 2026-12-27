@@ -5,6 +5,7 @@ import {
   teamSalary as engTeamSalary,
   capSheet as engCapSheet,
   type Contract,
+  securedSalary,
 } from "@apron/cba-engine";
 import { ACQUIRED_PICKS, frozenFirstOf } from "@apron/data";
 import {
@@ -15,6 +16,9 @@ import {
   TEAM_IDS,
   projectedCap,
   isOption,
+  isOpenOn,
+  CALENDAR,
+  SIM_DATE,
   applyMove,
   leagueData,
   rosterOf,
@@ -378,7 +382,11 @@ export function useLeague() {
           const options = contracts
             .filter((c) => c.teamId === t && !c.deadMoney)
             .reduce((s, c) => s + c.years.filter((yr) => yr.leagueYear === y && isOption(yr)).reduce((a, yr) => a + yr.salary, 0), 0);
-          return { year: y, salary, options, players: n, cap: projectedCap(y) };
+          // And what of it nobody is owed yet.
+          const open = contracts
+            .filter((c) => c.teamId === t && !c.deadMoney)
+            .reduce((s, c) => s + c.years.filter((yr) => yr.leagueYear === y && isOpenOn(c, yr)).reduce((a, yr) => a + yr.salary - securedSalary(c, yr, SIM_DATE, CALENDAR), 0), 0);
+          return { year: y, salary, options, open, players: n, cap: projectedCap(y) };
         }),
       freeAgents: () => fas,
       teamHolds: (t: string) => holds[t] ?? 0,

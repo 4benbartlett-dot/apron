@@ -15,6 +15,8 @@ const team = (over: Partial<TeamTradeSummary>): TeamTradeSummary =>
     postTradeTier: "over_cap",
     incomingSalary: 0,
     outgoingSalary: 0,
+    // What leaves the books: the same as what counts, unless a test says so.
+    outgoingCapSalary: over.outgoingSalary ?? 0,
     maxIncomingAllowed: 0,
     matchingRule: "expanded",
     ...over,

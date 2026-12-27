@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { applyMove, YEAR, CALENDAR, IN_SEASON, SIM_DATE, type Move } from "@/lib/league";
-import { regularSeasonDays, seasonDaysLeft, type Contract } from "@apron/cba-engine";
+import { regularSeasonDays, seasonDaysLeft, seasonGuaranteedFrom, type Contract } from "@apron/cba-engine";
 import { sanitizeMoves } from "@/lib/moveGuard";
 
 /** The share of a season's non-guaranteed salary a player keeps if waived on
@@ -8,7 +8,7 @@ import { sanitizeMoves } from "@/lib/moveGuard";
  * the days he has been paid for plus two on waivers (see computeWaive). */
 const earnedShare = () => {
   if (!IN_SEASON) return 0;
-  if (SIM_DATE >= CALENDAR.guaranteeDate) return 1;
+  if (SIM_DATE >= seasonGuaranteedFrom(CALENDAR)) return 1;
   const days = regularSeasonDays(CALENDAR);
   return Math.min(days, days - seasonDaysLeft(SIM_DATE, CALENDAR) + 1 + 2) / days;
 };

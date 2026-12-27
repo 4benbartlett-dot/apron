@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { salaryForYear, validateTrade } from "@apron/cba-engine";
 import { AMENDED_CONTRACTS, LEAGUE_RULINGS, PICK_FORFEITURES, TRANSACTIONS, firstEncumbranceOf, hasAcquiredFirst } from "@apron/data";
-import { BASE_CONTRACTS, C, YEAR, deadMoneyOf, judgeWithExceptions, leagueData, normName, sessionHardCapLevels, tpeLedger, type Move } from "@/lib/league";
+import { BASE_CONTRACTS, C, SIM_DATE, YEAR, deadMoneyOf, judgeWithExceptions, leagueData, normName, sessionHardCapLevels, tpeLedger, type Move } from "@/lib/league";
 import { buildRulingCard } from "@/lib/newsDay";
 import { explainBlocked } from "@/lib/tradeFix";
 import { ruleOnBaseTrade } from "@/lib/verdict";
@@ -152,6 +152,43 @@ describe("a trade exception takes a player the team can't combine salaries for",
     expect(verdict.hardCaps.find((h) => h.teamId === "DEN" && h.row === "J")!.level).toBe("second_apron");
     const move = { kind: "trade", id: "t", players: [{ playerId: c.playerId, to: "DEN" }], tpeUse: trade.tpeUse } as unknown as Move;
     expect(sessionHardCapLevels([move]).DEN?.[YEAR]).toBe("second_apron");
+  });
+});
+
+// Found on Dec 26, 2026: a trade the board blocked became legal when a player
+// Cleveland sent counted for less. Its salaries matched before, as a sum that
+// took back more than it sent and finished over the first apron, and only a
+// side that didn't match was offered an exception. In 4,172 random trades it
+// kept 48 legal ones from being found, 46 of them Cleveland's.
+describe("a trade exception takes a player who would hard-cap a team over the first apron", () => {
+  it("Cleveland takes back more than it sends without the expanded exception", () => {
+    const cle = tpeLedger([]).CLE?.filter((s) => !s.firstApronCap && !s.signAndTrade) ?? [];
+    const data = leagueData(BASE_CONTRACTS);
+    const live = BASE_CONTRACTS.filter((c) => !c.deadMoney && !c.twoWay && !c.restriction && !c.tradeKickerPct);
+    const pay = (c: (typeof live)[number]) => c.years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+    const guaranteed = (c: (typeof live)[number]) => c.years.find((y) => y.leagueYear === YEAR)?.guarantee === "full";
+    const deals = live
+      .filter((c) => c.teamId === "CLE" && pay(c) > 0 && guaranteed(c))
+      .flatMap((out) =>
+        live
+          .filter((c) => c.teamId !== "CLE" && guaranteed(c) && pay(c) > pay(out) + 250_000 && pay(c) < pay(out) * 1.25 && cle.some((s) => pay(c) <= s.amount))
+          .map((back) => ({
+            teams: ["CLE", back.teamId],
+            players: [{ playerId: out.playerId, from: "CLE", to: back.teamId }, { playerId: back.playerId, from: back.teamId, to: "CLE" }],
+            date: SIM_DATE,
+          })),
+      );
+    const rowE = deals.filter((t) => {
+      const v = validateTrade(data, { ...t, oneSum: true }, C).violations;
+      return v.length > 0 && v.every((x) => x.ruleId === "hard_cap_first_apron" && x.teamId === "CLE");
+    });
+    if (rowE.length === 0) return; // no longer near the line, or the exception is spent
+    for (const t of rowE) {
+      const { trade, verdict } = judgeWithExceptions(data, t, []);
+      expect(verdict.legal).toBe(true);
+      expect(trade.tpeUse?.CLE?.firstApronCap).toBe(false);
+      expect(verdict.hardCaps.filter((h) => h.teamId === "CLE")).toEqual([]);
+    }
   });
 });
 

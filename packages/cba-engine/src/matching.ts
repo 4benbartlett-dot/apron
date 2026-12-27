@@ -16,6 +16,10 @@ export interface MatchOptions {
    * exceed the first apron.
    */
   addOn?: number;
+  /** What the players sent out take off the team's cap, when that is more than
+   * they count for in matching (§6(j)(6), base-year compensation). Room is
+   * measured on Team Salary, so it opens up by all of it. */
+  leaving?: number;
   /** For a side matched in pieces: says no to a piece another rule forbids. */
   allow?: (piece: SidePiece) => boolean;
 }
@@ -98,7 +102,7 @@ export function maxIncomingSalary(
   // It may alternatively use standard matching, so take the greater. The
   // separate first-apron hard-cap check in validateTrade still applies.
   if (tier === "below_cap") {
-    const absorption = outgoing + Math.max(0, capRoom) + addOn;
+    const absorption = (opts.leaving ?? outgoing) + Math.max(0, capRoom) + addOn;
     if (absorption >= expanded) {
       return { maxIncoming: absorption, rule: "cap_room_absorption", ruleLabel: MATCH_RULE_LABEL.cap_room_absorption! };
     }

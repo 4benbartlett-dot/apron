@@ -133,9 +133,10 @@ export function buildChecks(opts: {
             : viaException > 0
               ? `${t.teamId} matches ${fmtM(matchable)} after its ${EXCEPTION_LABEL[t.exceptionUsed!]} exception takes ${fmtM(viaException)}, against ${fmtM(t.outgoingSalary)} out`
               : `${t.teamId} takes back ${fmtM(t.incomingSalary)} against ${fmtM(t.outgoingSalary)} out`;
+        const short = t.notGuaranteed ? ` (${nameList(t.notGuaranteed.map((p) => `${p.name} counts for ${fmtM(p.counts)} of his ${fmtM(p.salary)}`))}, because the rest isn't guaranteed)` : "";
         return {
           ok: true,
-          text: t.pieces ? `${subject}, matched in ${t.pieces.length} parts: ${piecesText(t)}` : `${subject} — legal under ${matchRuleLabel(t.matchingRule, C)}`,
+          text: t.pieces ? `${subject}${short}, matched in ${t.pieces.length} parts: ${piecesText(t)}` : `${subject}${short} — legal under ${matchRuleLabel(t.matchingRule, C)}`,
         };
       }),
     ...involved
@@ -264,7 +265,7 @@ export function tradeConsequences(
     const matchable = matchableIncoming(t);
     // Cap-room absorption (§6(j)(1)(v)) triggers no cap; the expanded formula
     // (row E) does — same test the session ledger uses.
-    const absorption = Math.max(0, C.salaryCap - t.preTradeSalary - holdsOf(t.teamId)) + t.outgoingSalary + 250_000;
+    const absorption = Math.max(0, C.salaryCap - t.preTradeSalary - holdsOf(t.teamId)) + t.outgoingCapSalary + 250_000;
     if (usesExpandedPiece(t) || (belowAprons && matchable > t.outgoingSalary + 1 && matchable > absorption + 1)) {
       cappedNew.add(t.teamId);
       // In parts, a team can take back less than it sends overall and still

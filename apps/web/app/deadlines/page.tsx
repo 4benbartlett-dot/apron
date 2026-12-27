@@ -31,7 +31,7 @@ const SEASON_DATES: { date: string; title: string; what: string }[] = [
   {
     date: CALENDAR.guaranteeDate,
     title: "Contracts become fully guaranteed",
-    what: "Any player still on a roster at the end of the day has his full-season salary guaranteed, so non-guaranteed deals get waived just before it.",
+    what: "Any player still on a roster has his full-season salary guaranteed. A waiver takes two days, so January 7 is the last day to waive a non-guaranteed player and owe him only what he has earned.",
   },
   {
     date: CALENDAR.jan15,

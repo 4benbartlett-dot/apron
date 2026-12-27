@@ -48,6 +48,7 @@ export {
   extensionRoutes,
   type ExtensionRoute,
 } from "./extensions";
+export { WAIVER_DAYS, daysEarned, fullyGuaranteedFrom, outgoingTradeSalary, seasonGuaranteedFrom, securedSalary } from "./guarantees";
 export { stretchProvision, stretchOn, seasonFrom, type StretchResult, type Stretch } from "./stretch";
 export { setOff, type SetOffInput, type SetOffResult } from "./setoff";
 export {

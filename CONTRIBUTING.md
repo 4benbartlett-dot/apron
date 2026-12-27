@@ -72,6 +72,20 @@ Rules that follow from them:
   or from the option season, with the option turned down as part of the deal
   and at least two new seasons (Art. VII §7(a)(2)(iii)). In season only the
   second can start next season. A move says which with `overOption`.
+- **What a season owes a player depends on the day** (`guarantees.ts` in the
+  engine). Until it is guaranteed in full he is owed the guaranteed part or,
+  for this season, what he has earned if that is more. `securedSalary` is the
+  one place that is worked out; a waive on the board, a real release and a
+  trade all read it. A contract terminated from Jan. 10 pays the whole season
+  and a waiver takes two days, so Jan. 7 is the last day to waive a player for
+  less (`seasonGuaranteedFrom`).
+- **The team sending a player counts only that much of him** (Art. VII
+  §6(j)(6)); from Jan. 8 it counts all of him, and after the season the lesser
+  of this salary and what next season guarantees. `outgoingTradeSalary` takes
+  the trade's date, and an undated trade counts everything. The team getting
+  him, both teams' payrolls and cap room always use the whole salary. On
+  Dec 26, 2026 it blocked 459 of the 3,375 legal one-for-one trades of the 25
+  players it applied to, and made none legal.
 - **A signing takes its date too.** Pass `...exceptionClock(moves, team)` to
   `spendingPower` and `validateSigning`, not a bare `consumed`: after the
   trade deadline an unused mid-level or bi-annual is smaller by the day
@@ -98,7 +112,9 @@ Rules that follow from them:
   later signing sees less of the exception.
 - **A trade exception is tried when the salaries match and can't be added
   up, too**: a player acquired inside two months, a team over the second
-  apron. Until Dec 21, 2026 it was tried only when they didn't match, and
+  apron, a team that takes back more than it sends and would finish over the
+  first (since Dec 26, 2026; Cleveland's exception for Max Strus was the
+  case). Until Dec 21, 2026 it was tried only when they didn't match, and
   trades that could use one read Blocked. An exception that came from a
   sign-and-trade is marked `signAndTrade` from the feed and stops at the
   second apron (row J).
@@ -156,11 +172,6 @@ Each is a place to be careful, and a candidate for the same treatment:
   second apron** by what it takes back for him (row J). The board's
   sign-and-trade caps the sender only by row E. It can't come up in season:
   sign-and-trades are over until July.
-- **Thirty-eight seasons with a guarantee date ahead are down as fully
-  guaranteed.** The tracker lists them (Dec 26, 2026): 19 for this season,
-  which lock on Jan. 10, and 19 for 2027-28, Zion Williamson's $44.9 million
-  among them. Waive one of those players on the board and the whole salary is
-  charged. `/deadlines` has the dates; the sheet needs each one checked.
 - **The row-E trigger is derived three ways** (engine, session replay, docket).
 - **A signing is not re-judged by `auditLedger`** beyond the hard cap and the
   roster limit: which exception paid for it is the drawer's choice, and the
@@ -256,10 +267,25 @@ Each is a place to be careful, and a candidate for the same treatment:
   dollar, and the later ones to Basketball-Reference's table and the signing
   rows. A new option fails it until it is added there. The tracker's amount
   for an option is what is guaranteed of it, not its salary.
+- **A season that isn't fully guaranteed is in `guarantees.json`**: how much
+  is, the day the rest will be, and the source. `markGuarantees` puts it on
+  the sheet as `partial` or `non_guaranteed`. A minimum signed in season is
+  non-guaranteed without an entry. Team options need none. A player the
+  tracker lists who is guaranteed goes in `notApplied` with the reason.
+  `guarantees.test.ts` holds this season to Hoops Rumors' published list, every
+  tracker date to an entry or a reason, and every contract to Art. II §4(i):
+  the guaranteed share can't rise from one season to the next. Hoops Rumors
+  leaves an amount off its list once the player has earned more than it. Four
+  first-round picks' 2027-28 salaries and one 2026-27 one are below full on
+  SalarySwish alone; they were left as guaranteed.
+- **A trade bonus lands on the guaranteed seasons** (Art. VII §3(b)(2)), so
+  `applyFiledSalaries` puts it on each later season by the share of it that is
+  guaranteed.
 - **What the deadlines page lists is worked out, not printed as pulled**
   (`apps/web/lib/upcoming.ts`). The options are the sheet's, at their salary
   and the day the agreement sets (June 29, or Oct. 31 on a rookie scale
-  contract). The tracker gives the other dates; the team is the sheet's, an
+  contract), and so are the guarantee dates it has, with what is guaranteed
+  until then. The tracker gives the other dates; the team is the sheet's, an
   option the feed shows decided is dropped, and so is a waived player or one
   who has extended since July. The pull is part of the refresh.
 - **A trade bonus is paid once** (Art. XXIV §2(a)(vi)). When the sheet books

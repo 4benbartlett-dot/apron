@@ -147,6 +147,11 @@ export const GLOSSARY = {
     body: "The CBA freezes recently signed players: a free agent can't be traded until December 15 or three months after signing, whichever is later (January 15 for a big Bird re-sign), a draft pick for 30 days, and a veteran extension beyond extend-and-trade limits for six months. A player acquired by trade can be dealt again right away, but not combined with other salaries for two months. Switch the trade board to the deadline to see who's free by then.",
     cite: "2023 CBA · Art. VII §8(d)–(f), §6(j)(4)",
   },
+  not_guaranteed: {
+    title: "Not fully guaranteed",
+    body: "Some of this season's salary isn't his yet. Waived now, he is owed what he has earned so far or the part that was guaranteed, whichever is more. Traded now, he counts for that same amount in what his team sends out, though the team getting him takes on the whole salary. A contract still on a roster on January 10 pays in full, and a waiver takes two days, so January 7 is the last day to waive him for less.",
+    cite: "2023 CBA · Art. VII §6(j)(6); Uniform Player Contract ¶16(a)(iii)",
+  },
   trade_veto: {
     title: "Trade veto",
     body: "A few players have to agree to any trade: one with a no-trade clause, one whose offer sheet was matched (for a year, and never to the team that made the offer), and one who re-signed for a single season and will have Bird rights when it ends. The board lets you make the trade; in real life it needs his yes.",

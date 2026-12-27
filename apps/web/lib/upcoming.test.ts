@@ -46,6 +46,18 @@ describe("the deadlines page", () => {
     expect(decisions.every((d) => d.on >= DATA_AS_OF)).toBe(true);
   });
 
+  it("a guarantee date says how much is guaranteed until then, and one already guaranteed is gone", () => {
+    const g = (player: string, season: string) => decisions.filter((d) => d.player === player && d.season === season && d.kind === "GUARANTEED");
+    expect(g("Zion Williamson", "2027-28")).toEqual([expect.objectContaining({ on: "2027-07-15", amount: 44_886_930, note: "Not guaranteed until then" })]);
+    expect(g("Dennis Schröder", "2027-28")).toEqual([expect.objectContaining({ on: "2027-06-29", note: "$4,350,000 is guaranteed until then" })]);
+    expect(g("Robert Williams", "2027-28")).toEqual([expect.objectContaining({ note: "$5,000,000 is guaranteed until then (50 games or the date)" })]);
+    // The tracker printed $0 for Post and left Jordan Miller out.
+    expect(g("Quinten Post", "2027-28")[0]!.amount).toBe(8_550_000);
+    expect(g("Jordan Miller", "2027-28")).toHaveLength(1);
+    // Simmons is owed all of it already, and so is Reed.
+    for (const name of ["Ben Simmons", "Paul Reed", "Moussa Diabaté", "Moussa Diabate"]) expect(g(name, "2026-27"), name).toEqual([]);
+  });
+
   it("a waived player's dates go with him, and a two-way player's stay", () => {
     // Spotrac still listed both a month after they were waived.
     expect(decisions.filter((d) => ["Orlando Robinson", "Dalen Terry"].includes(d.player))).toEqual([]);

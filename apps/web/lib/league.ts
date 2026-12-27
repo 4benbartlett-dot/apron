@@ -1,4 +1,4 @@
-import { getLeagueData, AMENDED_CONTRACTS, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
+import { getLeagueData, AMENDED_CONTRACTS, GUARANTEES, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
 import { WAIVED_FREE_AGENTS, SUPPRESS_DEAD_CAP, RESOLVED_OFFER_SHEETS, PENDING_SIGNINGS } from "@apron/data";
 import {
   SEASON_2026_27,
@@ -31,6 +31,11 @@ import {
   apronTeamSalary,
   teamSalary,
   tradeSalaryForYear,
+  WAIVER_DAYS,
+  daysEarned,
+  outgoingTradeSalary,
+  fullyGuaranteedFrom,
+  securedSalary,
   type BirdStatus,
   type Contract,
   type ContractYear,
@@ -1023,15 +1028,41 @@ const RELEASE_TERMS: Record<string, { guaranteed: number; stretched?: boolean }>
 };
 
 /**
- * What a season still owes a player who is waived before it. A team option
- * nobody has picked up owes nothing: its protection applies only if the team
- * exercised it first (Art. II §4(h)). A player option is owed, in the form
- * of contract that is the usual one (Art. XII §2(a)(A)): Damian Lillard and
- * Bradley Beal were both waived with theirs counted. A mutual option is a
- * player option and a team option together, so it is owed too.
+ * The seasons that aren't fully guaranteed (guarantees.json), by player and
+ * season. A mark says how much is guaranteed and when the rest will be; what a
+ * waive costs or a trade counts on a given day is worked out from it
+ * (`securedSalary`, `outgoingTradeSalary` in the engine).
  */
-function owedIfWaived(y: ContractYear): number {
-  return y.guarantee === "team_option" || y.guarantee === "non_guaranteed" ? 0 : (y.guaranteed ?? y.salary);
+const GUARANTEE_OF = new Map(GUARANTEES.map((g) => [`${normName(g.player)}|${g.season}`, g]));
+
+/** What a one-year veteran minimum pays him, when the season on the sheet is
+ * the two-year figure it counts at (Art. VII §3(f)): his own scale, for the
+ * days it covers. */
+function ownScalePay(c: Contract, y: ContractYear): number | undefined {
+  if (y.leagueYear !== YEAR || c.years.some((x) => x.leagueYear > YEAR)) return undefined;
+  const own = C.minimumSalaries[Math.min(experienceOf(c.playerId), 10)] ?? 0;
+  const share = (c.paidDays ?? SEASON_DAYS) / SEASON_DAYS;
+  if (own <= C.minimumSalaries[2]! || Math.abs(y.salary - C.minimumSalaries[2]! * share) > 1) return undefined;
+  return Math.round(own * share);
+}
+
+function markGuarantees(contracts: Contract[]): Contract[] {
+  return contracts.map((c) => {
+    if (c.deadMoney || c.twoWay) return c;
+    const k = normName(c.playerName);
+    const years = c.years.map((y) => {
+      const g = GUARANTEE_OF.get(`${k}|${y.leagueYear}`);
+      if (!g && y.guarantee !== "non_guaranteed") return y;
+      const pays = g?.pays ?? ownScalePay(c, y);
+      return {
+        ...y,
+        ...(g ? { guaranteed: g.guaranteed, ...(g.fullOn ? { fullOn: g.fullOn } : {}) } : {}),
+        ...(g && !isOption(y) ? { guarantee: g.guaranteed > 0 ? ("partial" as const) : ("non_guaranteed" as const) } : {}),
+        ...(pays ? { pays } : {}),
+      };
+    });
+    return { ...c, years };
+  });
 }
 
 /** A stretch elected in July or August: the guaranteed remainder spread over
@@ -1084,26 +1115,30 @@ function applyReleases(contracts: Contract[]): Contract[] {
     const stated = STATED_RELEASE.get(k);
     const terms = RELEASE_TERMS[k] ?? (stated != null ? { guaranteed: stated } : undefined);
     const stretched = !!terms?.stretched || STRETCHED.has(k);
-    // A team option goes with the contract; every other season is counted.
+    // What each season owed him the day he was let go: all of it, or the part
+    // that was guaranteed, or for this season what he had earned if that was
+    // more. A team option goes with the contract and owes nothing. A
+    // non-guaranteed season nobody had played owes nothing either: Banton,
+    // Malachi Smith, Davison and Dalen Terry each had a team option exercised
+    // on Jun 29 and were cut inside six weeks, and no public page carries a
+    // cent of them.
+    const released = LAST_RELEASE.get(k) ?? "";
     const onSheet = dead.years.filter((y) => y.leagueYear >= YEAR);
     const remaining = onSheet
       .filter((y) => y.guarantee !== "team_option")
-      .map((y) => (isOption(y) ? { ...y, salary: owedIfWaived(y), guarantee: "full" as const, guaranteed: undefined } : y));
+      .map(({ guaranteed: _g, fullOn: _f, pays: _p, ...y }, i, all) => ({
+        ...y,
+        salary: securedSalary(dead, onSheet.find((x) => x.leagueYear === all[i]!.leagueYear)!, released, CALENDAR, WAIVER_DAYS),
+        guarantee: "full" as const,
+      }));
     // Guaranteed total: the curated figure where one exists, else every
-    // remaining season as listed (a stretch of a fully guaranteed deal).
-    // A season the sheet marks non-guaranteed is nothing owed once he is
-    // waived — Banton, Malachi Smith, Davison and Dalen Terry each had a team
-    // option exercised on Jun 29 and were cut inside six weeks; no public
-    // page carries a cent of them. A stated amount (Kam Jones's half) wins.
-    const guaranteed = terms
-      ? terms.guaranteed
-      : remaining.reduce((s, y) => s + owedIfWaived(y), 0);
+    // season's. A stated amount (Kam Jones's half) wins.
+    const guaranteed = terms ? terms.guaranteed : remaining.reduce((s, y) => s + y.salary, 0);
     // Stretched since Sept. 1: this season stays as it was, and the seasons
     // after it are spread (§7(d)(6)(i)(A)). A stated total fills them in order.
-    const released = LAST_RELEASE.get(k) ?? "";
     let left = guaranteed;
     const owed = remaining.map((y) => {
-      const salary = Math.min(owedIfWaived(y), left);
+      const salary = Math.min(y.salary, left);
       left -= salary;
       return { leagueYear: y.leagueYear, salary, guarantee: "full" as const };
     });
@@ -1117,7 +1152,7 @@ function applyReleases(contracts: Contract[]): Contract[] {
         ? [{ leagueYear: YEAR, salary: terms.guaranteed, guarantee: "full" as const }]
         : [];
     } else if (guaranteed !== onSheet.reduce((s, y) => s + y.salary, 0)) {
-      dead.years = remaining.filter((y) => y.guarantee !== "non_guaranteed");
+      dead.years = remaining.filter((y) => y.salary > 0);
     }
     return dead;
   });
@@ -1192,7 +1227,6 @@ const isoPlusDays = (iso: string, n: number) => {
  * signing day included: 174 on opening night, 159 on Nov. 4. */
 const seasonDaysFrom = (iso: string) => seasonDaysLeft(iso, CALENDAR);
 /** A waived player clears waivers 48 hours later and is paid through them. */
-const WAIVER_DAYS = 2;
 
 /** "Signed a 10-day contract with LA Clippers (LAC) via Hardship Provision" —
  * newest signing row per player. Blake Wesley's Oct 29 hardship deal is the
@@ -1498,7 +1532,7 @@ const afterSignings = applySignings(afterClaims);
 // The structured signed-FA feed is authoritative for the newest deals — apply
 // it last so it corrects team/salary from the looser transactions-prose pass.
 const afterSignedFA = applySignedFA(afterSignings.contracts);
-const afterReleases = applyReleases(applySignedOptions(applyInSeasonDeals(afterSignedFA.contracts)));
+const afterReleases = applyReleases(markGuarantees(applySignedOptions(applyInSeasonDeals(afterSignedFA.contracts))));
 const existingIds = new Set(afterReleases.map((c) => c.playerId));
 // Real reported rookie-scale terms (e.g. "Signed a 4 year $66.91 million Rookie
 // Scale contract") supersede our estimated scale numbers.
@@ -1840,7 +1874,10 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
     // What the later seasons do depends on why this one moved. An identity
     // is a fact about THIS season — a likely bonus the sheet left out, or
     // unlikely money it folded in — and says nothing about the next, except
-    // a trade bonus's proration, which lands on every remaining season alike.
+    // a trade bonus's proration, which lands on each remaining season "in
+    // proportion to the percentage of Base Compensation ... protected for lack
+    // of skill" (Art. VII §3(b)(2)). Finney-Smith's two seasons after this one
+    // aren't guaranteed, so all $861,974 is on this one.
     // Only a back-solve is re-spread: the filed first year replaces an assumed
     // one, and the later seasons of the SAME deal scale so the reported total
     // still holds. (Rescaling on an identity reached seasons that were never
@@ -1855,7 +1892,7 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
         // more than once" (Art. XXIV §2(a)(vi)): his next trade adds nothing.
         ...(proration ? { tradeKickerPct: undefined } : {}),
         years: c.years.map((y) =>
-          y.leagueYear === YEAR ? { ...y, salary: v.cap } : y.leagueYear > YEAR && add ? { ...y, salary: y.salary + add } : y,
+          y.leagueYear === YEAR ? { ...y, salary: v.cap } : y.leagueYear > YEAR && add ? { ...y, salary: y.salary + Math.round(add * guaranteedShare(y)) } : y,
         ),
       };
     }
@@ -1875,6 +1912,10 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
     };
   });
 }
+
+/** The part of a season that is guaranteed, from 0 to 1. */
+const guaranteedShare = (y: ContractYear) =>
+  y.salary > 0 ? Math.min(1, (y.guaranteed ?? (y.guarantee === "non_guaranteed" ? 0 : y.salary)) / y.salary) : 0;
 
 /** What applyFiledFutureSalaries replaced. */
 export const ADOPTED_FILINGS_2027: { player: string; team: string; from: number; to: number }[] = [];
@@ -2247,10 +2288,12 @@ function applyAmendedContracts(contracts: Contract[]): Contract[] {
 export const BASE_CONTRACTS: Contract[] = applyAmendedContracts(stampTradeEligibility(stampYearsOfService(applySetOffs(
   applyFiledFutureSalaries(applyFiledSalaries(
     applyIncentives(
-      deemVetMinimums(
-        applyStatedSalaries(
-          [...afterReleases, ...rookiesAfterTrades.contracts, ...STATED_DEAD_CAP].filter(
-            (c) => !(c.deadMoney && SUPPRESSED_DEAD.has(normName(c.playerName))),
+      markGuarantees(
+        deemVetMinimums(
+          applyStatedSalaries(
+            [...afterReleases, ...rookiesAfterTrades.contracts, ...STATED_DEAD_CAP].filter(
+              (c) => !(c.deadMoney && SUPPRESSED_DEAD.has(normName(c.playerName))),
+            ),
           ),
         ),
       ),
@@ -3818,7 +3861,7 @@ export function deadMoneyOf(contracts: Contract[], teamId: string): Contract[] {
 
 /** What waiving a player does to the cap. Only GUARANTEED money becomes dead
  * money — non-guaranteed years and unexercised team options wash out, and a
- * player option is owed (`owedIfWaived`). `straightYears` is the dead-money
+ * player option is owed (`securedSalary`). `straightYears` is the dead-money
  * schedule if you DON'T stretch (the guaranteed years, charged as they were
  * scheduled); `stretch` is the Art. VII §7(d)(6) spread, which from Sept. 1
  * takes in only the seasons after this one, and is null when there are none;
@@ -3832,39 +3875,31 @@ export interface WaiveComputation {
   straightYears: ContractYear[];
   stretch: Stretch | null;
   stretchedYears: ContractYear[];
-  /** Set when this season's salary isn't guaranteed and the season is on: the
-   * days he is owed for (the days he has been paid, plus two on waivers). */
-  earnedDays?: number;
+  /** Set while this season isn't fully guaranteed. `days` is what he will have
+   * been paid for, the two on waivers included; `earned` says that is what he
+   * is owed, rather than the part that was guaranteed. `lastDay` is the last
+   * day he can be waived for less than the whole season. */
+  open?: { guaranteed: number; days: number; earned: boolean; lastDay: string };
 }
-/**
- * This season's charge for waiving a contract whose current year isn't
- * guaranteed. Out of season, nothing. In season, he keeps what he has earned:
- * the share of the salary for the days he has been under contract, through
- * the two days he spends on waivers (Uniform Player Contract ¶16). From Jan.
- * 10, a contract still on a roster is guaranteed for the season.
- */
-function earnedIfWaived(c: Contract, salary: number): { owed: number; days: number } | "guaranteed" | null {
-  if (!IN_SEASON) return null;
-  if (SIM_DATE >= CALENDAR.guaranteeDate) return "guaranteed";
-  const covered = c.paidDays ?? regularSeasonDays(CALENDAR);
-  const served = covered - seasonDaysLeft(SIM_DATE, CALENDAR) + 1;
-  const days = Math.max(0, Math.min(covered, served + WAIVER_DAYS));
-  return { owed: Math.round((salary / covered) * days), days };
-}
+/** The last day this season can be ended for less than all of it. */
+const lastOpenDay = (y: ContractYear) => dayBefore(fullyGuaranteedFrom(y, CALENDAR));
+/** Whether some of a season could still be lost if his contract ended on `day`. */
+export const isOpenOn = (c: Contract, y: ContractYear, day: string = SIM_DATE): boolean =>
+  !c.deadMoney && !isOption(y) && y.salary > 0 && y.guarantee !== "full" && securedSalary(c, y, day, CALENDAR) < y.salary;
+
 export function computeWaive(c: Contract, sheet: Contract[] = []): WaiveComputation {
   const fwd = c.years.filter((y) => y.leagueYear >= YEAR && y.guarantee !== "team_option");
-  let earnedDays: number | undefined;
+  // Each season for what it owes him: see `securedSalary`. He is paid for the
+  // two days he spends on waivers.
   const straightYears: ContractYear[] = fwd.flatMap((y) => {
-    if (y.salary <= 0) return [];
-    const owed = owedIfWaived(y);
-    if (owed > 0) return [{ leagueYear: y.leagueYear, salary: owed, guarantee: "full" as const }];
-    if (y.guarantee !== "non_guaranteed" || y.leagueYear !== YEAR) return [];
-    const earned = earnedIfWaived(c, y.salary);
-    if (earned === "guaranteed") return [{ leagueYear: y.leagueYear, salary: y.salary, guarantee: "full" as const }];
-    if (!earned || earned.owed <= 0) return [];
-    earnedDays = earned.days;
-    return [{ leagueYear: y.leagueYear, salary: earned.owed, guarantee: "full" as const }];
+    const owed = y.salary > 0 ? securedSalary(c, y, SIM_DATE, CALENDAR, WAIVER_DAYS) : 0;
+    return owed > 0 ? [{ leagueYear: y.leagueYear, salary: owed, guarantee: "full" as const }] : [];
   });
+  const now = fwd.find((y) => y.leagueYear === YEAR);
+  const guaranteed = now?.guaranteed ?? 0;
+  const { days } = daysEarned(c, SIM_DATE, CALENDAR, WAIVER_DAYS);
+  const owedNow = straightYears.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+  const open = now && isOpenOn(c, now) ? { guaranteed, days, earned: owedNow > guaranteed, lastDay: lastOpenDay(now) } : undefined;
   const guaranteedTotal = straightYears.reduce((s, y) => s + y.salary, 0);
   const remainingSeasons = fwd.length || 1;
   const otherWaived: Record<string, number> = {};
@@ -3873,7 +3908,7 @@ export function computeWaive(c: Contract, sheet: Contract[] = []): WaiveComputat
       for (const y of d.years) otherWaived[y.leagueYear] = (otherWaived[y.leagueYear] ?? 0) + y.salary;
   const stretch = stretchOn(SIM_DATE, straightYears, remainingSeasons, CALENDAR, C, otherWaived);
   const stretchedYears = stretch ? [...straightYears.filter((y) => y.leagueYear < stretch.from), ...spreadYears(stretch)] : straightYears;
-  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, earnedDays };
+  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, ...(open ? { open } : {}) };
 }
 
 export interface FreeAgent {
@@ -4549,7 +4584,7 @@ export function sessionHardCapLevels(
           // route whenever room covers the whole incoming.
           const absorption =
             Math.max(0, C.salaryCap - (signedPre.get(t.teamId) ?? t.preTradeSalary) - (holds[t.teamId] ?? 0)) +
-            t.outgoingSalary +
+            t.outgoingCapSalary +
             250_000;
           if (matchable > absorption + 1) capAt(t.teamId, "first_apron", rowsEJ);
         }
@@ -4760,16 +4795,18 @@ export function tpeLedger(moves: Move[]): Record<string, TpeSlot[]> {
         }
       }
       const salaryOf = new Map(
-        cs.filter((c) => !c.deadMoney).map((c) => [c.playerId, { s: salaryForYear(c, YEAR), t: c.teamId, n: c.playerName }]),
+        cs.filter((c) => !c.deadMoney).map((c) => [c.playerId, { s: salaryForYear(c, YEAR), sent: outgoingTradeSalary(c, C, m.day === "deadline" ? CALENDAR.tradeDeadline : SIM_DATE), t: c.teamId, n: c.playerName }]),
       );
       const perTeam: Record<string, { out: number; in: number; largest: number; largestName: string }> = {};
       for (const p of m.players) {
         const row = salaryOf.get(p.playerId);
         if (!row || row.t === p.to) continue;
         const from = (perTeam[row.t] ??= { out: 0, in: 0, largest: 0, largestName: "" });
-        from.out += row.s;
-        if (row.s > from.largest) {
-          from.largest = row.s;
+        // Money he isn't guaranteed and hasn't earned makes no exception either
+        // (Art. VII §6(j)(6)): it is measured on what he counts for going out.
+        from.out += row.sent;
+        if (row.sent > from.largest) {
+          from.largest = row.sent;
           from.largestName = row.n;
         }
         const to = (perTeam[p.to] ??= { out: 0, in: 0, largest: 0, largestName: "" });
@@ -4945,18 +4982,14 @@ export function fitExceptionPlan(
   return Object.keys(plan).length ? plan : undefined;
 }
 
-const currentSalaryById = (data: LeagueData, playerId: string) => {
-  const c = data.contracts.find((x) => x.playerId === playerId && !x.deadMoney);
-  return c ? currentSalary(c) : 0;
-};
-
 /**
  * Judge a trade, and where a leg fails as one sum try, in order:
  *
  *   1. a standing traded-player exception, which needs no matching and often
  *      sets no hard cap. This is tried too when the sum matches but the team
  *      may not make it (a player acquired inside two months, a team over the
- *      second apron): a player taken into an exception is matched to nobody;
+ *      second apron, one that would finish over the first apron with more
+ *      than it sent): a player taken into an exception is matched to nobody;
  *   2. the team's players matched in parts (Art. VII §6(j)(1); the engine's
  *      `splitSide`), which costs no exception but caps the team at the first
  *      apron;
@@ -4980,18 +5013,35 @@ export function judgeWithExceptions(data: LeagueData, proposed: Trade, moves: Mo
   const incomingByTeam: Record<string, { playerId: string; salary: number }[]> = {};
   for (const team of trade.teams) incomingByTeam[team] = arriving(team).map((c) => ({ playerId: c.playerId, salary: currentSalary(c) }));
   const cantSum = new Set(asOneSum.violations.flatMap((x) => (NO_SUM.has(x.ruleId) && x.teamId ? [x.teamId] : [])));
+  // A team that takes back more than it sends and would finish over the first
+  // apron (row E). It may still take back what it sent, and an exception can
+  // hold the rest: one that arose this offseason sets no hard cap.
+  const overRowE = new Set(asOneSum.violations.flatMap((x) => (x.ruleId === "hard_cap_first_apron" && x.teamId ? [x.teamId] : [])));
   const largestOut = (team: string) =>
-    Math.max(0, ...trade.players.filter((p) => p.from === team && p.to !== team).map((p) => currentSalaryById(data, p.playerId)));
+    Math.max(
+      0,
+      ...trade.players
+        .filter((p) => p.from === team && p.to !== team)
+        .flatMap((p) => data.contracts.find((c) => c.playerId === p.playerId && !c.deadMoney) ?? [])
+        .map((c) => outgoingTradeSalary(c, C, trade.date)),
+    );
   const ledger = tpeLedger(moves);
   // What a team that can't combine may take back without an exception: one
   // player's worth, and if that isn't enough, nothing.
   const planWith = (ceiling: (team: string) => number) =>
     fitTpePlan(
-      asOneSum.teams.map((t) => (cantSum.has(t.teamId) ? { ...t, maxIncomingAllowed: Math.min(t.maxIncomingAllowed, ceiling(t.teamId)) } : t)),
+      asOneSum.teams.map((t) => ({
+        ...t,
+        maxIncomingAllowed: Math.min(
+          t.maxIncomingAllowed,
+          cantSum.has(t.teamId) ? ceiling(t.teamId) : Infinity,
+          overRowE.has(t.teamId) ? t.outgoingSalary : Infinity,
+        ),
+      })),
       incomingByTeam,
       ledger,
     );
-  const plans = failsMatching(asOneSum) || cantSum.size ? [planWith(largestOut), ...(cantSum.size ? [planWith(() => 0)] : [])] : [];
+  const plans = failsMatching(asOneSum) || cantSum.size || overRowE.size ? [planWith(largestOut), ...(cantSum.size ? [planWith(() => 0)] : [])] : [];
   for (const plan of plans) {
     if (!plan) continue;
     const withTpe = validateTrade(data, { ...proposed, tpeUse: plan, oneSum: true }, C);

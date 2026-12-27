@@ -139,13 +139,11 @@ describe("the options on the contract sheet", () => {
     }
   });
 
-  it("a partial guarantee is less than the option, and only on one", () => {
-    const partial = [...active.values()].flatMap((c) => c.years.filter((y) => y.guaranteed != null).map((y) => ({ who: c.playerName, y })));
-    expect(partial.map((p) => p.who).sort()).toEqual(["Bradley Beal", "Buddy Hield", "Kristaps Porziņģis"]);
-    for (const { who, y } of partial) {
-      expect(isOption(y), who).toBe(true);
-      expect(y.guaranteed!, who).toBeLessThan(y.salary);
-    }
+  // Seasons that aren't options are in guarantees.test.ts.
+  it("a partly guaranteed option is guaranteed for less than its salary", () => {
+    const partial = [...active.values()].flatMap((c) => c.years.filter((y) => isOption(y) && y.guaranteed != null).map((y) => ({ who: c.playerName, y })));
+    expect(partial.map((p) => p.who).sort()).toEqual(["Alijah Martin", "Bradley Beal", "Buddy Hield", "Dorian Finney-Smith", "Kristaps Porziņģis", "Landry Shamet"]);
+    for (const { who, y } of partial) expect(y.guaranteed!, who).toBeLessThan(y.salary);
   });
 
   it("an option in a player's signing row is on the sheet, with the holder it names", () => {

@@ -26,7 +26,7 @@ The data's date is ${DATA_AS_OF}, in the \`${SIM_PHASE}\` phase. A date-dependen
 
 ${LEAGUE_PHASES.map((p) => `- \`${p}\`: ${phaseStarts(CALENDAR)[p]}`).join("\n")}
 
-Other dates: contracts guarantee ${CALENDAR.guaranteeDate}; Bird re-signs above 120% become tradeable ${CALENDAR.jan15}; trade deadline ${CALENDAR.tradeDeadline}; playoff-eligibility waiver deadline ${CALENDAR.playoffWaiverDeadline}; regular season ends ${CALENDAR.regularSeasonEnd}.
+Other dates: contracts guarantee ${CALENDAR.guaranteeDate} (a waiver takes two days, so the last day to waive a player for less than his full salary is January 7, and from January 8 all of his salary counts in a trade); Bird re-signs above 120% become tradeable ${CALENDAR.jan15}; trade deadline ${CALENDAR.tradeDeadline}; playoff-eligibility waiver deadline ${CALENDAR.playoffWaiverDeadline}; regular season ends ${CALENDAR.regularSeasonEnd}.
 
 ## ${YEAR} money lines
 

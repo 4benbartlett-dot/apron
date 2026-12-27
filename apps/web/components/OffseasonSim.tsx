@@ -16,8 +16,9 @@ import {
   type Trade,
   type TeamTradeSummary,
   type MechanismId,
+  outgoingTradeSalary,
 } from "@apron/cba-engine";
-import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, isOption, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, judgeWithExceptions, EXCEPTION_LABEL, type ExceptionPlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
+import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, isOption, isOpenOn, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, judgeWithExceptions, EXCEPTION_LABEL, type ExceptionPlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
 import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEgg, rockCrackEgg, subwayEgg, chalkTossEgg, hawkDiveEgg, cigarEgg, swarmEgg, stampedeEgg, summitEgg, assemblyLineEgg, lightYearsEgg, launchEgg, brickyardEgg, theWallEgg, premiereEgg, gritGrindEgg, whiteHotEgg, antlersEgg, northernLightsEgg, beadThrowEgg, bingBongEgg, finaleEgg, bellTollEgg, valleySunriseEgg, dameTimeEgg, theNorthEgg, theRiffEgg, blossomsEgg, perfectionEgg, lotteryEgg, freezeEgg, auditEgg, commissionerEgg, heistEgg, complianceEgg, forfeitEgg, caseFileEgg, fourBouncesEgg, hornEgg, taffyEgg } from "@/components/teamEggs";
 import { forfeituresOf, rulingDateLabel } from "@apron/data";
 import { monitoringOn } from "@/lib/teamPage";
@@ -867,7 +868,7 @@ export default function OffseasonSim() {
       out.push(
         `${teamMeta(dest).name} is over the second apron — a second-apron team may not acquire a player by sign-and-trade (§2(e) row C).`,
       );
-    const post = lg.teamSalary(dest) + (t?.incomingSalary ?? stStage.salary) - (t?.outgoingSalary ?? 0);
+    const post = lg.teamSalary(dest) + (t?.incomingSalary ?? stStage.salary) - (t?.outgoingCapSalary ?? 0);
     if (post > C.firstApron + 1)
       out.push(
         `A sign-and-trade hard-caps ${teamMeta(dest).name} at the first apron — this deal leaves them at ${fmtM(post)}, over ${fmtM(C.firstApron)} (§2(e) row C). Send out more salary.`,
@@ -1786,7 +1787,7 @@ function TeamColumn({
             <Term
               key={y.year}
               k="committed_salary"
-              extra={`${y.year}: ${fmtFull(y.salary)} committed across ${y.players} players${y.options ? `, ${fmtFull(y.options)} of it in options still to be decided` : ""} (projected cap ${fmtM(y.cap)}).`}
+              extra={`${y.year}: ${fmtFull(y.salary)} committed across ${y.players} players${y.options ? `, ${fmtFull(y.options)} of it in options still to be decided` : ""}${y.open ? `, ${fmtFull(y.open)} of it not guaranteed yet` : ""} (projected cap ${fmtM(y.cap)}).`}
               className="block bg-[var(--panel-2)]/40 px-1.5 py-1.5 text-center"
             >
               <div className="label !text-[9px]">’{y.year.slice(2)}</div>
@@ -1902,6 +1903,7 @@ function TeamColumn({
                     <span className="rounded-[3px] px-1 py-px text-[8.5px] font-bold tracking-[0.05em]" style={{ color: "var(--tier-taxpayer)", background: "color-mix(in srgb, var(--tier-taxpayer) 12%, transparent)" }}>VETO</span>
                   </Term>
                 )}
+                <GuaranteeTag c={c} day={tradeDate} />
                 {stagedSt && c.playerId === stagedSt.playerId && (
                   <span className="rounded-[3px] px-1 py-px text-[8.5px] font-bold tracking-[0.05em]" style={{ color: "var(--accent-ink)", background: "color-mix(in srgb, var(--accent) 14%, transparent)" }} title="Staged sign-and-trade — re-signs at this rate and must be dealt away">S&T</span>
                 )}
@@ -2949,6 +2951,27 @@ function ExtendDrawer({
   );
 }
 
+/** A mark beside a player some of whose salary this season could still be
+ * lost: how much is guaranteed, what a waive or a trade on `day` counts, and
+ * when all of it is his. */
+function GuaranteeTag({ c, day }: { c: Contract; day: string }) {
+  const y = c.years.find((x) => x.leagueYear === YEAR_STR);
+  if (!y || !isOpenOn(c, y, day)) return null;
+  const { open, straightYears } = computeWaive(c);
+  const owed = straightYears.find((x) => x.leagueYear === YEAR_STR)?.salary ?? 0;
+  return (
+    <Term
+      k="not_guaranteed"
+      extra={`${c.playerName}: ${y.guaranteed ? `${fmtFull(y.guaranteed)} of his ${fmtFull(y.pays ?? y.salary)} is guaranteed` : `none of his ${fmtFull(y.pays ?? y.salary)} is guaranteed`}. Waived today, he is owed ${fmtFull(owed)}. Traded today, he counts for ${fmtFull(outgoingTradeSalary(c, C, day))} going out.${open ? ` After ${shortDate(open.lastDay)} it is all his.` : ""}`}
+      className="shrink-0"
+    >
+      <span className="rounded-[3px] px-1 py-px text-[8.5px] font-bold tracking-[0.05em]" style={{ color: "var(--muted)", background: "color-mix(in srgb, var(--muted) 14%, transparent)" }}>
+        {y.guaranteed ? "PARTLY GTD" : "NOT GTD"}
+      </span>
+    </Term>
+  );
+}
+
 /** Waive a player: convert a guaranteed contract into dead money, with an
  * optional stretch (Art. VII §7) spreading the money over 2×seasons+1 years.
  * A non-guaranteed contract is a clean cut. computeWaive() is the shared source
@@ -2976,6 +2999,7 @@ function WaiveDrawer({
   const spread = stretch ? w.stretch : null;
   const schedule = spread ? w.stretchedYears : w.straightYears;
   const option = contract.years.find((y) => y.leagueYear > YEAR_STR && isOption(y));
+  const laterOpen = contract.years.filter((y) => y.leagueYear > YEAR_STR && isOpenOn(contract, y));
   const thisYear = schedule.find((y) => y.leagueYear === YEAR_STR)?.salary ?? 0;
   const scheduleTotal = schedule.reduce((s, y) => s + y.salary, 0);
   const stretchIllegal = !!spread && !spread.legal;
@@ -3007,12 +3031,24 @@ function WaiveDrawer({
         <div className="mb-1 text-base font-semibold">{playerName}</div>
         <div className="mb-4 text-xs text-[var(--muted)]">
           current {fmtM(current)} · {w.remainingSeasons}yr left ·{" "}
-          {w.earnedDays != null ? `not guaranteed · owed ${fmtFull(w.guaranteedTotal)}` : `guaranteed ${fmtM(w.guaranteedTotal)}`}
+          {w.open ? `owed ${fmtFull(w.guaranteedTotal)} if waived today` : `guaranteed ${fmtM(w.guaranteedTotal)}`}
         </div>
-        {w.earnedDays != null && (
-          <div className="mb-4 rounded-md border border-[var(--border)] bg-[var(--panel-2)] p-3 text-[12.5px] leading-snug text-[var(--muted)]">
-            This contract isn&apos;t guaranteed, so waiving {playerName} costs only what he has earned: {w.earnedDays} days
-            of the season, counting the two he spends on waivers. From Jan. 10 it would be guaranteed in full.
+        {((w.open && !noDead) || laterOpen.length > 0) && (
+          <div className="mb-4 space-y-1.5 rounded-md border border-[var(--border)] bg-[var(--panel-2)] p-3 text-[12.5px] leading-snug text-[var(--muted)]">
+            {w.open && !noDead && (
+              <p>
+                {!w.open.earned
+                  ? `${fmtFull(w.open.guaranteed)} of this season is guaranteed. He hasn't earned that much yet, so it is what waiving ${playerName} costs.`
+                  : `${w.open.guaranteed > 0 ? `Only ${fmtFull(w.open.guaranteed)} of this season is guaranteed, and he has earned more than that` : "This season isn't guaranteed"}, so waiving ${playerName} costs what he has earned: ${w.open.days} days of pay, counting the two he spends on waivers.`}{" "}
+                After {shortDate(w.open.lastDay)} he would be owed all of it.
+              </p>
+            )}
+            {laterOpen.map((y) => (
+              <p key={y.leagueYear}>
+                {y.guaranteed ? `${fmtFull(y.guaranteed)} of his ${fmtM(y.salary)} for ${y.leagueYear} is guaranteed` : `His ${fmtM(y.salary)} for ${y.leagueYear} isn't guaranteed`}
+                {y.fullOn ? ` until ${shortDate(y.fullOn)}` : " yet"}, so {y.guaranteed ? "that is what he is owed for it" : "nothing is owed for it"}.
+              </p>
+            ))}
           </div>
         )}
 
@@ -3040,11 +3076,13 @@ function WaiveDrawer({
             <div className="mb-2 text-[11px] leading-snug text-[var(--muted)]">
               {spread
                 ? `Art. VII §7(d)(6): ${spread.from > YEAR_STR ? "this season's salary stays, and " : ""}the ${fmtM(spread.amount)} ${spread.from > YEAR_STR ? "after it" : "guaranteed"} spreads evenly over ${spread.years} seasons (2 × ${spread.seasons} + 1).`
-                : `The ${fmtM(w.guaranteedTotal)} guaranteed stays on the books as it was scheduled.${w.stretch ? "" : " Since September 1 a stretch can only spread the seasons after this one, and nothing is owed for those."}`}
+                : `The ${fmtM(w.guaranteedTotal)} ${w.open ? "he is owed" : "guaranteed"} stays on the books as it was scheduled.${w.stretch ? "" : " Since September 1 a stretch can only spread the seasons after this one, and nothing is owed for those."}`}
               {option &&
                 (option.guarantee === "team_option"
                   ? ` His ${option.leagueYear} team option goes with the contract: nothing is owed for it.`
-                  : ` His ${option.leagueYear} ${option.guarantee.replace("_", " ")} is owed as if he had picked it up${option.guaranteed != null ? `, up to the ${fmtM(option.guaranteed)} that is guaranteed` : ""}.`)}
+                  : option.guaranteed === 0
+                    ? ` Nothing of his ${option.leagueYear} ${option.guarantee.replace("_", " ")} is guaranteed, so nothing is owed for it.`
+                    : ` His ${option.leagueYear} ${option.guarantee.replace("_", " ")} is owed as if he had picked it up${option.guaranteed != null ? `, up to the ${fmtM(option.guaranteed)} that is guaranteed` : ""}.`)}
             </div>
 
             <div className="mb-3 rounded-md border border-[var(--border)] bg-[var(--panel-2)] p-2 text-xs">

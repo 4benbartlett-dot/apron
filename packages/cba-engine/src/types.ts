@@ -9,6 +9,7 @@
 
 export type GuaranteeType =
   | "full"
+  /** Some of the season is guaranteed: `guaranteed` says how much. */
   | "partial"
   | "non_guaranteed"
   | "team_option"
@@ -24,9 +25,18 @@ export interface ContractYear {
   /** Base salary / cap hit for this league year, in dollars. */
   salary: number;
   guarantee: GuaranteeType;
-  /** How much of a player option's salary is guaranteed, when it isn't all of
-   * it: $3,136,364 of Buddy Hield's $10,097,560. Omitted = all of it. */
+  /** How much of the season is guaranteed, when it isn't all of it: $2,000,000
+   * of Duncan Robinson's $15,992,957, $3,136,364 of Buddy Hield's $10,097,560
+   * player option. Omitted = all of it, or none on a `non_guaranteed` season. */
   guaranteed?: number;
+  /** The first day (ISO) the rest becomes guaranteed if he is still under
+   * contract, where the contract sets one. This season has a day of its own
+   * for everybody (`seasonGuaranteedFrom`), so it is here only when earlier. */
+  fullOn?: string;
+  /** What the season pays him, when that is more than it counts for: a
+   * one-year veteran minimum counts at the two-year figure and the league pays
+   * the rest (Art. VII §3(f)). What he has earned is a share of this. */
+  pays?: number;
   /**
    * Performance bonuses excluded from Salary under Art. VII §3(d). They are
    * not part of ordinary Team Salary, but Art. VII §2(e)(1)(i) adds them back
@@ -35,8 +45,9 @@ export interface ContractYear {
   excludedPerformanceBonus?: number;
   /**
    * Salary value for traded-player-exception matching when the CBA deems a
-   * different amount than the cap hit, e.g. unearned non-guaranteed money under
-   * Art. VII §6(j)(6). Omitted = use `salary`.
+   * different amount than the cap hit. Omitted = use `salary`. Money that isn't
+   * guaranteed is not written here: it changes by the day, and only for the
+   * team sending the player (`outgoingTradeSalary`).
    */
   tradeSalary?: number;
   /** Informational bonus split for max/SRPE helpers. `salary` should still be
@@ -227,7 +238,9 @@ export interface LeagueCalendar extends SeasonCalendar {
    * §8(d)(ii)), and from here through the deadline the minimum-player
    * aggregation limit is off (§6(j)(4)(ii)). */
   dec15: string;
-  /** Jan. 10: every contract still on a roster is guaranteed for the season. */
+  /** Jan. 10: every contract still on a roster is guaranteed for the season.
+   * A waiver takes two days, so the last day to act is Jan. 7
+   * (`seasonGuaranteedFrom`). */
   guaranteeDate: string;
   /** Jan. 15: over-the-cap Bird re-signs above 120% become tradeable (§8(d)(iii)). */
   jan15: string;
@@ -407,6 +420,12 @@ export interface TeamTradeSummary {
    * matching), and which exception. */
   exceptionAbsorbed?: number;
   exceptionUsed?: AssignmentException;
+  /** Players sent out who counted for less than their salary, because some of
+   * it isn't guaranteed yet (§6(j)(6)). `outgoingSalary` is less than the
+   * salaries on the sheet add up to by the difference. `fullFrom` is the day
+   * all of it would count; absent after the season, when waiting changes
+   * nothing. */
+  notGuaranteed?: { name: string; salary: number; counts: number; fullFrom?: string }[];
   /** Set when the side only works as several exceptions used together (Art.
    * VII §6(j)(1)): who was matched against whom, and each part's limit. Then
    * `maxIncomingAllowed` is the parts' limits added up. */

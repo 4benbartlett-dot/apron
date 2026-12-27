@@ -334,7 +334,7 @@ describe("a rest-of-season signing with no term on the row", () => {
     const porter = signed("Kevin Porter Jr.")!;
     expect(porter.teamId).toBe("ORL");
     expect(porter.paidDays).toBe(138);
-    expect(thisYear("Kevin Porter Jr.")).toMatchObject({ salary: 2_431_769, guarantee: "non_guaranteed" });
+    expect(thisYear("Kevin Porter Jr.")).toMatchObject({ salary: 2_431_769, guarantee: "partial", guaranteed: 350_000 });
     expect(thisYear("Kevin Porter Jr.")!.salary).toBe(Math.round((C.minimumSalaries[6]! / 174) * 138));
     const next = porter.years.filter((y) => y.leagueYear > YEAR);
     expect(next.map((y) => y.leagueYear)).toEqual(["2027-28"]);

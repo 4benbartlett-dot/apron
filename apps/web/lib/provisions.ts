@@ -92,6 +92,15 @@ export const PROVISIONS: Provision[] = [
     text: "no more than one (1) of such Traded Players may be a Minimum Traded Player",
   },
   {
+    id: "not-guaranteed",
+    cite: "Art. VII §6(j)(6)",
+    name: "A salary that isn't guaranteed yet",
+    group: "Trades",
+    plain:
+      "A player whose contract isn't fully guaranteed counts, for the team sending him, for what he has earned so far or the part that is guaranteed, whichever is more. The team getting him counts all of it. From January 8 to the end of the regular season he counts in full for both.",
+    text: "a Traded Player’s Salary shall be deemed reduced by the amount of the player’s unearned Base Compensation that, at the time of the trade, is not fully protected for lack of skill and injury or illness",
+  },
+  {
     id: "poison-pill",
     cite: "Art. VII §8(g)",
     name: "A rookie extension that hasn't started",
@@ -305,6 +314,7 @@ const BY_RULE: Record<string, string> = {
   no_aggregate: "two-month-aggregation",
   minimum_traded_player_aggregation: "minimum-aggregation",
   poison_pill_incoming_value: "poison-pill",
+  not_guaranteed_outgoing: "not-guaranteed",
 };
 
 /** Which freeze a `trade_eligibility` check is, read off its citation. Most

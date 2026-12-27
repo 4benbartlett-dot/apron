@@ -19,7 +19,8 @@ import {
 } from "./derive";
 import { maxIncomingSalary, splitSide, type SidePiece } from "./matching";
 import { poisonPillValues } from "./provisions";
-import { postSeasonWindow, tradeTimingOn } from "./constants/calendar";
+import { isLeagueCalendar, postSeasonWindow, tradeTimingOn } from "./constants/calendar";
+import { fullyGuaranteedFrom, outgoingTradeSalary } from "./guarantees";
 
 /** Dollar tolerance for floating-point / rounding wobble in comparisons. */
 const EPSILON = 1;
@@ -123,6 +124,8 @@ const CITE = {
     "2023 CBA Art. VII §2(e), row H — a team may not use an Aggregated Standard Traded Player Exception if its post-trade Apron Team Salary exceeds the second apron.",
   secondApronCash:
     "2023 CBA Art. VII §2(e), row I — paying cash in a trade hard-caps a team at the second apron and is barred if post-trade Apron Team Salary would exceed it.",
+  notGuaranteed:
+    "2023 CBA Art. VII §6(j)(6) — for matching, a traded player's salary leaves out what he has not earned and is not guaranteed; from January 8 through the last day of the Regular Season all of it counts.",
   poisonPill:
     "2023 CBA Art. VII §8(g) — only for whether the acquiring team has Room, a rookie-scale extension's current salary is deemed the average of it and the extension's salaries.",
   noMinimumAggregate:
@@ -254,6 +257,8 @@ interface TeamLegs {
   incomingRoomSalaries: number[];
   /** Incoming players in the poison-pill window, for the explanation. */
   poisonPillPlayers: { name: string; actual: number; room: number }[];
+  /** Players sent out who count for less than their salary (§6(j)(6)). */
+  notGuaranteed: NonNullable<TeamTradeSummary["notGuaranteed"]>;
   outgoingCapSalaries: number[];
   incomingCapSalaries: number[];
   outgoingMinimumFlags: boolean[];
@@ -288,6 +293,7 @@ function legsFor(
   const incomingPlayerIds: string[] = [];
   const incomingRoomSalaries: number[] = [];
   const poisonPillPlayers: TeamLegs["poisonPillPlayers"] = [];
+  const notGuaranteed: TeamLegs["notGuaranteed"] = [];
   const outgoingCapSalaries: number[] = [];
   const incomingCapSalaries: number[] = [];
   const outgoingMinimumFlags: boolean[] = [];
@@ -309,11 +315,18 @@ function legsFor(
     const capSalary = salaryForYear(contract, ly);
     const tradeSalary = tradeSalaryForYear(contract, ly);
     if (m.from === teamId) {
+      // Money he hasn't earned and isn't guaranteed doesn't count (§6(j)(6)).
+      const sent = outgoingTradeSalary(contract, c, trade.date);
+      if (sent < tradeSalary - EPSILON) {
+        const y = contract.years.find((x) => x.leagueYear === ly)!;
+        const fullFrom = isLeagueCalendar(c.calendar) && !postSeasonWindow(trade.date, c) ? fullyGuaranteedFrom(y, c.calendar) : undefined;
+        notGuaranteed.push({ name: contract.playerName, salary: tradeSalary, counts: sent, ...(fullFrom ? { fullFrom } : {}) });
+      }
       // Base-Year Compensation: the sending team's outgoing value is reduced.
       const outValue =
         contract.bycPriorSalary != null
-          ? Math.max(tradeSalary * 0.5, contract.bycPriorSalary)
-          : tradeSalary;
+          ? Math.max(sent * 0.5, contract.bycPriorSalary)
+          : sent;
       outgoingPlayerIds.push(m.playerId);
       outgoingPlayerSalaries.push(outValue);
       outgoingCapSalaries.push(capSalary);
@@ -349,6 +362,7 @@ function legsFor(
     incomingPlayerIds,
     incomingRoomSalaries,
     poisonPillPlayers,
+    notGuaranteed,
     outgoingCapSalaries,
     incomingCapSalaries,
     outgoingMinimumFlags,
@@ -391,6 +405,7 @@ export function validateTrade(
       incomingPlayerIds,
       incomingRoomSalaries,
       poisonPillPlayers,
+      notGuaranteed,
       outgoingCapSalaries,
       incomingCapSalaries,
       outgoingMinimumFlags,
@@ -440,7 +455,7 @@ export function validateTrade(
     const matchTier: ApronTier = capTier === "below_cap" ? "below_cap" : preTier;
 
     const allowance = post > c.firstApron + EPSILON ? 0 : c.tradeMatch.addOn;
-    let match = maxIncomingSalary(outgoingSalary, matchTier, capRoom, c, { addOn: allowance });
+    let match = maxIncomingSalary(outgoingSalary, matchTier, capRoom, c, { addOn: allowance, leaving: outgoingCapSalary });
     // A below-cap team may absorb into Room or match like an over-cap team.
     // Only the Room path sees the §8(g) poison-pill value; if that path no
     // longer fits, the team can still match at the actual salaries.
@@ -463,6 +478,22 @@ export function validateTrade(
           ? `${pp.name} is in the poison-pill window and ${teamId} is absorbing him into cap room, so he counts at ${fmt(pp.room)} (his current and extension salaries averaged), not his ${fmt(pp.actual)}.`
           : `${pp.name} is in the poison-pill window, but ${teamId} is matching salaries rather than using cap room, so he counts at his actual ${fmt(pp.actual)}.`,
         citation: CITE.poisonPill,
+      });
+    }
+
+    // Said on both sides of the ruling: the total a team "sends" is then less
+    // than the salaries on its sheet add up to.
+    const sentShort = notGuaranteed.map((p) => `${p.name} counts for ${fmt(p.counts)} of his ${fmt(p.salary)}`).join(", and ");
+    const whyShort = window
+      ? "after the Regular Season a trade counts next season's salary, and only the part that is guaranteed"
+      : `the rest isn't guaranteed yet (from ${shortDate(notGuaranteed.map((p) => p.fullFrom ?? "").sort().at(-1) ?? "")} all of it would count)`;
+    if (notGuaranteed.length) {
+      checks.push({
+        ruleId: "not_guaranteed_outgoing",
+        ok: true,
+        teamId,
+        reason: `${sentShort} going out of ${teamId}: ${whyShort}.`,
+        citation: CITE.notGuaranteed,
       });
     }
 
@@ -626,6 +657,7 @@ export function validateTrade(
       maxIncomingAllowed: maxIncoming,
       matchingRule: pieces ? "expanded_split" : match.rule,
       ...(pieces ? { pieces } : {}),
+      ...(notGuaranteed.length ? { notGuaranteed } : {}),
       ...(tpeAbsorbed > 0 ? { tpeAbsorbed } : {}),
       ...(viaException && exceptionAbsorbed > 0 ? { exceptionAbsorbed, exceptionUsed: viaException.exception } : {}),
     });
@@ -706,7 +738,7 @@ export function validateTrade(
             outgoingSalary,
           )} sent out (${match.ruleLabel}${allowanceNote}), but is acquiring ${fmt(
             matchable,
-          )}${tpeAbsorbed > 0 ? " outside its TPE" : exceptionAbsorbed > 0 ? " outside its exception" : ""} — over by ${fmt(matchable - match.maxIncoming)}.${triedParts}`,
+          )}${tpeAbsorbed > 0 ? " outside its TPE" : exceptionAbsorbed > 0 ? " outside its exception" : ""} — over by ${fmt(matchable - match.maxIncoming)}.${triedParts}${sentShort ? ` ${sentShort}: ${whyShort}.` : ""}`,
       citation: isApronTeam ? CITE.apronMatching : CITE.matching,
     });
 

@@ -18,15 +18,15 @@ function contract(years: Contract["years"], over: Partial<Contract> = {}): Contr
   return { playerId: "test01", playerName: "Test Player", teamId: "BOS", years, ...over };
 }
 
-import { regularSeasonDays, seasonDaysLeft } from "@apron/cba-engine";
+import { regularSeasonDays, seasonDaysLeft, seasonGuaranteedFrom } from "@apron/cba-engine";
 import { CALENDAR, IN_SEASON, SIM_DATE } from "@/lib/league";
 
 /** The share of a season's non-guaranteed salary a player keeps if waived on
- * the sim's day: nothing out of season, all of it from Jan. 10, and otherwise
+ * the sim's day: nothing out of season, all of it from Jan. 8, and otherwise
  * the days he has been paid for plus two on waivers (see computeWaive). */
 const earnedShare = () => {
   if (!IN_SEASON) return 0;
-  if (SIM_DATE >= CALENDAR.guaranteeDate) return 1;
+  if (SIM_DATE >= seasonGuaranteedFrom(CALENDAR)) return 1;
   const days = regularSeasonDays(CALENDAR);
   return Math.min(days, days - seasonDaysLeft(SIM_DATE, CALENDAR) + 1 + 2) / days;
 };
@@ -113,11 +113,11 @@ describe("computeWaive — dead money + stretch (Art. VII §7)", () => {
   });
 
   it("a contract signed in season is paid by its own days: three if he is cut the day he signs", () => {
-    if (!IN_SEASON || SIM_DATE >= CALENDAR.guaranteeDate) return;
+    if (!IN_SEASON || SIM_DATE >= seasonGuaranteedFrom(CALENDAR)) return;
     const left = seasonDaysLeft(SIM_DATE, CALENDAR);
     const salary = 1_000_000;
     const w = computeWaive({ ...contract([{ leagueYear: "2026-27", salary, guarantee: "non_guaranteed" }]), paidDays: left });
-    expect(w.earnedDays).toBe(Math.min(left, 3));
+    expect(w.open?.days).toBe(Math.min(left, 3));
     expect(w.guaranteedTotal).toBe(Math.round((salary / left) * Math.min(left, 3)));
   });
 

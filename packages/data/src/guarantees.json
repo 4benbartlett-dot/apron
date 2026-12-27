@@ -1,0 +1,559 @@
+{
+  "note": "Seasons that are not fully guaranteed. One entry per player and season: `guaranteed` is how much of it is his whatever happens, and `fullOn` is the first day the rest is guaranteed if he is still under contract, where the contract sets one. This season needs no `fullOn` unless the contract's own day comes sooner: everyone still under contract on January 8 is owed all of it (Uniform Player Contract ¶16(a)(iii)(B), and two days on waivers). `pays` is what the season pays him when that is more than it counts for and his years of service are not on file. Team options are not listed: one nobody has picked up is owed nothing (Art. II §4(h)). `notApplied` lists the players an outside page shows as not guaranteed who are, each with the reason. An entry can stay after its date passes or the player is waived: what a season owes is worked out for the day in question.",
+  "seasons": [
+    {
+      "player": "Mouhamed Gueye",
+      "team": "ATL",
+      "season": "2026-27",
+      "guaranteed": 0,
+      "why": "Non-guaranteed until the league-wide date (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Craig Porter Jr.",
+      "team": "CLE",
+      "season": "2026-27",
+      "guaranteed": 0,
+      "why": "Non-guaranteed until the league-wide date (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Justin Champagnie",
+      "team": "WAS",
+      "season": "2026-27",
+      "guaranteed": 0,
+      "why": "Non-guaranteed until the league-wide date (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Anthony Gill",
+      "team": "WAS",
+      "season": "2026-27",
+      "guaranteed": 0,
+      "why": "Non-guaranteed until the league-wide date (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Micah Potter",
+      "team": "POR",
+      "season": "2026-27",
+      "guaranteed": 0,
+      "why": "Non-guaranteed (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026; Spotrac's and SalarySwish's Portland pages agree). The sheet read his Portland deal as guaranteed."
+    },
+    {
+      "player": "Duncan Robinson",
+      "team": "DET",
+      "season": "2026-27",
+      "guaranteed": 2000000,
+      "why": "$2,000,000 of $15,992,957 (SalarySwish, Dec 26, 2026; Spotrac's upcoming-decisions page, Dec 26, 2026 has the rest due on Jan 10). The Hoops Rumors list (Dec 24, 2026) has him as not fully guaranteed and leaves the amount out: he has earned more than that already."
+    },
+    {
+      "player": "Georges Niang",
+      "team": "GSW",
+      "season": "2026-27",
+      "guaranteed": 1838009,
+      "why": "$1,838,009 of the $3,876,529 he is paid (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Charles Bassey",
+      "team": "GSW",
+      "season": "2026-27",
+      "guaranteed": 1400000,
+      "why": "$1,400,000 of the $2,845,883 he is paid (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Brandon Williams",
+      "team": "GSW",
+      "season": "2026-27",
+      "guaranteed": 1400000,
+      "why": "$1,400,000 of the $2,625,627 he is paid (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Isaiah Crawford",
+      "team": "HOU",
+      "season": "2026-27",
+      "guaranteed": 1154325,
+      "why": "$1,154,325 of $2,449,421 (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Jae'Sean Tate",
+      "team": "HOU",
+      "season": "2026-27",
+      "guaranteed": 1039669,
+      "why": "$1,039,669 of the $3,066,143 he is paid (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Myron Gardner",
+      "team": "MIA",
+      "season": "2026-27",
+      "guaranteed": 500000,
+      "why": "$500,000 of $2,150,917 (SalarySwish, Dec 26, 2026). The Hoops Rumors list (Dec 24, 2026) has him as not fully guaranteed and leaves the amount out: he has earned more than that already."
+    },
+    {
+      "player": "Trey Lyles",
+      "team": "MIN",
+      "season": "2026-27",
+      "guaranteed": 1500000,
+      "pays": 3876529,
+      "why": "$1,500,000 of the $3,876,529 he is paid, the minimum for ten years or more (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026). `pays` is stated because his seasons are not in experience.json."
+    },
+    {
+      "player": "Trendon Watford",
+      "team": "NOP",
+      "season": "2026-27",
+      "guaranteed": 500000,
+      "fullOn": "2026-12-30",
+      "why": "$500,000 of the $2,845,883 he is paid until Dec 30, 2026, when the rest is guaranteed (Hoops Rumors, \"Early NBA Salary Guarantee Dates For 2026/27\"; Spotrac's upcoming-decisions page, Dec 26, 2026)."
+    },
+    {
+      "player": "Jabari Walker",
+      "team": "PHI",
+      "season": "2026-27",
+      "guaranteed": 250000,
+      "why": "$250,000 of $2,584,539 (SalarySwish, Dec 26, 2026). The Hoops Rumors list (Dec 24, 2026) has him as not fully guaranteed and leaves the amount out: he has earned more than that already."
+    },
+    {
+      "player": "Mo Bamba",
+      "team": "UTA",
+      "season": "2026-27",
+      "guaranteed": 500000,
+      "why": "$500,000 of $3,506,659 (Hoops Rumors, \"Early NBA Salary Guarantee Dates For 2026/27\"). The Hoops Rumors list (Dec 24, 2026) has him as not fully guaranteed and leaves the amount out: he has earned more than that already."
+    },
+    {
+      "player": "Kevin Porter Jr.",
+      "team": "ORL",
+      "season": "2026-27",
+      "guaranteed": 350000,
+      "why": "$350,000 of his rest-of-season minimum (Hoops Rumors, \"2026/27 Non-Guaranteed Contracts By Team\", updated Dec 24, 2026)."
+    },
+    {
+      "player": "Bruce Thornton",
+      "team": "HOU",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-30",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Isaiah Crawford",
+      "team": "HOU",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-07-01",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Jaden Bradley",
+      "team": "TOR",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-07-01",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Chaz Lanier",
+      "team": "DET",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-29",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Dorian Finney-Smith",
+      "team": "ATL",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-29",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026; Sports Illustrated on his four-year Houston contract, whose first two seasons are the guaranteed ones)."
+    },
+    {
+      "player": "Duncan Robinson",
+      "team": "DET",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2028-01-10",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "John Collins",
+      "team": "DET",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-28",
+      "why": "Nothing is guaranteed yet (Yardbarker on the three-year contract, Jul 2026; Spotrac's upcoming-decisions page, Dec 26, 2026)."
+    },
+    {
+      "player": "Khalifa Diop",
+      "team": "CLE",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026; Spotrac's guarantee column agrees). No date is reported."
+    },
+    {
+      "player": "Moussa Cisse",
+      "team": "DAL",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026; Spotrac's guarantee column agrees). No date is reported."
+    },
+    {
+      "player": "Myron Gardner",
+      "team": "MIA",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-07-15",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Ryan Kalkbrenner",
+      "team": "CHA",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-29",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Sion James",
+      "team": "CHA",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-07-15",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Will Richard",
+      "team": "GSW",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2028-01-10",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Jordan Miller",
+      "team": "LAC",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-07-15",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026; Spotrac's guarantee column agrees)."
+    },
+    {
+      "player": "Noah Penda",
+      "team": "ORL",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026; Spotrac's guarantee column agrees). It becomes guaranteed three days after the July 2027 moratorium, whose dates are not set."
+    },
+    {
+      "player": "Quinten Post",
+      "team": "MEM",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-26",
+      "why": "Nothing is guaranteed yet (ESPN on the offer sheet Golden State did not match, Jul 2026: neither season after the first is guaranteed; Spotrac's upcoming-decisions page, Dec 26, 2026)."
+    },
+    {
+      "player": "Zion Williamson",
+      "team": "NOP",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-07-15",
+      "why": "Nothing is guaranteed yet (Hoops Rumors, Dec 2023: the last three seasons of his extension stopped being guaranteed in 2022-23; Spotrac's upcoming-decisions page, Dec 26, 2026). He can earn the guarantee sooner with games played and weigh-ins, and nobody has reported that he has."
+    },
+    {
+      "player": "Dylan Cardwell",
+      "team": "SAC",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026; Spotrac's guarantee column agrees). No date is reported."
+    },
+    {
+      "player": "Quenton Jackson",
+      "team": "IND",
+      "season": "2027-28",
+      "guaranteed": 0,
+      "fullOn": "2027-06-26",
+      "why": "Nothing is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026)."
+    },
+    {
+      "player": "Bogoljub Marković",
+      "team": "MIL",
+      "season": "2027-28",
+      "guaranteed": 1147185,
+      "fullOn": "2028-01-10",
+      "why": "$1,147,185 is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026). Half of $2,294,370."
+    },
+    {
+      "player": "Ryan Conwell",
+      "team": "MIA",
+      "season": "2027-28",
+      "guaranteed": 1147185,
+      "why": "$1,147,185 is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026). Half of $2,294,370; the rest on opening night of 2027-28, whose date is not set."
+    },
+    {
+      "player": "Dennis Schröder",
+      "team": "CHA",
+      "season": "2027-28",
+      "guaranteed": 4350000,
+      "fullOn": "2027-06-29",
+      "why": "$4,350,000 is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Khris Middleton",
+      "team": "WAS",
+      "season": "2027-28",
+      "guaranteed": 908878,
+      "fullOn": "2027-06-28",
+      "why": "$908,878 is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026; Associated Press on the three-year sign-and-trade, Jul 2026)."
+    },
+    {
+      "player": "Luke Kornet",
+      "team": "SAS",
+      "season": "2027-28",
+      "guaranteed": 2550000,
+      "fullOn": "2027-06-30",
+      "why": "$2,550,000 is guaranteed yet (Hoops Rumors, Aug 2025; Spotrac's upcoming-decisions page, Dec 26, 2026)."
+    },
+    {
+      "player": "Robert Williams",
+      "team": "POR",
+      "season": "2027-28",
+      "guaranteed": 5000000,
+      "fullOn": "2027-07-04",
+      "why": "$5,000,000 is guaranteed yet (Yardbarker on the contract's details, Jul 2026; Spotrac's upcoming-decisions page, Dec 26, 2026). Fifty games played this season would also guarantee it."
+    },
+    {
+      "player": "T.J. McConnell",
+      "team": "IND",
+      "season": "2027-28",
+      "guaranteed": 5000000,
+      "fullOn": "2027-06-25",
+      "why": "$5,000,000 is guaranteed yet (Hoops Rumors, Aug 2024; Spotrac's upcoming-decisions page, Dec 26, 2026). The rest is due on the day of the draft's second round."
+    },
+    {
+      "player": "Tyrese Proctor",
+      "team": "CLE",
+      "season": "2027-28",
+      "guaranteed": 500000,
+      "fullOn": "2028-01-10",
+      "why": "$500,000 is guaranteed yet (Spotrac's upcoming-decisions page, Dec 26, 2026; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Alijah Martin",
+      "team": "TOR",
+      "season": "2027-28",
+      "guaranteed": 500000,
+      "fullOn": "2027-07-01",
+      "why": "$500,000 of his $2,571,895 player option is guaranteed until Jul 1, 2027 (Blake Murphy, Sportsnet, via Hoops Rumors)."
+    },
+    {
+      "player": "Bruce Thornton",
+      "team": "HOU",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-06-30",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Isaiah Crawford",
+      "team": "HOU",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-07-01",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Jaden Bradley",
+      "team": "TOR",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-07-01",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Bogoljub Marković",
+      "team": "MIL",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Khalifa Diop",
+      "team": "CLE",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Baba Miller",
+      "team": "LAC",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-06-30",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Henri Veesaar",
+      "team": "ATL",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-07-10",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Trevon Brazile",
+      "team": "DEN",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-07-07",
+      "why": "Nothing is guaranteed yet (Michael Scotto, HoopsHype: the first two seasons are guaranteed; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Kobe Sanders",
+      "team": "LAC",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-06-28",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Ron Harper Jr.",
+      "team": "BOS",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-07-07",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Mohamed Diawara",
+      "team": "NYK",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2029-01-10",
+      "why": "Nothing is guaranteed yet (Fred Katz, The Athletic: only the first two seasons are guaranteed; SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "John Collins",
+      "team": "DET",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-06-28",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Khris Middleton",
+      "team": "WAS",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-06-28",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Robert Williams",
+      "team": "POR",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-07-04",
+      "why": "Nothing is guaranteed yet (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Quinten Post",
+      "team": "MEM",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "why": "Nothing is guaranteed yet (ESPN on the offer sheet, Jul 2026: neither season after the first is guaranteed)."
+    },
+    {
+      "player": "Dorian Finney-Smith",
+      "team": "ATL",
+      "season": "2028-29",
+      "guaranteed": 0,
+      "fullOn": "2028-06-29",
+      "why": "Nothing of his player option is guaranteed until Jun 29, 2028 (SalarySwish, Dec 26, 2026)."
+    },
+    {
+      "player": "Jose Alvarado",
+      "team": "NYK",
+      "season": "2028-29",
+      "guaranteed": 2765516,
+      "fullOn": "2028-06-30",
+      "why": "$2,765,516 of $5,150,000 (SalarySwish, Dec 26, 2026; James Edwards III, The Athletic, reported $2.7 million)."
+    },
+    {
+      "player": "Landry Shamet",
+      "team": "NYK",
+      "season": "2028-29",
+      "guaranteed": 1581241,
+      "fullOn": "2028-06-30",
+      "why": "$1,581,241 (SalarySwish, Dec 26, 2026; Fred Katz, The Athletic, reported $1.6 million)."
+    },
+    {
+      "player": "Landry Shamet",
+      "team": "NYK",
+      "season": "2029-30",
+      "guaranteed": 1690292,
+      "fullOn": "2029-06-30",
+      "why": "$1,690,292 of his player option (SalarySwish, Dec 26, 2026; Fred Katz, The Athletic, reported $1.7 million)."
+    },
+    {
+      "player": "Dean Wade",
+      "team": "PHI",
+      "season": "2029-30",
+      "guaranteed": 1650000,
+      "fullOn": "2029-06-28",
+      "why": "$1,650,000 of $10,350,000 (SalarySwish, Dec 26, 2026; Jake Fischer reported a partial guarantee, and Basketball-Reference's guaranteed total, $30,000,000, is the first three seasons and this)."
+    },
+    {
+      "player": "Jakob Poeltl",
+      "team": "TOR",
+      "season": "2029-30",
+      "guaranteed": 5000000,
+      "why": "$5,000,000 of $27,300,000, and more for each season he plays 1,400 minutes (SalarySwish, Dec 26, 2026; Basketball-Reference's guaranteed total agrees). Nobody has reported that he has earned the first increase."
+    }
+  ],
+  "notApplied": [
+    {
+      "player": "Ben Simmons",
+      "team": "SAC",
+      "season": "2026-27",
+      "why": "Signed with $1 million guaranteed, and still listed as non-guaranteed. He tore his Achilles in an October practice, and a player hurt playing for the team keeps his full salary if he is waived (Uniform Player Contract ¶16(a)(iii)(A)). Hoops Rumors: Sacramento owes all of it either way."
+    },
+    {
+      "player": "Paul Reed",
+      "team": "DET",
+      "season": "2026-27",
+      "why": "The tracker still lists a date. Detroit guaranteed the season on Sep 2, 2026 (transaction feed)."
+    },
+    {
+      "player": "Trayce Jackson-Davis",
+      "team": "TOR",
+      "season": "2026-27",
+      "why": "Fully guaranteed when Toronto exercised the option (Michael Scotto, HoopsHype, via Hoops Rumors)."
+    },
+    {
+      "player": "Moussa Diabaté",
+      "team": "CHA",
+      "season": "2026-27",
+      "why": "The tracker's own note: guaranteed Jun 1, 2026."
+    },
+    {
+      "player": "Oso Ighodaro",
+      "team": "PHX",
+      "season": "2026-27",
+      "why": "The tracker's own note: guaranteed Jun 1, 2026."
+    },
+    {
+      "player": "Oso Ighodaro",
+      "team": "PHX",
+      "season": "2027-28",
+      "why": "The tracker's own note: guaranteed Oct 19, 2026, as part of his extension."
+    },
+    {
+      "player": "Jakob Poeltl",
+      "team": "TOR",
+      "season": "2027-28",
+      "why": "The tracker's Jul 1, 2027 row is the increase to what is guaranteed of his 2029-30, which is listed above. This season is guaranteed (Basketball-Reference, SalarySwish)."
+    },
+    {
+      "player": "Tristan Vukcevic",
+      "team": "WAS",
+      "season": "2026-27",
+      "why": "The tracker lists it as non-guaranteed. Hoops Rumors has the $3 million guaranteed."
+    }
+  ]
+}

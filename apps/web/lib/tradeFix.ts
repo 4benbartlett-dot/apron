@@ -1,6 +1,7 @@
 import {
   maxIncomingSalary,
   classifyTier,
+  shortDate,
   type LeagueConstants,
   type TradeVerdict,
   type TeamTradeSummary,
@@ -45,7 +46,7 @@ function legalIncomingCeiling(t: TeamTradeSummary, c: LeagueConstants): number {
     // post = pre − out + in must stay ≤ 1A.
     const hardCapCeiling = Math.max(
       t.outgoingSalary,
-      c.firstApron - t.preTradeSalary + t.outgoingSalary,
+      c.firstApron - t.preTradeSalary + t.outgoingCapSalary,
     );
     ceiling = Math.min(ceiling, hardCapCeiling);
   }
@@ -68,7 +69,7 @@ function extraOutgoingNeeded(
   const room = c.salaryCap - t.preTradeSalary - holds;
   for (let extra = 100_000; extra <= 80_000_000; extra += 100_000) {
     const out = t.outgoingSalary + extra;
-    const post = t.preTradeSalary - out + t.incomingSalary;
+    const post = t.preTradeSalary - (t.outgoingCapSalary + extra) + t.incomingSalary;
     const m = maxIncomingSalary(out, tier, room, c);
     if (t.incomingSalary > m.maxIncoming + 1) continue;
     if (isSubApron(tier) && t.incomingSalary > out + 1 && post > c.firstApron + 1) continue;
@@ -164,6 +165,14 @@ export function explainBlocked(
       const name = teamMeta(tid).name;
       const ceiling = legalIncomingCeiling(t, c);
       const over = t.incomingSalary - ceiling;
+      // A player who isn't fully guaranteed counts for less until the day he
+      // is (§6(j)(6)). If that is the whole gap, the answer is the calendar.
+      const fullFrom = t.notGuaranteed?.map((p) => p.fullFrom ?? "").sort();
+      if (fullFrom?.[0]) {
+        const full = maxIncomingSalary(t.outgoingCapSalary, classifyTier(t.preTradeSalary, c), c.salaryCap - t.preTradeSalary - holdsOf(tid), c);
+        if (t.incomingSalary <= full.maxIncoming + 1)
+          push(tid, `Make it on or after ${shortDate(fullFrom.at(-1)!)}: from then the full ${fmtM(t.outgoingCapSalary)} going out counts, and this leg clears.`);
+      }
       if (over > 0) {
         push(tid, `Trim the incoming side: ${name} take back ${fmtCeilM(over)} less and this leg clears.`);
       }

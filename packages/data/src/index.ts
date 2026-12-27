@@ -4,6 +4,7 @@ import rookiesRaw from "./rookies-2026.json";
 import transactionsRaw from "./transactions.json";
 import manualMovesRaw from "./manual-moves.json";
 import setOffsRaw from "./set-offs.json";
+import guaranteesRaw from "./guarantees.json";
 import dailyPuzzlesRaw from "./daily-puzzles.json";
 import retiredRaw from "./retired-2026.json";
 import waivedRaw from "./waived-2025-26.json";
@@ -633,6 +634,26 @@ export const SET_OFFS: SetOffEntry[] = (setOffsRaw as { setOffs: SetOffEntry[] }
 /** Waived players paid by another team where no set-off is taken, each with the reason. */
 export const SET_OFFS_NOT_APPLIED: { player: string; firstTeam: string; why: string }[] =
   (setOffsRaw as { notApplied: { player: string; firstTeam: string; why: string }[] }).notApplied;
+
+/** A season that isn't fully guaranteed, with its evidence. */
+export interface GuaranteeEntry {
+  player: string;
+  /** Who he was with when the entry was written; the sheet has where he is. */
+  team: string;
+  season: string;
+  /** Dollars of it that are his whatever happens to the contract. */
+  guaranteed: number;
+  /** First day (ISO) the rest is guaranteed if he is still under contract. */
+  fullOn?: string;
+  /** What the season pays him, where that is more than it counts for and his
+   * years of service aren't on file. */
+  pays?: number;
+  why: string;
+}
+export const GUARANTEES: GuaranteeEntry[] = (guaranteesRaw as { seasons: GuaranteeEntry[] }).seasons;
+/** Players an outside page shows as not guaranteed who are, each with the reason. */
+export const GUARANTEES_NOT_APPLIED: { player: string; team: string; season: string; why: string }[] =
+  (guaranteesRaw as { notApplied: { player: string; team: string; season: string; why: string }[] }).notApplied;
 
 /* ------------------------------ The Daily ------------------------------ */
 
