@@ -31,8 +31,11 @@ const earnedShare = () => {
   return Math.min(days, days - seasonDaysLeft(SIM_DATE, CALENDAR) + 1 + 2) / days;
 };
 
+/** From Sept. 1 a stretch leaves this season's salary alone (§7(d)(6)(i)(A)). */
+const LATER_ONLY = SIM_DATE > CALENDAR.stretchDeadline;
+
 describe("computeWaive — dead money + stretch (Art. VII §7)", () => {
-  it("spreads a fully-guaranteed 2-year deal over 2N+1 = 5 years", () => {
+  it("spreads a fully-guaranteed 2-year deal: all of it in the summer, the second season alone after Aug. 31", () => {
     const w = computeWaive(
       contract([
         { leagueYear: "2026-27", salary: 20_000_000, guarantee: "full" },
@@ -41,9 +44,44 @@ describe("computeWaive — dead money + stretch (Art. VII §7)", () => {
     );
     expect(w.guaranteedTotal).toBe(40_000_000);
     expect(w.remainingSeasons).toBe(2);
-    expect(w.stretch.years).toBe(5);
-    expect(w.stretch.perYear).toBeCloseTo(8_000_000, 0);
-    expect(w.stretch.legal).toBe(8_000_000 <= C.salaryCap * 0.15);
+    const perYear = LATER_ONLY ? 20_000_000 / 3 : 8_000_000;
+    expect(w.stretch).toMatchObject({ from: LATER_ONLY ? "2027-28" : "2026-27", years: LATER_ONLY ? 3 : 5, legal: true });
+    expect(w.stretch!.perYear).toBeCloseTo(perYear, 0);
+    expect(w.stretchedYears.find((y) => y.leagueYear === YEAR)!.salary).toBe(LATER_ONLY ? 20_000_000 : 8_000_000);
+  });
+
+  it("a team option is not owed and not counted; a player option is both", () => {
+    const deal = (guarantee: Contract["years"][number]["guarantee"], guaranteed?: number) =>
+      computeWaive(
+        contract([
+          { leagueYear: "2026-27", salary: 20_000_000, guarantee: "full" },
+          { leagueYear: "2027-28", salary: 22_000_000, guarantee, guaranteed },
+        ]),
+      );
+    expect(deal("team_option")).toMatchObject({ guaranteedTotal: 20_000_000, remainingSeasons: 1 });
+    expect(deal("player_option")).toMatchObject({ guaranteedTotal: 42_000_000, remainingSeasons: 2 });
+    expect(deal("mutual_option")).toMatchObject({ guaranteedTotal: 42_000_000, remainingSeasons: 2 });
+    expect(deal("player_option", 3_000_000).guaranteedTotal).toBe(23_000_000);
+  });
+
+  it("on the sheet: Josh Hart's option goes with him, and Damian Lillard's is owed", () => {
+    const by = (name: string) => computeWaive(BASE_CONTRACTS.find((c) => c.playerName === name && !c.deadMoney)!);
+    expect(by("Josh Hart").straightYears.map((y) => y.leagueYear)).toEqual(["2026-27"]);
+    expect(by("Damian Lillard").straightYears.map((y) => y.leagueYear)).toEqual(["2026-27", "2027-28"]);
+    expect(by("Buddy Hield").straightYears.at(-1)).toMatchObject({ leagueYear: "2027-28", salary: 3_136_364 });
+  });
+
+  it("the 15% limit counts everyone the team has waived, not him alone", () => {
+    const him = contract([
+      { leagueYear: "2026-27", salary: 10_000_000, guarantee: "full" },
+      { leagueYear: "2027-28", salary: 10_000_000, guarantee: "full" },
+    ]);
+    const dead = (salary: number, leagueYear = "2028-29") =>
+      contract([{ leagueYear, salary, guarantee: "full" }], { playerId: "gone01", deadMoney: true });
+    expect(computeWaive(him, [him, dead(5_000_000)]).stretch!.legal).toBe(true);
+    expect(computeWaive(him, [him, dead(23_000_000)]).stretch!.legal).toBe(false);
+    // Another team's dead money is not in the count.
+    expect(computeWaive(him, [him, { ...dead(23_000_000), teamId: "NYK" }]).stretch!.legal).toBe(true);
   });
 
   it("counts only guaranteed money — non-guaranteed years wash out", () => {
@@ -55,9 +93,10 @@ describe("computeWaive — dead money + stretch (Art. VII §7)", () => {
     );
     expect(w.guaranteedTotal).toBe(5_000_000);
     expect(w.straightYears).toHaveLength(1);
-    // 1-year of guaranteed money left → stretch over 2*2+1 (seasons remaining
-    // counts the deal length, not just the guaranteed rows) — but only $5M spreads.
-    expect(w.stretch.perYear).toBeCloseTo(5_000_000 / w.stretch.years, 0);
+    // The seasons counted are the deal's, not just the guaranteed rows, but
+    // only the $5M spreads; after Aug. 31 none of it does.
+    if (LATER_ONLY) expect(w.stretch).toBeNull();
+    else expect(w.stretch).toMatchObject({ years: 5, perYear: 1_000_000 });
   });
 
   it("a non-guaranteed contract owes only the days he has been paid for, and nothing out of season", () => {
@@ -83,10 +122,15 @@ describe("computeWaive — dead money + stretch (Art. VII §7)", () => {
   });
 
   it("flags an illegal stretch when the per-year hit exceeds 15% of the cap", () => {
-    // A huge one-year guarantee stretched over 3 years still clears >15% each.
-    const big = C.salaryCap; // ~$154M → /3 ≈ $51M/yr, far over the 15% (~$23M) guard
-    const w = computeWaive(contract([{ leagueYear: "2026-27", salary: big, guarantee: "full" }]));
-    expect(w.stretch.legal).toBe(false);
+    // A huge guarantee over 3 or 5 seasons still clears 15% in each.
+    const big = C.salaryCap;
+    const w = computeWaive(
+      contract([
+        { leagueYear: "2026-27", salary: big, guarantee: "full" },
+        { leagueYear: "2027-28", salary: big, guarantee: "full" },
+      ]),
+    );
+    expect(w.stretch!.legal).toBe(false);
   });
 });
 
@@ -116,19 +160,24 @@ describe("waive move through applyMove", () => {
     expect(teamSalary(leagueData(out), "BOS", YEAR)).toBeCloseTo(before, -3);
   });
 
-  it("stretched waive: dead money spans 2N+1 years and this-year cap drops", () => {
-    const p = anchor();
+  it("stretched waive: the dead money is the same, spread as §7(d)(6) says", () => {
+    const p = BASE_CONTRACTS.find(
+      (c) => c.teamId === "BOS" && !c.deadMoney && c.years.filter((y) => y.leagueYear >= YEAR && y.guarantee === "full").length >= 2,
+    )!;
     const w = computeWaive(p);
     const before = teamSalary(leagueData(BASE_CONTRACTS), "BOS", YEAR);
     const out = applyMove(BASE_CONTRACTS, waive(p.playerId, true));
     const row = out.find((c) => c.playerId === p.playerId)!;
 
     expect(row.deadMoney).toBe(true);
-    expect(row.years).toHaveLength(w.stretch.years);
+    expect(row.years).toHaveLength(w.stretch!.years + (LATER_ONLY ? 1 : 0));
     // Total dead money is preserved (within per-year rounding).
     const total = row.years.reduce((s, y) => s + y.salary, 0);
-    expect(Math.abs(total - w.guaranteedTotal)).toBeLessThan(w.stretch.years + 1);
-    // Spreading the money lowers the near-term cap hit.
-    expect(teamSalary(leagueData(out), "BOS", YEAR)).toBeLessThan(before);
+    expect(Math.abs(total - w.guaranteedTotal)).toBeLessThan(w.stretch!.years + 1);
+    // Next season's hit is lower. This season's is too, in the summer only.
+    expect(row.years.find((y) => y.leagueYear === "2027-28")!.salary).toBeLessThan(w.straightYears.find((y) => y.leagueYear === "2027-28")!.salary);
+    const after = teamSalary(leagueData(out), "BOS", YEAR);
+    if (LATER_ONLY) expect(after).toBeCloseTo(before, -3);
+    else expect(after).toBeLessThan(before);
   });
 });

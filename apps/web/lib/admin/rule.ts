@@ -7,6 +7,7 @@ import {
   type TpeUse,
   type MechanismId,
   type ContractYear,
+  type Stretch,
 } from "@apron/cba-engine";
 import {
   BASE_CONTRACTS,
@@ -226,7 +227,7 @@ export function ruleSigning(input: SigningInput): SigningRuling {
 export interface WaiveRuling {
   guaranteedTotal: number;
   straightYears: ContractYear[];
-  stretch: { years: number; perYear: number; legal: boolean };
+  stretch: Stretch | null;
   before: number;
   afterStraight: number;
   afterStretch: number;
@@ -235,16 +236,16 @@ export interface WaiveRuling {
 export function ruleWaive(playerId: string): WaiveRuling | null {
   const c = BASE_CONTRACTS.find((x) => x.playerId === playerId && !x.deadMoney);
   if (!c) return null;
-  const w = computeWaive(c);
+  const w = computeWaive(c, BASE_CONTRACTS);
   const before = engTeamSalary(leagueData(BASE_CONTRACTS), c.teamId, YEAR);
   const now = currentSalary(c);
-  const straightNow = w.straightYears.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+  const inYear = (years: ContractYear[]) => years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
   return {
     guaranteedTotal: w.guaranteedTotal,
     straightYears: w.straightYears,
     stretch: w.stretch,
     before,
-    afterStraight: before - now + straightNow,
-    afterStretch: before - now + (w.guaranteedTotal > 0 ? Math.round(w.stretch.perYear) : 0),
+    afterStraight: before - now + inYear(w.straightYears),
+    afterStretch: before - now + inYear(w.stretchedYears),
   };
 }

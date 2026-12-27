@@ -114,7 +114,7 @@ class Checker {
 
 /* -------------------------------- contracts ------------------------------- */
 
-const CONTRACT_YEAR_KEYS = ["leagueYear", "salary", "guarantee", "excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "estimated"];
+const CONTRACT_YEAR_KEYS = ["leagueYear", "salary", "guarantee", "excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "estimated", "guaranteed"];
 const CONTRACT_KEYS = [
   "playerId", "playerName", "teamId", "years", "tradeKickerPct", "noTradeClause", "birdStatus", "signedUsing",
   "yearsOfService", "signedAsFreeAgent", "twoWay", "minimumSalary", "deadMoney", "restriction", "noAggregate",
@@ -140,7 +140,7 @@ export function validateContractRow(x: unknown, path: string, ctx: SchemaCtx, ex
       }
       c.num(y.salary, `${p}.salary`, { required: true, int: true, min: 0, max: 100_000_000 });
       c.str(y.guarantee, `${p}.guarantee`, { required: true, oneOf: GUARANTEE_TYPES });
-      for (const k of ["excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus"])
+      for (const k of ["excludedPerformanceBonus", "tradeSalary", "likelyBonus", "unlikelyBonus", "guaranteed"])
         c.num(y[k], `${p}.${k}`, { int: true, min: 0 });
       c.bool(y.estimated, `${p}.estimated`);
     });
@@ -503,12 +503,14 @@ export function validateFaOverrides(x: unknown): Issue[] {
   for (const [name, o] of Object.entries(x.byName)) {
     const p = `$.byName.${name}`;
     if (!/^[a-z0-9 ]+$/.test(name)) c.fail(p, "keys are normalized names: lowercase, no punctuation");
-    if (!c.object(o, p, ["birdStatus", "why", "raise", "tradeKickerPct"])) continue;
+    if (!c.object(o, p, ["birdStatus", "why", "raise", "tradeKickerPct", "option", "optionGuaranteed"])) continue;
     c.str(o.birdStatus, `${p}.birdStatus`, { oneOf: BIRD_STATUSES });
     // The filed raise rate when the press-release total alone cannot say (a
     // Bird re-signing may raise at 8%, but Harden's was filed at 5%).
     c.num(o.raise, `${p}.raise`, { min: 0, max: 0.08 });
     c.num(o.tradeKickerPct, `${p}.tradeKickerPct`, { min: 0, max: 0.15 });
+    c.str(o.option, `${p}.option`, { oneOf: ["player_option", "team_option", "mutual_option"] });
+    c.num(o.optionGuaranteed, `${p}.optionGuaranteed`, { int: true, min: 0 });
     c.str(o.why, `${p}.why`);
   }
   return c.issues;

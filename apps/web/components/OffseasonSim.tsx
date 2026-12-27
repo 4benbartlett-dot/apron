@@ -6,7 +6,8 @@ import {
   validateSigning,
   validateSignAndTrade,
   veteranExtensionMax,
-  veteranExtensionOpenOn,
+  extensionRoutes,
+  seasonFrom,
   violatesStepien,
   maxIncomingSalary,
   spendingPower,
@@ -16,7 +17,7 @@ import {
   type TeamTradeSummary,
   type MechanismId,
 } from "@apron/cba-engine";
-import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, judgeWithExceptions, EXCEPTION_LABEL, type ExceptionPlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
+import { C, TEAM_IDS, teamMeta, byNickname, currentSalary, deadMoneyOf, deemedMinSalary, experienceOf, assetMeterValue, pickValue, pickSwapValue, isExtensionEligible, computeWaive, isOption, feedStateOf, exceptionClock, isRowDSigning, CALENDAR, tpeLedger, judgeWithExceptions, EXCEPTION_LABEL, type ExceptionPlan, stepienFindingFor, hardCapDetailFor, positionOf, impactScoreOf, ageOf, teamProjection, type FreeAgent, type Move, hardCapLine, hardCapOrdinal } from "@/lib/league";
 import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEgg, rockCrackEgg, subwayEgg, chalkTossEgg, hawkDiveEgg, cigarEgg, swarmEgg, stampedeEgg, summitEgg, assemblyLineEgg, lightYearsEgg, launchEgg, brickyardEgg, theWallEgg, premiereEgg, gritGrindEgg, whiteHotEgg, antlersEgg, northernLightsEgg, beadThrowEgg, bingBongEgg, finaleEgg, bellTollEgg, valleySunriseEgg, dameTimeEgg, theNorthEgg, theRiffEgg, blossomsEgg, perfectionEgg, lotteryEgg, freezeEgg, auditEgg, commissionerEgg, heistEgg, complianceEgg, forfeitEgg, caseFileEgg, fourBouncesEgg, hornEgg, taffyEgg } from "@/components/teamEggs";
 import { forfeituresOf, rulingDateLabel } from "@apron/data";
 import { monitoringOn } from "@/lib/teamPage";
@@ -540,10 +541,10 @@ export default function OffseasonSim() {
     if (lacSigned) complianceEgg(lg.playerName(lacSigned), lacMonitor!.year, lacMonitor!.of);
     if (lacFirstOut) forfeitEgg(lacForfeited, Number(lacFirstOut.id.split("|")[1]), lacFirstOut.to);
     if (kawhiInToronto && (gains.TOR?.wins ?? 0) >= 1 && touches("TOR")) fourBouncesEgg();
-    // Art. VII §7(d)(5): twice the seasons left, plus one. The count is the
+    // Art. VII §7(d)(6): twice the seasons left, plus one. The count is the
     // one the waive itself was booked with.
-    if (stretched && board.includes(stretched.teamId))
-      taffyEgg(stretched.teamId, stretched.playerName, computeWaive(stretched).stretch.years);
+    const taffy = stretched && board.includes(stretched.teamId) ? computeWaive(stretched).stretch : null;
+    if (stretched && taffy) taffyEgg(stretched.teamId, stretched.playerName, taffy.years);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lg.moves.length]);
 
@@ -1785,7 +1786,7 @@ function TeamColumn({
             <Term
               key={y.year}
               k="committed_salary"
-              extra={`${y.year}: ${fmtFull(y.salary)} committed across ${y.players} players (projected cap ${fmtM(y.cap)}).`}
+              extra={`${y.year}: ${fmtFull(y.salary)} committed across ${y.players} players${y.options ? `, ${fmtFull(y.options)} of it in options still to be decided` : ""} (projected cap ${fmtM(y.cap)}).`}
               className="block bg-[var(--panel-2)]/40 px-1.5 py-1.5 text-center"
             >
               <div className="label !text-[9px]">’{y.year.slice(2)}</div>
@@ -2764,41 +2765,35 @@ function ExtendDrawer({
   const contract = lg.contracts.find((c) => c.playerId === playerId);
   const current = contract ? currentSalary(contract) : 0;
   const yos = experienceOf(playerId);
-  // Existing years from the active season forward, and the FINAL-year salary —
-  // the veteran-extension 140% ceiling is computed off the last year of the
-  // current deal, not the current year.
-  const remainingYearRows = contract
-    ? [...contract.years]
-        .filter((y) => y.leagueYear >= YEAR_STR)
-        .sort((a, b) => a.leagueYear.localeCompare(b.leagueYear))
-    : [];
-  const remainingYears = remainingYearRows.length;
-  const finalYearSalary = remainingYears
-    ? remainingYearRows[remainingYears - 1]!.salary
-    : current;
+  // From the end of his contract, or from an option at the end of it that is
+  // turned down as part of the deal. During the season only one that starts
+  // next season can be signed (Art. VII §7(a)(1)), so at most one is open.
+  const routes = contract ? extensionRoutes(contract, SIM_DATE, CALENDAR) : [];
+  const [overOption, setOverOption] = useState(() => !routes[0]?.open && !!routes[1]?.open);
+  const route = (overOption && routes[1]) || routes[0];
+  const option = routes[1]?.overOption;
+  const optionName = option && `${option.leagueYear} ${option.guarantee.replace("_", " ")}`;
+  // The ceiling is measured from the last season the contract keeps, not the
+  // current one: 140% of its salary.
+  const remainingYears = route?.seasonsLeft ?? 0;
+  const finalYearSalary = route?.finalSalary || current;
   const extMax = veteranExtensionMax(finalYearSalary, yos, C);
   const minYos = Math.min(Math.max(Math.floor(yos), 0), 10);
   const floor = C.minimumSalaries[minYos] ?? 1_000_000;
   const ceiling = Math.max(extMax, floor);
-  // Total contract (remaining + extension) can't exceed the CBA's 5-year max.
-  const maxExtYears = Math.max(1, Math.min(4, 5 - remainingYears));
-  // Extension years start the season after the current contract's last year.
-  const lastYear = contract
-    ? contract.years.reduce((mx, y) => (y.leagueYear > mx ? y.leagueYear : mx), YEAR_STR)
-    : YEAR_STR;
-  const startYr = Number(lastYear.slice(0, 4)) + 1;
-  const extSeason = (k: number) =>
-    `${startYr + k}-${String((startYr + 1 + k) % 100).padStart(2, "0")}`;
-  // Art. VII §7(a)(1): an extension signed more than a year before the July 1
-  // that precedes its first season can only be signed in the offseason. Once
-  // the season starts, that leaves contracts in their last season.
-  const extWindow = veteranExtensionOpenOn(SIM_DATE, extSeason(0), CALENDAR);
+  const minExtYears = route?.minYears ?? 1;
+  const maxExtYears = route?.maxYears ?? 1;
+  const startYr = Number((route?.start ?? YEAR_STR).slice(0, 4));
+  const extSeason = (k: number) => seasonFrom(startYr + k);
+  const lastYear = seasonFrom(startYr - 1);
+  const extOpen = !!route?.open;
   const windowRule = provision("extension-window");
 
   const [salary, setSalary] = useState<number>(
     Math.max(floor, Math.min(round100k(finalYearSalary), ceiling)),
   );
-  const [years, setYears] = useState<number>(Math.min(3, maxExtYears));
+  const [wantYears, setYears] = useState<number>(3);
+  const years = Math.max(minExtYears, Math.min(wantYears, maxExtYears));
   const clamped = Math.max(floor, Math.min(salary, ceiling));
   const rows = Array.from({ length: years }, (_, k) => Math.round(clamped * (1 + 0.08 * k)));
   const total = rows.reduce((a, b) => a + b, 0);
@@ -2810,7 +2805,7 @@ function ExtendDrawer({
   const extFreezes = remainingYears + years >= 5 || clamped > etLimit + 1;
 
   const doExtend = () => {
-    if (!extWindow.open) return;
+    if (!extOpen) return;
     dispatchMove({
       kind: "extend",
       label: `Extend: ${playerName} (${fmtM(clamped)} × ${years}y)`,
@@ -2818,6 +2813,7 @@ function ExtendDrawer({
       playerName,
       salary: clamped,
       years,
+      ...(route?.overOption ? { overOption: true } : {}),
     });
     onClose();
   };
@@ -2836,6 +2832,27 @@ function ExtendDrawer({
         <div className="mb-4 text-xs text-[var(--muted)]">
           {yos} yrs service · current {fmtM(current)} · extension max {fmtM(ceiling)} (140% rule)
         </div>
+
+        {option && routes.every((r) => r.open) && (
+          <div className="mb-4 flex gap-1">
+            {[false, true].map((over) => (
+              <button
+                key={String(over)}
+                onClick={() => setOverOption(over)}
+                className={`flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${overOption === over ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
+              >
+                {over ? "Turn the option down" : "Pick the option up"}
+              </button>
+            ))}
+          </div>
+        )}
+        {option && extOpen && (
+          <div className="mb-4 rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--muted)]">
+            {route?.overOption
+              ? `His ${optionName} (${fmtM(option.salary)}) is turned down as part of the deal, and the extension starts in that season. It has to cover at least two seasons (Art. VII §7(a)(2)(iii)).`
+              : `His ${optionName} (${fmtM(option.salary)}) is picked up as part of the deal, and the extension starts the season after it.`}
+          </div>
+        )}
 
         <label className="mb-1 flex items-baseline justify-between text-xs text-[var(--muted)]">
           <span>New first-year salary</span>
@@ -2866,7 +2883,7 @@ function ExtendDrawer({
           Extension length <span className="text-[var(--muted)]">· {remainingYears}yr left, max +{maxExtYears} (5yr total)</span>
         </label>
         <div className="mb-4 flex gap-1">
-          {Array.from({ length: maxExtYears }, (_, i) => i + 1).map((n) => (
+          {Array.from({ length: maxExtYears - minExtYears + 1 }, (_, i) => i + minExtYears).map((n) => (
             <button
               key={n}
               onClick={() => setYears(n)}
@@ -2890,7 +2907,7 @@ function ExtendDrawer({
           </div>
         </div>
 
-        {extFreezes && extWindow.open && (
+        {extFreezes && extOpen && (
           <div
             className="mb-4 rounded-md border px-2.5 py-1.5 text-[11.5px] leading-snug"
             style={{ borderColor: "var(--tier-second_apron)", background: "color-mix(in srgb, var(--tier-second_apron) 8%, transparent)" }}
@@ -2900,7 +2917,7 @@ function ExtendDrawer({
           </div>
         )}
 
-        {!extWindow.open && (
+        {!extOpen && (
           <div className="mb-4 rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2.5 py-2 text-[12px] leading-relaxed">
             <p className="font-semibold text-[var(--tier-second_apron)]">
               {playerName} can&apos;t be extended until the offseason.
@@ -2908,7 +2925,7 @@ function ExtendDrawer({
             <p className="mt-1 text-[var(--muted)]">
               His contract runs through {lastYear}, so an extension would start in {extSeason(0)}. One signed more than a
               year before that season&apos;s July 1 can only be signed between July 1 and the day before the regular season.
-              In season, only a contract in its last season can be extended.
+              In season, only a contract in its last season can be extended, or one whose next season is an option.
             </p>
             {windowRule && (
               <p className="mt-1.5">
@@ -2922,7 +2939,7 @@ function ExtendDrawer({
         )}
         <button
           onClick={doExtend}
-          disabled={!extWindow.open}
+          disabled={!extOpen}
           className="rounded-md bg-[var(--accent)] px-3 py-2.5 text-sm font-semibold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Extend · {fmtM(clamped)} × {years}yr
@@ -2951,31 +2968,28 @@ function WaiveDrawer({
 }) {
   const [stretch, setStretch] = useState(false);
   const contract = lg.contracts.find((c) => c.playerId === playerId);
-  const w = contract ? computeWaive(contract) : null;
+  const w = contract ? computeWaive(contract, lg.contracts) : null;
   if (!contract || !w) return null;
 
   const current = currentSalary(contract);
   const noDead = w.guaranteedTotal <= 0;
-  const schedule = stretch
-    ? Array.from({ length: w.stretch.years }, (_, k) => ({
-        leagueYear: `${2026 + k}-${String(27 + k).padStart(2, "0")}`,
-        salary: Math.round(w.stretch.perYear),
-      }))
-    : w.straightYears.map((y) => ({ leagueYear: y.leagueYear, salary: y.salary }));
+  const spread = stretch ? w.stretch : null;
+  const schedule = spread ? w.stretchedYears : w.straightYears;
+  const option = contract.years.find((y) => y.leagueYear > YEAR_STR && isOption(y));
   const thisYear = schedule.find((y) => y.leagueYear === YEAR_STR)?.salary ?? 0;
   const scheduleTotal = schedule.reduce((s, y) => s + y.salary, 0);
-  const stretchIllegal = stretch && !w.stretch.legal;
+  const stretchIllegal = !!spread && !spread.legal;
 
   const doWaive = () => {
     dispatchMove({
       kind: "waive",
       label: noDead
         ? `Waive: ${playerName} — non-guaranteed, no dead money`
-        : stretch
-          ? `Waive: ${playerName} · stretched — ${fmtM(w.stretch.perYear)}/yr × ${w.stretch.years}y`
+        : spread
+          ? `Waive: ${playerName} · stretched — ${fmtM(spread.perYear)}/yr × ${spread.years}y`
           : `Waive: ${playerName} — ${fmtM(w.guaranteedTotal)} dead`,
       playerId,
-      stretch,
+      stretch: !!spread,
     });
     onClose();
   };
@@ -3017,15 +3031,20 @@ function WaiveDrawer({
               </button>
               <button
                 onClick={() => setStretch(true)}
-                className={`flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${stretch ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
+                disabled={!w.stretch}
+                className={`disabled:cursor-not-allowed disabled:opacity-40 flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${stretch ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
               >
                 Waive &amp; stretch
               </button>
             </div>
             <div className="mb-2 text-[11px] leading-snug text-[var(--muted)]">
-              {stretch
-                ? `Art. VII §7: the ${fmtM(w.guaranteedTotal)} guaranteed spreads evenly over ${w.stretch.years} years (2 × ${w.remainingSeasons} + 1).`
-                : `The ${fmtM(w.guaranteedTotal)} guaranteed stays on the books as it was scheduled.`}
+              {spread
+                ? `Art. VII §7(d)(6): ${spread.from > YEAR_STR ? "this season's salary stays, and " : ""}the ${fmtM(spread.amount)} ${spread.from > YEAR_STR ? "after it" : "guaranteed"} spreads evenly over ${spread.years} seasons (2 × ${spread.seasons} + 1).`
+                : `The ${fmtM(w.guaranteedTotal)} guaranteed stays on the books as it was scheduled.${w.stretch ? "" : " Since September 1 a stretch can only spread the seasons after this one, and nothing is owed for those."}`}
+              {option &&
+                (option.guarantee === "team_option"
+                  ? ` His ${option.leagueYear} team option goes with the contract: nothing is owed for it.`
+                  : ` His ${option.leagueYear} ${option.guarantee.replace("_", " ")} is owed as if he had picked it up${option.guaranteed != null ? `, up to the ${fmtM(option.guaranteed)} that is guaranteed` : ""}.`)}
             </div>
 
             <div className="mb-3 rounded-md border border-[var(--border)] bg-[var(--panel-2)] p-2 text-xs">
@@ -3055,7 +3074,7 @@ function WaiveDrawer({
                 style={{ borderColor: "var(--tier-second_apron)", background: "color-mix(in srgb, var(--tier-second_apron) 8%, transparent)" }}
               >
                 <span className="mr-1 font-bold text-[var(--tier-second_apron)]">⚠</span>
-                A stretch can&apos;t push more than 15% of the cap ({fmtM(C.salaryCap * 0.15)}) into any one year — {fmtM(w.stretch.perYear)}/yr is over the line, so this stretch isn&apos;t legal.
+                A stretch isn&apos;t allowed if a team&apos;s waived players would take more than 15% of the cap ({fmtM(C.salaryCap * 0.15)}) in any future season. With {fmtM(spread.perYear)} a season for {playerName}, they would.
               </div>
             )}
           </>
@@ -3069,8 +3088,8 @@ function WaiveDrawer({
         >
           {noDead
             ? `Waive ${playerName}`
-            : stretch
-              ? `Waive & stretch · ${fmtM(thisYear)}/yr`
+            : spread
+              ? `Waive & stretch · ${fmtM(spread.perYear)}/yr`
               : `Waive · ${fmtM(w.guaranteedTotal)} dead`}
         </button>
       </div>

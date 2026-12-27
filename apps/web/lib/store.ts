@@ -14,6 +14,7 @@ import {
   CAP_SHEET_YEARS,
   TEAM_IDS,
   projectedCap,
+  isOption,
   applyMove,
   leagueData,
   rosterOf,
@@ -373,7 +374,11 @@ export function useLeague() {
           const n = contracts.filter(
             (c) => c.teamId === t && c.years.some((yr) => yr.leagueYear === y && yr.salary > 0),
           ).length;
-          return { year: y, salary, players: n, cap: projectedCap(y) };
+          // What of it is an option nobody has decided yet.
+          const options = contracts
+            .filter((c) => c.teamId === t && !c.deadMoney)
+            .reduce((s, c) => s + c.years.filter((yr) => yr.leagueYear === y && isOption(yr)).reduce((a, yr) => a + yr.salary, 0), 0);
+          return { year: y, salary, options, players: n, cap: projectedCap(y) };
         }),
       freeAgents: () => fas,
       teamHolds: (t: string) => holds[t] ?? 0,

@@ -15,6 +15,10 @@ import {
   salaryForYear,
   capHold,
   stretchProvision,
+  stretchOn,
+  seasonFrom,
+  extensionRoutes,
+  type Stretch,
   validateTrade,
   postSeasonWindow,
   shortDate,
@@ -1018,18 +1022,32 @@ const RELEASE_TERMS: Record<string, { guaranteed: number; stretched?: boolean }>
   "micah potter": { guaranteed: 0 },
 };
 
-/** Art. VII §7(d)(5): the guaranteed remainder spread over twice the seasons
- * left plus one. `remaining` is the count of seasons the charge would
- * otherwise have covered. Whitmore's one year of $5,458,310 becomes three of
- * $1,819,437; Konchar's $6,165,000 becomes $2,055,000 — Marks' numbers. */
+/**
+ * What a season still owes a player who is waived before it. A team option
+ * nobody has picked up owes nothing: its protection applies only if the team
+ * exercised it first (Art. II §4(h)). A player option is owed, in the form
+ * of contract that is the usual one (Art. XII §2(a)(A)): Damian Lillard and
+ * Bradley Beal were both waived with theirs counted. A mutual option is a
+ * player option and a team option together, so it is owed too.
+ */
+function owedIfWaived(y: ContractYear): number {
+  return y.guarantee === "team_option" || y.guarantee === "non_guaranteed" ? 0 : (y.guaranteed ?? y.salary);
+}
+
+/** A stretch elected in July or August: the guaranteed remainder spread over
+ * twice the seasons left plus one (Art. VII §7(d)(6)(i)(B)). `remaining` is
+ * the count of seasons the charge would otherwise have covered. Whitmore's
+ * one year of $5,458,310 becomes three of $1,819,437; Konchar's $6,165,000
+ * becomes $2,055,000 — Marks' numbers. */
 function stretchedYears(guaranteed: number, remaining: number) {
-  const r = stretchProvision(guaranteed, remaining || 1, C);
-  return Array.from({ length: r.years }, (_, k) => ({
-    leagueYear: `${2026 + k}-${String(27 + k).padStart(2, "0")}`,
-    salary: Math.round(r.perYear),
+  return spreadYears({ ...stretchProvision(guaranteed, remaining || 1, C), from: YEAR });
+}
+const spreadYears = (s: Pick<Stretch, "from" | "years" | "perYear">): ContractYear[] =>
+  Array.from({ length: s.years }, (_, k) => ({
+    leagueYear: seasonFrom(Number(s.from.slice(0, 4)) + k),
+    salary: Math.round(s.perYear),
     guarantee: "full" as const,
   }));
-}
 
 /** The guaranteed remainder a waive's own prose states — "Waived by X (X) -
  * leaves behind $8 million in dead cap" — newest row per player. The curated
@@ -1066,7 +1084,11 @@ function applyReleases(contracts: Contract[]): Contract[] {
     const stated = STATED_RELEASE.get(k);
     const terms = RELEASE_TERMS[k] ?? (stated != null ? { guaranteed: stated } : undefined);
     const stretched = !!terms?.stretched || STRETCHED.has(k);
-    const remaining = dead.years.filter((y) => y.leagueYear >= YEAR);
+    // A team option goes with the contract; every other season is counted.
+    const onSheet = dead.years.filter((y) => y.leagueYear >= YEAR);
+    const remaining = onSheet
+      .filter((y) => y.guarantee !== "team_option")
+      .map((y) => (isOption(y) ? { ...y, salary: owedIfWaived(y), guarantee: "full" as const, guaranteed: undefined } : y));
     // Guaranteed total: the curated figure where one exists, else every
     // remaining season as listed (a stretch of a fully guaranteed deal).
     // A season the sheet marks non-guaranteed is nothing owed once he is
@@ -1075,14 +1097,26 @@ function applyReleases(contracts: Contract[]): Contract[] {
     // page carries a cent of them. A stated amount (Kam Jones's half) wins.
     const guaranteed = terms
       ? terms.guaranteed
-      : remaining.filter((y) => y.guarantee !== "non_guaranteed").reduce((s, y) => s + y.salary, 0);
-    if (stretched && guaranteed > 0) {
+      : remaining.reduce((s, y) => s + owedIfWaived(y), 0);
+    // Stretched since Sept. 1: this season stays as it was, and the seasons
+    // after it are spread (§7(d)(6)(i)(A)). A stated total fills them in order.
+    const released = LAST_RELEASE.get(k) ?? "";
+    let left = guaranteed;
+    const owed = remaining.map((y) => {
+      const salary = Math.min(owedIfWaived(y), left);
+      left -= salary;
+      return { leagueYear: y.leagueYear, salary, guarantee: "full" as const };
+    });
+    const later = stretched && released > CALENDAR.stretchDeadline ? stretchOn(released, owed, remaining.length, CALENDAR, C) : null;
+    if (later) {
+      dead.years = [...owed.filter((y) => y.leagueYear === YEAR), ...spreadYears(later)];
+    } else if (stretched && guaranteed > 0) {
       dead.years = stretchedYears(guaranteed, remaining.length);
     } else if (terms) {
       dead.years = terms.guaranteed > 0
         ? [{ leagueYear: YEAR, salary: terms.guaranteed, guarantee: "full" as const }]
         : [];
-    } else if (guaranteed !== remaining.reduce((s, y) => s + y.salary, 0)) {
+    } else if (guaranteed !== onSheet.reduce((s, y) => s + y.salary, 0)) {
       dead.years = remaining.filter((y) => y.guarantee !== "non_guaranteed");
     }
     return dead;
@@ -1410,6 +1444,51 @@ function inSeasonDeal(c: Contract): Contract {
   return c;
 }
 
+type OptionKind = "player_option" | "team_option" | "mutual_option";
+export const isOption = (y: Pick<ContractYear, "guarantee">) => /_option$/.test(y.guarantee);
+/**
+ * The option on a deal signed since July: "… contract with Miami (MIA) -
+ * includes 2027-28 Player Option". The deal's seasons are built from its term
+ * and total, which say nothing about one. Where the row leaves an option out,
+ * or has the wrong holder, fa-overrides.json names it with the source.
+ */
+const SIGNED_OPTION = (() => {
+  const kinds: Record<string, OptionKind> = { player: "player_option", club: "team_option", team: "team_option", mutual: "mutual_option" };
+  const out = new Map<string, { season: string; kind: OptionKind }>();
+  const seen = new Set<string>();
+  for (const t of TRANSACTIONS) {
+    if (t.type !== "Signing" && t.type !== "Re-sign") continue;
+    const k = normName(t.player);
+    if (seen.has(k)) continue; // newest first: an older deal's option is gone
+    seen.add(k);
+    const m = t.detail.match(/includes (\d{4}-\d{2}) (Player|Club|Team|Mutual) Option/i);
+    if (m) out.set(k, { season: m[1]!, kind: kinds[m[2]!.toLowerCase()]! });
+  }
+  return out;
+})();
+/** An option is on the last season of a contract (Art. XII §1), so a row whose
+ * season isn't the last one on the sheet is about another deal. One the sheet
+ * already carries is left as it is written there. */
+function applySignedOptions(contracts: Contract[]): Contract[] {
+  return contracts.map((c) => {
+    if (c.deadMoney) return c;
+    const k = normName(c.playerName);
+    const last = c.years.reduce((mx, y) => (y.leagueYear > mx ? y.leagueYear : mx), "");
+    const filed = FA_OVERRIDES[k];
+    const row = SIGNED_OPTION.get(k);
+    const kind = filed?.option ?? (row?.season === last ? row.kind : undefined);
+    if (last <= YEAR || (!kind && filed?.optionGuaranteed == null)) return c;
+    return {
+      ...c,
+      years: c.years.map((y) =>
+        y.leagueYear === last && !(isOption(y) && !filed?.option)
+          ? { ...y, guarantee: kind ?? y.guarantee, ...(filed?.optionGuaranteed != null ? { guaranteed: filed.optionGuaranteed } : {}) }
+          : y,
+      ),
+    };
+  });
+}
+
 // Options first (a declined option makes a player a FA), then trades, then the
 // offseason's signings restore/re-sign anyone who agreed to a new deal.
 const afterOptions = applyOptions(deduped);
@@ -1419,7 +1498,7 @@ const afterSignings = applySignings(afterClaims);
 // The structured signed-FA feed is authoritative for the newest deals — apply
 // it last so it corrects team/salary from the looser transactions-prose pass.
 const afterSignedFA = applySignedFA(afterSignings.contracts);
-const afterReleases = applyReleases(applyInSeasonDeals(afterSignedFA.contracts));
+const afterReleases = applyReleases(applySignedOptions(applyInSeasonDeals(afterSignedFA.contracts)));
 const existingIds = new Set(afterReleases.map((c) => c.playerId));
 // Real reported rookie-scale terms (e.g. "Signed a 4 year $66.91 million Rookie
 // Scale contract") supersede our estimated scale numbers.
@@ -1443,14 +1522,21 @@ const ROOKIE_DEALS = new Map(
   }),
 );
 /** A second-round-exception deal's seasons: the 0-YOS minimum this year, the
- * rest of the reported total spread over the remaining seasons at 5%. */
+ * rest of the reported total spread over the remaining seasons at 5%. The
+ * last season is always a team option: the exception allows "two (2) Seasons
+ * with an Option in favor of the Team for a third Season", or three and a
+ * fourth (Art. VII §6(k)(1)). */
 export function secondRoundExceptionYears(total: number, yrs: number): ContractYear[] {
   const y1 = C.minimumSalaries[0]!;
   const start = Number(YEAR.slice(0, 4));
   const rest = yrs > 1 ? dealFromAav(Math.round((total - y1) / (yrs - 1)), yrs - 1, 0.05) : [];
   return [
     { leagueYear: YEAR, salary: y1, guarantee: "full" as const },
-    ...rest.map((y, k) => ({ ...y, leagueYear: `${start + 1 + k}-${String((start + 2 + k) % 100).padStart(2, "0")}` })),
+    ...rest.map((y, k) => ({
+      ...y,
+      leagueYear: `${start + 1 + k}-${String((start + 2 + k) % 100).padStart(2, "0")}`,
+      guarantee: k === rest.length - 1 ? ("team_option" as const) : y.guarantee,
+    })),
   ];
 }
 // CBA Art. VII §8(d)(i): a drafted rookie who signs can't be traded for 30
@@ -1503,25 +1589,20 @@ const rookieContracts = ROOKIES_2026.filter(
     rookieHasDeal(r as unknown as { playerName: string; round?: number }),
 ).map(
   (r) => {
-    const deal = ROOKIE_DEALS.get(normName(r.playerName));
+    // A first-rounder's four seasons are the rookie scale's, written out on
+    // rookies-2026.json with the two team options at the end (Art. VIII §1(a)).
+    // Splitting the reported total evenly is not that shape: the fourth season
+    // jumps by a share set for each pick (26.1% for the first, 80.5% for the
+    // last), so Dybantsa's 2028-29 read $17.5 million against $16,223,040.
+    const firstRound = (r as unknown as { round?: number }).round === 1;
+    const deal = firstRound ? undefined : ROOKIE_DEALS.get(normName(r.playerName));
     if (deal && deal.total > 0) BACK_SOLVED.add(r.playerId);
-    const dealYears =
+    const years =
       deal && deal.total > 0
         ? deal.secondRound
           ? secondRoundExceptionYears(deal.total, deal.yrs)
           : dealFromAav(Math.round(deal.total / deal.yrs), deal.yrs)
         : r.years;
-    // A first-rounder's 2026-27 cap hit is the OFFICIAL rookie scale (what
-    // Spotrac/HoopsRumors show), not dealFromAav's uniform-raise split of the
-    // reported 4-year total — that back-loads too little and overstates year 1
-    // (Dybantsa $15.56M vs the official $14.75M). Pin year 1 to the scale figure
-    // carried on rookies-2026.json; keep the reported deal's later years.
-    const scaleY1 =
-      (r as unknown as { round?: number }).round === 1
-        ? r.years.find((y) => y.leagueYear === YEAR)?.salary
-        : undefined;
-    const years =
-      scaleY1 != null ? dealYears.map((y) => (y.leagueYear === YEAR ? { ...y, salary: scaleY1 } : y)) : dealYears;
     const twoWayTeam = TWO_WAY_ROOKIES.get(normName(r.playerName));
     if (twoWayTeam && !SIGNED_ROOKIES.has(normName(r.playerName)))
       return { ...r, teamId: twoWayTeam, years: [], signedUsing: "Two-Way", twoWay: true, restriction: undefined };
@@ -1677,6 +1758,10 @@ function spotracRowFor(c: Contract) {
   if (!cands) return undefined;
   return cands.find((x) => x.team === c.teamId) ?? (cands.length === 1 ? cands[0] : undefined);
 }
+
+/** Whether he is on a first-round pick's rookie scale contract, whose team
+ * options come due on Oct. 31 and not June 29 (Art. VIII §1(a)). */
+export const onRookieScale = (c: Contract) => spotracRowFor(c)?.type === "RK-1ST";
 
 function applyIncentives(contracts: Contract[]): Contract[] {
   return contracts.map((c) => {
@@ -3732,18 +3817,21 @@ export function deadMoneyOf(contracts: Contract[], teamId: string): Contract[] {
 }
 
 /** What waiving a player does to the cap. Only GUARANTEED money becomes dead
- * money — non-guaranteed years and unexercised options wash out to a clean cut.
- * `straightYears` is the dead-money schedule if you DON'T stretch (the
- * guaranteed years, charged as they were scheduled); `stretch` is the Art. VII
- * §7 spread — the remaining guaranteed salary over 2×seasons+1 years, legal
- * only if the per-year hit stays under 15% of that year's cap. This is the
+ * money — non-guaranteed years and unexercised team options wash out, and a
+ * player option is owed (`owedIfWaived`). `straightYears` is the dead-money
+ * schedule if you DON'T stretch (the guaranteed years, charged as they were
+ * scheduled); `stretch` is the Art. VII §7(d)(6) spread, which from Sept. 1
+ * takes in only the seasons after this one, and is null when there are none;
+ * `stretchedYears` is the whole schedule with it. Pass the sheet he is waived
+ * from: the 15% limit counts the team's other waived players too. This is the
  * single source of truth for both the Waive drawer preview and applyMove, so
  * the number you see is exactly the number that books. */
 export interface WaiveComputation {
   guaranteedTotal: number;
   remainingSeasons: number;
   straightYears: ContractYear[];
-  stretch: { years: number; perYear: number; legal: boolean };
+  stretch: Stretch | null;
+  stretchedYears: ContractYear[];
   /** Set when this season's salary isn't guaranteed and the season is on: the
    * days he is owed for (the days he has been paid, plus two on waivers). */
   earnedDays?: number;
@@ -3763,12 +3851,13 @@ function earnedIfWaived(c: Contract, salary: number): { owed: number; days: numb
   const days = Math.max(0, Math.min(covered, served + WAIVER_DAYS));
   return { owed: Math.round((salary / covered) * days), days };
 }
-export function computeWaive(c: Contract): WaiveComputation {
-  const fwd = c.years.filter((y) => y.leagueYear >= YEAR);
+export function computeWaive(c: Contract, sheet: Contract[] = []): WaiveComputation {
+  const fwd = c.years.filter((y) => y.leagueYear >= YEAR && y.guarantee !== "team_option");
   let earnedDays: number | undefined;
   const straightYears: ContractYear[] = fwd.flatMap((y) => {
     if (y.salary <= 0) return [];
-    if (y.guarantee === "full" || y.guarantee === "partial") return [{ leagueYear: y.leagueYear, salary: y.salary, guarantee: "full" as const }];
+    const owed = owedIfWaived(y);
+    if (owed > 0) return [{ leagueYear: y.leagueYear, salary: owed, guarantee: "full" as const }];
     if (y.guarantee !== "non_guaranteed" || y.leagueYear !== YEAR) return [];
     const earned = earnedIfWaived(c, y.salary);
     if (earned === "guaranteed") return [{ leagueYear: y.leagueYear, salary: y.salary, guarantee: "full" as const }];
@@ -3778,8 +3867,13 @@ export function computeWaive(c: Contract): WaiveComputation {
   });
   const guaranteedTotal = straightYears.reduce((s, y) => s + y.salary, 0);
   const remainingSeasons = fwd.length || 1;
-  const stretch = stretchProvision(guaranteedTotal, remainingSeasons, C);
-  return { guaranteedTotal, remainingSeasons, straightYears, stretch, earnedDays };
+  const otherWaived: Record<string, number> = {};
+  for (const d of sheet)
+    if (d.deadMoney && d.teamId === c.teamId && d.playerId !== c.playerId)
+      for (const y of d.years) otherWaived[y.leagueYear] = (otherWaived[y.leagueYear] ?? 0) + y.salary;
+  const stretch = stretchOn(SIM_DATE, straightYears, remainingSeasons, CALENDAR, C, otherWaived);
+  const stretchedYears = stretch ? [...straightYears.filter((y) => y.leagueYear < stretch.from), ...spreadYears(stretch)] : straightYears;
+  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, earnedDays };
 }
 
 export interface FreeAgent {
@@ -4005,6 +4099,9 @@ export type Move =
       playerName: string;
       salary: number;
       years: number;
+      /** The option at the end of his contract is turned down as part of the
+       * extension, which then starts in that season (Art. VII §7(a)(2)(iii)). */
+      overOption?: boolean;
     }
   | { kind: "waive"; label: string; playerId: string; stretch?: boolean };
 
@@ -4252,14 +4349,16 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
     const i = contracts.findIndex((c) => c.playerId === m.playerId);
     if (i < 0) return contracts;
     const c = contracts[i]!;
-    // Extension years start the season after the current contract's last year.
-    const lastYear = c.years.reduce(
-      (mx, y) => (y.leagueYear > mx ? y.leagueYear : mx),
-      YEAR,
-    );
-    const startYr = Number(lastYear.slice(0, 4)) + 1;
+    // Extension years start the season after the current contract's last year,
+    // or in its option season when the option is turned down as part of it.
+    const routes = extensionRoutes(c, SIM_DATE, CALENDAR);
+    const route = (m.overOption && routes.find((r) => r.overOption)) || routes[0]!;
+    // One that keeps an option at the end of the contract picks it up.
+    const kept = c.years
+      .filter((y) => y.leagueYear < route.start)
+      .map((y) => (y.leagueYear > YEAR && isOption(y) ? { ...y, guarantee: "full" as const, guaranteed: undefined } : y));
     const newYears: ContractYear[] = Array.from({ length: m.years }, (_, k) => ({
-      leagueYear: `${startYr + k}-${String((startYr + 1 + k) % 100).padStart(2, "0")}`,
+      leagueYear: seasonFrom(Number(route.start.slice(0, 4)) + k),
       salary: Math.round(m.salary * (1 + 0.08 * k)), // 8% extension raises
       guarantee: "full",
     }));
@@ -4267,32 +4366,27 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
     // extension EXCEEDS extend-and-trade limits — covers 5+ seasons, or a
     // first-year salary beyond 120% of the final existing year (or 120% of the
     // estimated average salary). A modest extension stays trade-eligible.
-    const finalExisting = [...c.years]
-      .filter((y) => y.leagueYear >= YEAR)
-      .sort((a, b) => a.leagueYear.localeCompare(b.leagueYear))
-      .at(-1)?.salary ?? 0;
-    const coveredSeasons =
-      c.years.filter((y) => y.leagueYear >= YEAR).length + m.years;
-    const etLimit = Math.max(finalExisting * 1.2, C.estimatedAverageSalary * 1.2);
+    const coveredSeasons = route.seasonsLeft + m.years;
+    const etLimit = Math.max(route.finalSalary * 1.2, C.estimatedAverageSalary * 1.2);
     const freezes = coveredSeasons >= 5 || m.salary > etLimit + 1;
     const copy = [...contracts];
     copy[i] = {
       ...c,
-      years: [...c.years, ...newYears],
+      years: [...kept, ...newYears],
       ...(freezes ? extensionFreeze() : NO_FREEZE),
     };
     return copy;
   }
   // waive — convert the contract to a dead-money charge (Art. VII §7). Only the
-  // GUARANTEED money sticks to the team; with `stretch` it spreads over
-  // 2×seasons+1 years, otherwise it books as it was scheduled. A fully
+  // GUARANTEED money sticks to the team; with `stretch` it spreads as Art. VII
+  // §7(d)(6) says, otherwise it books as it was scheduled. A fully
   // non-guaranteed contract washes out to a clean cut with no cap hit. The math
   // is computeWaive() so the drawer preview and the booked result never drift.
   const idx = contracts.findIndex((c) => c.playerId === m.playerId);
   if (idx < 0) return contracts;
   const c = contracts[idx]!;
   const copy = [...contracts];
-  const { guaranteedTotal, straightYears, stretch } = computeWaive(c);
+  const { guaranteedTotal, straightYears, stretchedYears: spread } = computeWaive(c, contracts);
   if (guaranteedTotal <= 0) {
     copy.splice(idx, 1);
     return copy;
@@ -4308,13 +4402,7 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
     tradeKickerPct: undefined,
     noTradeClause: undefined,
     poisonPillExtensionSalaries: undefined,
-    years: m.stretch
-      ? Array.from({ length: stretch.years }, (_, k) => ({
-          leagueYear: `${2026 + k}-${String(27 + k).padStart(2, "0")}`,
-          salary: Math.round(stretch.perYear),
-          guarantee: "full" as const,
-        }))
-      : straightYears,
+    years: m.stretch ? spread : straightYears,
   };
   return copy;
 }

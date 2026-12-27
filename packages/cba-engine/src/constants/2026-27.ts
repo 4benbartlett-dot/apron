@@ -9,6 +9,7 @@ import type { LeagueCalendar, LeagueConstants } from "../types";
 export const CALENDAR_2026_27: LeagueCalendar = {
   leagueYear: "2026-27",
   leagueYearOpens: "2026-06-30",
+  stretchDeadline: "2026-08-31",
   campOpens: "2026-10-01",
   openingNight: "2026-10-20",
   dec15: "2026-12-15",

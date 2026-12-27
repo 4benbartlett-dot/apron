@@ -61,6 +61,17 @@ Rules that follow from them:
   `league.ts`), the same way `stampTradeEligibility` does for the feed.
 - **One surface over the board.** Open one with `setOverlay({ kind })`; it
   replaces whatever was open.
+- **A stretch depends on the day it is elected** (Art. VII §7(d)(6)(i)).
+  Through Aug. 31 it takes in this season. After that this season's salary
+  stays and only the seasons after it are spread, so a contract in its last
+  season has nothing to stretch. `stretchOn` in the engine decides it, and
+  `computeWaive` takes the sheet too, because the 15% limit counts everyone
+  the team has waived.
+- **A contract that ends in an option can be extended two ways**
+  (`extensionRoutes` in the engine): from its end, with the option picked up,
+  or from the option season, with the option turned down as part of the deal
+  and at least two new seasons (Art. VII §7(a)(2)(iii)). In season only the
+  second can start next season. A move says which with `overOption`.
 - **A signing takes its date too.** Pass `...exceptionClock(moves, team)` to
   `spendingPower` and `validateSigning`, not a bare `consumed`: after the
   trade deadline an unused mid-level or bi-annual is smaller by the day
@@ -145,11 +156,11 @@ Each is a place to be careful, and a candidate for the same treatment:
   second apron** by what it takes back for him (row J). The board's
   sign-and-trade caps the sender only by row E. It can't come up in season:
   sign-and-trades are over until July.
-- **The contract sheet has most of next summer's options down as plain
-  seasons.** The tracker lists 72 for 2027-28 that the sheet does not (Dec 26, 2026).
-  `/deadlines` reads them from the tracker (`lib/upcoming.ts`); the board's
-  extend drawer does not, so in season it refuses an extension that would
-  start in an option year, which Art. VII §7(a)(2)(iii) allows.
+- **Thirty-eight seasons with a guarantee date ahead are down as fully
+  guaranteed.** The tracker lists them (Dec 26, 2026): 19 for this season,
+  which lock on Jan. 10, and 19 for 2027-28, Zion Williamson's $44.9 million
+  among them. Waive one of those players on the board and the whole salary is
+  charged. `/deadlines` has the dates; the sheet needs each one checked.
 - **The row-E trigger is derived three ways** (engine, session replay, docket).
 - **A signing is not re-judged by `auditLedger`** beyond the hard cap and the
   roster limit: which exception paid for it is the drawer's choice, and the
@@ -228,10 +239,29 @@ Each is a place to be careful, and a candidate for the same treatment:
   Rumors' published list. Check the day against NBA.com's transaction log;
   Spotrac dates a row by the report. "Rookie Scale" in a row is Spotrac's
   word: only a first-round pick can have one.
+- **An option is on the sheet, with who holds it** (`guarantee`, and
+  `guaranteed` when only part of it is). It decides what a waived player is
+  owed: a team option nothing, a player or mutual option all of it. Where one
+  comes from depends on the contract:
+  - signed before July, or an extension: by hand in `contracts-2025-26.json`;
+  - signed since July: the signing row's "includes 2027-28 Player Option"
+    (`applySignedOptions`). A row that leaves it out is completed in
+    `fa-overrides.json` (`option`), and one with the wrong holder is corrected
+    in `feed-corrections.json`, each with its source;
+  - a first-round pick: his four rookie-scale seasons are written out in
+    `rookies-2026.json`, the last two team options. The second-round
+    exception's last season always is one (Art. VII §6(k)(1)).
+
+  `options.test.ts` holds 2027-28 to Hoops Rumors' published list, name and
+  dollar, and the later ones to Basketball-Reference's table and the signing
+  rows. A new option fails it until it is added there. The tracker's amount
+  for an option is what is guaranteed of it, not its salary.
 - **What the deadlines page lists is worked out, not printed as pulled**
-  (`apps/web/lib/upcoming.ts`). The tracker gives the dates; the team is the
-  sheet's, an option the feed shows decided is dropped, and so is a waived
-  player or one who has extended since July. The pull is part of the refresh.
+  (`apps/web/lib/upcoming.ts`). The options are the sheet's, at their salary
+  and the day the agreement sets (June 29, or Oct. 31 on a rookie scale
+  contract). The tracker gives the other dates; the team is the sheet's, an
+  option the feed shows decided is dropped, and so is a waived player or one
+  who has extended since July. The pull is part of the refresh.
 - **A trade bonus is paid once** (Art. XXIV §2(a)(vi)). When the sheet books
   one a trade paid, it takes the bonus off the contract; `rewind` puts it
   back when it undoes that trade.

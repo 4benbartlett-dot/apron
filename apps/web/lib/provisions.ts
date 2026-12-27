@@ -267,11 +267,11 @@ export const PROVISIONS: Provision[] = [
   },
   {
     id: "extension-window",
-    cite: "Art. VII §7(a)(1)",
+    cite: "Art. VII §7(a)(1); §7(a)(2)(iii)",
     name: "When a contract can be extended",
     group: "Signings",
     plain:
-      "Once the season starts, only a contract in its last season can be extended. A player with more seasons left than that has to wait for the offseason, which runs from July 1 to the day before opening night.",
+      "Once the season starts, only a contract in its last season can be extended, or one whose next season is an option that is turned down as part of the deal. A player with more seasons left than that has to wait for the offseason, which runs from July 1 to the day before opening night.",
     text: "more than one (1) year prior to the July 1 preceding the first Season covered by the extended term, then the Extension may only be negotiated and entered into during the off-season",
   },
   {

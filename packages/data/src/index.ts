@@ -423,6 +423,11 @@ export interface FaOverride {
   /** Filed annual raise rate, when the reported total cannot settle it on its own. */
   raise?: number;
   tradeKickerPct?: number;
+  /** Who holds the option on the deal's last season, when the signing row
+   * leaves it out or has it wrong. */
+  option?: "player_option" | "team_option" | "mutual_option";
+  /** How much of that option is guaranteed, when it isn't all of it. */
+  optionGuaranteed?: number;
   why?: string;
 }
 export const FA_OVERRIDES: Record<string, FaOverride> = (faOverridesRaw as { byName: Record<string, FaOverride> }).byName;

@@ -1,6 +1,7 @@
 import { EXTENSION_ELIGIBLE, TRANSACTIONS, UPCOMING_DEADLINES, DATA_AS_OF, type DeadlineRow } from "@apron/data";
-import { veteranExtensionOpenOn, type Contract } from "@apron/cba-engine";
-import { BASE_CONTRACTS, CALENDAR, EXTENDED_THIS_YEAR, YEAR, normName, positionOf, spotracKey } from "@/lib/league";
+import { extensionRoutes, type Contract, type ContractYear } from "@apron/cba-engine";
+import { BASE_CONTRACTS, CALENDAR, EXTENDED_THIS_YEAR, YEAR, normName, onRookieScale, positionOf, spotracKey } from "@/lib/league";
+import { fmtFull } from "@/lib/format";
 
 /** "10/15/2026" → "2026-10-15". */
 export const mdyIso = (mdy: string) => {
@@ -13,11 +14,12 @@ export const mdyIso = (mdy: string) => {
 const ON_A_ROSTER = new Map(BASE_CONTRACTS.filter((c) => !c.deadMoney).map((c) => [normName(c.playerName), c]));
 
 /** Options the feed shows decided: "Declined 2027 Player Option", "exercised
- * $9.98 million Team Option for 2027-28". Keyed by player and season. */
+ * $9.98 million Team Option for 2027-28", "Declined $53.81 million Player
+ * Option with Cleveland (CLE) for 2027-28". Keyed by player and season. */
 const DECIDED = new Set(
   TRANSACTIONS.flatMap((t) => {
     if (!/exercised|declined/i.test(t.detail)) return [];
-    const start = (t.detail.match(/Option for (\d{4})-\d{2}/i) ?? t.detail.match(/(\d{4}) (?:Player|Team|Club|Mutual) Option/i))?.[1];
+    const start = (t.detail.match(/Option\b.*? for (\d{4})-\d{2}/i) ?? t.detail.match(/(\d{4}) (?:Player|Team|Club|Mutual) Option/i))?.[1];
     return start ? [`${spotracKey(t.player)}|${start}`] : [];
   }),
 );
@@ -31,37 +33,60 @@ const RELEASED = (() => {
 
 export type UpcomingDecision = DeadlineRow & { on: string };
 
+/** The last day an option can be picked up: June 29 before its season (Art.
+ * XII §4), and for a rookie scale contract the October 31 before that, or the
+ * next business day when it falls on a weekend (Art. VIII §1(a)). */
+export function optionDue(c: Contract, y: ContractYear): string {
+  const start = Number(y.leagueYear.slice(0, 4));
+  if (y.guarantee !== "team_option" || !onRookieScale(c)) return `${start}-06-29`;
+  const weekday = new Date(Date.UTC(start - 1, 9, 31)).getUTCDay();
+  return weekday === 6 ? `${start - 1}-11-02` : weekday === 0 ? `${start - 1}-11-01` : `${start - 1}-10-31`;
+}
+
+const OPTION_WORDS: Partial<Record<ContractYear["guarantee"], [kind: string, note: string]>> = {
+  player_option: ["PLAYER", "Player option"],
+  team_option: ["CLUB", "Team option"],
+  mutual_option: ["MUTUAL", "Mutual option: a player option and a team option"],
+};
+const aYearFrom = (iso: string) => `${Number(iso.slice(0, 4)) + 1}${iso.slice(4)}`;
+
+/** The options on the sheet that come due in the next year, at the option's
+ * salary. The tracker prints what is guaranteed of it, which is often nothing,
+ * and does not list them all. */
+function optionsDue(): UpcomingDecision[] {
+  return [...ON_A_ROSTER].flatMap(([k, c]) =>
+    c.years.flatMap((y) => {
+      const words = OPTION_WORDS[y.guarantee];
+      const on = words && y.leagueYear > YEAR ? optionDue(c, y) : "";
+      if (!words || on < DATA_AS_OF || on > aYearFrom(DATA_AS_OF) || DECIDED.has(`${k}|${y.leagueYear.slice(0, 4)}`)) return [];
+      const [year, month, day] = on.split("-").map(Number);
+      const note = y.guaranteed != null ? `${words[1]}, ${fmtFull(y.guaranteed)} guaranteed` : words[1];
+      return [{ date: `${month}/${day}/${year}`, on, player: c.playerName, team: c.teamId, kind: words[0], season: y.leagueYear, amount: y.salary, note }];
+    }),
+  );
+}
+
 /** Option, guarantee and qualifying-offer dates still ahead, for players on a
- * roster, each with the team he is on now. The sheet does not carry every
- * two-way player, so one it has no row for keeps the tracker's team, unless
- * the feed's last word on him is a release. */
+ * roster, each with the team he is on now. Options are the sheet's; the other
+ * dates are the tracker's. The sheet does not carry every two-way player, so
+ * one it has no row for keeps the tracker's team, unless the feed's last word
+ * on him is a release. */
 export function upcomingDecisions(): UpcomingDecision[] {
-  return UPCOMING_DEADLINES.flatMap((r) => {
+  const dates = UPCOMING_DEADLINES.flatMap((r) => {
     const c = ON_A_ROSTER.get(spotracKey(r.player));
     const on = mdyIso(r.date);
-    if (r.kind === "EXTENSION ELIGIBLE" || on < DATA_AS_OF) return [];
+    if (/EXTENSION ELIGIBLE|CLUB|PLAYER/.test(r.kind) || on < DATA_AS_OF) return [];
     if (!c && (!/two-way/i.test(r.note) || RELEASED.has(spotracKey(r.player)))) return [];
-    if (/CLUB|PLAYER/.test(r.kind) && DECIDED.has(`${spotracKey(r.player)}|${r.season?.slice(0, 4)}`)) return [];
     return [{ ...r, team: c?.teamId ?? r.team, on }];
-  }).sort((a, b) => a.on.localeCompare(b.on) || a.player.localeCompare(b.player));
+  });
+  return [...dates, ...optionsDue()].sort((a, b) => a.on.localeCompare(b.on) || a.player.localeCompare(b.player));
 }
 
 export interface ExtensionWindow { player: string; team: string; pos: string; opens: string; now: boolean }
 
-/** Seasons the tracker says are an option. The sheet has most of next
- * summer's down as plain seasons. */
-const OPTION_SEASONS = new Set(UPCOMING_DEADLINES.filter((r) => /CLUB|PLAYER/.test(r.kind)).map((r) => `${spotracKey(r.player)}|${r.season}`));
-
-/** The first season an extension signed now could cover: the one after his
- * contract, or the option at the end of it, which can be turned down as part
- * of the extension (Art. VII §7(a)(2)(iii)). */
-function firstNewSeason(c: Contract): string {
-  const years = c.years.filter((y) => y.salary > 0).sort((a, b) => a.leagueYear.localeCompare(b.leagueYear));
-  const last = years.at(-1);
-  const option = !!last && last.leagueYear > YEAR && (/option/.test(last.guarantee) || OPTION_SEASONS.has(`${normName(c.playerName)}|${last.leagueYear}`));
-  const start = Number((last?.leagueYear ?? YEAR).slice(0, 4)) + (option ? 0 : 1);
-  return `${start}-${String((start + 1) % 100).padStart(2, "0")}`;
-}
+/** Whether any extension of his contract could be signed on `day`: one from
+ * its end, or one from an option turned down as part of it. */
+const canExtendOn = (c: Contract, day: string) => extensionRoutes(c, day, CALENDAR).some((r) => r.open);
 
 /**
  * The day each player can next be extended. The tracker gives the anniversary
@@ -77,7 +102,7 @@ export function extensionWindows(): ExtensionWindow[] {
     const c = ON_A_ROSTER.get(k);
     if (!c || c.twoWay || EXTENDED_THIS_YEAR.has(k)) return [];
     let opens = mdyIso(r.date) > DATA_AS_OF ? mdyIso(r.date) : DATA_AS_OF;
-    if (opens < nextJuly && !veteranExtensionOpenOn(opens, firstNewSeason(c), CALENDAR).open) opens = nextJuly;
+    if (opens < nextJuly && !canExtendOn(c, opens)) opens = nextJuly;
     return [{ player: c.playerName, team: c.teamId, pos: positionOf(c.playerId) ?? "", opens, now: opens === DATA_AS_OF }];
   }).sort((a, b) => a.opens.localeCompare(b.opens) || a.player.localeCompare(b.player));
 }

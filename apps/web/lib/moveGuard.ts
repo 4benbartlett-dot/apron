@@ -86,7 +86,7 @@ function isMove(m: unknown): m is Move {
     case "renounce":
       return isStr(m.playerId) && isStr(m.playerName) && isTeam(m.team);
     case "extend":
-      return isStr(m.playerId) && isStr(m.playerName) && isMoney(m.salary) && isYears(m.years);
+      return isStr(m.playerId) && isStr(m.playerName) && isMoney(m.salary) && isYears(m.years) && optBool(m.overOption);
     case "waive":
       return isStr(m.playerId) && optBool(m.stretch);
     default:

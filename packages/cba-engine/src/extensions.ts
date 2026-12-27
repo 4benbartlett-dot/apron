@@ -1,4 +1,6 @@
-import type { LeagueConstants } from "./types";
+import type { Contract, ContractYear, LeagueCalendar, LeagueConstants } from "./types";
+import { veteranExtensionOpenOn } from "./constants/calendar";
+import { seasonFrom } from "./stretch";
 import { playerMaxSalary } from "./maxsalary";
 
 /**
@@ -50,4 +52,55 @@ export function renegotiationMax(
     playerMaxSalary(yearsOfService, currentSalary, c),
     currentSalary + room,
   );
+}
+
+/** One way to extend a contract: where the new seasons start, and what the
+ * agreement measures them against. */
+export interface ExtensionRoute {
+  /** The option turned down as part of the extension, when there is one. */
+  overOption?: ContractYear;
+  /** The first new season. */
+  start: string;
+  /** The salary in the last season the contract keeps. The 140% ceiling and
+   * the 120% extend-and-trade limit are both measured from it. */
+  finalSalary: number;
+  /** Seasons the contract keeps, from this one on. */
+  seasonsLeft: number;
+  minYears: number;
+  maxYears: number;
+  /** Whether it can be signed on the date asked about (Art. VII §7(a)(1)). */
+  open: boolean;
+}
+
+/**
+ * The ways a veteran's contract can be extended on `date`. Every contract can
+ * be extended from its end. One that ends in an option can also be extended
+ * from the option season, with the option turned down as part of the deal, if
+ * the new term covers at least two seasons (Art. VII §7(a)(2)(iii)). During
+ * the season that is often the only way: an extension signed then has to
+ * start next season. The contract and its extension cover five seasons at
+ * most, this one included, and four of them new.
+ */
+export function extensionRoutes(c: Contract, date: string, cal: LeagueCalendar): ExtensionRoute[] {
+  const left = c.years
+    .filter((y) => y.leagueYear >= cal.leagueYear)
+    .sort((a, b) => a.leagueYear.localeCompare(b.leagueYear));
+  const route = (kept: ContractYear[], overOption?: ContractYear): ExtensionRoute => {
+    const start = seasonFrom(Number((kept.at(-1)?.leagueYear ?? cal.leagueYear).slice(0, 4)) + 1);
+    const minYears = overOption ? 2 : 1;
+    return {
+      overOption,
+      start,
+      finalSalary: kept.at(-1)?.salary ?? 0,
+      seasonsLeft: kept.length,
+      minYears,
+      maxYears: Math.max(minYears, Math.min(4, 5 - kept.length)),
+      open: veteranExtensionOpenOn(date, start, cal).open,
+    };
+  };
+  const isOption = (y?: ContractYear) => !!y && /_option$/.test(y.guarantee);
+  const last = left.at(-1);
+  // A rookie scale contract ends in two options, and is extended by its own rules.
+  const over = left.length > 1 && isOption(last) && !isOption(left.at(-2));
+  return [route(left), ...(over ? [route(left.slice(0, -1), last)] : [])];
 }

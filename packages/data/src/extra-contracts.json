@@ -205,10 +205,10 @@
     {
      "leagueYear": "2027-28",
      "salary": 3000000,
-     "guarantee": "non_guaranteed"
+     "guarantee": "team_option"
     }
    ],
-   "why": "Sep 22 2026: not on the scraped sheet and no 2026 feed row — his deal predates the window (re-signed with Washington in 2025). Spotrac's Washington cap page carries him at $3,000,000, non-guaranteed, on the active roster and in their apron figure; without him the Wizards read $3M light. Real Basketball-Reference id. Oct 2 2026: Spotrac's 2027-28 table carries a second non-guaranteed $3,000,000 season."
+   "why": "Sep 22 2026: not on the scraped sheet and no 2026 feed row — his deal predates the window (re-signed with Washington in 2025). Spotrac's Washington cap page carries him at $3,000,000, non-guaranteed, on the active roster and in their apron figure; without him the Wizards read $3M light. Real Basketball-Reference id. Oct 2 2026: Spotrac's 2027-28 table carries a second non-guaranteed $3,000,000 season. Dec 26 2026: that season is a team option (Hoops Rumors, \"2027 NBA Free Agents\", Dec 26; Spotrac lists the decision for June 29, 2027)."
   },
   {
    "playerId": "cardwdy01",

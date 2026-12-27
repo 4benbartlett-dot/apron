@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { applyMove, YEAR, CALENDAR, IN_SEASON, SIM_DATE, type Move } from "@/lib/league";
 import { regularSeasonDays, seasonDaysLeft, type Contract } from "@apron/cba-engine";
+import { sanitizeMoves } from "@/lib/moveGuard";
 
 /** The share of a season's non-guaranteed salary a player keeps if waived on
  * the sim's day: nothing out of season, all of it from Jan. 10, and otherwise
@@ -87,6 +88,48 @@ describe("applyMove: extend", () => {
   });
 });
 
+// The board refused Josh Hart an extension until Dec 26, 2026: his 2027-28
+// team option read as a season he was signed for, and an in-season extension
+// has to start next season. Turning the option down is part of the deal.
+describe("applyMove: extend over an option (Art. VII §7(a)(2)(iii))", () => {
+  const p = (): Contract => ({
+    playerId: "x",
+    playerName: "x",
+    teamId: "NYK",
+    years: [
+      { leagueYear: YEAR, salary: 20_000_000, guarantee: "full" },
+      { leagueYear: "2027-28", salary: 22_000_000, guarantee: "team_option" },
+    ],
+  });
+  const extend = (over: object) => applyMove([p()], { kind: "extend", label: "", playerId: "x", playerName: "x", salary: 25_000_000, years: 2, ...over });
+  it("starts in the option season, which comes off the contract", () => {
+    const out = extend({ overOption: true });
+    expect(out[0]!.years).toEqual([
+      { leagueYear: YEAR, salary: 20_000_000, guarantee: "full" },
+      { leagueYear: "2027-28", salary: 25_000_000, guarantee: "full" },
+      { leagueYear: "2028-29", salary: 27_000_000, guarantee: "full" },
+    ]);
+  });
+  it("without it, the option is picked up and the new seasons follow", () => {
+    const out = extend({});
+    expect(out[0]!.years.map((y) => [y.leagueYear, y.salary, y.guarantee])).toEqual([
+      [YEAR, 20_000_000, "full"],
+      ["2027-28", 22_000_000, "full"],
+      ["2028-29", 25_000_000, "full"],
+      ["2029-30", 27_000_000, "full"],
+    ]);
+  });
+  it("the trade freeze is measured from the season before the option", () => {
+    // 120% of $20M is $24M; of the $22M option it would be $26.4M.
+    expect(extend({ overOption: true })[0]!.restriction).toMatch(/extended/i);
+    expect(extend({})[0]!.restriction).toBeUndefined();
+  });
+  it("a saved move keeps the choice", () => {
+    const m = { kind: "extend", label: "", playerId: "x", playerName: "x", salary: 25_000_000, years: 2 };
+    expect(sanitizeMoves([{ ...m, overOption: true }, m, { ...m, overOption: "yes" }])).toEqual([{ ...m, overOption: true }, m]);
+  });
+});
+
 describe("applyMove: renounce is a no-op on contracts (never waives)", () => {
   it("leaves the player's salary intact", () => {
     const out = applyMove([c("y", "BOS", 5_000_000, YEAR)], { kind: "renounce", label: "", playerId: "y", playerName: "y", team: "BOS" });
@@ -105,11 +148,23 @@ describe("applyMove: waive creates dead money and clears trade-derived flags", (
     expect(out[0]!.restriction).toBeUndefined();
     expect(out[0]!.bycPriorSalary).toBeUndefined();
   });
-  it("stretches the guaranteed money over 2N+1 years when asked (Art. VII §7)", () => {
-    const out = applyMove([c("z", "BOS", 6_000_000, YEAR)], { kind: "waive", label: "", playerId: "z", stretch: true });
+  it("stretches what can be stretched when asked (Art. VII §7(d)(6))", () => {
+    const deal: Contract = {
+      playerId: "z",
+      playerName: "z",
+      teamId: "BOS",
+      years: [
+        { leagueYear: YEAR, salary: 6_000_000, guarantee: "full" },
+        { leagueYear: "2027-28", salary: 6_000_000, guarantee: "full" },
+      ],
+    };
+    const out = applyMove([deal], { kind: "waive", label: "", playerId: "z", stretch: true });
     expect(out[0]!.deadMoney).toBe(true);
-    expect(out[0]!.years).toHaveLength(3); // 2 × 1 + 1
-    expect(yr(out, "z", YEAR)?.salary).toBe(2_000_000); // $6M / 3
+    if (SIM_DATE > CALENDAR.stretchDeadline) {
+      expect(out[0]!.years.map((y) => y.salary)).toEqual([6_000_000, 2_000_000, 2_000_000, 2_000_000]); // this one, then $6M / (2 × 1 + 1)
+    } else {
+      expect(out[0]!.years.map((y) => y.salary)).toEqual([2_400_000, 2_400_000, 2_400_000, 2_400_000, 2_400_000]); // $12M / (2 × 2 + 1)
+    }
   });
   // Out of season a non-guaranteed contract is a clean cut. In season the
   // player keeps the days he has been paid for (Uniform Player Contract ¶16),

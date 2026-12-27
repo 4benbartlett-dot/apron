@@ -45,8 +45,10 @@ export {
   veteranExtensionMax,
   extendAndTradeMax,
   renegotiationMax,
+  extensionRoutes,
+  type ExtensionRoute,
 } from "./extensions";
-export { stretchProvision, type StretchResult } from "./stretch";
+export { stretchProvision, stretchOn, seasonFrom, type StretchResult, type Stretch } from "./stretch";
 export { setOff, type SetOffInput, type SetOffResult } from "./setoff";
 export {
   poisonPillValues,

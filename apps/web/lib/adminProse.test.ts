@@ -3,7 +3,7 @@ import { tradeRows, signingRow, waiveRow, optionRow, statedSalaryRow, feedDate, 
 import { applyPickTransfer, tradeablePicks } from "@/lib/admin/picks";
 import { parseLegs, tradeGroups } from "@/lib/newsDay";
 import { ruleTrade, ruleSigning, ruleWaive } from "@/lib/admin/rule";
-import { BASE_CONTRACTS, dealFromAav, freeAgentsOf, rosterOf } from "@/lib/league";
+import { BASE_CONTRACTS, computeWaive, dealFromAav, freeAgentsOf, rosterOf } from "@/lib/league";
 import { PICK_RIGHTS, validateTransactionRow, type TeamPickRights } from "@apron/data";
 
 // ---------------------------------------------------------------------------
@@ -164,6 +164,6 @@ describe("the desk's rulings run the same engine as the board", () => {
     const c = rosterOf(BASE_CONTRACTS, "BOS")[0]!;
     const r = ruleWaive(c.playerId)!;
     expect(r.guaranteedTotal).toBeGreaterThan(0);
-    expect(r.stretch.years).toBe(2 * c.years.filter((y) => y.leagueYear >= "2026-27").length + 1);
+    expect(r.stretch).toEqual(computeWaive(c, BASE_CONTRACTS).stretch);
   });
 });

@@ -509,17 +509,19 @@ function WaiveTab({ initialTeam, initialPlayer, asOf }: { initialTeam: string; i
           </div>
           <label className="mt-3 flex items-center gap-2 text-[12.5px]">
             <input type="checkbox" checked={stretch} onChange={(e) => setStretch(e.target.checked)} />
-            Stretch the guaranteed remainder (Art. VII §7(d)(5): over 2 × seasons left + 1)
+            Stretch the guaranteed remainder (Art. VII §7(d)(6): over 2 × seasons left + 1; since Sept. 1, only the seasons after this one)
           </label>
         </div>
         {ruling && c ? (
           <Receipt
-            legal={!stretch || ruling.stretch.legal || ruling.guaranteedTotal === 0}
-            stamp={ruling.guaranteedTotal === 0 ? "Clean cut" : stretch ? (ruling.stretch.legal ? "Legal stretch" : "Over 15%") : "Dead money"}
+            legal={!stretch || !!ruling.stretch?.legal || ruling.guaranteedTotal === 0}
+            stamp={ruling.guaranteedTotal === 0 ? "Clean cut" : stretch ? (!ruling.stretch ? "Nothing to stretch" : ruling.stretch.legal ? "Legal stretch" : "Over 15%") : "Dead money"}
             checks={[
               { ok: true, text: `${c.playerName}'s guaranteed remainder is ${fmtFull(ruling.guaranteedTotal)}${ruling.guaranteedTotal ? ` over ${ruling.straightYears.map((y) => `${y.leagueYear} ${fmtM(y.salary)}`).join(", ")}` : " — nothing sticks to the books"}.` },
               stretch && ruling.guaranteedTotal > 0
-                ? { ok: ruling.stretch.legal, text: `Stretched: ${fmtFull(Math.round(ruling.stretch.perYear))} a season for ${ruling.stretch.years} seasons${ruling.stretch.legal ? "" : " — over the 15%-of-cap guardrail"}.` }
+                ? ruling.stretch
+                  ? { ok: ruling.stretch.legal, text: `Stretched: ${fmtFull(Math.round(ruling.stretch.perYear))} a season for ${ruling.stretch.years} seasons from ${ruling.stretch.from}${ruling.stretch.legal ? "" : " — over the 15%-of-cap guardrail"}.` }
+                  : { ok: false, text: "Nothing is owed after this season, so there is nothing left to stretch." }
                 : { ok: true, text: "Charged as scheduled." },
               { ok: true, text: `${team} moves from ${fmtM(ruling.before)} to ${fmtM(stretch ? ruling.afterStretch : ruling.afterStraight)} in ${YEAR}.` },
             ]}

@@ -13,9 +13,9 @@ export type GuaranteeType =
   | "non_guaranteed"
   | "team_option"
   | "player_option"
-  /** Both sides must pick it up (Pritchard's 2029-30, Podziemski's 2031-32).
-   * Nothing in the cap math turns on who holds an option; this keeps the
-   * sheet from calling it a player option the reporting says it isn't. */
+  /** A player option and a team option on the same season: either side can
+   * pick it up, and he is a free agent only if both pass (Keon Ellis's
+   * 2027-28, Pritchard's 2029-30). Hoops Rumors, Jul 1 and Oct 13, 2026. */
   | "mutual_option";
 
 export interface ContractYear {
@@ -24,6 +24,9 @@ export interface ContractYear {
   /** Base salary / cap hit for this league year, in dollars. */
   salary: number;
   guarantee: GuaranteeType;
+  /** How much of a player option's salary is guaranteed, when it isn't all of
+   * it: $3,136,364 of Buddy Hield's $10,097,560. Omitted = all of it. */
+  guaranteed?: number;
   /**
    * Performance bonuses excluded from Salary under Art. VII §3(d). They are
    * not part of ordinary Team Salary, but Art. VII §2(e)(1)(i) adds them back
@@ -228,6 +231,9 @@ export interface LeagueCalendar extends SeasonCalendar {
   guaranteeDate: string;
   /** Jan. 15: over-the-cap Bird re-signs above 120% become tradeable (§8(d)(iii)). */
   jan15: string;
+  /** Aug. 31: the last day a stretch can spread this season's salary. From
+   * Sept. 1 only the seasons after it are spread (Art. VII §7(d)(6)(i)). */
+  stretchDeadline: string;
   /** The trade deadline (3 p.m. ET). The last day a trade can be made. */
   tradeDeadline: string;
   /** Mar. 1: a player waived after it is not playoff-eligible with a new team. */

@@ -248,6 +248,13 @@
       "newDate": "Oct 19, 2026",
       "detail": "Signed a 1 year $40 million contract extension with Minnesota Timberwolves (MIN) for 2029-30",
       "why": "Spotrac dates the row Oct 20. It was signed before the Oct 19 deadline for a player with more than one season left (Hoops Rumors, Oct 20: \"officially completed prior to Monday night's deadline, per NBA.com's transaction log\"), and the six-month freeze runs from the day it was signed."
+    },
+    {
+      "date": "Aug 13, 2026",
+      "player": "Bradley Beal",
+      "type": "Signing",
+      "detail": "Signed a 2 year $13.17 million contract with LA Clippers (LAC) - includes 2027-28 Player Option",
+      "why": "Spotrac's row says 'Club Option'. It is a player option for $6,746,040, half guaranteed until Aug 18, 2027 (Hoops Rumors, Aug 13, 2026, on Jake Fischer's reporting; Hoops Rumors, \"2027 NBA Free Agents\", Dec 26, 2026; Spotrac's own upcoming-decisions page lists a player option)."
     }
   ]
 }

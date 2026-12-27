@@ -10,6 +10,21 @@
                 "leagueYear": "2026-27",
                 "salary": 14748000,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 15485760,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 16223040,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 20457254,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -55,6 +70,21 @@
                 "leagueYear": "2026-27",
                 "salary": 11849760,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 12441840,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 13034880,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 16476089,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -70,6 +100,21 @@
                 "leagueYear": "2026-27",
                 "salary": 10683720,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 11217960,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 11752320,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 14866685,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -85,6 +130,21 @@
                 "leagueYear": "2026-27",
                 "salary": 9674760,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 10158240,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 10641960,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 13483364,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -100,6 +160,21 @@
                 "leagueYear": "2026-27",
                 "salary": 8787000,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 9226440,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 9666000,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 12256488,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -115,6 +190,21 @@
                 "leagueYear": "2026-27",
                 "salary": 8021640,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 8422920,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 8823600,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 11205972,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -130,6 +220,21 @@
                 "leagueYear": "2026-27",
                 "salary": 7348680,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 7716120,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 8083680,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 10282441,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -145,6 +250,21 @@
                 "leagueYear": "2026-27",
                 "salary": 6754800,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 7093080,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 7430640,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 9466636,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -160,6 +280,21 @@
                 "leagueYear": "2026-27",
                 "salary": 6417360,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 6738000,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 7058520,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 8999614,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -175,6 +310,21 @@
                 "leagueYear": "2026-27",
                 "salary": 6096240,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 6401280,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 6706200,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 8899128,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -190,6 +340,21 @@
                 "leagueYear": "2026-27",
                 "salary": 5791680,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 6081480,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 6371160,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 8779459,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -205,6 +370,21 @@
                 "leagueYear": "2026-27",
                 "salary": 5502000,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 5777280,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 6052200,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 8648594,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -220,6 +400,21 @@
                 "leagueYear": "2026-27",
                 "salary": 5227200,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 5488560,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 5750160,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 8515987,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -235,6 +430,21 @@
                 "leagueYear": "2026-27",
                 "salary": 4965480,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 5213760,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 5461920,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 8373124,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -250,6 +460,21 @@
                 "leagueYear": "2026-27",
                 "salary": 4717320,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 4953240,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 5189400,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 7960540,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -265,6 +490,21 @@
                 "leagueYear": "2026-27",
                 "salary": 4481280,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 4705440,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 4929360,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 7571497,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -280,6 +520,21 @@
                 "leagueYear": "2026-27",
                 "salary": 4257480,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 4470000,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 4683120,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 7202639,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -295,6 +550,21 @@
                 "leagueYear": "2026-27",
                 "salary": 4065720,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 4268880,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 4472640,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6887866,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -310,6 +580,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3902760,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 4097880,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 4292880,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6619621,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -325,6 +610,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3746760,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3934320,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 4121760,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6565964,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -340,6 +640,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3597120,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3776760,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3956760,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6508871,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -355,6 +670,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3453360,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3626160,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3798360,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6445818,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -370,6 +700,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3315360,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3481080,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3646800,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6378253,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -385,6 +730,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3182280,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3341280,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3500880,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6305086,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -400,6 +760,21 @@
                 "leagueYear": "2026-27",
                 "salary": 3076920,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3230520,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3384480,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 6102218,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -415,6 +790,21 @@
                 "leagueYear": "2026-27",
                 "salary": 2988120,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3137640,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3287400,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 5930470,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -430,6 +820,21 @@
                 "leagueYear": "2026-27",
                 "salary": 2969520,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3118560,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3266880,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 5896718,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -445,6 +850,21 @@
                 "leagueYear": "2026-27",
                 "salary": 2948280,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3095640,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3243120,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 5853832,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
@@ -460,6 +880,21 @@
                 "leagueYear": "2026-27",
                 "salary": 2926800,
                 "guarantee": "full"
+            },
+            {
+                "leagueYear": "2027-28",
+                "salary": 3073080,
+                "guarantee": "full"
+            },
+            {
+                "leagueYear": "2028-29",
+                "salary": 3219840,
+                "guarantee": "team_option"
+            },
+            {
+                "leagueYear": "2029-30",
+                "salary": 5811811,
+                "guarantee": "team_option"
             }
         ],
         "signedUsing": "2026 Rookie"
