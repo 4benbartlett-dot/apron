@@ -278,6 +278,26 @@ Each is a place to be careful, and a candidate for the same treatment:
   leaves an amount off its list once the player has earned more than it. Four
   first-round picks' 2027-28 salaries and one 2026-27 one are below full on
   SalarySwish alone; they were left as guaranteed.
+- **The seasons after next follow from the first two.** Spotrac's pages give a
+  deal's salary for this season and next. `seasonsAfter` (`league.ts`) works
+  out the rest of a deal the feed gives as a total: the same raise every
+  season, no season under the minimum for the service he will have by then,
+  and the reported total to say whether that is right. A deal with uneven
+  raises needs its later seasons filed, in `fa-overrides.json` (`seasons`,
+  with the source in `why`); `laterSeasons.test.ts` fails and names it until
+  they are. Until Dec 26, 2026 the later seasons were scaled to hold the
+  total. That and some hand estimates left 39 players with a season off by
+  more than a few dollars, Bam Adebayo by $698,208 and Austin Reaves by $2.4
+  million. A row that was not laid out from a total (`LAID_OUT`) keeps its own
+  seasons.
+- **A minimum contract follows the scale for the year it was signed**
+  (`minimumScale` in the engine's constants, four seasons by years of
+  service), not 5% raises. So does a second-round-exception contract, after
+  its first season or two (Art. VII §6(k)). Next season's constants need a new
+  scale.
+- **Years of service count seasons on a roster, not seasons played** (Art. I
+  §1(iiii)). `experience.json` is scraped from last season's roster pages and
+  finished by hand, and a re-scrape writes over the hand part.
 - **A trade bonus lands on the guaranteed seasons** (Art. VII §3(b)(2)), so
   `applyFiledSalaries` puts it on each later season by the share of it that is
   guaranteed.

@@ -122,6 +122,42 @@
     "mo bamba": {
       "option": "team_option",
       "why": "The signing row leaves out the team option on 2027-28: $3,700,320 (Hoops Rumors, \"2027 NBA Free Agents\" (Dec 26, 2026); Spotrac's upcoming decisions)."
+    },
+    "jalen duren": {
+      "seasons": {
+        "2028-29": 38955824,
+        "2029-30": 40963856,
+        "2030-31": 42971885
+      },
+      "why": "His salary falls 8% after this season and then rises by 5% of the first year's $40,160,643 (SalarySwish; Basketball-Reference's contract table). The five seasons come to $200,000,000."
+    },
+    "sandro mamukelashvili": {
+      "seasons": {
+        "2028-29": 13000000,
+        "2029-30": 13650000
+      },
+      "why": "The salary falls 5% after this season and rises 5% in each of the next two (SalarySwish; Basketball-Reference's contract table). The four seasons come to $52,000,000."
+    },
+    "trae young": {
+      "seasons": {
+        "2028-29": 54437130,
+        "2029-30": 58396194
+      },
+      "why": "A 2% raise and then two of 8% of the first year's $49,488,300 (SalarySwish; Basketball-Reference's contract table). The four seasons come to the reported $212,799,690."
+    },
+    "landry shamet": {
+      "seasons": {
+        "2028-29": 6162500,
+        "2029-30": 6587500
+      },
+      "why": "Raises of $425,000 a season, 8% of a $5,312,500 first year before bonuses (SalarySwish). The four seasons come to the reported $23,978,467."
+    },
+    "austin reaves": {
+      "seasons": {
+        "2028-29": 46253250,
+        "2029-30": 49552470
+      },
+      "why": "Signed for $180 million, not the $184.76 million maximum the signing row still gives: his agents worked with the Lakers to bring it down (Dave McMenamin, ESPN, via Hoops Rumors). SalarySwish has these seasons, and with Spotrac's $41,240,250 and $42,954,030 they come to $180,000,000."
     }
   }
 }

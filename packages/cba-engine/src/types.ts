@@ -203,6 +203,10 @@ export interface LeagueConstants {
 
   /** Minimum salary by years of service (0..10, where 10 = "10+"). */
   minimumSalaries: Record<number, number>;
+  /** The whole Minimum Annual Salary Scale for contracts signed this season
+   * (Art. I §1(jj), Exhibit C): by years of service, the minimum for the
+   * contract's first season, its second, and so on. */
+  minimumScale?: Record<number, readonly number[]>;
 
   /** The dates the league year turns on. Omitted = date-gated rules
    * (§2(e)(2)(ii)) never fire, which is the pre-calendar behavior. */

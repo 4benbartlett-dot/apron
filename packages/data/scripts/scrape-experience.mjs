@@ -2,6 +2,12 @@
 // pages -> experience.json { playerId: yearsOfServiceEntering2026_27 }.
 //
 //   node scripts/scrape-experience.mjs
+//
+// It counts seasons played. The agreement counts seasons on an active or
+// inactive list (Art. I §1(iiii)), so a player who was under contract and never
+// played has one more: DaRon Holmes II and Nikola Topić, 2024-25. Those, and
+// the players on no 2025-26 roster page, are in experience.json by hand, and a
+// re-run writes over them. `laterSeasons.test.ts` fails if the first two go.
 
 import { load } from "cheerio";
 import { writeFileSync } from "node:fs";
@@ -37,7 +43,9 @@ function parse(html, out) {
     const m = href.match(/\/players\/\w\/([^.]+)\.html/);
     if (!m) return;
     const csk = $tr.find('[data-stat="years_experience"]').attr("csk");
-    const priorExp = csk == null || csk === "" ? 0 : Math.max(0, Math.round(Number(csk)));
+    // A rookie's "R" sorts as 0.5. Rounding took it to 1, and until Dec 26, 2026
+    // 85 of 2025-26's rookies had two years of service here instead of one.
+    const priorExp = csk == null || csk === "" ? 0 : Math.max(0, Math.floor(Number(csk)));
     // Years of service ENTERING 2026-27 = experience prior to 2025-26 + 1.
     out[m[1]] = priorExp + 1;
   });

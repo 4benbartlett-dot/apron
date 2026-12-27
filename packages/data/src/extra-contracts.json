@@ -224,9 +224,14 @@
      "leagueYear": "2027-28",
      "salary": 2525901,
      "guarantee": "non_guaranteed"
+    },
+    {
+     "leagueYear": "2028-29",
+     "salary": 2735698,
+     "guarantee": "team_option"
     }
    ],
-   "why": "Sep 22 2026: not on the scraped sheet and no 2026 feed row — his standard deal predates the window (converted from his 2025-26 Sacramento two-way). Spotrac's Sacramento cap page carries him at $2,150,917, guaranteed, on the active roster and in their apron figure. Real Basketball-Reference id. Oct 2 2026: Spotrac's 2027-28 table adds a non-guaranteed $2,525,901 second season."
+   "why": "Sep 22 2026: not on the scraped sheet and no 2026 feed row — his standard deal predates the window (converted from his 2025-26 Sacramento two-way). Spotrac's Sacramento cap page carries him at $2,150,917, guaranteed, on the active roster and in their apron figure. Real Basketball-Reference id. Oct 2 2026: Spotrac's 2027-28 table adds a non-guaranteed $2,525,901 second season. Dec 26 2026: the deal has a fourth season, $2.74 million in 2028-29 and a team option (James Ham via Hoops Rumors, \"Kings Convert Dylan Cardwell To Four-Year Standard Deal\", Feb 2026); $2,735,698 is that season of the 2025-26 minimum scale, and with it the four come to the reported $8.28 million."
   },
   {
    "playerId": "jacksqu01",

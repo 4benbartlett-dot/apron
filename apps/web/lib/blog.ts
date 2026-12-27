@@ -555,7 +555,7 @@ function aboutTheMachinePost(): BlogPost {
     answer:
       "Over the Apron (overtheapron.com) is a free NBA trade machine and offseason simulator built around the 2023 collective bargaining agreement. Beyond salary matching, it checks first- and second-apron restrictions, hard caps triggered by earlier moves, sign-and-trade rules, Bird rights, trade-eligibility dates, and the Stepien rule, and when a move is blocked it names the rule and cites the CBA provision.",
     published: PUBLISHED,
-    updated: PUBLISHED,
+    updated: "2026-12-26",
     sections: [
       {
         heading: "Why another trade machine",
@@ -576,7 +576,7 @@ function aboutTheMachinePost(): BlogPost {
         heading: "How it's tested",
         body: [
           "Real NBA moves are legal by definition, so the engine is tested against them. The real trades, sign-and-trades, and veteran signings from the July 1, 2026 free-agency opening are replayed against the state each team was in when it made the move, and every one of them passes.",
-          "Reported contracts are also back-solved to the cap math. Austin Reaves' reported four-year max, for example, lands exactly on the 25% figure.",
+          "Reported contracts are also back-solved to the cap math. Trae Young's four years and $212.8 million, for example, come to a first season of $49,488,300, the 30% maximum to the dollar.",
         ],
       },
       {

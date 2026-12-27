@@ -499,6 +499,13 @@ const TWO_WAY_LATEST = (() => {
  * stated salary is never in here.
  */
 const BACK_SOLVED = new Set<string>();
+/** The rows among them whose seasons were ALL laid out from a reported total.
+ * On the others only this season was rounded, and the later ones are the
+ * sheet's own: Jordan Walsh's option was "$2.41 million" in the feed, and the
+ * $3,795 of rounding used to be moved onto his extension. */
+const LAID_OUT = new Set<string>();
+/** The feed gives a total to the nearest $10,000. */
+const FEED_ROUNDING = 5_000;
 /** Rows a curated manual-moves row states outright — never replaced. */
 const CURATED_STATED = new Set<string>();
 /** Rows whose 2026-27 an identity corrected (a likely bonus left out, unlikely
@@ -638,6 +645,7 @@ function applySignings(contracts: Contract[]): { contracts: Contract[]; signed: 
       rows[0] = { ...rows[0]!, salary: deemedMinSalary(c.playerId, rows[0]!.salary, 1) };
     c.years = [...c.years.filter((y) => y.leagueYear < YEAR), ...rows];
     BACK_SOLVED.add(c.playerId);
+    LAID_OUT.add(c.playerId);
     // An extension of an expiring deal (signed pre-moratorium) is NOT a free-
     // agent signing — no Dec-15 freeze; only the §8(f) extend-and-trade test.
     c.restriction = /extension/i.test(t.detail)
@@ -661,10 +669,11 @@ function applySignings(contracts: Contract[]): { contracts: Contract[]; signed: 
  * on a Bird or Early-Bird re-signing with the player's own team, 5% on
  * everything else (cap room, the exceptions, Non-Bird). Reported deals are
  * quoted as term + total, so the raise rate is what back-solves year one —
- * assuming 5% on an 8% deal overstates the first-year cap hit by ~4%. Austin
- * Reaves' 4yr/$184,756,320 Bird max is the clean case: at 8% year one is
- * exactly $41,240,250, the 25% max, and at 5% it reads $42,966,586 — $1.73M of
- * phantom salary on the Lakers' sheet.
+ * assuming 5% on an 8% deal overstates the first-year cap hit by ~4%. The
+ * 4yr/$184,756,320 Bird max Austin Reaves was reported to have agreed to is
+ * the clean case: at 8% year one is exactly $41,240,250, the 25% max, and at
+ * 5% it reads $42,966,586. (He signed for $180,000,000, with that first year
+ * and smaller raises: `seasons` in fa-overrides.json.)
  */
 export function raiseFor(
   playerName: string,
@@ -823,9 +832,7 @@ function applySignedFA(contracts: Contract[]): { contracts: Contract[]; signed: 
     const team = TRADED_AFTER_SIGNING.get(normName(c.playerName)) ?? signedWith;
     signed.push(`${c.playerName} → ${team}`);
     // The signed-FA page carries a second-round-exception deal as a plain
-    // term and total; the transactions row says what it is (Marković's
-    // $9.26M was re-spread to $2,153,488 in year one here after the
-    // transactions pass had it right at the minimum).
+    // term and total; the transactions row says what it is.
     const rows = SECOND_ROUND_EXCEPTION.has(normName(c.playerName))
       ? secondRoundExceptionYears(s.total, s.years)
       : dealFromAav(
@@ -837,6 +844,7 @@ function applySignedFA(contracts: Contract[]): { contracts: Contract[]; signed: 
       rows[0] = { ...rows[0]!, salary: deemedMinSalary(c.playerId, rows[0]!.salary, 1) };
     const prior = c.years.find((y) => y.leagueYear === "2025-26")?.salary ?? 0;
     BACK_SOLVED.add(c.playerId);
+    LAID_OUT.add(c.playerId);
     return {
       ...cloneContract(c),
       teamId: team,
@@ -1423,12 +1431,10 @@ function inSeasonDeal(c: Contract): Contract {
         signedAsFreeAgent: true,
       };
     }
-    // Later seasons at next year's rung of his scale, grown with the cap: an
-    // estimate until a filed figure replaces it (applyFiledFutureSalaries).
+    // Later seasons are the minimum scale's for a contract signed this season.
     const future = Array.from({ length: Math.max(0, ros.years - 1) }, (_, i) => {
       const leagueYear = `${2027 + i}-${String(28 + i).padStart(2, "0")}`;
-      const rung = C.minimumSalaries[Math.min(experienceOf(c.playerId) + 1 + i, 10)] ?? C.minimumSalaries[10]!;
-      return { leagueYear, salary: Math.round((rung * projectedCap(leagueYear)) / C.salaryCap), guarantee: "non_guaranteed" as const };
+      return { leagueYear, salary: scaleMinimum(experienceOf(c.playerId), 1 + i), guarantee: "non_guaranteed" as const };
     });
     return {
       ...cloneContract(c),
@@ -1555,23 +1561,36 @@ const ROOKIE_DEALS = new Map(
     return [normName(t.player), { yrs, total, secondRound: /2nd-round exception/i.test(t.detail) }] as const;
   }),
 );
-/** A second-round-exception deal's seasons: the 0-YOS minimum this year, the
- * rest of the reported total spread over the remaining seasons at 5%. The
- * last season is always a team option: the exception allows "two (2) Seasons
- * with an Option in favor of the Team for a third Season", or three and a
- * fourth (Art. VII §6(k)(1)). */
+/** The minimum for a player with `yos` years of service in the season `k` years
+ * after this one, on a contract signed this season (Art. I §1(jj)). */
+export function scaleMinimum(yos: number, k: number): number {
+  const row = C.minimumScale?.[Math.max(0, Math.min(yos, 10))] ?? [];
+  return row[Math.min(k, row.length - 1)] ?? 0;
+}
+
+/** A second-round-exception deal's seasons. The exception sets them: after the
+ * first (and, over four seasons, the second) each one is "the player's
+ * applicable Minimum Player Salary", from the scale for the year he signed
+ * (Art. VII §6(k)(2)-(3)). The first can be more than his minimum, up to that
+ * of a player with one year of service, or two on the longer deal, so what a
+ * bigger total leaves over goes there. A difference inside the feed's rounding
+ * is not money. The last season is always a team option: the exception allows
+ * "two (2) Seasons with an Option in favor of the Team for a third Season", or
+ * three and a fourth (§6(k)(1)). */
 export function secondRoundExceptionYears(total: number, yrs: number): ContractYear[] {
-  const y1 = C.minimumSalaries[0]!;
   const start = Number(YEAR.slice(0, 4));
-  const rest = yrs > 1 ? dealFromAav(Math.round((total - y1) / (yrs - 1)), yrs - 1, 0.05) : [];
-  return [
-    { leagueYear: YEAR, salary: y1, guarantee: "full" as const },
-    ...rest.map((y, k) => ({
-      ...y,
-      leagueYear: `${start + 1 + k}-${String((start + 2 + k) % 100).padStart(2, "0")}`,
-      guarantee: k === rest.length - 1 ? ("team_option" as const) : y.guarantee,
-    })),
-  ];
+  const scale = Array.from({ length: yrs }, (_, k) => scaleMinimum(0, k));
+  const over = total - scale.reduce((s, x) => s + x, 0);
+  if (over > FEED_ROUNDING) {
+    const first = Math.min(over, scaleMinimum(yrs > 3 ? 2 : 1, 0) - scale[0]!);
+    scale[0]! += first;
+    if (yrs > 3) scale[1]! += Math.min(over - first, scaleMinimum(2, 1) - scale[1]!);
+  }
+  return scale.map((salary, k) => ({
+    leagueYear: `${start + k}-${String((start + 1 + k) % 100).padStart(2, "0")}`,
+    salary: Math.round(salary),
+    guarantee: k > 0 && k === yrs - 1 ? ("team_option" as const) : ("full" as const),
+  }));
 }
 // CBA Art. VII §8(d)(i): a drafted rookie who signs can't be traded for 30
 // days — every 2026 draftee who SIGNED is inside that freeze in-sim.
@@ -1630,7 +1649,10 @@ const rookieContracts = ROOKIES_2026.filter(
     // last), so Dybantsa's 2028-29 read $17.5 million against $16,223,040.
     const firstRound = (r as unknown as { round?: number }).round === 1;
     const deal = firstRound ? undefined : ROOKIE_DEALS.get(normName(r.playerName));
-    if (deal && deal.total > 0) BACK_SOLVED.add(r.playerId);
+    if (deal && deal.total > 0) {
+      BACK_SOLVED.add(r.playerId);
+      LAID_OUT.add(r.playerId);
+    }
     const years =
       deal && deal.total > 0
         ? deal.secondRound
@@ -1719,7 +1741,7 @@ function applyStatedSalaries(contracts: Contract[]): Contract[] {
     const stated = STATED_SALARY.get(normName(c.playerName));
     if (stated == null) return c;
     const cur = c.years.find((y) => y.leagueYear === YEAR);
-    const wasBackSolved = BACK_SOLVED.has(c.playerId);
+    const laidOut = LAID_OUT.has(c.playerId);
     if (stated.curated) CURATED_STATED.add(c.playerId);
     else BACK_SOLVED.add(c.playerId);
     // "Indiana (IND) fully guaranteed $2.58 million salary for 2026-27" on a
@@ -1738,7 +1760,7 @@ function applyStatedSalaries(contracts: Contract[]): Contract[] {
     // could not find its own seasons.
     const later = c.years.filter((y) => y.leagueYear > YEAR);
     const laterSum = later.reduce((s, y) => s + y.salary, 0);
-    const factor = wasBackSolved && laterSum > 0 ? Math.max(0, (cur.salary + laterSum - stated.amount) / laterSum) : 1;
+    const factor = laidOut && laterSum > 0 ? Math.max(0, (cur.salary + laterSum - stated.amount) / laterSum) : 1;
     return {
       ...c,
       years: c.years.map((y) =>
@@ -1899,7 +1921,8 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
     const fwd = c.years.filter((y) => y.leagueYear >= YEAR);
     const total = fwd.reduce((s, y) => s + y.salary, 0);
     const laterSum = total - cur.salary;
-    const factor = laterSum > 0 && total - v.cap > 0 ? (total - v.cap) / laterSum : 1;
+    const spread = LAID_OUT.has(c.playerId) && !SECOND_ROUND_EXCEPTION.has(normName(c.playerName));
+    const factor = spread && laterSum > 0 && total - v.cap > 0 ? (total - v.cap) / laterSum : 1;
     return {
       ...c,
       years: c.years.map((y) =>
@@ -1927,9 +1950,17 @@ export const ADOPTED_FILINGS_2027: { player: string; team: string; from: number;
  * Porzingis's flat $20M/$20M came out $20M/$20.77M. Spotrac's 2027-28 tables
  * carry the filed figure. Where a row is back-solved, Spotrac lists the
  * player on the same team for 2027-28, and the two are within 25%, the filed
- * 2027-28 salary is booked and the seasons after it scale so the forward
- * total holds. Rows the scraped sheet carries (filed figures already) and
- * seasons booked from a contract page are left alone.
+ * 2027-28 salary is booked. Rows the scraped sheet carries (filed figures
+ * already) and seasons booked from a contract page are left alone.
+ *
+ * What the seasons after it are depends on where they came from:
+ *  - filed one by one (`seasons` in fa-overrides.json): those;
+ *  - a deal laid out from its total: `seasonsAfter`;
+ *  - the scraped sheet's own seasons, written off another first year (a
+ *    maximum on an estimated cap, a bonus left out): they move by the share
+ *    this one did. Holding the old total instead is what put Bam Adebayo's
+ *    2028-29 at $58,104,636, a raise of $4.7 million where the most the
+ *    agreement allows is 8% of his first year, $3,959,064 (Dec 26, 2026).
  */
 function applyFiledFutureSalaries(contracts: Contract[]): Contract[] {
   const NEXT = "2027-28";
@@ -1951,19 +1982,59 @@ function applyFiledFutureSalaries(contracts: Contract[]): Contract[] {
     const v = cands?.find((x) => x.team === c.teamId) ?? (cands?.length === 1 ? cands[0] : undefined);
     if (!v || !(v.cap > 0) || v.team !== c.teamId) return c;
     const nxt = c.years.find((y) => y.leagueYear === NEXT);
-    if (!nxt || nxt.salary <= 0 || nxt.salary === v.cap || nxt.estimated) return c;
+    if (!nxt || nxt.salary <= 0 || nxt.estimated) return c;
+    if (nxt.salary === v.cap && !LAID_OUT.has(c.playerId)) return c;
     if (Math.abs(nxt.salary - v.cap) > 0.25 * v.cap) return c;
-    const after = c.years.filter((y) => y.leagueYear > NEXT);
-    const afterSum = after.reduce((s, y) => s + y.salary, 0);
-    const factor = afterSum > 0 ? Math.max(0, (nxt.salary + afterSum - v.cap) / afterSum) : 1;
-    ADOPTED_FILINGS_2027.push({ player: c.playerName, team: c.teamId, from: nxt.salary, to: v.cap });
+    if (nxt.salary !== v.cap) ADOPTED_FILINGS_2027.push({ player: c.playerName, team: c.teamId, from: nxt.salary, to: v.cap });
+    const later = LAID_OUT.has(c.playerId) ? seasonsAfter(c, v.cap) : undefined;
+    const share = v.cap / nxt.salary;
     return {
       ...c,
       years: c.years.map((y) =>
-        y.leagueYear === NEXT ? { ...y, salary: v.cap } : y.leagueYear > NEXT ? { ...y, salary: Math.round(y.salary * factor) } : y,
+        y.leagueYear === NEXT ? { ...y, salary: v.cap } : y.leagueYear > NEXT ? { ...y, salary: later ? later.get(y.leagueYear)! : Math.round(y.salary * share) } : y,
       ),
     };
   });
+}
+
+/** Deals whose later seasons nothing settles: not filed one by one, and not
+ * the same raise every season. They hold the total and nothing more. The test
+ * fails while there is one. */
+export const UNSETTLED_SEASONS: string[] = [];
+
+/**
+ * The seasons after 2027-28 of a deal laid out from its total, once this
+ * season and next are filed. A second-round-exception deal's are the minimum
+ * scale's already. Any other has the same raise every season unless something
+ * says otherwise, and no season can be under the minimum for the service he
+ * will have by then (Art. II §6(a)): Ron Harper Jr.'s last one is the minimum
+ * and not a 5% raise. The reported total says whether that is his contract, to
+ * the dollar where Spotrac gives it to the dollar.
+ */
+function seasonsAfter(c: Contract, next: number): Map<string, number> {
+  const k = normName(c.playerName);
+  const fwd = c.years.filter((y) => y.leagueYear >= YEAR);
+  const after = fwd.slice(2);
+  const as = (pay: number[]) => new Map(after.map((y, i) => [y.leagueYear, pay[i]!]));
+  if (SECOND_ROUND_EXCEPTION.has(k)) return as(after.map((y) => y.salary));
+  const filed = FA_OVERRIDES[k]?.seasons;
+  if (filed) return as(after.map((y) => filed[y.leagueYear] ?? y.salary));
+  if (after.length === 0) return as([]);
+  const first = fwd[0]!.salary;
+  const total = SIGNINGS[k]?.years === fwd.length ? SIGNINGS[k]!.total : fwd.reduce((s, y) => s + y.salary, 0);
+  const left = total - first - next;
+  const yos = EXPERIENCE[c.playerId];
+  const even = after.map((_, i) => Math.max(Math.round(next + (next - first) * (i + 1)), yos == null ? 0 : scaleMinimum(yos, i + 2)));
+  const off = left - even.reduce((s, x) => s + x, 0);
+  // A dollar or two of rounding goes on the last season.
+  if (Math.abs(off) <= after.length + 2) even[even.length - 1]! += off;
+  if (Math.abs(off) <= FEED_ROUNDING) return as(even);
+  // One season left is whatever the total has left (Kevin Huerter's falls 8%
+  // and then holds).
+  if (after.length === 1) return as([left]);
+  UNSETTLED_SEASONS.push(c.playerName);
+  const was = after.reduce((s, y) => s + y.salary, 0);
+  return as(after.map((y) => Math.round((y.salary * left) / was)));
 }
 
 /** Years of service on every row, for the engine's minimum, max and apron
@@ -2140,11 +2211,9 @@ function stampTradeEligibility(contracts: Contract[]): Contract[] {
     // Marković, via the second-round exception) — waits 30 days, not for
     // Dec. 15 (§8(d)(i)). A two-way converted to standard is a free agent
     // (§8(d)(ii) says so), which is why Jaden Bradley is not one.
-    // (Marković's row reads only "4 year $9.26 million": that is the
-    // second-round exception's one contract, as ROOKIE_DEALS notes.)
     const draftRights =
       !RAW_TEAM.has(c.playerId) && !wasTwoWay && (c.yearsOfService ?? EXPERIENCE[c.playerId] ?? 0) === 0 &&
-      (/2nd-round exception|4 year \$9\.26 million/i.test(signedRow!.detail) || rows.some((r) => r.type === "Trade" && r.iso <= signed));
+      (/via 2nd-round exception/i.test(signedRow!.detail) || rows.some((r) => r.type === "Trade" && r.iso <= signed));
     if (draftRights) {
       const from = isoPlusDays(signed, 30);
       out.restriction = `signed his first NBA contract ${md(signed)} with the team holding his draft rights, so he waited 30 days: tradeable ${shortDate(from)}`;
@@ -4142,18 +4211,21 @@ export type Move =
 
 
 /** Build the season rows for a new deal: first-year `salary` plus standard
- * raises (8% for Bird re-signings, 5% otherwise) for `years` seasons. */
+ * raises (8% for Bird re-signings, 5% otherwise) for `years` seasons. A
+ * minimum contract has the minimum scale's seasons and not 5% raises, and the
+ * scale stops at four. */
 function signingYears(
   salary: number,
   years: number,
   mechanism?: MechanismId,
+  yos?: number,
 ): ContractYear[] {
   const n = Math.max(1, Math.min(years, 5));
   const raise = mechanism === "bird" ? 0.08 : 0.05;
   const startYear = Number(YEAR.slice(0, 4)); // 2026
   return Array.from({ length: n }, (_, k) => ({
     leagueYear: `${startYear + k}-${String((startYear + 1 + k) % 100).padStart(2, "0")}`,
-    salary: Math.round(salary * (1 + raise * k)),
+    salary: Math.max(Math.round(salary * (1 + raise * k)), mechanism === "minimum" && yos != null && k > 0 && k < 4 ? scaleMinimum(yos, k) : 0),
     guarantee: "full" as const,
   }));
 }
@@ -4254,7 +4326,7 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
     // of the feed's). The drawer books the match as a Bird signing so no
     // exception is charged, which used to hand it Bird's 8% as well.
     const matched = m.matchedSheetFrom != null || LEGACY_MATCHED_SHEET.test(m.restrictionText ?? "");
-    let yrs = signingYears(m.salary, m.years ?? 1, matched ? undefined : m.mechanism);
+    let yrs = signingYears(m.salary, m.years ?? 1, matched ? undefined : m.mechanism, experienceOf(m.playerId));
     const first = boardFirstYear(m.playerId, m.salary, yrs.length, m.mechanism);
     yrs = [{ ...yrs[0]!, salary: first.booked }, ...yrs.slice(1)];
     const paidDays = first.days ?? undefined;

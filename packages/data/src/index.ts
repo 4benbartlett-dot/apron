@@ -429,6 +429,10 @@ export interface FaOverride {
   option?: "player_option" | "team_option" | "mutual_option";
   /** How much of that option is guaranteed, when it isn't all of it. */
   optionGuaranteed?: number;
+  /** Filed salaries of the seasons after next, for a deal whose raises aren't
+   * the same every season, so that its total and its first two seasons don't
+   * settle the rest. */
+  seasons?: Record<string, number>;
   why?: string;
 }
 export const FA_OVERRIDES: Record<string, FaOverride> = (faOverridesRaw as { byName: Record<string, FaOverride> }).byName;

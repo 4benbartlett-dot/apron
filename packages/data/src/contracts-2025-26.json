@@ -300,15 +300,13 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 21225962,
-          "guarantee": "full",
-          "estimated": true
+          "salary": 21228200,
+          "guarantee": "full"
         },
         {
           "leagueYear": "2029-30",
-          "salary": 22924038,
-          "guarantee": "mutual_option",
-          "estimated": true
+          "salary": 22926456,
+          "guarantee": "mutual_option"
         }
       ],
       "restriction": "extended Oct 13, 2026 with 8% raises, beyond extend-and-trade limits (§8(f)(i)): not trade-eligible until Apr 13, 2027"
@@ -585,7 +583,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 9639522,
+          "salary": 9639521,
           "guarantee": "team_option"
         }
       ]
@@ -702,7 +700,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 6101832,
+          "salary": 6101831,
           "guarantee": "team_option"
         }
       ]
@@ -729,7 +727,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 5720776,
+          "salary": 5720775,
           "guarantee": "team_option"
         }
       ]
@@ -756,7 +754,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 5559640,
+          "salary": 5559639,
           "guarantee": "team_option"
         }
       ]
@@ -1311,12 +1309,12 @@
         },
         {
           "leagueYear": "2027-28",
-          "salary": 12219720,
+          "salary": 12219840,
           "guarantee": "full"
         },
         {
           "leagueYear": "2028-29",
-          "salary": 15445727,
+          "salary": 15445878,
           "guarantee": "team_option"
         }
       ]
@@ -1820,7 +1818,7 @@
         },
         {
           "leagueYear": "2027-28",
-          "salary": 7407407,
+          "salary": 8000000,
           "guarantee": "full",
           "estimated": true
         },
@@ -1832,8 +1830,8 @@
         },
         {
           "leagueYear": "2029-30",
-          "salary": 8592593,
-          "guarantee": "full",
+          "salary": 8000000,
+          "guarantee": "team_option",
           "estimated": true
         }
       ]
@@ -2086,7 +2084,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 8230464,
+          "salary": 8230463,
           "guarantee": "team_option"
         }
       ]
@@ -3800,7 +3798,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 6042814,
+          "salary": 6042813,
           "guarantee": "team_option"
         }
       ]
@@ -4077,7 +4075,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 13937214,
+          "salary": 13937213,
           "guarantee": "team_option"
         }
       ]
@@ -4477,7 +4475,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 6205687,
+          "salary": 6205686,
           "guarantee": "team_option"
         }
       ]
@@ -4989,7 +4987,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 11490211,
+          "salary": 11490210,
           "guarantee": "team_option"
         }
       ]
@@ -5844,23 +5842,27 @@
         },
         {
           "leagueYear": "2027-28",
-          "salary": 61005000,
-          "guarantee": "full"
+          "salary": 61600000,
+          "guarantee": "full",
+          "estimated": true
         },
         {
           "leagueYear": "2028-29",
-          "salary": 65885400,
-          "guarantee": "full"
+          "salary": 66528000,
+          "guarantee": "full",
+          "estimated": true
         },
         {
           "leagueYear": "2029-30",
-          "salary": 70765800,
-          "guarantee": "full"
+          "salary": 71456000,
+          "guarantee": "full",
+          "estimated": true
         },
         {
           "leagueYear": "2030-31",
-          "salary": 75646200,
-          "guarantee": "player_option"
+          "salary": 76384000,
+          "guarantee": "player_option",
+          "estimated": true
         }
       ]
     },
@@ -6452,7 +6454,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 7462788,
+          "salary": 7462787,
           "guarantee": "team_option"
         }
       ]
@@ -7107,25 +7109,25 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 20482758,
+          "salary": 20482759,
           "guarantee": "full",
           "estimated": true
         },
         {
           "leagueYear": "2029-30",
-          "salary": 21999999,
+          "salary": 22000000,
           "guarantee": "full",
           "estimated": true
         },
         {
           "leagueYear": "2030-31",
-          "salary": 23517240,
+          "salary": 23517241,
           "guarantee": "full",
           "estimated": true
         },
         {
           "leagueYear": "2031-32",
-          "salary": 25034481,
+          "salary": 25034483,
           "guarantee": "mutual_option",
           "estimated": true
         }
@@ -7981,7 +7983,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 8436880,
+          "salary": 8436879,
           "guarantee": "team_option"
         }
       ]
@@ -8612,7 +8614,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 19178146,
+          "salary": 19178145,
           "guarantee": "team_option"
         }
       ]
@@ -9762,7 +9764,7 @@
         },
         {
           "leagueYear": "2027-28",
-          "salary": 20100000,
+          "salary": 20108695,
           "guarantee": "full"
         },
         {
@@ -9772,7 +9774,7 @@
         },
         {
           "leagueYear": "2029-30",
-          "salary": 16900000,
+          "salary": 16891305,
           "guarantee": "full"
         }
       ],
@@ -9801,7 +9803,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 8107918,
+          "salary": 8107917,
           "guarantee": "team_option"
         }
       ]
@@ -10123,7 +10125,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 17172994,
+          "salary": 17172993,
           "guarantee": "team_option"
         }
       ]
@@ -10199,7 +10201,7 @@
         },
         {
           "leagueYear": "2028-29",
-          "salary": 7983539,
+          "salary": 7983538,
           "guarantee": "team_option"
         }
       ]

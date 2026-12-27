@@ -534,7 +534,7 @@ export function validateFaOverrides(x: unknown): Issue[] {
   for (const [name, o] of Object.entries(x.byName)) {
     const p = `$.byName.${name}`;
     if (!/^[a-z0-9 ]+$/.test(name)) c.fail(p, "keys are normalized names: lowercase, no punctuation");
-    if (!c.object(o, p, ["birdStatus", "why", "raise", "tradeKickerPct", "option", "optionGuaranteed"])) continue;
+    if (!c.object(o, p, ["birdStatus", "why", "raise", "tradeKickerPct", "option", "optionGuaranteed", "seasons"])) continue;
     c.str(o.birdStatus, `${p}.birdStatus`, { oneOf: BIRD_STATUSES });
     // The filed raise rate when the press-release total alone cannot say (a
     // Bird re-signing may raise at 8%, but Harden's was filed at 5%).
@@ -542,6 +542,15 @@ export function validateFaOverrides(x: unknown): Issue[] {
     c.num(o.tradeKickerPct, `${p}.tradeKickerPct`, { min: 0, max: 0.15 });
     c.str(o.option, `${p}.option`, { oneOf: ["player_option", "team_option", "mutual_option"] });
     c.num(o.optionGuaranteed, `${p}.optionGuaranteed`, { int: true, min: 0 });
+    if (o.seasons !== undefined) {
+      if (!isRec(o.seasons)) c.fail(`${p}.seasons`, "must be salaries keyed by season");
+      else
+        for (const [y, salary] of Object.entries(o.seasons)) {
+          if (!/^20\d\d-\d\d$/.test(y)) c.fail(`${p}.seasons.${y}`, "keys are seasons, like 2028-29");
+          c.num(salary, `${p}.seasons.${y}`, { int: true, min: 1 });
+        }
+      if (!o.why) c.fail(`${p}.why`, "a filed salary needs its source");
+    }
     c.str(o.why, `${p}.why`);
   }
   return c.issues;

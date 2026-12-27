@@ -102,10 +102,10 @@ const MUTUAL_2027: [string, number][] = [
 const LATER: [string, Kind, string[]][] = [
   ["2028-29", "mutual", ["Isaiah Hartenstein"]],
   ["2028-29", "player", ["Bam Adebayo", "Nickeil Alexander-Walker", "OG Anunoby", "Jalen Brunson", "Stephen Curry", "Luka Dončić", "Joel Embiid", "Dorian Finney-Smith", "Jordan Goodwin", "Aaron Gordon", "James Harden", "Kawhi Leonard", "Mitchell Robinson", "Gui Santos", "Myles Turner", "Derrick White", "Andrew Wiggins", "Patrick Williams"]],
-  ["2028-29", "team", ["Ryan Conwell", "Ousmane Dieng", "Rasheer Fleming", "Kevin Huerter", "Sion James", "Wendell Carter Jr.", "Ryan Kalkbrenner", "Corey Kispert", "Luke Kornet", "Chaz Lanier", "T.J. McConnell", "Jordan Miller", "Noah Penda", "Tyrese Proctor", "Will Richard", "Emanuel Sharp", "Cam Spencer", "Aaron Wiggins"]],
+  ["2028-29", "team", ["Ryan Conwell", "Ousmane Dieng", "Rasheer Fleming", "Kevin Huerter", "Sion James", "Wendell Carter Jr.", "Ryan Kalkbrenner", "Corey Kispert", "Luke Kornet", "Chaz Lanier", "T.J. McConnell", "Jordan Miller", "Noah Penda", "Tyrese Proctor", "Will Richard", "Emanuel Sharp", "Cam Spencer", "Aaron Wiggins", "Dylan Cardwell"]],
   ["2029-30", "mutual", ["Payton Pritchard"]],
   ["2029-30", "player", ["Devin Booker", "Mikal Bridges", "Quentin Grimes", "Herbert Jones", "Jaren Jackson Jr.", "Walker Kessler", "Sandro Mamukelashvili", "Austin Reaves", "Naz Reid", "Landry Shamet", "Jayson Tatum", "Peyton Watson", "Trae Young", "Alperen Şengün"]],
-  ["2029-30", "team", ["Jaden Bradley", "Trevon Brazile", "Isaiah Crawford", "Mohamed Diawara", "Khalifa Diop", "Isaiah Evans", "Ron Harper Jr.", "Bogoljub Marković", "Baba Miller", "Kobe Sanders", "Jalen Suggs", "Meleek Thomas", "Bruce Thornton", "Henri Veesaar", "Jordan Walsh"]],
+  ["2029-30", "team", ["Jaden Bradley", "Trevon Brazile", "Isaiah Crawford", "Mohamed Diawara", "Khalifa Diop", "Isaiah Evans", "Ron Harper Jr.", "Bogoljub Marković", "Baba Miller", "Kobe Sanders", "Jamal Shead", "Jalen Suggs", "Meleek Thomas", "Bruce Thornton", "Henri Veesaar", "Jordan Walsh"]],
   ["2030-31", "mutual", ["Pelle Larsson"]],
   ["2030-31", "player", ["Paolo Banchero", "Ayo Dosunmu", "Tari Eason", "Shai Gilgeous-Alexander", "Donovan Mitchell", "Karl-Anthony Towns"]],
   ["2031-32", "mutual", ["Brandin Podziemski"]],
