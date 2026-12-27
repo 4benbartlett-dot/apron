@@ -1,15 +1,6 @@
 {
   "note": "Reported returns the injury report leaves out, gets wrong or has not caught up with. `back` is the day he is expected to play, \"season\" when he is out for it, or \"none\" when he is out indefinitely and nothing points to a return this season. An entry applies while he is listed with that injury and the listing began on or before `filed`; a report printed after `filed` with its own timeline replaces it.",
   "byId": {
-    "divindo01": {
-      "name": "Donte DiVincenzo",
-      "injury": "Achilles",
-      "back": "2027-01-03",
-      "filed": "2026-12-20",
-      "source": "The Athletic (Jon Krawczynski) and ESPN (Shams Charania) via Hoops Rumors, Nov 2026; ESPN, Dec 20, 2026",
-      "url": "https://www.hoopsrumors.com/2026/11/wolves-donte-divincenzo-targeting-january-return.html",
-      "why": "Tore his right Achilles on Apr 25. Aiming for January, shortly after the New Year; a full participant in practice on Dec 20. The report's row stops at being cleared for team work in November."
-    },
     "wiggiaa01": {
       "name": "Aaron Wiggins",
       "injury": "Achilles",

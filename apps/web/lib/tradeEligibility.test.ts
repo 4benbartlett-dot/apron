@@ -11,12 +11,13 @@ const named = (n: string) => {
 };
 
 /** The league barred the Bucks from trading Gary Trent Jr.'s contract on Dec 19,
- * 2026, for as long as it runs: a freeze with no date to give. */
-const BARRED = new Set(AMENDED_CONTRACTS.map((a) => a.playerId));
+ * 2026, for as long as it ran: a freeze with no date to give. It was theirs, and
+ * ended when they let him go on Dec 25. */
+const barred = (c: { playerId: string; teamId: string }) => AMENDED_CONTRACTS.some((a) => a.playerId === c.playerId && a.team === c.teamId);
 
 describe("when each frozen player can be traded", () => {
   it("dates every freeze on the sheet but a 10-day contract and one the league barred from trade", () => {
-    const undated = active.filter((c) => c.restriction && !c.tradeableFrom && !/^10-day/.test(c.restriction) && !BARRED.has(c.playerId));
+    const undated = active.filter((c) => c.restriction && !c.tradeableFrom && !/^10-day/.test(c.restriction) && !barred(c));
     expect(undated.map((c) => `${c.teamId} ${c.playerName}: ${c.restriction}`)).toEqual([]);
     for (const c of active.filter((x) => x.tradeableFrom)) expect(c.restrictionCite, c.playerName).toMatch(/^2023 CBA Art\./);
   });
@@ -104,9 +105,27 @@ describe("when each frozen player can be traded", () => {
   });
 
   it("a rookie-scale extension carries no freeze; a veteran one past the limits carries six months", () => {
-    expect(named("Pelle Larsson").restriction).toBeUndefined();
+    expect(named("Brandon Miller").restriction).toBeUndefined();
     expect(named("Payton Pritchard").tradeableFrom).toBe("2027-04-16");
     expect(named("Payton Pritchard").restrictionCite).toBe("2023 CBA Art. VII §8(f)(i)");
+    // Signed Dec 25 by the league's log; Spotrac's row says the 24th.
+    expect(named("Karl-Anthony Towns").tradeableFrom).toBe("2027-06-25");
+  });
+
+  // "Special Trade Eligibility Dates For 2026/27" (Hoops Rumors, Nov 20, 2026).
+  // Until Dec 26 the sheet let three of them be traded at the deadline: the
+  // extensions of McDaniels and Ighodaro were in the feed and never put on it,
+  // and Larsson's was taken for a rookie-scale one because Spotrac calls it
+  // that. He was the 44th pick.
+  it("agrees with the published list of extensions that freeze a player", () => {
+    const from = (n: string) => named(n).tradeableFrom;
+    expect(["Neemias Queta", "Donovan Mitchell", "Dillon Brooks"].map(from)).toEqual(["2027-01-06", "2027-01-08", "2027-02-08"]);
+    for (const n of ["Saddiq Bey", "Stephen Curry", "Payton Pritchard", "Jaden McDaniels", "Oso Ighodaro", "Pelle Larsson"])
+      expect(tradeableOn(named(n), TRADE_DEADLINE), n).toBe(false);
+    expect(["Jaden McDaniels", "Oso Ighodaro", "Pelle Larsson"].map(from)).toEqual(["2027-04-19", "2027-04-19", "2027-03-22"]);
+    // Extended inside the limits, so free to move any day.
+    for (const n of ["Naji Marshall", "Kawhi Leonard", "Andrew Wiggins", "CJ McCollum", "Julian Champagnie", "Zach Collins", "Jamal Shead", "Jordan Walsh"])
+      expect(from(n), n).toBeUndefined();
   });
 
   it("a player acquired by trade can't be combined with other salaries for two months", () => {
@@ -130,10 +149,12 @@ describe("today versus the deadline", () => {
     expect(deadline.violations.map((v) => v.ruleId)).not.toContain("trade_eligibility");
   });
 
-  // The three left at the deadline are the extensions past extend-and-trade
-  // limits, each sourced: Pritchard (CelticsBlog: the freeze keeps him out of
+  // The first seven left at the deadline are the extensions past extend-and-trade
+  // limits, each sourced: McDaniels, Ighodaro and Larsson (the published list,
+  // above), Pritchard (CelticsBlog: the freeze keeps him out of
   // the deadline), Bey (Hoops Rumors: six months), Curry (reported $55.7M then
-  // $60.2M is an 8.1% raise, past the 5% an extend-and-trade allows). Brooks,
+  // $60.2M is an 8.1% raise, past the 5% an extend-and-trade allows), and Towns
+  // (signed Dec 25: five seasons with this one, at 8% raises). Brooks,
   // signed Aug 8, is free Feb 8, before it, as the Phoenix reporting says.
   //
   // The rest signed in November, too late for three months to run out by
@@ -142,17 +163,18 @@ describe("today versus the deadline", () => {
   // Feb. 28). Anyone signed after Nov. 11 joins this list. (Orlando Robinson
   // was on it for a week: Chicago signed him Nov. 13 and waived him on the
   // 23rd.) Drew Peterson joined it Dec. 13, when Chicago gave him its 15th
-  // standard contract: free Mar. 13. Blake Wesley joined it Dec. 20 with
-  // Indiana: free Mar. 20.
+  // standard contract, and left it on the 24th, when Chicago waived him. Blake
+  // Wesley joined it Dec. 20 with Indiana (free Mar. 20), and Gary Trent Jr.
+  // Dec. 25 with Portland (free Mar. 25).
   it("by the deadline every summer free agent is eligible, and only the long freezes and the in-season signings are left", () => {
     // A 10-day can't be traded at all, so whoever is on one today is set
     // aside: Lawson Lovering's with Memphis runs Nov. 27 to Dec. 6.
     const left = active
-      .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !BARRED.has(c.playerId) && !tradeableOn(c, TRADE_DEADLINE))
+      .filter((c) => c.restriction && !/^10-day/.test(c.restriction) && !barred(c) && !tradeableOn(c, TRADE_DEADLINE))
       .map((c) => c.playerName)
       .sort();
-    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson", "Blake Wesley"].sort());
-    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Drew Peterson", "Blake Wesley"]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
+    expect(left).toEqual(["Payton Pritchard", "Saddiq Bey", "Stephen Curry", "Karl-Anthony Towns", "Jaden McDaniels", "Oso Ighodaro", "Pelle Larsson", "Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Blake Wesley", "Gary Trent Jr."].sort());
+    for (const name of ["Gabe Vincent", "Kevin Porter Jr.", "Cam Thomas", "Blake Wesley", "Gary Trent Jr."]) expect(named(name).tradeableFrom! > "2026-11-11", name).toBe(true);
     for (const c of active.filter((x) => x.restriction && /^10-day/.test(x.restriction))) expect(tradeableOn(c, TRADE_DEADLINE), c.playerName).toBe(false);
     expect(tradeableOn(named("Dillon Brooks"), TRADE_DEADLINE)).toBe(true);
   });

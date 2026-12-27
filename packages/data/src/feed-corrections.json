@@ -211,6 +211,43 @@
       "newDate": "Dec 20, 2026",
       "detail": "Signed a Rest-of-Season contract with Indiana Pacers (IND)",
       "why": "Rick Carlisle announced the signing on Saturday, Dec 19, and the feed filed it that day. It was signed on Sunday: \"Wesley's deal wasn't formally signed until Sunday, the Pacers stated in a press release\" (Hoops Rumors, Dec 20). Basketball-Reference and CBS date it Dec 20, and Spotrac now has a second row for that day. The figure says so as well: $2,449,421 times 113 days left of 174 is $1,590,716, which is what Spotrac's Pacers page carries, and 113 days are left on Dec 20. One signing, one row."
+    },
+    {
+      "date": "Dec 25, 2026",
+      "player": "Gary Trent Jr.",
+      "type": "Release",
+      "detail": "Released by Milwaukee Bucks (MIL) - leaves behind $15.2 million in dead cap",
+      "why": "The league's Dec 19 ruling made his Bucks contract one season at $15.2 million and barred Milwaukee from trading it. The two sides agreed to end it on Dec 25 and he signed with Portland the same night (Bucks, 5:36 pm; Trail Blazers, 8:56 pm, both via Hoops Rumors). A player who signs again is no longer read as released, so the row states what stays: Spotrac's Bucks page lists him as RELEASED at $15,200,000. ESPN has him earning about $17.3 million this season, which is the $15.2 million and Portland's prorated minimum, so he gave nothing back."
+    },
+    {
+      "date": "Dec 24, 2026",
+      "player": "Karl-Anthony Towns",
+      "type": "Signing",
+      "newDate": "Dec 25, 2026",
+      "detail": "Signed a 4 year $220 million contract extension with New York Knicks (NYK) - includes 2030-31 Player Option",
+      "why": "Spotrac dates the row Dec 24, the day the agreement was reported. NBA.com's transaction log has the extension on Friday, Dec 25, and the six-month freeze of Art. VII §8(f)(i) runs from the day it was signed."
+    },
+    {
+      "date": "Sep 22, 2026",
+      "player": "Pelle Larsson",
+      "type": "Signing",
+      "detail": "Signed a 4 year $60 million contract extension with Miami Heat (MIA) - includes 2030-31 Mutual Option",
+      "why": "Spotrac calls it a Rookie Scale extension. Larsson was the 44th pick in 2024 and never had a rookie-scale contract, so it is a veteran extension under Art. VII §7(a): no poison pill, and past extend-and-trade limits (five seasons with this one) it freezes him for six months. Hoops Rumors' \"Special Trade Eligibility Dates For 2026/27\" (Nov 20, 2026) lists him as ineligible before the deadline."
+    },
+    {
+      "date": "Sep 18, 2026",
+      "player": "Pelle Larsson",
+      "type": "Signing",
+      "detail": "Agreed to a 4 year $60 million contract extension with Miami Heat (MIA) - includes 2030-31 Mutual Option",
+      "why": "Spotrac calls it a Rookie Scale extension. Larsson was the 44th pick in 2024 and never had a rookie-scale contract, so it is a veteran extension under Art. VII §7(a): no poison pill, and past extend-and-trade limits (five seasons with this one) it freezes him for six months. Hoops Rumors' \"Special Trade Eligibility Dates For 2026/27\" (Nov 20, 2026) lists him as ineligible before the deadline."
+    },
+    {
+      "date": "Oct 20, 2026",
+      "player": "Jaden McDaniels",
+      "type": "Signing",
+      "newDate": "Oct 19, 2026",
+      "detail": "Signed a 1 year $40 million contract extension with Minnesota Timberwolves (MIN) for 2029-30",
+      "why": "Spotrac dates the row Oct 20. It was signed before the Oct 19 deadline for a player with more than one season left (Hoops Rumors, Oct 20: \"officially completed prior to Monday night's deadline, per NBA.com's transaction log\"), and the six-month freeze runs from the day it was signed."
     }
   ]
 }

@@ -1,1055 +1,11 @@
 {
   "rows": [
     {
-      "date": "10/15/2026",
-      "player": "Cameron Christie",
-      "team": "LAC",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 2296271,
-      "note": "Guaranteed"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Jalen Wilson",
-      "team": "ATL",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Tyler Bilodeau",
-      "team": "BKN",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Amari Williams",
-      "team": "BOS",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Reg Sason"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Michael Ajayi",
-      "team": "CHA",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Kylan Boswell",
-      "team": "CHA",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Jett Howard",
-      "team": "DAL",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Ugonna Onyenso",
-      "team": "DET",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Elijah Harkless",
-      "team": "DET",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Isaiah Crawford",
-      "team": "HOU",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 1154325,
-      "note": "Guaranteed — — TBD - Opening Night"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Kobe Brown",
-      "team": "IND",
-      "pos": "PF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Nick Martinelli",
-      "team": "LAC",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Chris Manon",
-      "team": "LAL",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; frist day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Arthur Kaluma",
-      "team": "LAL",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Pete Nance",
-      "team": "MIL",
-      "pos": "PF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — Opening Night - TBD"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Enrique Freeman",
-      "team": "MIN",
-      "pos": "PF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Jaron Pierre Jr.",
-      "team": "NOP",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Brooks Barnhizer",
-      "team": "OKC",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Josh Dix",
-      "team": "OKC",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Colin Castleton",
-      "team": "ORL",
-      "pos": "PF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50% - first day of Reg Saeson"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Izaiyah Nelson",
-      "team": "ORL",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Reg Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Rayan Rupert",
-      "team": "PHI",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Caleb Love",
-      "team": "PHI",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Pat Spencer",
-      "team": "PHX",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Koby Brea",
-      "team": "PHX",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Jonathan Mogbo",
-      "team": "SAC",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Reg Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Adam Flagler",
-      "team": "SAC",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Reg Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Maliq Brown",
-      "team": "SAS",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Ja'Kobi Gillespie",
-      "team": "SAS",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "David Jones-Garcia",
-      "team": "SAS",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Mohamed Bamba",
-      "team": "UTA",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 500000,
-      "note": "Guaranteed — — Opening Night - TBD"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Jamir Watkins",
-      "team": "WAS",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Reg Season"
-    },
-    {
-      "date": "10/18/2026",
-      "player": "Felix Okpara",
-      "team": "WAS",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/19/2026",
-      "player": "Moussa Diabate",
-      "team": "CHA",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 250000,
-      "note": "Guaranteed — — Opening Night - TBD; guaranteed 6/1/26"
-    },
-    {
-      "date": "10/19/2026",
-      "player": "Jaylen Wells",
-      "team": "MEM",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 2296271,
-      "note": "Guaranteed — — Opening Night TBD"
-    },
-    {
-      "date": "10/19/2026",
-      "player": "Pelle Larsson",
-      "team": "MIA",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — Opening Night TBD"
-    },
-    {
-      "date": "10/19/2026",
-      "player": "Oso Ighodaro",
-      "team": "PHX",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 500000,
-      "note": "Guaranteed — — guaranteed 6/1/26"
-    },
-    {
-      "date": "10/19/2026",
-      "player": "Vit Krejci",
-      "team": "POR",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 2667944,
-      "note": "Guaranteed — — Opening Night TBD"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Neemias Queta",
-      "team": "BOS",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 2667944,
-      "note": "Guaranteed — — Opening Night TBD; guaranteed part of extension"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Dillon Mitchell",
-      "team": "BOS",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Brandon Williams",
-      "team": "DAL",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 1400000,
-      "note": "Guaranteed — — Opening Night"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Dwight Powell",
-      "team": "DAL",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 1500000,
-      "note": "Guaranteed"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Bryce Hopkins",
-      "team": "DEN",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Cam Whitmore",
-      "team": "DEN",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Ryan Nembhard",
-      "team": "DEN",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Sean Pedulla",
-      "team": "HOU",
-      "pos": "G",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — $200,000; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Braden Smith",
-      "team": "IND",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Jalen Pickett",
-      "team": "LAC",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Carson Cooper",
-      "team": "MEM",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Nick Richards",
-      "team": "MIA",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 3066143,
-      "note": "Guaranteed — — Opening Night"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Keshad Johnson",
-      "team": "MIA",
-      "pos": "PF",
-      "kind": "GUARANTEED",
-      "amount": 0,
-      "note": "Guaranteed — — 50%; first day of Regular Season"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Trendon Watford",
-      "team": "NOP",
-      "pos": "PF",
-      "kind": "GUARANTEED",
-      "amount": 500000,
-      "note": "Guaranteed — — Opening Night"
-    },
-    {
-      "date": "10/20/2026",
-      "player": "Ben Simmons",
-      "team": "SAC",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 1000000,
-      "note": "Guaranteed — — Opening Night"
-    },
-    {
-      "date": "10/21/2026",
-      "player": "Jordan Walsh",
-      "team": "BOS",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 1110839,
-      "note": "Guaranteed — — Opening Night"
-    },
-    {
-      "date": "10/21/2026",
-      "player": "Zeke Nnaji",
-      "team": "DEN",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "10/23/2026",
-      "player": "Jaden McDaniels",
-      "team": "MIN",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "10/24/2026",
-      "player": "Rudy Gobert",
-      "team": "MIN",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "10/28/2026",
-      "player": "Jay Huff",
-      "team": "IND",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Asa Newell",
-      "team": "ATL",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 3560880,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Egor Demin",
-      "team": "BKN",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 7578240,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Nolan Traore",
-      "team": "BKN",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 4193040,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Drake Powell",
-      "team": "BKN",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 3709320,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Ben Saraf",
-      "team": "BKN",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 3172920,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Danny Wolf",
-      "team": "BKN",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 3081840,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Baylor Scheierman",
-      "team": "BOS",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 4952993,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Hugo Gonzalez",
-      "team": "BOS",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 3062640,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Tidjane Salaun",
-      "team": "CHA",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 10445633,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Kon Knueppel",
-      "team": "CHA",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 11017560,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Liam McNeeley",
-      "team": "CHA",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 3040320,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Matas Buzelis",
-      "team": "CHI",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 7584283,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Noa Essengue",
-      "team": "CHI",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 5972760,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Jaylon Tyson",
-      "team": "CLE",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 5641500,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Zaccharie Risacher",
-      "team": "DAL",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 17434637,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Cooper Flagg",
-      "team": "DAL",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 15208680,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "DaRon Holmes II",
-      "team": "DEN",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 5547138,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Ron Holland II",
-      "team": "DET",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 11491183,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Reed Sheppard",
-      "team": "HOU",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 14041625,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Yanic Konan Niederhauser",
-      "team": "LAC",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 3018480,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Dalton Knecht",
-      "team": "LAL",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 6452860,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Zach Edey",
-      "team": "MEM",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 8067937,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Cedric Coward",
-      "team": "MEM",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 6286920,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Walter Clayton Jr.",
-      "team": "MEM",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 4390320,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Kel'el Ware",
-      "team": "MIL",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 7135992,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Kasparas Jakucionis",
-      "team": "MIL",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 4024440,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Cody Williams",
-      "team": "MIN",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 7669890,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Terrence Shannon Jr.",
-      "team": "MIN",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 5054159,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Joan Beringer",
-      "team": "MIN",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 4621200,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Yves Missi",
-      "team": "NOP",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 5595827,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "AJ Johnson",
-      "team": "NOP",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 5493394,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Jeremiah Fears",
-      "team": "NOP",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 8271960,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Derik Queen",
-      "team": "NOP",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 5673840,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Pacome Dadiet",
-      "team": "NYK",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 5373608,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Nikola Topic",
-      "team": "OKC",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 7482210,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Jared McCain",
-      "team": "OKC",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 6784268,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Thomas Sorber",
-      "team": "OKC",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 5120400,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Tristan Da Silva",
-      "team": "ORL",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 6138466,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Jase Richardson",
-      "team": "ORL",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 3282000,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "VJ Edgecombe",
-      "team": "PHI",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 12219840,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Ryan Dunn",
-      "team": "PHX",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 5025553,
-      "note": "Club Option — — exercised 10/1/25"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Khaman Maluach",
-      "team": "PHX",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 6617160,
-      "note": "Club Option — — exercised 10/1/26"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Donovan Clingan",
-      "team": "POR",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 9550298,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Yang Hansen",
-      "team": "POR",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 4864920,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Nique Clifford",
-      "team": "SAC",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 3418800,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Stephon Castle",
-      "team": "SAS",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 12670139,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Dylan Harper",
-      "team": "SAS",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 13607760,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Carter Bryant",
-      "team": "SAS",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 5390640,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Ja'Kobe Walter",
-      "team": "TOR",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 5870172,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Collin Murray-Boyles",
-      "team": "TOR",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 6966000,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Isaiah Collier",
-      "team": "UTA",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 4988948,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Ace Bailey",
-      "team": "UTA",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 9976560,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Alex Sarr",
-      "team": "WAS",
-      "pos": "C",
-      "kind": "CLUB",
-      "amount": 15611798,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Bub Carrington",
-      "team": "WAS",
-      "pos": "PG",
-      "kind": "CLUB",
-      "amount": 7257730,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Kyshawn George",
-      "team": "WAS",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 5435892,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Tre Johnson",
-      "team": "WAS",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 9061680,
-      "note": "Club Option"
-    },
-    {
-      "date": "10/31/2026",
-      "player": "Will Riley",
-      "team": "WAS",
-      "pos": "SF",
-      "kind": "CLUB",
-      "amount": 3864000,
-      "note": "Club Option"
-    },
-    {
-      "date": "11/15/2026",
-      "player": "Mario Hezonja",
-      "team": "CLE",
-      "pos": "SF",
-      "kind": "GUARANTEED",
-      "amount": 2845883,
-      "note": "Guaranteed"
-    },
-    {
       "date": "12/30/2026",
       "player": "Trendon Watford",
       "team": "NOP",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2845883,
       "note": "Guaranteed"
     },
@@ -1057,8 +13,8 @@
       "date": "1/6/2027",
       "player": "Giannis Antetokounmpo",
       "team": "MIA",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1066,8 +22,8 @@
       "date": "1/10/2027",
       "player": "Mouhamed Gueye",
       "team": "ATL",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2406205,
       "note": "Guaranteed"
     },
@@ -1075,53 +31,35 @@
       "date": "1/10/2027",
       "player": "Moussa Diabate",
       "team": "CHA",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2461462,
-      "note": "Guaranteed — — guaranteed 6/1/26"
+      "note": "Guaranteed — guaranteed 6/1/26"
     },
     {
       "date": "1/10/2027",
-      "player": "Pat Connaughton",
-      "team": "CHA",
-      "pos": "SG",
+      "player": "Orlando Robinson",
+      "team": "CHI",
       "kind": "GUARANTEED",
-      "amount": 3815861,
+      "season": "2026-27",
+      "amount": 2263472,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Craig Porter Jr.",
       "team": "CLE",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2406205,
-      "note": "Guaranteed"
-    },
-    {
-      "date": "1/10/2027",
-      "player": "Brandon Williams",
-      "team": "DAL",
-      "pos": "PG",
-      "kind": "GUARANTEED",
-      "amount": 2625627,
-      "note": "Guaranteed"
-    },
-    {
-      "date": "1/10/2027",
-      "player": "Dwight Powell",
-      "team": "DAL",
-      "pos": "C",
-      "kind": "GUARANTEED",
-      "amount": 3876529,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Paul Reed",
       "team": "DET",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 5602689,
       "note": "Guaranteed"
     },
@@ -1129,8 +67,8 @@
       "date": "1/10/2027",
       "player": "Duncan Robinson",
       "team": "DET",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 15992957,
       "note": "Guaranteed"
     },
@@ -1138,8 +76,8 @@
       "date": "1/10/2027",
       "player": "Tolu Smith III",
       "team": "DET",
-      "pos": "F",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2411090,
       "note": "Guaranteed"
     },
@@ -1147,17 +85,26 @@
       "date": "1/10/2027",
       "player": "Charles Bassey",
       "team": "GSW",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2845883,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
+      "player": "Brandon Williams",
+      "team": "GSW",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 2625627,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Georges Niang",
       "team": "GSW",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 3876529,
       "note": "Guaranteed"
     },
@@ -1165,8 +112,8 @@
       "date": "1/10/2027",
       "player": "Isaiah Crawford",
       "team": "HOU",
-      "pos": "G",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2449421,
       "note": "Guaranteed"
     },
@@ -1174,17 +121,26 @@
       "date": "1/10/2027",
       "player": "Jae’Sean Tate",
       "team": "HOU",
-      "pos": "SF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 3066143,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
+      "player": "Blake Wesley",
+      "team": "IND",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 1720238,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Myron Gardner",
       "team": "MIA",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2584539,
       "note": "Guaranteed"
     },
@@ -1192,26 +148,44 @@
       "date": "1/10/2027",
       "player": "Trey Lyles",
       "team": "MIN",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 3876529,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
+      "player": "James Wiseman",
+      "team": "NYK",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 3066143,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Jamal Cain",
       "team": "ORL",
-      "pos": "SF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2584539,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
+      "player": "Kevin Porter Jr.",
+      "team": "ORL",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 2431769,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Jabari Walker",
       "team": "PHI",
-      "pos": "SF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2584539,
       "note": "Guaranteed"
     },
@@ -1219,53 +193,62 @@
       "date": "1/10/2027",
       "player": "Oso Ighodaro",
       "team": "PHX",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2296271,
-      "note": "Guaranteed — — guaranteed 6/1/26"
+      "note": "Guaranteed — guaranteed 6/1/26"
     },
     {
       "date": "1/10/2027",
       "player": "Jamaree Bouyea",
       "team": "PHX",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2584539,
-      "note": "Guaranteed"
-    },
-    {
-      "date": "1/10/2027",
-      "player": "Haywood Highsmith",
-      "team": "PHX",
-      "pos": "F",
-      "kind": "GUARANTEED",
-      "amount": 3066143,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Micah Potter",
       "team": "POR",
-      "pos": "C",
       "kind": "PLAYER",
+      "season": "2026-27",
       "amount": 2801346,
       "note": "Player Option"
     },
     {
       "date": "1/10/2027",
+      "player": "Gary Trent Jr.",
+      "team": "POR",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 2176547,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
       "player": "Ben Simmons",
       "team": "SAC",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 3524115,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
+      "player": "Gabe Vincent",
+      "team": "SAC",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 2644229,
       "note": "Guaranteed"
     },
     {
       "date": "1/10/2027",
       "player": "Trayce Jackson-Davis",
       "team": "TOR",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2406205,
       "note": "Guaranteed"
     },
@@ -1273,8 +256,8 @@
       "date": "1/10/2027",
       "player": "Mohamed Bamba",
       "team": "UTA",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 3506659,
       "note": "Guaranteed"
     },
@@ -1282,17 +265,26 @@
       "date": "1/10/2027",
       "player": "Justin Champagnie",
       "team": "WAS",
-      "pos": "SF",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 2667944,
+      "note": "Guaranteed"
+    },
+    {
+      "date": "1/10/2027",
+      "player": "Anthony Gill",
+      "team": "WAS",
+      "kind": "GUARANTEED",
+      "season": "2026-27",
+      "amount": 3506659,
       "note": "Guaranteed"
     },
     {
       "date": "2/6/2027",
       "player": "Jimmy Butler",
       "team": "GSW",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1300,8 +292,8 @@
       "date": "2/8/2027",
       "player": "Moussa Diabate",
       "team": "CHA",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1309,8 +301,8 @@
       "date": "2/12/2027",
       "player": "Brandon Ingram",
       "team": "LAC",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1318,8 +310,8 @@
       "date": "2/20/2027",
       "player": "Bryce McGowens",
       "team": "NOP",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1327,8 +319,8 @@
       "date": "4/11/2027",
       "player": "Jrue Holiday",
       "team": "POR",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1336,8 +328,8 @@
       "date": "4/16/2027",
       "player": "Grayson Allen",
       "team": "CHA",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1345,8 +337,8 @@
       "date": "6/14/2027",
       "player": "Steven Adams",
       "team": "HOU",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1354,8 +346,8 @@
       "date": "6/25/2027",
       "player": "Buddy Hield",
       "team": "CHI",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 10097560,
       "note": "Guaranteed"
     },
@@ -1363,35 +355,35 @@
       "date": "6/25/2027",
       "player": "T.J. McConnell",
       "team": "IND",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 11800000,
-      "note": "Guaranteed — — day of NBA Draft 2nd Round - TBD"
+      "note": "Guaranteed — day of NBA Draft 2nd Round - TBD"
     },
     {
       "date": "6/26/2027",
       "player": "Quenton Jackson",
       "team": "IND",
-      "pos": "G",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2934742,
-      "note": "Guaranteed — — TBD - two days after the 2027 NBA Draft"
+      "note": "Guaranteed — TBD - two days after the 2027 NBA Draft"
     },
     {
       "date": "6/26/2027",
       "player": "Quinten Post",
       "team": "MEM",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Guaranteed — — two days after 2027 NBA Draft - TBD"
+      "note": "Guaranteed — two days after 2027 NBA Draft - TBD"
     },
     {
       "date": "6/28/2027",
       "player": "John Collins",
       "team": "DET",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 17000000,
       "note": "Guaranteed"
     },
@@ -1399,8 +391,8 @@
       "date": "6/28/2027",
       "player": "Dru Smith",
       "team": "MIA",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2934742,
       "note": "Guaranteed"
     },
@@ -1408,8 +400,8 @@
       "date": "6/28/2027",
       "player": "Khris Middleton",
       "team": "WAS",
-      "pos": "SF",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 5870678,
       "note": "Guaranteed"
     },
@@ -1417,8 +409,8 @@
       "date": "6/29/2027",
       "player": "Dorian Finney-Smith",
       "team": "ATL",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 13335000,
       "note": "Guaranteed"
     },
@@ -1426,35 +418,26 @@
       "date": "6/29/2027",
       "player": "RayJ Dennis",
       "team": "ATL",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Keshon Gilbert",
-      "team": "ATL",
-      "pos": "G",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Noah Clowney",
       "team": "BKN",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 8343027,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Julius Randle",
       "team": "BKN",
-      "pos": "PF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 35802468,
       "note": "Player Option"
     },
@@ -1462,8 +445,8 @@
       "date": "6/29/2027",
       "player": "Josh Minott",
       "team": "BKN",
-      "pos": "SF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 4500000,
       "note": "Club Option"
     },
@@ -1471,8 +454,8 @@
       "date": "6/29/2027",
       "player": "Day'Ron Sharpe",
       "team": "BKN",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 10000000,
       "note": "Club Option"
     },
@@ -1480,17 +463,17 @@
       "date": "6/29/2027",
       "player": "Chaney Johnson",
       "team": "BKN",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Keon Ellis",
       "team": "BKN",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 9000000,
       "note": "Player Option"
     },
@@ -1498,35 +481,35 @@
       "date": "6/29/2027",
       "player": "Tyler Bilodeau",
       "team": "BKN",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Grant Nelson",
       "team": "BKN",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2026-27",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Brandon Miller",
       "team": "CHA",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 21222000,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Grayson Allen",
       "team": "CHA",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 19375000,
       "note": "Player Option"
     },
@@ -1534,8 +517,8 @@
       "date": "6/29/2027",
       "player": "Dennis Schröder",
       "team": "CHA",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 15514400,
       "note": "Guaranteed"
     },
@@ -1543,8 +526,8 @@
       "date": "6/29/2027",
       "player": "Ryan Kalkbrenner",
       "team": "CHA",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2525901,
       "note": "Guaranteed"
     },
@@ -1552,35 +535,35 @@
       "date": "6/29/2027",
       "player": "P.J. Hall",
       "team": "CHA",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Michael Ajayi",
       "team": "CHA",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Kylan Boswell",
       "team": "CHA",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Matas Buzelis",
       "team": "CHI",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2028-29",
       "amount": 11141312,
       "note": "Qualifying Offer"
     },
@@ -1588,8 +571,8 @@
       "date": "6/29/2027",
       "player": "Buddy Hield",
       "team": "CHI",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 3136364,
       "note": "Player Option"
     },
@@ -1597,8 +580,8 @@
       "date": "6/29/2027",
       "player": "Tre Jones",
       "team": "CHI",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 8000000,
       "note": "Club Option"
     },
@@ -1606,8 +589,8 @@
       "date": "6/29/2027",
       "player": "Zach Collins",
       "team": "CHI",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 8500000,
       "note": "Club Option"
     },
@@ -1615,8 +598,8 @@
       "date": "6/29/2027",
       "player": "Norman Powell",
       "team": "CHI",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 22575000,
       "note": "Club Option"
     },
@@ -1624,89 +607,80 @@
       "date": "6/29/2027",
       "player": "Tobe Awaka",
       "team": "CHI",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jaylin Sellers",
       "team": "CHI",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
+    },
+    {
+      "date": "6/29/2027",
+      "player": "Orlando Robinson",
+      "team": "CHI",
+      "kind": "CLUB",
+      "season": "2026-27",
+      "amount": 0,
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Donovan Mitchell",
       "team": "CLE",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 53817156,
       "note": "Player Option"
     },
     {
       "date": "6/29/2027",
-      "player": "Tristan Enaruna",
-      "team": "CLE",
-      "pos": "PF",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Nae'qwan Tomlin",
       "team": "CLE",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
       "note": "Qualifying Offer"
     },
     {
       "date": "6/29/2027",
-      "player": "Riley Minix",
-      "team": "CLE",
-      "pos": "SF",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Ernest Udeh Jr.",
       "team": "CLE",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Dereck Lively II",
       "team": "DAL",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 10684958,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Marcus Sasser",
       "team": "DAL",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 8157205,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Max Christie",
       "team": "DAL",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 8857143,
       "note": "Player Option"
     },
@@ -1714,8 +688,8 @@
       "date": "6/29/2027",
       "player": "Caleb Martin",
       "team": "DAL",
-      "pos": "SF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 9371351,
       "note": "Player Option"
     },
@@ -1723,8 +697,8 @@
       "date": "6/29/2027",
       "player": "Kyrie Irving",
       "team": "DAL",
-      "pos": "PG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 42416562,
       "note": "Player Option"
     },
@@ -1732,35 +706,26 @@
       "date": "6/29/2027",
       "player": "Santi Aldama",
       "team": "DAL",
-      "pos": "PF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 17007043,
       "note": "Club Option"
     },
     {
       "date": "6/29/2027",
-      "player": "John Poulakidas",
-      "team": "DAL",
-      "pos": "G",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Tobi Lawal",
       "team": "DAL",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Tarik Biberovic",
       "team": "DAL",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 4050000,
       "note": "Qualifying Offer"
     },
@@ -1768,53 +733,53 @@
       "date": "6/29/2027",
       "player": "Nikola Jokic",
       "team": "DEN",
-      "pos": "C",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 62832000,
-      "note": "Player Option to be paid on 06/29/2027"
+      "note": "Player Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Julian Strawther",
       "team": "DEN",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 7723090,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
-      "player": "Zeke Nnaji",
+      "player": "Rui Hachimura",
       "team": "DEN",
-      "pos": "C",
-      "kind": "PLAYER",
-      "amount": 7466667,
-      "note": "Player Option to be paid on 06/29/2027"
+      "kind": "CLUB",
+      "season": "2027-28",
+      "amount": 14000000,
+      "note": "Club Option"
     },
     {
       "date": "6/29/2027",
       "player": "Bryce Hopkins",
       "team": "DEN",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Ausar Thompson",
       "team": "DET",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 15854162,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Isaiah Joe",
       "team": "DET",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 11323006,
       "note": "Club Option"
     },
@@ -1822,8 +787,8 @@
       "date": "6/29/2027",
       "player": "Chaz Lanier",
       "team": "DET",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2525901,
       "note": "Guaranteed"
     },
@@ -1831,8 +796,8 @@
       "date": "6/29/2027",
       "player": "Daniss Jenkins",
       "team": "DET",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 5400000,
       "note": "Qualifying Offer"
     },
@@ -1840,17 +805,17 @@
       "date": "6/29/2027",
       "player": "Isaac Jones",
       "team": "DET",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Tolu Smith III",
       "team": "DET",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
       "note": "Qualifying Offer"
     },
@@ -1858,44 +823,44 @@
       "date": "6/29/2027",
       "player": "Elijah Harkless",
       "team": "DET",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — tBD - Two-Way"
+      "note": "Qualifying Offer — tBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Brandin Podziemski",
       "team": "GSW",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 8666855,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "L.J. Cryer",
       "team": "GSW",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Malevy Leons",
       "team": "GSW",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Al Horford",
       "team": "GSW",
-      "pos": "C",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 7163100,
       "note": "Player Option"
     },
@@ -1903,8 +868,8 @@
       "date": "6/29/2027",
       "player": "Kristaps Porzingis",
       "team": "GSW",
-      "pos": "C",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 3000000,
       "note": "Player Option"
     },
@@ -1912,8 +877,8 @@
       "date": "6/29/2027",
       "player": "De'Anthony Melton",
       "team": "GSW",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 6367200,
       "note": "Player Option"
     },
@@ -1921,17 +886,17 @@
       "date": "6/29/2027",
       "player": "Amen Thompson",
       "team": "HOU",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 17394967,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Marcus Smart",
       "team": "HOU",
-      "pos": "PG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 6367200,
       "note": "Player Option"
     },
@@ -1939,44 +904,35 @@
       "date": "6/29/2027",
       "player": "Quadir Copeland",
       "team": "HOU",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Sean Pedulla",
-      "team": "HOU",
-      "pos": "G",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jarace Walker",
       "team": "IND",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 12276929,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Ben Sheppard",
       "team": "IND",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 7929911,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Johnny Furphy",
       "team": "IND",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 2486995,
       "note": "Club Option"
     },
@@ -1984,8 +940,8 @@
       "date": "6/29/2027",
       "player": "Jay Huff",
       "team": "IND",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 427323,
       "note": "Club Option"
     },
@@ -1993,80 +949,71 @@
       "date": "6/29/2027",
       "player": "Kobe Brown",
       "team": "IND",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jalen Slawson",
       "team": "IND",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Braden Smith",
       "team": "IND",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Gradey Dick",
       "team": "LAC",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 10576031,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
-      "player": "Cameron Christie",
+      "player": "Zeke Nnaji",
       "team": "LAC",
-      "pos": "SG",
-      "kind": "CLUB",
-      "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "kind": "PLAYER",
+      "season": "2027-28",
+      "amount": 7466667,
+      "note": "Player Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Brandon Ingram",
       "team": "LAC",
-      "pos": "SF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 41904762,
       "note": "Player Option"
     },
     {
       "date": "6/29/2027",
-      "player": "Rui Hachimura",
-      "team": "LAC",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 14000000,
-      "note": "Club Option"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Nick Martinelli",
       "team": "LAC",
-      "pos": "F",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Guaranteed — — max protection amount"
+      "note": "Guaranteed — max protection amount"
     },
     {
       "date": "6/29/2027",
       "player": "Bradley Beal",
       "team": "LAC",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 3373020,
       "note": "Player Option"
     },
@@ -2074,26 +1021,17 @@
       "date": "6/29/2027",
       "player": "Jarred Vanderbilt",
       "team": "LAL",
-      "pos": "PF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 13285714,
       "note": "Player Option"
     },
     {
       "date": "6/29/2027",
-      "player": "Dalton Knecht",
-      "team": "LAL",
-      "pos": "SF",
-      "kind": "RFA / QO",
-      "amount": 9756725,
-      "note": "Qualifying Offer"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Bronny James",
       "team": "LAL",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 2486995,
       "note": "Club Option"
     },
@@ -2101,17 +1039,17 @@
       "date": "6/29/2027",
       "player": "Bronny James",
       "team": "LAL",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Jaden Hardy",
       "team": "LAL",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 6000000,
       "note": "Club Option"
     },
@@ -2119,80 +1057,71 @@
       "date": "6/29/2027",
       "player": "Adou Thiero",
       "team": "LAL",
-      "pos": "SF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Collin Sexton",
       "team": "LAL",
-      "pos": "PG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 9834300,
       "note": "Player Option"
     },
     {
       "date": "6/29/2027",
-      "player": "AK Okereke",
-      "team": "LAL",
-      "pos": "F",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Arthur Kaluma",
       "team": "LAL",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Taylor Hendricks",
       "team": "MEM",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 11357585,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Kris Murray",
       "team": "MEM",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 8264832,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Jerami Grant",
       "team": "MEM",
-      "pos": "SF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 36413790,
-      "note": "Player Option to be paid on 06/29/2027"
+      "note": "Player Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Isaiah Stewart",
       "team": "MEM",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 15000000,
-      "note": "Club Option to be paid on 06/29/2027"
+      "note": "Club Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Jaylen Wells",
       "team": "MEM",
-      "pos": "SF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
       "note": "Club Option"
     },
@@ -2200,8 +1129,8 @@
       "date": "6/29/2027",
       "player": "Scotty Pippen Jr.",
       "team": "MEM",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 396604,
       "note": "Club Option"
     },
@@ -2209,8 +1138,8 @@
       "date": "6/29/2027",
       "player": "Ty Jerome",
       "team": "MEM",
-      "pos": "PG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 9659100,
       "note": "Player Option"
     },
@@ -2218,26 +1147,26 @@
       "date": "6/29/2027",
       "player": "Javon Small",
       "team": "MEM",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 2301485,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Giannis Antetokounmpo",
       "team": "MIA",
-      "pos": "PF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 62786682,
-      "note": "Player Option to be paid on 06/29/2027"
+      "note": "Player Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Bobby Portis",
       "team": "MIA",
-      "pos": "PF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 15597074,
       "note": "Player Option"
     },
@@ -2245,8 +1174,8 @@
       "date": "6/29/2027",
       "player": "Dru Smith",
       "team": "MIA",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
       "note": "Club Option"
     },
@@ -2254,26 +1183,26 @@
       "date": "6/29/2027",
       "player": "Tre Donaldson",
       "team": "MIA",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Vladislav Goldin",
       "team": "MIA",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Klay Thompson",
       "team": "MIA",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 6658537,
       "note": "Player Option"
     },
@@ -2281,26 +1210,26 @@
       "date": "6/29/2027",
       "player": "Keshad Johnson",
       "team": "MIA",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jaime Jaquez Jr.",
       "team": "MIL",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 9021556,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Ryan Rollins",
       "team": "MIL",
-      "pos": "PG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 4000000,
       "note": "Player Option"
     },
@@ -2308,35 +1237,26 @@
       "date": "6/29/2027",
       "player": "Cormac Ryan",
       "team": "MIL",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Kam Jones",
       "team": "MIL",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Pete Nance",
-      "team": "MIL",
-      "pos": "PF",
-      "kind": "CLUB",
-      "amount": 0,
-      "note": "Club Option"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Rudy Gobert",
       "team": "MIN",
-      "pos": "C",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 38000000,
       "note": "Player Option"
     },
@@ -2344,53 +1264,44 @@
       "date": "6/29/2027",
       "player": "Rocco Zikarsky",
       "team": "MIN",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 2301485,
-      "note": "Qualifying Offer — — TBD -Two-Way"
+      "note": "Qualifying Offer — TBD -Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Zyon Pullin",
       "team": "MIN",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Enrique Freeman",
-      "team": "MIN",
-      "pos": "PF",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Dejounte Murray",
-      "team": "NOP",
-      "pos": "PG",
-      "kind": "PLAYER",
-      "amount": 30751504,
-      "note": "Player Option to be paid on 06/29/2027"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Karlo Matkovic",
       "team": "NOP",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 2650000,
       "note": "Qualifying Offer"
     },
     {
       "date": "6/29/2027",
+      "player": "Jalen Green",
+      "team": "NOP",
+      "kind": "PLAYER",
+      "season": "2027-28",
+      "amount": 36000000,
+      "note": "Player Option"
+    },
+    {
+      "date": "6/29/2027",
       "player": "Herb Jones",
       "team": "NOP",
-      "pos": "SF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 24195628,
       "note": "Player Option"
     },
@@ -2398,8 +1309,8 @@
       "date": "6/29/2027",
       "player": "Bryce McGowens",
       "team": "NOP",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 2934742,
       "note": "Club Option"
     },
@@ -2407,26 +1318,26 @@
       "date": "6/29/2027",
       "player": "Jaron Pierre Jr.",
       "team": "NOP",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Malik Dia",
       "team": "NOP",
-      "pos": "F",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Bennedict Mathurin",
       "team": "NOP",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2026-27",
       "amount": 7875000,
       "note": "Player Option"
     },
@@ -2434,17 +1345,17 @@
       "date": "6/29/2027",
       "player": "Karl-Anthony Towns",
       "team": "NYK",
-      "pos": "C",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 62062000,
-      "note": "Player Option to be paid on 06/29/2027"
+      "note": "Player Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Josh Hart",
       "team": "NYK",
-      "pos": "SF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 22375280,
       "note": "Club Option"
     },
@@ -2452,8 +1363,8 @@
       "date": "6/29/2027",
       "player": "Tyler Kolek",
       "team": "NYK",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 2486995,
       "note": "Club Option"
     },
@@ -2461,17 +1372,17 @@
       "date": "6/29/2027",
       "player": "Cason Wallace",
       "team": "OKC",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 10849219,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Jaylin Williams",
       "team": "OKC",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 7774648,
       "note": "Club Option"
     },
@@ -2479,71 +1390,71 @@
       "date": "6/29/2027",
       "player": "Ajay Mitchell",
       "team": "OKC",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 1500000,
       "note": "Club Option"
     },
     {
       "date": "6/29/2027",
-      "player": "Otega Oweh",
-      "team": "OKC",
-      "pos": "SG",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Brooks Barnhizer",
       "team": "OKC",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Josh Dix",
       "team": "OKC",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
+    },
+    {
+      "date": "6/29/2027",
+      "player": "Dalen Terry",
+      "team": "OKC",
+      "kind": "CLUB",
+      "season": "2027-28",
+      "amount": 2399280,
+      "note": "Club Option"
     },
     {
       "date": "6/29/2027",
       "player": "Anthony Black",
       "team": "ORL",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 14492458,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Alex Morales",
       "team": "ORL",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Colin Castleton",
       "team": "ORL",
-      "pos": "PF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Izaiyah Nelson",
       "team": "ORL",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
       "note": "Qualifying Offer"
     },
@@ -2551,8 +1462,8 @@
       "date": "6/29/2027",
       "player": "Adem Bona",
       "team": "PHI",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
       "note": "Club Option"
     },
@@ -2560,8 +1471,8 @@
       "date": "6/29/2027",
       "player": "Justin Edwards",
       "team": "PHI",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 2616754,
       "note": "Club Option"
     },
@@ -2569,8 +1480,8 @@
       "date": "6/29/2027",
       "player": "Anfernee Simons",
       "team": "PHI",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 6300000,
       "note": "Player Option"
     },
@@ -2578,71 +1489,53 @@
       "date": "6/29/2027",
       "player": "Rayan Rupert",
       "team": "PHI",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Caleb Love",
       "team": "PHI",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Duke Miles",
-      "team": "PHI",
-      "pos": "G",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "LeBron James",
       "team": "PHI",
-      "pos": "PF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 4070355,
       "note": "Player Option"
     },
     {
       "date": "6/29/2027",
+      "player": "Dejounte Murray",
+      "team": "PHX",
+      "kind": "PLAYER",
+      "season": "2027-28",
+      "amount": 30751504,
+      "note": "Player Option — Paid Jun 29, 2027"
+    },
+    {
+      "date": "6/29/2027",
       "player": "Oso Ighodaro",
       "team": "PHX",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Jalen Green",
-      "team": "PHX",
-      "pos": "SG",
-      "kind": "PLAYER",
-      "amount": 36000000,
-      "note": "Player Option"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "CJ Huntley",
-      "team": "PHX",
-      "pos": "F",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Club Option — exercised 10/19/26 part of extension"
     },
     {
       "date": "6/29/2027",
       "player": "Luke Kennard",
       "team": "PHX",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 6367200,
       "note": "Player Option"
     },
@@ -2650,35 +1543,26 @@
       "date": "6/29/2027",
       "player": "Pat Spencer",
       "team": "PHX",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Koby Brea",
-      "team": "PHX",
-      "pos": "G",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Scoot Henderson",
       "team": "POR",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 19182759,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Jrue Holiday",
       "team": "POR",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 37200000,
       "note": "Player Option"
     },
@@ -2686,8 +1570,8 @@
       "date": "6/29/2027",
       "player": "Vit Krejci",
       "team": "POR",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
       "note": "Club Option"
     },
@@ -2695,8 +1579,8 @@
       "date": "6/29/2027",
       "player": "Damian Lillard",
       "team": "POR",
-      "pos": "PG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 14104000,
       "note": "Player Option"
     },
@@ -2704,35 +1588,35 @@
       "date": "6/29/2027",
       "player": "Chris Youngblood",
       "team": "POR",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jayson Kent",
       "team": "POR",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "John Tonje",
       "team": "POR",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Malik Monk",
       "team": "SAC",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 21582451,
       "note": "Player Option"
     },
@@ -2740,53 +1624,53 @@
       "date": "6/29/2027",
       "player": "Maxime Raynaud",
       "team": "SAC",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Daeqwon Plowden",
       "team": "SAC",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Maliq Brown",
       "team": "SAS",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Ja'Kobi Gillespie",
       "team": "SAS",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "David Jones-Garcia",
       "team": "SAS",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jamal Shead",
       "team": "TOR",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 2296271,
       "note": "Qualifying Offer"
     },
@@ -2794,8 +1678,8 @@
       "date": "6/29/2027",
       "player": "Jamison Battle",
       "team": "TOR",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 3134745,
       "note": "Qualifying Offer"
     },
@@ -2803,44 +1687,35 @@
       "date": "6/29/2027",
       "player": "Alijah Martin",
       "team": "TOR",
-      "pos": "SG",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 0,
       "note": "Player Option"
     },
     {
       "date": "6/29/2027",
-      "player": "Nate Bittle",
-      "team": "TOR",
-      "pos": "C",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer"
-    },
-    {
-      "date": "6/29/2027",
       "player": "Keyonte George",
       "team": "UTA",
-      "pos": "SG",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 9878708,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Brice Sensabaugh",
       "team": "UTA",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 7730957,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Isaiah Collier",
       "team": "UTA",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2028-29",
       "amount": 7982318,
       "note": "Qualifying Offer"
     },
@@ -2848,98 +1723,80 @@
       "date": "6/29/2027",
       "player": "Sviatoslav Mykhailiuk",
       "team": "UTA",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Kyle Filipowski",
       "team": "UTA",
-      "pos": "PF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
       "note": "Club Option"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Blake Hinson",
-      "team": "UTA",
-      "pos": "SG",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Jaxson Hayes",
       "team": "UTA",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 6000000,
       "note": "Club Option"
-    },
-    {
-      "date": "6/29/2027",
-      "player": "Tamar Bates",
-      "team": "UTA",
-      "pos": "G",
-      "kind": "RFA / QO",
-      "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Josh Okogie",
       "team": "UTA",
-      "pos": "SG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 6000000,
       "note": "Club Option"
     },
     {
       "date": "6/29/2027",
-      "player": "Trey Alexander",
+      "player": "Mohamed Bamba",
       "team": "UTA",
-      "pos": "SG",
-      "kind": "RFA / QO",
+      "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
-      "player": "Mohamed Bamba",
+      "player": "Cameron Thomas",
       "team": "UTA",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Bilal Coulibaly",
       "team": "WAS",
-      "pos": "SF",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 13314858,
-      "note": "Qualifying Offer to be paid on 06/29/2027"
+      "note": "Qualifying Offer — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Anthony Davis",
       "team": "WAS",
-      "pos": "PF",
       "kind": "PLAYER",
+      "season": "2027-28",
       "amount": 62786682,
-      "note": "Player Option to be paid on 06/29/2027"
+      "note": "Player Option — Paid Jun 29, 2027"
     },
     {
       "date": "6/29/2027",
       "player": "Bub Carrington",
       "team": "WAS",
-      "pos": "PG",
       "kind": "RFA / QO",
+      "season": "2028-29",
       "amount": 10821276,
       "note": "Qualifying Offer"
     },
@@ -2947,17 +1804,17 @@
       "date": "6/29/2027",
       "player": "Justin Champagnie",
       "team": "WAS",
-      "pos": "SF",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Club Option — — non-guaranteed"
+      "note": "Club Option — non-guaranteed"
     },
     {
       "date": "6/29/2027",
       "player": "Tre Mann",
       "team": "WAS",
-      "pos": "PG",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 8000000,
       "note": "Club Option"
     },
@@ -2965,8 +1822,8 @@
       "date": "6/29/2027",
       "player": "Tristan Vukcevic",
       "team": "WAS",
-      "pos": "C",
       "kind": "CLUB",
+      "season": "2027-28",
       "amount": 3000000,
       "note": "Club Option"
     },
@@ -2974,17 +1831,17 @@
       "date": "6/29/2027",
       "player": "Jamir Watkins",
       "team": "WAS",
-      "pos": "G",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Qualifying Offer — — TBD - Two-Way"
+      "note": "Qualifying Offer — TBD - Two-Way"
     },
     {
       "date": "6/29/2027",
       "player": "Felix Okpara",
       "team": "WAS",
-      "pos": "C",
       "kind": "RFA / QO",
+      "season": "2027-28",
       "amount": 0,
       "note": "Qualifying Offer"
     },
@@ -2992,8 +1849,8 @@
       "date": "6/30/2027",
       "player": "Bruce Thornton",
       "team": "HOU",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2294370,
       "note": "Guaranteed"
     },
@@ -3001,26 +1858,17 @@
       "date": "6/30/2027",
       "player": "Jay Huff",
       "team": "IND",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 3005085,
-      "note": "Guaranteed — — via min/gm metric or date"
-    },
-    {
-      "date": "6/30/2027",
-      "player": "Cameron Christie",
-      "team": "LAC",
-      "pos": "SG",
-      "kind": "GUARANTEED",
-      "amount": 2486995,
-      "note": "Guaranteed"
+      "note": "Guaranteed — via min/gm metric or date"
     },
     {
       "date": "6/30/2027",
       "player": "Ajay Mitchell",
       "team": "OKC",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2850000,
       "note": "Guaranteed"
     },
@@ -3028,8 +1876,8 @@
       "date": "6/30/2027",
       "player": "Luke Kornet",
       "team": "SAS",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 9900000,
       "note": "Guaranteed"
     },
@@ -3037,8 +1885,8 @@
       "date": "6/30/2027",
       "player": "Sviatoslav Mykhailiuk",
       "team": "UTA",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 4025000,
       "note": "Guaranteed"
     },
@@ -3046,17 +1894,26 @@
       "date": "6/30/2027",
       "player": "Kyle Filipowski",
       "team": "UTA",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 3000000,
       "note": "Guaranteed"
     },
     {
       "date": "7/1/2027",
+      "player": "Baylor Scheierman",
+      "team": "BOS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
       "player": "Tidjane Salaun",
       "team": "CHA",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3064,8 +1921,8 @@
       "date": "7/1/2027",
       "player": "Matas Buzelis",
       "team": "CHI",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3073,8 +1930,8 @@
       "date": "7/1/2027",
       "player": "Jaylon Tyson",
       "team": "CLE",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3082,8 +1939,8 @@
       "date": "7/1/2027",
       "player": "Tyrese Proctor",
       "team": "CLE",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3091,8 +1948,8 @@
       "date": "7/1/2027",
       "player": "Zaccharie Risacher",
       "team": "DAL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3100,8 +1957,8 @@
       "date": "7/1/2027",
       "player": "Daniel Gafford",
       "team": "DAL",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3109,8 +1966,8 @@
       "date": "7/1/2027",
       "player": "Reed Sheppard",
       "team": "HOU",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3118,26 +1975,17 @@
       "date": "7/1/2027",
       "player": "Isaiah Crawford",
       "team": "HOU",
-      "pos": "G",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2664401,
       "note": "Guaranteed"
     },
     {
       "date": "7/1/2027",
-      "player": "Dalton Knecht",
-      "team": "LAL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
       "player": "Zach Edey",
       "team": "MEM",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3145,8 +1993,8 @@
       "date": "7/1/2027",
       "player": "Kel'el Ware",
       "team": "MIL",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3154,8 +2002,8 @@
       "date": "7/1/2027",
       "player": "Cody Williams",
       "team": "MIN",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3163,8 +2011,8 @@
       "date": "7/1/2027",
       "player": "Terrence Shannon Jr.",
       "team": "MIN",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3172,8 +2020,8 @@
       "date": "7/1/2027",
       "player": "Yves Missi",
       "team": "NOP",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3181,8 +2029,8 @@
       "date": "7/1/2027",
       "player": "AJ Johnson",
       "team": "NOP",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3190,8 +2038,8 @@
       "date": "7/1/2027",
       "player": "Nikola Topic",
       "team": "OKC",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3199,8 +2047,8 @@
       "date": "7/1/2027",
       "player": "Jared McCain",
       "team": "OKC",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3208,8 +2056,8 @@
       "date": "7/1/2027",
       "player": "Tristan Da Silva",
       "team": "ORL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3217,8 +2065,8 @@
       "date": "7/1/2027",
       "player": "Ryan Dunn",
       "team": "PHX",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3226,8 +2074,8 @@
       "date": "7/1/2027",
       "player": "Donovan Clingan",
       "team": "POR",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3235,8 +2083,8 @@
       "date": "7/1/2027",
       "player": "Stephon Castle",
       "team": "SAS",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3244,8 +2092,8 @@
       "date": "7/1/2027",
       "player": "Ja'Kobe Walter",
       "team": "TOR",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3253,17 +2101,17 @@
       "date": "7/1/2027",
       "player": "Jakob Poeltl",
       "team": "TOR",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 0,
-      "note": "Guaranteed — — (i) increase by $5,000,000 per season for each season player plays at least 1,400 minutes (starting with the 2026-27 Season); and (ii) increase by $2,433,333 per season for each season player plays at least 1,400 minutes and team makes the playoffs (starting with the 2026-27 Season)"
+      "note": "Guaranteed — (i) increase by $5,000,000 per season for each season player plays at least 1,400 minutes (starting with the 2026-27 Season); and (ii) increase by $2,433,333 per season for each season player plays at least 1,400 minutes and team makes the playoffs (starting with the 2026-27 Season)"
     },
     {
       "date": "7/1/2027",
       "player": "Jaden Bradley",
       "team": "TOR",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2294370,
       "note": "Guaranteed"
     },
@@ -3271,8 +2119,8 @@
       "date": "7/1/2027",
       "player": "Isaiah Collier",
       "team": "UTA",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3280,8 +2128,8 @@
       "date": "7/1/2027",
       "player": "Alex Sarr",
       "team": "WAS",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3289,8 +2137,8 @@
       "date": "7/1/2027",
       "player": "Bub Carrington",
       "team": "WAS",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3298,8 +2146,8 @@
       "date": "7/1/2027",
       "player": "Kyshawn George",
       "team": "WAS",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3307,8 +2155,8 @@
       "date": "7/2/2027",
       "player": "Maxime Raynaud",
       "team": "SAC",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3316,8 +2164,8 @@
       "date": "7/3/2027",
       "player": "Sion James",
       "team": "CHA",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3325,8 +2173,8 @@
       "date": "7/3/2027",
       "player": "Ryan Kalkbrenner",
       "team": "CHA",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3334,8 +2182,8 @@
       "date": "7/3/2027",
       "player": "Scotty Pippen Jr.",
       "team": "MEM",
-      "pos": "PG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2789215,
       "note": "Guaranteed"
     },
@@ -3343,8 +2191,8 @@
       "date": "7/4/2027",
       "player": "Noah Penda",
       "team": "ORL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3352,17 +2200,17 @@
       "date": "7/4/2027",
       "player": "Robert Williams III",
       "team": "POR",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 14500000,
-      "note": "Guaranteed — — 50 games or the date"
+      "note": "Guaranteed — 50 games or the date"
     },
     {
       "date": "7/6/2027",
       "player": "Dorian Finney-Smith",
       "team": "ATL",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3370,8 +2218,8 @@
       "date": "7/6/2027",
       "player": "Nickeil Alexander-Walker",
       "team": "ATL",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3379,8 +2227,8 @@
       "date": "7/6/2027",
       "player": "Derrick White",
       "team": "BOS",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3388,8 +2236,8 @@
       "date": "7/6/2027",
       "player": "Jayson Tatum",
       "team": "BOS",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3397,8 +2245,8 @@
       "date": "7/6/2027",
       "player": "Patrick Williams",
       "team": "CHI",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3406,8 +2254,8 @@
       "date": "7/6/2027",
       "player": "Tre Jones",
       "team": "CHI",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3415,8 +2263,8 @@
       "date": "7/6/2027",
       "player": "Sam Merrill",
       "team": "CLE",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3424,8 +2272,8 @@
       "date": "7/6/2027",
       "player": "Clint Capela",
       "team": "HOU",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3433,17 +2281,8 @@
       "date": "7/6/2027",
       "player": "Adou Thiero",
       "team": "LAL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Micah Peavy",
-      "team": "MEM",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3451,8 +2290,8 @@
       "date": "7/6/2027",
       "player": "Bam Adebayo",
       "team": "MIA",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3460,8 +2299,8 @@
       "date": "7/6/2027",
       "player": "Bobby Portis",
       "team": "MIA",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3469,8 +2308,8 @@
       "date": "7/6/2027",
       "player": "Myles Turner",
       "team": "MIL",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3478,8 +2317,8 @@
       "date": "7/6/2027",
       "player": "OG Anunoby",
       "team": "NYK",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3487,8 +2326,8 @@
       "date": "7/6/2027",
       "player": "Ajay Mitchell",
       "team": "OKC",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3496,8 +2335,8 @@
       "date": "7/6/2027",
       "player": "Franz Wagner",
       "team": "ORL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3505,8 +2344,8 @@
       "date": "7/6/2027",
       "player": "Justin Edwards",
       "team": "PHI",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3514,8 +2353,8 @@
       "date": "7/7/2027",
       "player": "Aaron Wiggins",
       "team": "ATL",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3523,8 +2362,8 @@
       "date": "7/7/2027",
       "player": "Dennis Schröder",
       "team": "CHA",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3532,8 +2371,8 @@
       "date": "7/7/2027",
       "player": "Duncan Robinson",
       "team": "DET",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3541,8 +2380,8 @@
       "date": "7/7/2027",
       "player": "Kristaps Porzingis",
       "team": "GSW",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 0,
       "note": "Guaranteed"
     },
@@ -3550,8 +2389,8 @@
       "date": "7/7/2027",
       "player": "Tyrese Maxey",
       "team": "PHI",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3559,17 +2398,17 @@
       "date": "7/7/2027",
       "player": "Adem Bona",
       "team": "PHI",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2486995,
-      "note": "Guaranteed — — TBD"
+      "note": "Guaranteed — TBD"
     },
     {
       "date": "7/7/2027",
       "player": "Rasheer Fleming",
       "team": "PHX",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3577,17 +2416,26 @@
       "date": "7/7/2027",
       "player": "Luke Kornet",
       "team": "SAS",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
     {
       "date": "7/8/2027",
+      "player": "Kevin Porter Jr.",
+      "team": "ORL",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 3450720,
+      "note": "Guaranteed — two days after 2027 Moratorium"
+    },
+    {
+      "date": "7/8/2027",
       "player": "Scottie Barnes",
       "team": "TOR",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3595,8 +2443,8 @@
       "date": "7/8/2027",
       "player": "Immanuel Quickley",
       "team": "TOR",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3604,8 +2452,17 @@
       "date": "7/10/2027",
       "player": "Cade Cunningham",
       "team": "DET",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/10/2027",
+      "player": "Pacome Dadiet",
+      "team": "NYK",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3613,8 +2470,8 @@
       "date": "7/10/2027",
       "player": "Daeqwon Plowden",
       "team": "SAC",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2664401,
       "note": "Guaranteed"
     },
@@ -3622,8 +2479,8 @@
       "date": "7/11/2027",
       "player": "Isaiah Jackson",
       "team": "LAC",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3631,8 +2488,8 @@
       "date": "7/12/2027",
       "player": "Jalen Brunson",
       "team": "NYK",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3640,8 +2497,8 @@
       "date": "7/14/2027",
       "player": "Cam Spencer",
       "team": "MEM",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3649,8 +2506,8 @@
       "date": "7/15/2027",
       "player": "Sion James",
       "team": "CHA",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2525901,
       "note": "Guaranteed"
     },
@@ -3658,8 +2515,8 @@
       "date": "7/15/2027",
       "player": "Santi Aldama",
       "team": "DAL",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3667,8 +2524,8 @@
       "date": "7/15/2027",
       "player": "Myron Gardner",
       "team": "MIA",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 2525901,
       "note": "Guaranteed"
     },
@@ -3676,8 +2533,8 @@
       "date": "7/15/2027",
       "player": "Zion Williamson",
       "team": "NOP",
-      "pos": "PF",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 44886930,
       "note": "Guaranteed"
     },
@@ -3685,8 +2542,8 @@
       "date": "7/15/2027",
       "player": "Mohamed Bamba",
       "team": "UTA",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 211045,
       "note": "Guaranteed"
     },
@@ -3694,8 +2551,8 @@
       "date": "7/19/2027",
       "player": "Damian Lillard",
       "team": "POR",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3703,8 +2560,8 @@
       "date": "7/22/2027",
       "player": "Evan Mobley",
       "team": "CLE",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3712,8 +2569,8 @@
       "date": "7/23/2027",
       "player": "Sam Hauser",
       "team": "BOS",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3721,8 +2578,8 @@
       "date": "8/1/2027",
       "player": "Izaiyah Nelson",
       "team": "ORL",
-      "pos": "C",
       "kind": "GUARANTEED",
+      "season": "2026-27",
       "amount": 96005,
       "note": "Guaranteed"
     },
@@ -3730,8 +2587,8 @@
       "date": "8/1/2027",
       "player": "Vit Krejci",
       "team": "POR",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 281592,
       "note": "Guaranteed"
     },
@@ -3739,8 +2596,8 @@
       "date": "8/2/2027",
       "player": "Jarrett Allen",
       "team": "CLE",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3748,8 +2605,8 @@
       "date": "8/7/2027",
       "player": "Lauri Markkanen",
       "team": "UTA",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3757,8 +2614,8 @@
       "date": "8/7/2027",
       "player": "Lauri Markkanen",
       "team": "UTA",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3766,8 +2623,8 @@
       "date": "8/18/2027",
       "player": "Bradley Beal",
       "team": "LAC",
-      "pos": "SG",
       "kind": "GUARANTEED",
+      "season": "2027-28",
       "amount": 6746040,
       "note": "Guaranteed"
     },
@@ -3775,8 +2632,8 @@
       "date": "9/3/2027",
       "player": "T.J. McConnell",
       "team": "IND",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3784,8 +2641,8 @@
       "date": "9/7/2027",
       "player": "Jamal Murray",
       "team": "DEN",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3793,8 +2650,8 @@
       "date": "9/20/2027",
       "player": "Joel Embiid",
       "team": "PHI",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3802,8 +2659,8 @@
       "date": "10/1/2027",
       "player": "Corey Kispert",
       "team": "ATL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3811,17 +2668,17 @@
       "date": "10/1/2027",
       "player": "Jalen Johnson",
       "team": "ATL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
     {
       "date": "10/1/2027",
-      "player": "Aaron Gordon",
-      "team": "DEN",
-      "pos": "PF",
+      "player": "Trey Murphy III",
+      "team": "BKN",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3829,17 +2686,17 @@
       "date": "10/1/2027",
       "player": "Alperen Sengun",
       "team": "HOU",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
     {
       "date": "10/1/2027",
-      "player": "Trey Murphy III",
-      "team": "NOP",
-      "pos": "SF",
+      "player": "Aaron Gordon",
+      "team": "LAC",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3847,8 +2704,8 @@
       "date": "10/1/2027",
       "player": "Jalen Suggs",
       "team": "ORL",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -3856,8 +2713,620 @@
       "date": "10/7/2027",
       "player": "Wendell Carter Jr.",
       "team": "ORL",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "10/17/2027",
+      "player": "Ugonna Onyenso",
+      "team": "DET",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Guaranteed — 50%; first day of Regular Season"
+    },
+    {
+      "date": "10/17/2027",
+      "player": "Nick Martinelli",
+      "team": "LAC",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Guaranteed — 50%; first day of Regular Season"
+    },
+    {
+      "date": "10/17/2027",
+      "player": "Jonathan Mogbo",
+      "team": "SAC",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Guaranteed — 50%; first day of Reg Season"
+    },
+    {
+      "date": "10/18/2027",
+      "player": "Oso Ighodaro",
+      "team": "PHX",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 2486995,
+      "note": "Guaranteed — guaranteed 10/19/26 part of extension"
+    },
+    {
+      "date": "10/19/2027",
+      "player": "Jaylen Wells",
+      "team": "MEM",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 2486995,
+      "note": "Guaranteed — Opening Night TBD"
+    },
+    {
+      "date": "10/19/2027",
+      "player": "Vit Krejci",
+      "team": "POR",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 3005085,
+      "note": "Guaranteed — Opening Night TBD"
+    },
+    {
+      "date": "10/19/2027",
+      "player": "Mohamed Bamba",
+      "team": "UTA",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 527613,
+      "note": "Guaranteed — Opening Night - TBD"
+    },
+    {
+      "date": "10/24/2027",
+      "player": "Ryan Conwell",
+      "team": "MIA",
+      "kind": "GUARANTEED",
+      "season": "2027-28",
+      "amount": 2294370,
+      "note": "Guaranteed — Opening Night - TBD"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Asa Newell",
+      "team": "ATL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6042814,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Kingston Flemings",
+      "team": "ATL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8083680,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Zuby Ejiofor",
+      "team": "ATL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3798360,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Egor Demin",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 9639522,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Nolan Traore",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6457282,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Drake Powell",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6101832,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Ben Saraf",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5720776,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Danny Wolf",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5559640,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Mikel Brown Jr.",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 9666000,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Joshua Jefferson",
+      "team": "BKN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3266880,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Hugo Gonzalez",
+      "team": "BOS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5528065,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Chris Cenac Jr.",
+      "team": "BOS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3287400,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Kon Knueppel",
+      "team": "CHA",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 13937214,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Liam McNeeley",
+      "team": "CHA",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5487778,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Hannes Steinbach",
+      "team": "CHA",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5750160,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Christian Anderson",
+      "team": "CHA",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 4683120,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Noa Essengue",
+      "team": "CHI",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8230464,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Caleb Wilson",
+      "team": "CHI",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 11752320,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Dailyn Swain",
+      "team": "CHI",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 0,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Cooper Flagg",
+      "team": "DAL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 19178146,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Morez Johnson Jr.",
+      "team": "DAL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 7430640,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Sergio de Larrea",
+      "team": "DAL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3500880,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Ebuka Okorie",
+      "team": "DET",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 4929360,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Yaxel Lendeborg",
+      "team": "GSW",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6706200,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Yanic Konan Niederhauser",
+      "team": "LAC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5448356,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Keaton Wagler",
+      "team": "LAC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 10641960,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Cameron Carr",
+      "team": "LAL",
+      "kind": "CLUB",
+      "season": "2026-27",
+      "amount": 3646800,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Cedric Coward",
+      "team": "MEM",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8342743,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Cameron Boozer",
+      "team": "MEM",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 13034880,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Karim Lopez",
+      "team": "MEM",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3934320,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Kasparas Jakucionis",
+      "team": "MIL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6205687,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Brayden Burries",
+      "team": "MIL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 7058520,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Nate Ament",
+      "team": "MIL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6052200,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Joan Beringer",
+      "team": "MIN",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 7098163,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Jeremiah Fears",
+      "team": "NOP",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 10505389,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Derik Queen",
+      "team": "NOP",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8107918,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Thomas Sorber",
+      "team": "OKC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 7849573,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Nique Clifford",
+      "team": "OKC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5979481,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Aday Mara",
+      "team": "OKC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6371160,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Bennett Stirtz",
+      "team": "OKC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5189400,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Jase Richardson",
+      "team": "ORL",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 5910882,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "VJ Edgecombe",
+      "team": "PHI",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 15445878,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Labaron Philon Jr.",
+      "team": "PHI",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3956760,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Khaman Maluach",
+      "team": "PHX",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8436880,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Koa Peat",
+      "team": "PHX",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3219840,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Yang Hansen",
+      "team": "POR",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 7462788,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Darius Acuff Jr.",
+      "team": "SAC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8823600,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Alex Karaban",
+      "team": "SAC",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3243120,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Dylan Harper",
+      "team": "SAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 17172994,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Carter Bryant",
+      "team": "SAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 7983539,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Jayden Quaintance",
+      "team": "SAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 4292880,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Tarris Reed Jr.",
+      "team": "SAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 3384480,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Collin Murray-Boyles",
+      "team": "TOR",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 8874684,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Allen Graves",
+      "team": "TOR",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 4472640,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Ace Bailey",
+      "team": "UTA",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 12640302,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Darryn Peterson",
+      "team": "UTA",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 14515320,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Tre Johnson",
+      "team": "WAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 11490211,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "Will Riley",
+      "team": "WAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 6155352,
+      "note": "Club Option"
+    },
+    {
+      "date": "10/31/2027",
+      "player": "AJ Dybantsa",
+      "team": "WAS",
+      "kind": "CLUB",
+      "season": "2028-29",
+      "amount": 16223040,
+      "note": "Club Option"
+    },
+    {
+      "date": "12/22/2027",
+      "player": "Alex Caruso",
+      "team": "OKC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     }

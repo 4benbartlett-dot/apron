@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { salaryForYear, tradeableOn } from "@apron/cba-engine";
+import { salaryForYear, validateTrade } from "@apron/cba-engine";
 import { AMENDED_CONTRACTS, LEAGUE_RULINGS, PICK_FORFEITURES, TRANSACTIONS, firstEncumbranceOf, hasAcquiredFirst } from "@apron/data";
 import { BASE_CONTRACTS, C, YEAR, deadMoneyOf, judgeWithExceptions, leagueData, normName, sessionHardCapLevels, tpeLedger, type Move } from "@/lib/league";
 import { buildRulingCard } from "@/lib/newsDay";
@@ -37,27 +37,32 @@ describe("the Bucks ruling", () => {
     expect(hasAcquiredFirst("MIL", 2032)).toBe(false);
   });
 
-  it("Trent's contract ends with this season, at the salary he signed for", () => {
-    const c = live("Gary Trent Jr.");
-    expect(c.teamId).toBe("MIL");
-    expect(salaryForYear(c, YEAR)).toBe(15_200_000);
-    expect(c.years.at(-1)!.leagueYear).toBe(YEAR);
-  });
-
-  it("the other three seasons are dead money, and add up to the rest of $64 million", () => {
-    const dead = BASE_CONTRACTS.find((c) => c.deadMoney && c.teamId === "MIL" && c.playerName === "Gary Trent Jr.")!;
-    expect(dead.years.map((y) => [y.leagueYear, y.salary])).toEqual([["2027-28", 16_400_000], ["2028-29", 16_400_000], ["2029-30", 16_000_000]]);
-    expect(15_200_000 + dead.years.reduce((n, y) => n + y.salary, 0)).toBe(64_000_000);
+  // Six days after the ruling Milwaukee let him go, and he signed with Portland
+  // the same night (Dec 25, 2026). The first pull with both rows took the whole
+  // contract off the Bucks' books: he was no longer theirs, so nothing on the
+  // sheet carried what the league had left there.
+  it("Milwaukee still carries all $64 million: this season's $15.2 million and the three after it", () => {
+    const dead = BASE_CONTRACTS.filter((c) => c.deadMoney && c.teamId === "MIL" && c.playerName === "Gary Trent Jr.");
+    expect(dead).toHaveLength(1);
+    expect(dead[0]!.years.map((y) => [y.leagueYear, y.salary])).toEqual([
+      ["2026-27", 15_200_000], ["2027-28", 16_400_000], ["2028-29", 16_400_000], ["2029-30", 16_000_000],
+    ]);
+    expect(dead[0]!.years.reduce((n, y) => n + y.salary, 0)).toBe(64_000_000);
     // Spotrac's 2027-28 page has taken him off the active list.
     expect(JSON.stringify(pages)).not.toContain("Gary Trent Jr.");
   });
 
-  it("Milwaukee can't trade him on any day, whatever comes back", () => {
+  it("Portland has him for 108 days of the minimum, and can't trade him this season", () => {
     const c = live("Gary Trent Jr.");
-    expect(tradeableOn(c, "2027-02-11")).toBe(false);
-    const r = ruleOnBaseTrade(swap("2027-02-11", ["Gary Trent Jr."], ["Grayson Allen"]));
-    expect(r.legal).toBe(false);
-    expect(r.verdict.violations.some((v) => /the league's Dec 19 ruling on how he was signed bars the Milwaukee Bucks/.test(v.reason))).toBe(true);
+    expect(c.teamId).toBe("POR");
+    expect(salaryForYear(c, YEAR)).toBe(Math.round((C.minimumSalaries[2]! / 174) * 108));
+    expect(c.years.at(-1)!.leagueYear).toBe(YEAR);
+    // Three months from the day he signed. Released and signed on one day, he
+    // had no date at all; and he is off July's Jan 15 list, which was for the
+    // contract that ended.
+    expect(c.tradeableFrom).toBe("2027-03-25");
+    expect(c.restrictionCite).toBe("2023 CBA Art. VII §8(d)(ii)");
+    expect(ruleOnBaseTrade(swap("2027-02-11", ["Gary Trent Jr."], ["Grayson Allen"])).legal).toBe(false);
   });
 
   it("the card quotes every penalty and works out the picks and the dead money", () => {
@@ -156,7 +161,13 @@ describe("the suggested fix for a frozen player", () => {
       const r = ruleOnBaseTrade(swap(date, [a], [b]));
       return explainBlocked(r.verdict, [], C).fixes.join(" ");
     };
-    expect(fix("Gary Trent Jr.", "Grayson Allen", "2026-12-22")).toMatch(/Drop Gary Trent Jr\. from the deal: this freeze has no date when it lifts/);
     expect(fix("Austin Reaves", "Grayson Allen", "2026-12-22")).toMatch(/wait out the date in the verdict/);
+    // Trent was barred from trade with no date until Milwaukee let him go. No
+    // one is now, so the bar is put on Reaves to read the sentence.
+    const barred = BASE_CONTRACTS.map((c) =>
+      c === live("Austin Reaves") ? { ...c, tradeableFrom: undefined, restriction: "the league's Dec 19 ruling on how he was signed bars the Lakers from trading this contract" } : c,
+    );
+    const v = validateTrade(leagueData(barred), swap("2026-12-22", ["Austin Reaves"], ["Grayson Allen"]), C);
+    expect(explainBlocked(v, [], C).fixes.join(" ")).toMatch(/Drop Austin Reaves from the deal: this freeze has no date when it lifts/);
   });
 });

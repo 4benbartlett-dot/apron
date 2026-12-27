@@ -451,8 +451,10 @@ export interface DeadlineRow {
   date: string;
   player: string;
   team: string;
-  pos: string;
   kind: string;
+  /** The season the decision is about ("2027-28"). Missing on a window kept
+   * from a pull before Dec 26, 2026. */
+  season?: string;
   amount: number;
   note: string;
 }

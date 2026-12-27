@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isExtensionEligible } from "@/lib/league";
+import { EXTENDED_THIS_YEAR, isExtensionEligible, normName } from "@/lib/league";
 import { DATA_AS_OF } from "@apron/data";
 
 // SIM_TODAY tracks the roster snapshot, so an extension window that has opened
@@ -23,11 +23,20 @@ describe("extension eligibility tracks the data snapshot", () => {
       ["Derrick Jones Jr.", "7/9/2026"],
       ["Jerami Grant", "7/9/2026"],
       ["Dejounte Murray", "7/9/2026"],
-      ["Saddiq Bey", "7/10/2026"],
       ["Tre Jones", "7/6/2027"], // far future — never eligible at a 2026 snapshot
     ];
     for (const [name, opens] of cases) {
       expect(isExtensionEligible(name), `${name} (opens ${opens})`).toBe(opensOnOrBefore(opens));
+    }
+  });
+
+  // Bey's window opened July 10 and he extended Sept 17; McDaniels's opened
+  // and closed on Oct 19. The board offered both a second extension until
+  // Dec 26, 2026.
+  it("a player who has extended since July is not eligible again", () => {
+    for (const name of ["Saddiq Bey", "Payton Pritchard", "Jaden McDaniels", "Karl-Anthony Towns"]) {
+      expect(EXTENDED_THIS_YEAR.has(normName(name)), name).toBe(true);
+      expect(isExtensionEligible(name), name).toBe(false);
     }
   });
 });

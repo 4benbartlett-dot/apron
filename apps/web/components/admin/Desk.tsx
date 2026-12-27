@@ -4,8 +4,8 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Transaction } from "@apron/data";
 import { PICK_RIGHTS } from "@apron/data";
-import type { MechanismId } from "@apron/cba-engine";
-import { BASE_CONTRACTS, TEAM_IDS, teamMeta, teamNickname, byNickname, rosterOf, freeAgentsOf, currentSalary, positionOf, YEAR, PICK_YEARS } from "@/lib/league";
+import { tradeableOn, type MechanismId } from "@apron/cba-engine";
+import { BASE_CONTRACTS, TEAM_IDS, teamMeta, teamNickname, byNickname, rosterOf, freeAgentsOf, currentSalary, positionOf, YEAR, PICK_YEARS, SIM_DATE } from "@/lib/league";
 import { fmtM, fmtFull } from "@/lib/format";
 import { TradeDocket } from "@/components/TradeDocket";
 import { SEV_COLOR } from "@/lib/docket";
@@ -255,7 +255,7 @@ function TradeTab({ initialTeam, asOf }: { initialTeam: string; asOf: string }) 
                 <div key={c.playerId} className="flex items-center gap-2 text-[12px]">
                   <span className="min-w-0 flex-1 truncate">
                     {c.playerName}
-                    {c.restriction && <span className="ml-1 text-[9px] font-bold text-[var(--tier-second_apron)]">NT</span>}
+                    {!tradeableOn(c, SIM_DATE) && <span className="ml-1 text-[9px] font-bold text-[var(--tier-second_apron)]">NT</span>}
                   </span>
                   <span className="tabular w-16 text-right text-[var(--muted)]">{fmtM(currentSalary(c))}</span>
                   <select

@@ -147,7 +147,16 @@ function parseMDY(s: string): Date | null {
 const EXT_ELIGIBLE_DATE = new Map(
   EXTENSION_ELIGIBLE.map((r) => [normName(r.player), parseMDY(r.date)] as const),
 );
+/** Players the feed shows extending since July. (Bey's has only the row that
+ * says "Agreed to"; Spotrac never posted the signing.) An extended
+ * contract starts its count again: no sooner than the second anniversary of
+ * the extension, and never when the extension covers one or two seasons
+ * (Art. VII §7(a)(1)). */
+export const EXTENDED_THIS_YEAR: ReadonlySet<string> = new Set(
+  TRANSACTIONS.filter((t) => t.type === "Signing" && /^(Signed|Agreed)\b.*\bcontract extension\b/i.test(t.detail)).map((t) => normName(t.player)),
+);
 export function isExtensionEligible(playerName: string): boolean {
+  if (EXTENDED_THIS_YEAR.has(normName(playerName))) return false;
   const d = EXT_ELIGIBLE_DATE.get(normName(playerName));
   return d != null && d.getTime() <= SIM_TODAY.getTime();
 }
@@ -1647,6 +1656,11 @@ const SPOTRAC_ALIASES: Record<string, string> = {
   "sviatoslav mykhailiuk": "svi mykhailiuk",
   "cameron christie": "cam christie",
 };
+/** A name as Spotrac prints it → the key the sheet's players are joined on. */
+export function spotracKey(name: string): string {
+  const k = normName(name);
+  return SPOTRAC_ALIASES[k] ?? k;
+}
 /** Spotrac's rows for a player, by normalized (sheet) name; team disambiguates. */
 const SPOTRAC_BY_NAME = (() => {
   const byName = new Map<string, (typeof SPOTRAC_CAP_HITS_2026)[string][]>();
@@ -1925,11 +1939,17 @@ function stampTradeEligibility(contracts: Contract[]): Contract[] {
     const claimed = rows.some((r) => r.iso >= lastRelease && /Claimed off waivers/i.test(r.detail));
     const since = claimed ? CALENDAR.leagueYearOpens : later(CALENDAR.leagueYearOpens, lastRelease);
     const deal = (r: { type: string; detail: string }) => r.type === "Signing" && !/Two-Way contract with|10-day|extension/i.test(r.detail);
+    // A signing on the day of the release counts when it is with another
+    // team: Milwaukee let Gary Trent Jr. go on Dec 25, 2026 and he signed with
+    // Portland that night, without waivers. With the same team it is the
+    // contract that was ended.
+    const cutBy = [...rows].reverse().find((r) => r.type === "Release")?.detail.match(/\(([A-Za-z]{2,4})\)/)?.[1];
+    const after = (r: { iso: string; detail: string }) => r.iso > since || (r.iso === lastRelease && r.iso === since && !!cutBy && stdTeam(teamOf(r.detail) ?? cutBy) !== stdTeam(cutBy));
     // The signing itself where the feed has it; "Agreed to" where that is
     // all it has (it's the earlier date, so the freeze reads a day or two
     // short at worst, and Dec 15 covers most of them anyway).
-    const signedRows = rows.filter((r) => deal(r) && r.iso > since && /^Signed/i.test(r.detail));
-    const signings = signedRows.length ? signedRows : rows.filter((r) => deal(r) && r.iso > since && /^Agreed/i.test(r.detail));
+    const signedRows = rows.filter((r) => deal(r) && after(r) && /^Signed/i.test(r.detail));
+    const signings = signedRows.length ? signedRows : rows.filter((r) => deal(r) && after(r) && /^Agreed/i.test(r.detail));
     const out: Contract = { ...c };
     const veto = VETO_REPORTED.get(normName(c.playerName));
     if (veto) out.vetoReason = veto;
@@ -2025,7 +2045,8 @@ function stampTradeEligibility(contracts: Contract[]): Contract[] {
     const ownMin = C.minimumSalaries[Math.min(10, c.yearsOfService ?? EXPERIENCE[c.playerId] ?? 0)] ?? 0;
     if (RAW_TEAM.get(c.playerId) === c.teamId && prior > 0 && y1 > prior * 1.2 && y1 > ownMin + 1 && (capSalary.get(c.teamId) ?? 0) > C.salaryCap)
       JAN15_SHAPED.add(c.playerName);
-    const birdRaise = JAN15_REPORTED.has(normName(c.playerName));
+    // The list is July's re-signings. A player let go since is on a new deal.
+    const birdRaise = JAN15_REPORTED.has(normName(c.playerName)) && lastRelease < CALENDAR.leagueYearOpens;
     const floor = birdRaise ? CALENDAR.jan15 : CALENDAR.dec15;
     const from = later(floor, isoPlusMonths(signed, 3));
     const why = birdRaise
@@ -2103,11 +2124,20 @@ function applySetOffs(contracts: Contract[]): Contract[] {
  * Bucks contract a one-year contract the Bucks may not trade, and kept the
  * other three seasons on their books. So his row ends with 2026-27, his
  * freeze has no end date, and a dead-money row beside it carries the charges.
+ *
+ * Milwaukee let him go six days later. What it still owes him for this season
+ * is a dead-money row by then, and the charges go on the end of it: a player
+ * leaving does not take them with him.
  */
 function applyAmendedContracts(contracts: Contract[]): Contract[] {
   return AMENDED_CONTRACTS.reduce((cs, a) => {
+    const charges = Object.entries(a.charges).map(([leagueYear, salary]) => ({ leagueYear, salary, guarantee: "full" as const }));
     const i = cs.findIndex((c) => c.playerId === a.playerId && !c.deadMoney && c.teamId === a.team);
-    if (i < 0) return cs;
+    if (i < 0) {
+      const row = cs.findIndex((c) => c.deadMoney && c.teamId === a.team && normName(c.playerName) === normName(a.person));
+      if (row >= 0) return cs.map((c, k) => (k === row ? { ...c, years: [...c.years.filter((y) => y.leagueYear <= a.lastSeason), ...charges] } : c));
+      return [...cs, { playerId: `${a.playerId}::dead-${a.team}`, playerName: a.person, teamId: a.team, deadMoney: true, years: charges }];
+    }
     const day = new Date(`${a.date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
     const out = [...cs];
     out[i] = {
@@ -2122,7 +2152,7 @@ function applyAmendedContracts(contracts: Contract[]): Contract[] {
       playerName: cs[i]!.playerName,
       teamId: a.team,
       deadMoney: true,
-      years: Object.entries(a.charges).map(([leagueYear, salary]) => ({ leagueYear, salary, guarantee: "full" as const })),
+      years: charges,
     });
     return out;
   }, contracts);

@@ -25,8 +25,8 @@
   ],
   "evidence": {
     "statedFloor": {
-      "players": 53,
-      "returned": 29,
+      "players": 54,
+      "returned": 30,
       "median": 16
     },
     "noTimeline": [
@@ -68,7 +68,7 @@
     "unit": "games a player's absence was wrong by, over every day he was listed out",
     "rows": 1135,
     "before": 4.31,
-    "after": 3.2,
+    "after": 3.12,
     "saidHealthyBefore": 306,
     "saidHealthyAfter": 0
   }

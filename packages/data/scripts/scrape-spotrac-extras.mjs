@@ -1,104 +1,51 @@
-// Scrape Spotrac resource pages via Firecrawl: upcoming option/guarantee
-// deadlines and extension-eligible players.
+// Spotrac's upcoming decisions: options, guarantee dates, qualifying offers,
+// and the day each player's extension window opens. One page has them all.
 //
-//   node scripts/scrape-spotrac-extras.mjs
+//   node packages/data/scripts/scrape-spotrac-extras.mjs
+//   node packages/data/scripts/scrape-spotrac-extras.mjs --offline
+//
+// The page is read by column name (parse-upcoming.mjs) and refused if any row
+// of it does not come out as a decision with a day.
 
-import "./firecrawl-throttle.mjs";
-import { writeFileSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseUpcoming } from "./parse-upcoming.mjs";
+import { CACHE, fetchPage } from "./spotrac-page.mjs";
+import { localToday } from "./today.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const SRC = join(__dirname, "..", "src");
-
-function getKey() {
-  if (process.env.FIRECRAWL_API_KEY) return process.env.FIRECRAWL_API_KEY;
-  const env = readFileSync(join(homedir(), ".env"), "utf8");
-  const m = env.match(/FIRECRAWL_API_KEY=(\S+)/);
-  if (!m) throw new Error("FIRECRAWL_API_KEY not found");
-  return m[1];
+const SRC = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
+const today = localToday();
+const html = await fetchPage("https://www.spotrac.com/nba/transactions/upcoming", "upcoming");
+if (!html) {
+  console.error("ABORT: the page could not be had. Nothing was written.");
+  process.exit(1);
+}
+const { rows, problems } = parseUpcoming(html, today);
+if (problems.length || !rows.length) {
+  console.error(`ABORT: ${problems.length} of the page's rows could not be read. Nothing was written.`);
+  for (const p of problems.slice(0, 12)) console.error(`  ${p}`);
+  console.error(`The page is in ${CACHE}; fix scripts/parse-upcoming.mjs and re-run with --offline.`);
+  process.exit(1);
 }
 
-async function scrape(url, key) {
-  const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true }),
-  });
-  const j = await res.json();
-  if (!j.success) throw new Error("Firecrawl failed");
-  return j.data.markdown;
-}
-
-// Parse Spotrac's deadline-style tables:
-// | date | [Player](url) | ![](img) CODE | POS | KIND<br>..<br>year<br>..<br>note | $amount |
-function parseRows(md) {
-  const re =
-    /^\|\s*([^|]+?)\s*\|\s*\[([^\]]+)\]\([^)]*\)\s*\|\s*(?:!\[\][^)]*\)\s*)?([A-Z]{2,4})\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|/;
-  const rows = [];
-  for (const line of md.split("\n")) {
-    const m = line.match(re);
-    if (!m) continue;
-    const [, date, player, team, pos, statusBlock, amountRaw] = m;
-    if (!/\d/.test(date)) continue; // skip header
-    const parts = statusBlock.split("<br>").map((s) => s.trim()).filter(Boolean);
-    const kind = parts[0] || "";
-    const note = parts.slice(1).filter((p) => !/^\d{4}-\d{2}$/.test(p)).join(" — ");
-    const amount = Number((amountRaw.match(/\$([\d,]+)/)?.[1] || "").replace(/,/g, "")) || 0;
-    rows.push({ date: date.trim(), player: player.trim(), team: team.trim(), pos: pos.trim(), kind, amount, note });
-  }
-  return rows;
-}
-
-const key = getKey();
-
-/** Never let an upstream markup change blank a file that currently has rows. */
-function writeGuarded(file, rows, label) {
+const save = (file, out) => {
   const path = join(SRC, file);
-  const had = (() => {
-    try {
-      return (JSON.parse(readFileSync(path, "utf8")).rows ?? []).length;
-    } catch {
-      return 0;
-    }
-  })();
-  if (!rows.length && had) {
-    throw new Error(
-      `${label}: parsed 0 rows but ${file} currently has ${had}. Spotrac's markup likely ` +
-        `changed — fix parseRows before rerunning. ${file} left untouched.`,
-    );
-  }
-  writeFileSync(path, JSON.stringify({ rows }, null, 2));
-  console.log(`${label}: ${rows.length} rows`);
-}
+  writeFileSync(`${path}.tmp`, JSON.stringify({ rows: out }, null, 2));
+  renameSync(`${path}.tmp`, path);
+  console.log(`${file}: ${out.length} rows`);
+};
+save("upcoming-deadlines.json", rows);
 
-const upcoming = parseRows(await scrape("https://www.spotrac.com/nba/transactions/upcoming", key));
-writeGuarded("upcoming-deadlines.json", upcoming, "upcoming-deadlines");
-
-// Spotrac's extension-eligible page lists UPCOMING windows only — a player
-// drops off it the moment his window opens. Replacing the file therefore
-// deletes exactly the players who ARE eligible right now, and
-// isExtensionEligible() (which needs date <= today) goes false league-wide.
-// An extension window that has opened does not close, so MERGE by player and
-// let the fresh row win on collision.
-const extEligible = parseRows(
-  await scrape("https://www.spotrac.com/nba/transactions/upcoming/_/type/extension-eligible", key),
-);
-const mergedExt = (() => {
-  const path = join(SRC, "extension-eligible.json");
-  let prior = [];
-  try {
-    prior = JSON.parse(readFileSync(path, "utf8")).rows ?? [];
-  } catch {
-    /* first run */
-  }
-  const byPlayer = new Map(prior.map((r) => [r.player, r]));
-  for (const r of extEligible) byPlayer.set(r.player, r);
-  return [...byPlayer.values()];
-})();
-console.log(
-  `extension-eligible: ${extEligible.length} scraped, ${mergedExt.length - extEligible.length} retained from prior pulls`,
-);
-writeGuarded("extension-eligible.json", mergedExt, "extension-eligible");
-for (const r of extEligible.slice(0, 5)) console.log(`  ${r.player} (${r.team}) — ${r.kind}`);
+// The page lists windows still to open, and a player leaves it the day his
+// does. So a window that had opened by today is kept from the last pull (the
+// board's extend button needs it), and one still ahead has to be on the page.
+const iso = (mdy) => {
+  const [m, d, y] = mdy.split("/");
+  return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+};
+const ahead = rows.filter((r) => r.kind === "EXTENSION ELIGIBLE");
+const listed = new Set(ahead.map((r) => r.player));
+const prior = JSON.parse(readFileSync(join(SRC, "extension-eligible.json"), "utf8")).rows;
+const opened = prior.filter((r) => iso(r.date) <= today && !listed.has(r.player)).map(({ pos: _pos, ...r }) => r);
+save("extension-eligible.json", [...opened, ...ahead]);

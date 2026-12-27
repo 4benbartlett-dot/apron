@@ -44,9 +44,16 @@ export function statedDays(desc, reported) {
   const named = MONTHS.map((m, i) => ((m === "may" ? /\b(in|until|by|and|or|to|early|mid|late)[ -]may\b/ : new RegExp(`\\b${m}\\b`)).test(ahead) ? i : -1)).filter((i) => i >= 0);
   if (named.length && /return|back|sidelined|until|between|targeting|timeline/.test(ahead)) {
     const r = new Date(reported);
+    // "Targeting mid-to-late January" (Edwards, Dec 24, 2026) is about the
+    // 20th. A month with no such word is its middle.
+    const PART = { early: 5, mid: 15, late: 25 };
+    const dayIn = (mi) => {
+      const m = ahead.match(new RegExp(`\\b(early|mid|late)(?:[ -](?:to|or)[ -](early|mid|late))?[ -]${MONTHS[mi]}\\b`));
+      return m ? (PART[m[1]] + PART[m[2] ?? m[1]]) / 2 : 15;
+    };
     const at = (mi) => {
       const y = r.getFullYear() + (mi < r.getMonth() ? 1 : 0);
-      return new Date(y, mi, 15).getTime();
+      return new Date(y, mi, dayIn(mi)).getTime();
     };
     const mid = named.map(at).reduce((a, b) => a + b, 0) / named.length;
     return Math.max(0, (mid - r.getTime()) / DAY);

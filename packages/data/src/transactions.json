@@ -2,11 +2,60 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Kobe Bufkin",
+      "pos": "PG",
+      "date": "Dec 26, 2026",
+      "type": "Release",
+      "detail": "Waived by Utah Jazz (UTA)"
+    },
+    {
+      "player": "Gary Trent Jr.",
+      "pos": "SG",
+      "date": "Dec 25, 2026",
+      "type": "Signing",
+      "detail": "Signed a Rest-of-Season contract with Portland Trail Blazers (POR)"
+    },
+    {
+      "player": "Karl-Anthony Towns",
+      "pos": "C",
+      "date": "Dec 25, 2026",
+      "type": "Extension",
+      "detail": "Declined 2027 Player Option with New York Knicks (NYK) as part of the 4 year $220 million extension"
+    },
+    {
+      "player": "Gary Trent Jr.",
+      "pos": "SG",
+      "date": "Dec 25, 2026",
+      "type": "Release",
+      "detail": "Released by Milwaukee Bucks (MIL) - leaves behind $15.2 million in dead cap"
+    },
+    {
+      "player": "Karl-Anthony Towns",
+      "pos": "C",
+      "date": "Dec 25, 2026",
+      "type": "Signing",
+      "detail": "Signed a 4 year $220 million contract extension with New York Knicks (NYK) - includes 2030-31 Player Option"
+    },
+    {
+      "player": "Drew Peterson",
+      "pos": "F",
+      "date": "Dec 24, 2026",
+      "type": "Release",
+      "detail": "Waived by Chicago Bulls (CHI) ($1,545,849 cap savings)"
+    },
+    {
       "player": "Jon Horst",
       "pos": "GM",
       "date": "Dec 22, 2026",
       "type": "Other",
       "detail": "Fired by Milwaukee Bucks (MIL)"
+    },
+    {
+      "player": "Goga Bitadze",
+      "pos": "C",
+      "date": "Dec 21, 2026",
+      "type": "Other",
+      "detail": "Orlando Magic (ORL) applied for $3,804,348 Disabled Player Exception due to season-ending pectoral injury"
     },
     {
       "player": "Blake Wesley",
@@ -975,18 +1024,18 @@
       "detail": "Memphis Grizzlies (MEM) fully guaranteed $2.30 million salary for 2026-27"
     },
     {
-      "player": "Jaden McDaniels",
-      "pos": "SF",
-      "date": "Oct 20, 2026",
-      "type": "Signing",
-      "detail": "Signed a 1 year $40 million contract extension with Minnesota Timberwolves (MIN) for 2029-30"
-    },
-    {
       "player": "Pete Nance",
       "pos": "PF",
       "date": "Oct 20, 2026",
       "type": "Signing",
       "detail": "Signed a Two-Way contract with Milwaukee Bucks (MIL)"
+    },
+    {
+      "player": "Jaden McDaniels",
+      "pos": "SF",
+      "date": "Oct 19, 2026",
+      "type": "Signing",
+      "detail": "Signed a 1 year $40 million contract extension with Minnesota Timberwolves (MIN) for 2029-30"
     },
     {
       "player": "VJ Edgecombe",
@@ -3751,7 +3800,7 @@
       "pos": "SG",
       "date": "Sep 22, 2026",
       "type": "Signing",
-      "detail": "Signed a 4 year $60 million Rookie Scale contract extension with Miami Heat (MIA) - includes 2030-31 Mutual Option"
+      "detail": "Signed a 4 year $60 million contract extension with Miami Heat (MIA) - includes 2030-31 Mutual Option"
     },
     {
       "player": "Ryan Nembhard",
@@ -4129,7 +4178,7 @@
       "pos": "SG",
       "date": "Sep 18, 2026",
       "type": "Signing",
-      "detail": "Agreed to a 4 year $60 million Rookie Scale contract extension with Miami Heat (MIA) - includes 2030-31 Mutual Option"
+      "detail": "Agreed to a 4 year $60 million contract extension with Miami Heat (MIA) - includes 2030-31 Mutual Option"
     },
     {
       "player": "Cam Whitmore",

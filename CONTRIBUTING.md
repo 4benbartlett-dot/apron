@@ -145,6 +145,11 @@ Each is a place to be careful, and a candidate for the same treatment:
   second apron** by what it takes back for him (row J). The board's
   sign-and-trade caps the sender only by row E. It can't come up in season:
   sign-and-trades are over until July.
+- **The contract sheet has most of next summer's options down as plain
+  seasons.** The tracker lists 72 for 2027-28 that the sheet does not (Dec 26, 2026).
+  `/deadlines` reads them from the tracker (`lib/upcoming.ts`); the board's
+  extend drawer does not, so in season it refuses an extension that would
+  start in an option year, which Art. VII §7(a)(2)(iii) allows.
 - **The row-E trigger is derived three ways** (engine, session replay, docket).
 - **A signing is not re-judged by `auditLedger`** beyond the hard cap and the
   roster limit: which exception paid for it is the drawer's choice, and the
@@ -185,6 +190,9 @@ Each is a place to be careful, and a candidate for the same treatment:
   - `parse-trade-exceptions.mjs` (the fourth, Dec 18, 2026): every row of
     the table comes out as an exception, with a team, an expiry, and no more
     left than it arose at.
+  - `parse-upcoming.mjs` (the fifth, Dec 26, 2026): every row of every month's
+    table comes out as a decision, and its weekday agrees with its date. The
+    page prints no year, so the weekday is what gives it one.
 
   Basketball-Reference's schedule is held to itself the same way
   (`season-games.mjs`): 82 games a team once the NBA Cup final is set aside,
@@ -206,6 +214,24 @@ Each is a place to be careful, and a candidate for the same treatment:
   on the team's sheet as dead money (`applyAmendedContracts`). Gary Trent
   Jr.'s, Dec 19, 2026, is the first. `signings.json` keeps the contract he
   signed.
+  Milwaukee let him go on Dec 25 and Portland signed him that night: the
+  Bucks' row is then dead money for this season with the league's charges on
+  the end of it, and the release row states the $15.2 million. A release and a
+  signing on one day are two contracts when the teams differ.
+- **An extension goes on the contract sheet by hand**, in
+  `contracts-2025-26.json`: the seasons, the option on the last one, and a
+  `restriction` when it is past extend-and-trade limits. The feed's row alone
+  changes nothing on a player who is already signed. McDaniels's and
+  Ighodaro's (Oct 19, 2026) went two months without it, and the board let both
+  be traded at the deadline. `dataIntegrity.test.ts` now fails until a new one
+  is written, and `tradeEligibility.test.ts` holds the freezes to Hoops
+  Rumors' published list. Check the day against NBA.com's transaction log;
+  Spotrac dates a row by the report. "Rookie Scale" in a row is Spotrac's
+  word: only a first-round pick can have one.
+- **What the deadlines page lists is worked out, not printed as pulled**
+  (`apps/web/lib/upcoming.ts`). The tracker gives the dates; the team is the
+  sheet's, an option the feed shows decided is dropped, and so is a waived
+  player or one who has extended since July. The pull is part of the refresh.
 - **A trade bonus is paid once** (Art. XXIV §2(a)(vi)). When the sheet books
   one a trade paid, it takes the bonus off the contract; `rewind` puts it
   back when it undoes that trade.
@@ -264,7 +290,7 @@ Each is a place to be careful, and a candidate for the same treatment:
   - With no date, or a date that has passed or is close, the days are the
     median of what this repo's own pulls show (`calibrate-injuries.mjs`, 18
     pulls and 210 players from Nov 2 to Dec 23, 2026). On players it was not
-    fitted on, it is wrong by 3.20 games a player where the old rules were
+    fitted on, it is wrong by 3.12 games a player where the old rules were
     wrong by 4.31. More pulls make it better: re-run it now and then.
 - **Games out are a share of the games left.** The injury report counts one
   number for the league and a team can have two more, so a player out for the

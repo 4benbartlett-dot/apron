@@ -1,16 +1,15 @@
-import { UPCOMING_DEADLINES, EXTENSION_ELIGIBLE, DATA_AS_OF } from "@apron/data";
+import { DATA_AS_OF } from "@apron/data";
 import { fmtFull } from "@/lib/format";
 import { BASE_CONTRACTS, CALENDAR } from "@/lib/league";
+import { extensionWindows, upcomingDecisions } from "@/lib/upcoming";
 
-/** "10/15/2026" → "2026-10-15". */
-const iso = (mdy: string) => {
-  const [m, d, y] = mdy.split("/");
-  return y && m && d ? `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}` : mdy;
-};
 const daysUntil = (to: string) =>
   Math.round((new Date(`${to}T00:00:00Z`).getTime() - new Date(`${DATA_AS_OF}T00:00:00Z`).getTime()) / 864e5);
 const longDate = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+
+const yearDate = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 /** How many players on today's rosters a date sets free to trade. */
 const freedOn = (iso: string) => BASE_CONTRACTS.filter((c) => !c.deadMoney && !c.twoWay && c.tradeableFrom === iso).length;
@@ -59,11 +58,9 @@ const SEASON_DATES: { date: string; title: string; what: string }[] = [
 export default function DeadlinesPage() {
   // Only what is still ahead of the data's date: an October option decision
   // that has already been made is in the transactions, not on a calendar.
-  const deadlines = UPCOMING_DEADLINES.filter(
-    (r) => r.kind && r.kind !== "EXTENSION ELIGIBLE" && iso(r.date) >= DATA_AS_OF,
-  ).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  const deadlines = upcomingDecisions();
   const ahead = SEASON_DATES.filter((d) => d.date >= DATA_AS_OF);
-  const ext = EXTENSION_ELIGIBLE;
+  const ext = extensionWindows();
 
   return (
     <div className="space-y-6">
@@ -99,15 +96,21 @@ export default function DeadlinesPage() {
 
       <section>
         <h2 className="mb-2 text-sm font-semibold">
-          Extension-eligible{" "}
+          Extension windows{" "}
           <span className="text-[var(--muted)]">({ext.length})</span>
         </h2>
+        <p className="mb-2 text-xs leading-relaxed text-[var(--muted)]">
+          The day each player can next be extended. During the season an extension has to start next season (Art. VII
+          §7(a)(1)), so a player signed past this one waits for July 1, unless next season is an option that can be
+          turned down as part of the deal (§7(a)(2)(iii)). Windows that opened before July 9, 2026 are not on the list.
+        </p>
         <div className="panel grid grid-cols-1 gap-x-6 gap-y-1 p-4 sm:grid-cols-2 lg:grid-cols-3">
           {ext.map((r, i) => (
             <div key={i} className="flex items-center justify-between border-b border-[var(--border)]/30 py-1.5 text-sm">
               <span className="truncate">{r.player}</span>
               <span className="ml-2 shrink-0 text-xs text-[var(--muted)]">
-                {r.team} · {r.pos}
+                {r.team}
+                {r.pos && ` · ${r.pos}`} · <span className={r.now ? "font-semibold text-[var(--accent-ink)]" : undefined}>{r.now ? "open now" : yearDate(r.opens)}</span>
               </span>
             </div>
           ))}
@@ -124,7 +127,7 @@ export default function DeadlinesPage() {
             column behind overflow-hidden. */}
         <div className="panel overflow-x-auto">
           <div className="min-w-[27rem]">
-          <div className="grid grid-cols-[6rem_1fr_3rem_9rem_7rem] gap-2 border-b border-[var(--border)] px-4 py-2 text-[11px] uppercase tracking-wide text-[var(--muted)]">
+          <div className="grid grid-cols-[6rem_1fr_3rem_10rem_7rem] gap-2 border-b border-[var(--border)] px-4 py-2 text-[11px] uppercase tracking-wide text-[var(--muted)]">
             <div>Date</div>
             <div>Player</div>
             <div>Tm</div>
@@ -135,7 +138,7 @@ export default function DeadlinesPage() {
             {deadlines.map((r, i) => (
               <div
                 key={i}
-                className="grid grid-cols-[6rem_1fr_3rem_9rem_7rem] items-center gap-2 border-b border-[var(--border)]/30 px-4 py-1.5 text-sm"
+                className="grid grid-cols-[6rem_1fr_3rem_10rem_7rem] items-center gap-2 border-b border-[var(--border)]/30 px-4 py-1.5 text-sm"
               >
                 <div className="text-xs text-[var(--muted)]">{r.date}</div>
                 <div className="truncate">
@@ -145,7 +148,10 @@ export default function DeadlinesPage() {
                   )}
                 </div>
                 <div className="text-[var(--muted)]">{r.team}</div>
-                <div className="text-xs text-[var(--muted)]">{r.kind}</div>
+                <div className="text-xs text-[var(--muted)]">
+                  {r.kind}
+                  {r.season && ` ${r.season}`}
+                </div>
                 <div className="tabular text-right">
                   {r.amount > 0 ? fmtFull(r.amount) : "—"}
                 </div>

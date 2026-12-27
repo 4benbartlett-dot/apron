@@ -33,6 +33,13 @@ describe("reading a timeline from an injury report", () => {
     expect(on("Dec 11, 2026", "Out (Knee) - Beal has yet to make his season debut and no timeline has been given for his return.")).toBeNull();
   });
 
+  it("the part of the month counts", () => {
+    // Read as the 15th, the first day it could mean, whatever word came before.
+    expect(on("Dec 24, 2026", "Out (Knee) - The Timberwolves said on Thursday (Dec. 24) that Edwards is targeting mid-to-late January for a return.")).toBe(27);
+    // A month alone is its middle, and two months are the middle of both.
+    expect(on("Oct 16, 2026", "Out (Knee) - The Warriors reported on Friday (Oct. 16) that Moody is progressing toward a potential return between December and January after rupturing his left patellar tendon in March.")).toBeCloseTo(75.5, 0);
+  });
+
   it("a season is a season", () => {
     expect(on("Dec 22, 2026", "Out For Season (Shoulder) - The Magic said on Sunday (Dec. 20) that Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign.")).toBe(Infinity);
   });

@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { spendingPower } from "@apron/cba-engine";
+import { shortDate, spendingPower, tradeableOn } from "@apron/cba-engine";
 import { DRAFT_PICKS, PICK_RIGHTS, biAnnualBarFor, type OwnFirstObligation } from "@apron/data";
-import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS, YEAR } from "@/lib/league";
+import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS, SIM_DATE, YEAR } from "@/lib/league";
 import { useLeague } from "@/lib/store";
 import { fmtM, fmtFull, hardCapCause } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
@@ -160,7 +160,7 @@ export default function TeamWarRoom() {
       <div className="-mt-2 mb-4 empty:hidden sm:hidden"><MonitorTag team={id} /></div>
 
       <div className="panel mb-4 p-4">
-        <div className="mb-2 text-sm font-semibold">What the {meta.name} can do this offseason</div>
+        <div className="mb-2 text-sm font-semibold">What the {meta.name} can do today</div>
         <ul className="space-y-1.5 text-sm">
           {canDo.map((c, i) => (
             <li key={i} className="flex gap-2">
@@ -242,7 +242,11 @@ export default function TeamWarRoom() {
                   <ImpactPill c={c} />
                   <PosBadge playerId={c.playerId} />
                   <span className="truncate">{c.playerName}</span>
-                  {c.restriction && <span className="shrink-0 text-[9px] font-bold text-[var(--tier-second_apron)]">NO-TRADE</span>}
+                  {!tradeableOn(c, SIM_DATE) && (
+                    <span className="shrink-0 text-[9px] font-bold text-[var(--tier-second_apron)]" title={c.restriction}>
+                      {c.tradeableFrom ? `LOCKED · ${shortDate(c.tradeableFrom).replace(/, \d{4}$/, "").toUpperCase()}` : "NO-TRADE"}
+                    </span>
+                  )}
                 </span>
                 <span key={payUnit} className="tabular tp-roll shrink-0 text-[var(--muted)]" style={{ animationDelay: `${Math.min(i, 16) * 22}ms` }}>{payIn(payUnit, salaryOf(c))}</span>
               </div>

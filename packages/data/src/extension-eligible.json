@@ -4,7 +4,6 @@
       "date": "7/9/2026",
       "player": "Derrick Jones Jr.",
       "team": "LAC",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -13,7 +12,6 @@
       "date": "7/9/2026",
       "player": "Jerami Grant",
       "team": "MEM",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -22,7 +20,6 @@
       "date": "7/9/2026",
       "player": "Dejounte Murray",
       "team": "NOP",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -31,7 +28,6 @@
       "date": "7/10/2026",
       "player": "Saddiq Bey",
       "team": "NOP",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -40,7 +36,6 @@
       "date": "7/11/2026",
       "player": "Isaiah Stewart",
       "team": "MEM",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -49,7 +44,6 @@
       "date": "7/12/2026",
       "player": "Vit Krejci",
       "team": "POR",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -58,7 +52,6 @@
       "date": "7/14/2026",
       "player": "Miles Bridges",
       "team": "CHA",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -67,7 +60,6 @@
       "date": "7/15/2026",
       "player": "Karlo Matkovic",
       "team": "NOP",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -76,7 +68,6 @@
       "date": "7/18/2026",
       "player": "Kris Dunn",
       "team": "LAC",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -85,7 +76,6 @@
       "date": "7/21/2026",
       "player": "Adem Bona",
       "team": "PHI",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -94,7 +84,6 @@
       "date": "7/26/2026",
       "player": "Andrew Nembhard",
       "team": "IND",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -103,7 +92,6 @@
       "date": "7/26/2026",
       "player": "Jaylen Brown",
       "team": "PHI",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -112,7 +100,6 @@
       "date": "8/4/2026",
       "player": "Anthony Davis",
       "team": "WAS",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -121,7 +108,6 @@
       "date": "8/10/2026",
       "player": "Josh Hart",
       "team": "NYK",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -130,7 +116,6 @@
       "date": "8/11/2026",
       "player": "Sviatoslav Mykhailiuk",
       "team": "UTA",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -139,7 +124,6 @@
       "date": "8/12/2026",
       "player": "Kyle Filipowski",
       "team": "UTA",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -148,7 +132,6 @@
       "date": "9/3/2026",
       "player": "Ivica Zubac",
       "team": "IND",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -157,7 +140,6 @@
       "date": "9/15/2026",
       "player": "Jarred Vanderbilt",
       "team": "LAL",
-      "pos": "PF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -166,7 +148,6 @@
       "date": "9/17/2026",
       "player": "Isaac Okoro",
       "team": "CHI",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -175,7 +156,6 @@
       "date": "10/1/2026",
       "player": "Onyeka Okongwu",
       "team": "ATL",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -184,7 +164,6 @@
       "date": "10/1/2026",
       "player": "Terance Mann",
       "team": "BKN",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -193,7 +172,6 @@
       "date": "10/1/2026",
       "player": "Payton Pritchard",
       "team": "BOS",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -202,7 +180,6 @@
       "date": "10/1/2026",
       "player": "Moses Moody",
       "team": "GSW",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -211,7 +188,6 @@
       "date": "10/1/2026",
       "player": "Jalen Green",
       "team": "PHX",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -220,7 +196,6 @@
       "date": "10/1/2026",
       "player": "Deni Avdija",
       "team": "POR",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -229,7 +204,6 @@
       "date": "10/1/2026",
       "player": "Devin Vassell",
       "team": "SAS",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -238,7 +212,6 @@
       "date": "10/21/2026",
       "player": "Zeke Nnaji",
       "team": "DEN",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -247,7 +220,6 @@
       "date": "10/23/2026",
       "player": "Jaden McDaniels",
       "team": "MIN",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -256,691 +228,6 @@
       "date": "10/24/2026",
       "player": "Rudy Gobert",
       "team": "MIN",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "1/6/2027",
-      "player": "Giannis Antetokounmpo",
-      "team": "MIA",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "2/6/2027",
-      "player": "Jimmy Butler",
-      "team": "GSW",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "2/8/2027",
-      "player": "Moussa Diabate",
-      "team": "CHA",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "2/20/2027",
-      "player": "Bryce McGowens",
-      "team": "NOP",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "4/11/2027",
-      "player": "Jrue Holiday",
-      "team": "POR",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "4/16/2027",
-      "player": "Grayson Allen",
-      "team": "CHA",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "6/14/2027",
-      "player": "Steven Adams",
-      "team": "HOU",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Zaccharie Risacher",
-      "team": "DAL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Devin Carter",
-      "team": "ATL",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Tidjane Salaun",
-      "team": "CHA",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Rob Dillingham",
-      "team": "CHI",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Matas Buzelis",
-      "team": "CHI",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Jaylon Tyson",
-      "team": "CLE",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Tyrese Proctor",
-      "team": "CLE",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Daniel Gafford",
-      "team": "DAL",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Reed Sheppard",
-      "team": "HOU",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Dalton Knecht",
-      "team": "LAL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Zach Edey",
-      "team": "MEM",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "AJ Johnson",
-      "team": "NOP",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Kel'el Ware",
-      "team": "MIL",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Terrence Shannon Jr.",
-      "team": "MIN",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Yves Missi",
-      "team": "NOP",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Nikola Topic",
-      "team": "OKC",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Jared McCain",
-      "team": "OKC",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Tristan Da Silva",
-      "team": "ORL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Johni Broome",
-      "team": "LAC",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Ryan Dunn",
-      "team": "PHX",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Donovan Clingan",
-      "team": "POR",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Stephon Castle",
-      "team": "SAS",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Ja'Kobe Walter",
-      "team": "TOR",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Cody Williams",
-      "team": "MIN",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Isaiah Collier",
-      "team": "UTA",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Alex Sarr",
-      "team": "WAS",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Bub Carrington",
-      "team": "WAS",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/1/2027",
-      "player": "Kyshawn George",
-      "team": "WAS",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/2/2027",
-      "player": "Maxime Raynaud",
-      "team": "SAC",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/3/2027",
-      "player": "Sion James",
-      "team": "CHA",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/3/2027",
-      "player": "Ryan Kalkbrenner",
-      "team": "CHA",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/4/2027",
-      "player": "Noah Penda",
-      "team": "ORL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Nickeil Alexander-Walker",
-      "team": "ATL",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Derrick White",
-      "team": "BOS",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Jayson Tatum",
-      "team": "BOS",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Dorian Finney-Smith",
-      "team": "ATL",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Patrick Williams",
-      "team": "CHI",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Tre Jones",
-      "team": "CHI",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Sam Merrill",
-      "team": "CLE",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Clint Capela",
-      "team": "HOU",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Adou Thiero",
-      "team": "LAL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Bam Adebayo",
-      "team": "MIA",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Bobby Portis",
-      "team": "MIA",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Myles Turner",
-      "team": "MIL",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Micah Peavy",
-      "team": "MEM",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "OG Anunoby",
-      "team": "NYK",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Ajay Mitchell",
-      "team": "OKC",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Franz Wagner",
-      "team": "ORL",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/6/2027",
-      "player": "Justin Edwards",
-      "team": "PHI",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/7/2027",
-      "player": "Aaron Wiggins",
-      "team": "ATL",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/7/2027",
-      "player": "Dennis Schröder",
-      "team": "CHA",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/7/2027",
-      "player": "Duncan Robinson",
-      "team": "DET",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/7/2027",
-      "player": "Tyrese Maxey",
-      "team": "PHI",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/7/2027",
-      "player": "Rasheer Fleming",
-      "team": "PHX",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/7/2027",
-      "player": "Luke Kornet",
-      "team": "SAS",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/8/2027",
-      "player": "Scottie Barnes",
-      "team": "TOR",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/8/2027",
-      "player": "Immanuel Quickley",
-      "team": "TOR",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/10/2027",
-      "player": "Cade Cunningham",
-      "team": "DET",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/11/2027",
-      "player": "Isaiah Jackson",
-      "team": "LAC",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/12/2027",
-      "player": "Jalen Brunson",
-      "team": "NYK",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/14/2027",
-      "player": "Cam Spencer",
-      "team": "MEM",
-      "pos": "SG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/15/2027",
-      "player": "Santi Aldama",
-      "team": "DAL",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/19/2027",
-      "player": "Damian Lillard",
-      "team": "POR",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/22/2027",
-      "player": "Evan Mobley",
-      "team": "CLE",
-      "pos": "PF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "7/23/2027",
-      "player": "Sam Hauser",
-      "team": "BOS",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "8/2/2027",
-      "player": "Jarrett Allen",
-      "team": "CLE",
-      "pos": "C",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "8/7/2027",
-      "player": "Lauri Markkanen",
-      "team": "UTA",
-      "pos": "SF",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "9/3/2027",
-      "player": "T.J. McConnell",
-      "team": "IND",
-      "pos": "PG",
-      "kind": "EXTENSION ELIGIBLE",
-      "amount": 0,
-      "note": "Extension Eligible"
-    },
-    {
-      "date": "9/7/2027",
-      "player": "Jamal Murray",
-      "team": "DEN",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -949,7 +236,6 @@
       "date": "10/1/2026",
       "player": "Jaden Hardy",
       "team": "LAL",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -958,7 +244,6 @@
       "date": "10/1/2026",
       "player": "Scotty Pippen Jr.",
       "team": "MEM",
-      "pos": "PG",
       "kind": "EXTENSION ELIGIBLE",
       "amount": 0,
       "note": "Extension Eligible"
@@ -967,8 +252,34 @@
       "date": "10/28/2026",
       "player": "Jay Huff",
       "team": "IND",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "1/6/2027",
+      "player": "Giannis Antetokounmpo",
+      "team": "MIA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "2/6/2027",
+      "player": "Jimmy Butler",
+      "team": "GSW",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "2/8/2027",
+      "player": "Moussa Diabate",
+      "team": "CHA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -976,8 +287,647 @@
       "date": "2/12/2027",
       "player": "Brandon Ingram",
       "team": "LAC",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "2/20/2027",
+      "player": "Bryce McGowens",
+      "team": "NOP",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "4/11/2027",
+      "player": "Jrue Holiday",
+      "team": "POR",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "4/16/2027",
+      "player": "Grayson Allen",
+      "team": "CHA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2026-27",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "6/14/2027",
+      "player": "Steven Adams",
+      "team": "HOU",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Baylor Scheierman",
+      "team": "BOS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Tidjane Salaun",
+      "team": "CHA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Matas Buzelis",
+      "team": "CHI",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Jaylon Tyson",
+      "team": "CLE",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Tyrese Proctor",
+      "team": "CLE",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Zaccharie Risacher",
+      "team": "DAL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Daniel Gafford",
+      "team": "DAL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Reed Sheppard",
+      "team": "HOU",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Zach Edey",
+      "team": "MEM",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Kel'el Ware",
+      "team": "MIL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Cody Williams",
+      "team": "MIN",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Terrence Shannon Jr.",
+      "team": "MIN",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Yves Missi",
+      "team": "NOP",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "AJ Johnson",
+      "team": "NOP",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Nikola Topic",
+      "team": "OKC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Jared McCain",
+      "team": "OKC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Tristan Da Silva",
+      "team": "ORL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Ryan Dunn",
+      "team": "PHX",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Donovan Clingan",
+      "team": "POR",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Stephon Castle",
+      "team": "SAS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Ja'Kobe Walter",
+      "team": "TOR",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Isaiah Collier",
+      "team": "UTA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Alex Sarr",
+      "team": "WAS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Bub Carrington",
+      "team": "WAS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/1/2027",
+      "player": "Kyshawn George",
+      "team": "WAS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/2/2027",
+      "player": "Maxime Raynaud",
+      "team": "SAC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/3/2027",
+      "player": "Sion James",
+      "team": "CHA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/3/2027",
+      "player": "Ryan Kalkbrenner",
+      "team": "CHA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/4/2027",
+      "player": "Noah Penda",
+      "team": "ORL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Dorian Finney-Smith",
+      "team": "ATL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Nickeil Alexander-Walker",
+      "team": "ATL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Derrick White",
+      "team": "BOS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Jayson Tatum",
+      "team": "BOS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Patrick Williams",
+      "team": "CHI",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Tre Jones",
+      "team": "CHI",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Sam Merrill",
+      "team": "CLE",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Clint Capela",
+      "team": "HOU",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Adou Thiero",
+      "team": "LAL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Bam Adebayo",
+      "team": "MIA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Bobby Portis",
+      "team": "MIA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Myles Turner",
+      "team": "MIL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "OG Anunoby",
+      "team": "NYK",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Ajay Mitchell",
+      "team": "OKC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Franz Wagner",
+      "team": "ORL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/6/2027",
+      "player": "Justin Edwards",
+      "team": "PHI",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/7/2027",
+      "player": "Aaron Wiggins",
+      "team": "ATL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/7/2027",
+      "player": "Dennis Schröder",
+      "team": "CHA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/7/2027",
+      "player": "Duncan Robinson",
+      "team": "DET",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/7/2027",
+      "player": "Tyrese Maxey",
+      "team": "PHI",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/7/2027",
+      "player": "Rasheer Fleming",
+      "team": "PHX",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/7/2027",
+      "player": "Luke Kornet",
+      "team": "SAS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/8/2027",
+      "player": "Scottie Barnes",
+      "team": "TOR",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/8/2027",
+      "player": "Immanuel Quickley",
+      "team": "TOR",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/10/2027",
+      "player": "Cade Cunningham",
+      "team": "DET",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/10/2027",
+      "player": "Pacome Dadiet",
+      "team": "NYK",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/11/2027",
+      "player": "Isaiah Jackson",
+      "team": "LAC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/12/2027",
+      "player": "Jalen Brunson",
+      "team": "NYK",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/14/2027",
+      "player": "Cam Spencer",
+      "team": "MEM",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/15/2027",
+      "player": "Santi Aldama",
+      "team": "DAL",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/19/2027",
+      "player": "Damian Lillard",
+      "team": "POR",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/22/2027",
+      "player": "Evan Mobley",
+      "team": "CLE",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "7/23/2027",
+      "player": "Sam Hauser",
+      "team": "BOS",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "8/2/2027",
+      "player": "Jarrett Allen",
+      "team": "CLE",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "8/7/2027",
+      "player": "Lauri Markkanen",
+      "team": "UTA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "8/7/2027",
+      "player": "Lauri Markkanen",
+      "team": "UTA",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "9/3/2027",
+      "player": "T.J. McConnell",
+      "team": "IND",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "9/7/2027",
+      "player": "Jamal Murray",
+      "team": "DEN",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -985,8 +935,8 @@
       "date": "9/20/2027",
       "player": "Joel Embiid",
       "team": "PHI",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -994,8 +944,8 @@
       "date": "10/1/2027",
       "player": "Corey Kispert",
       "team": "ATL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1003,17 +953,17 @@
       "date": "10/1/2027",
       "player": "Jalen Johnson",
       "team": "ATL",
-      "pos": "SF",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
     {
       "date": "10/1/2027",
-      "player": "Aaron Gordon",
-      "team": "DEN",
-      "pos": "PF",
+      "player": "Trey Murphy III",
+      "team": "BKN",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1021,17 +971,17 @@
       "date": "10/1/2027",
       "player": "Alperen Sengun",
       "team": "HOU",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
     {
       "date": "10/1/2027",
-      "player": "Trey Murphy III",
-      "team": "NOP",
-      "pos": "SF",
+      "player": "Aaron Gordon",
+      "team": "LAC",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1039,8 +989,8 @@
       "date": "10/1/2027",
       "player": "Jalen Suggs",
       "team": "ORL",
-      "pos": "SG",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     },
@@ -1048,8 +998,17 @@
       "date": "10/7/2027",
       "player": "Wendell Carter Jr.",
       "team": "ORL",
-      "pos": "C",
       "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
+      "amount": 0,
+      "note": "Extension Eligible"
+    },
+    {
+      "date": "12/22/2027",
+      "player": "Alex Caruso",
+      "team": "OKC",
+      "kind": "EXTENSION ELIGIBLE",
+      "season": "2027-28",
       "amount": 0,
       "note": "Extension Eligible"
     }

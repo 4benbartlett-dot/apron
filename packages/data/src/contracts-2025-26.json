@@ -939,10 +939,26 @@
         },
         {
           "leagueYear": "2027-28",
-          "salary": 61015192,
+          "salary": 49107143,
           "guarantee": "full"
+        },
+        {
+          "leagueYear": "2028-29",
+          "salary": 53035714,
+          "guarantee": "full"
+        },
+        {
+          "leagueYear": "2029-30",
+          "salary": 56964286,
+          "guarantee": "full"
+        },
+        {
+          "leagueYear": "2030-31",
+          "salary": 60892857,
+          "guarantee": "player_option"
         }
-      ]
+      ],
+      "restriction": "extended Dec 25, 2026 to cover five seasons with 8% raises, beyond extend-and-trade limits (§8(f)(i)): not trade-eligible until Jun 25, 2027"
     },
     {
       "playerId": "anunoog01",
@@ -5626,8 +5642,14 @@
           "leagueYear": "2028-29",
           "salary": 29813790,
           "guarantee": "full"
+        },
+        {
+          "leagueYear": "2029-30",
+          "salary": 40000000,
+          "guarantee": "full"
         }
-      ]
+      ],
+      "restriction": "extended Oct 19, 2026 at $40,000,000 for 2029-30, more than 120% of the $29,813,790 before it and beyond extend-and-trade limits (§8(f)(i)): not trade-eligible until Apr 19, 2027"
     },
     {
       "playerId": "reidna01",
@@ -8040,8 +8062,27 @@
           "leagueYear": "2027-28",
           "salary": 2486995,
           "guarantee": "full"
+        },
+        {
+          "leagueYear": "2028-29",
+          "salary": 8950617,
+          "guarantee": "full",
+          "estimated": true
+        },
+        {
+          "leagueYear": "2029-30",
+          "salary": 9666667,
+          "guarantee": "full",
+          "estimated": true
+        },
+        {
+          "leagueYear": "2030-31",
+          "salary": 10382716,
+          "guarantee": "full",
+          "estimated": true
         }
-      ]
+      ],
+      "restriction": "extended Oct 19, 2026 to cover five seasons (§8(f)(i)): not trade-eligible until Apr 19, 2027"
     },
     {
       "playerId": "flemira01",

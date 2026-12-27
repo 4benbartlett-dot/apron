@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { capSheet as engCapSheet, spendingPower } from "@apron/cba-engine";
+import { capSheet as engCapSheet, spendingPower, tradeableOn } from "@apron/cba-engine";
 import { PICK_RIGHTS, forfeituresOf } from "@apron/data";
 import {
   BASE_CONTRACTS,
@@ -18,7 +18,7 @@ import {
   tpeLedger,
   teamMeta,
   currentSalary,
-  teamProjection, exceptionClock, hardCapLevelOf, PICK_YEARS,
+  teamProjection, exceptionClock, hardCapLevelOf, PICK_YEARS, SIM_DATE,
 } from "@/lib/league";
 import { fmtM, fmtFull, hardCapCause } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
@@ -173,7 +173,7 @@ export default async function AdminTeam({ params }: { params: Promise<{ id: stri
                     );
                   })}
                   <td className="text-[10.5px] text-[var(--muted)]">
-                    {c.restriction && <span className="mr-1 font-bold text-[var(--tier-second_apron)]">NO-TRADE</span>}
+                    {!tradeableOn(c, SIM_DATE) && <span className="mr-1 font-bold text-[var(--tier-second_apron)]">NO-TRADE</span>}
                     {c.noAggregate && <span className="mr-1">no-agg</span>}
                     {c.tradeKickerPct ? <span className="mr-1">kicker {Math.round(c.tradeKickerPct * 100)}%</span> : null}
                     {c.bycPriorSalary ? <span className="mr-1">BYC</span> : null}

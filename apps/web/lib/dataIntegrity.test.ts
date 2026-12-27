@@ -294,6 +294,28 @@ describe("data integrity", () => {
     expect(odd).toEqual([]);
   });
 
+  // The feed's row for an extension changes nothing on a player who is already
+  // signed: the seasons go on the contract sheet by hand. McDaniels's and
+  // Ighodaro's (Oct 19, 2026) never did, and nothing said so for two months.
+  it("every extension the feed shows is on the sheet, at its total", () => {
+    const off: string[] = [];
+    const seen = new Set<string>();
+    for (const t of TRANSACTIONS) {
+      if (t.type !== "Signing" || !/extension/i.test(t.detail)) continue;
+      const m = t.detail.match(/(\d+) year \$([\d.]+) million/);
+      const k = normName(t.player);
+      if (!m || seen.has(k)) continue;
+      seen.add(k);
+      const n = Number(m[1]);
+      const total = Number(m[2]) * 1_000_000;
+      const years = BASE_CONTRACTS.find((c) => !c.deadMoney && normName(c.playerName) === k)?.years ?? [];
+      const booked = years.slice(-n).reduce((s, y) => s + y.salary, 0);
+      // A maximum is a share of a cap not yet set, so its total is a projection.
+      if (Math.abs(booked - total) > total * 0.015) off.push(`${t.player}, ${t.date}: ${m[0]}, and the sheet's last ${n} seasons come to $${(booked / 1e6).toFixed(2)}M`);
+    }
+    expect(off).toEqual([]);
+  });
+
   // Klay Thompson's $17.5M and DeRozan's $10M both left the league's books
   // entirely when they signed elsewhere — the old team's dead money was never
   // created. A waived player's guaranteed money does not evaporate; it either

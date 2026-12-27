@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-26",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
@@ -1206,18 +1206,6 @@
           "tradeBonus": 0,
           "guaranteed": 2406205,
           "nonGuaranteed": false
-        },
-        {
-          "name": "Drew Peterson",
-          "pos": "F",
-          "type": "ROS",
-          "cap": 1750018,
-          "base": 1750018,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
@@ -1232,6 +1220,11 @@
           "name": "Orlando Robinson",
           "flag": "WAIVED",
           "cap": 211257
+        },
+        {
+          "name": "Drew Peterson",
+          "flag": "WAIVED",
+          "cap": 204169
         }
       ],
       "holds": [],
@@ -1247,10 +1240,10 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 166444642,
-        "deadMoney": 1286716,
-        "capTotal": 167731358,
-        "apronTotal": 170046475
+        "activeRoster": 164694624,
+        "deadMoney": 1490885,
+        "capTotal": 166185509,
+        "apronTotal": 168500626
       }
     },
     "CLE": {
@@ -3996,18 +3989,6 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Gary Trent Jr.",
-          "pos": "SG",
-          "type": "FA",
-          "cap": 15200000,
-          "base": 15200000,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 15200000,
-          "nonGuaranteed": false
-        },
-        {
           "name": "Caris LeVert",
           "pos": "SG",
           "type": "FA",
@@ -4149,6 +4130,11 @@
           "cap": 21311053
         },
         {
+          "name": "Gary Trent Jr.",
+          "flag": "RELEASED",
+          "cap": 15200000
+        },
+        {
           "name": "Kevin Porter Jr.",
           "flag": "WAIVED",
           "cap": 5390700
@@ -4213,8 +4199,8 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 160392370,
-        "deadMoney": 27368420,
+        "activeRoster": 145192370,
+        "deadMoney": 42568420,
         "capHold": 4634537,
         "capTotal": 192395327,
         "apronTotal": 192535790
@@ -4479,7 +4465,7 @@
       }
     },
     "NYK": {
-      "detail": "full",
+      "detail": "caps",
       "active": [
         {
           "name": "Karl-Anthony Towns",
@@ -4602,16 +4588,16 @@
           "nonGuaranteed": false
         },
         {
-          "name": "James Wiseman",
-          "pos": "C",
+          "name": "Jordan Clarkson",
+          "pos": "SG",
           "type": "FA",
           "cap": 2449421,
-          "base": 3066143,
+          "base": 3876529,
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
+          "guaranteed": 3876529,
+          "nonGuaranteed": false
         },
         {
           "name": "Andre Drummond",
@@ -4626,16 +4612,16 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Jordan Clarkson",
-          "pos": "SG",
+          "name": "James Wiseman",
+          "pos": "C",
           "type": "FA",
           "cap": 2449421,
-          "base": 3876529,
+          "base": 3066143,
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 3876529,
-          "nonGuaranteed": false
+          "guaranteed": 0,
+          "nonGuaranteed": true
         },
         {
           "name": "Tyler Kolek",
@@ -5957,6 +5943,18 @@
           "tradeBonus": 0,
           "guaranteed": 2449421,
           "nonGuaranteed": false
+        },
+        {
+          "name": "Gary Trent Jr.",
+          "pos": "SG",
+          "type": "ROS",
+          "cap": 1520330,
+          "base": 2176547,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 0,
+          "nonGuaranteed": true
         }
       ],
       "twoWay": [],
@@ -6030,11 +6028,11 @@
       ],
       "summary": {
         "hardCap": "first_apron",
-        "activeRoster": 191825441,
+        "activeRoster": 193345771,
         "deadMoney": 268032,
         "capHold": 11454190,
-        "capTotal": 203547663,
-        "apronTotal": 192093473
+        "capTotal": 205067993,
+        "apronTotal": 193613803
       }
     },
     "SAC": {
