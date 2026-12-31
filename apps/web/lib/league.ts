@@ -2467,12 +2467,42 @@ export function taxpayerMidLevelUses(moves: readonly Move[] = []): Record<string
   const out: Record<string, TaxpayerMidLevelUse> = {};
   for (const [team, s] of Object.entries(FEED_TEAM_STATE)) {
     if (s.taxpayerMidLevel) out[team] = { on: s.taxpayerMidLevel.signed, player: s.taxpayerMidLevel.player };
+    else if (s.midLevelWithinTaxpayer && wentOverFirstApron(moves).has(team)) out[team] = { on: SIM_DATE, player: s.midLevelWithinTaxpayer.player };
   }
   for (const m of moves) {
     if (m.kind === "sign" && m.mechanism === "tpmle") out[m.teamId] ??= { on: SIM_DATE, player: m.playerName };
   }
   return out;
 }
+
+/**
+ * Teams with a small mid-level contract that have since gone over the first
+ * apron. Under Art. VII §6(f)(5) such a team "will be deemed to have used the
+ * Taxpayer Mid-Level Salary Exception instead of the Non-Taxpayer Mid-Level
+ * Salary Exception for all purposes under this Article VII". Coming back under
+ * later doesn't undo it, so every step of the session is looked at.
+ */
+const overFirstApronCache = new WeakMap<readonly Move[], Set<string>>();
+let overFirstApronBase: Set<string> | undefined;
+function wentOverFirstApron(moves: readonly Move[]): Set<string> {
+  const known = moves.length ? overFirstApronCache.get(moves) : overFirstApronBase;
+  if (known) return known;
+  const teams = TEAM_IDS.filter((t) => FEED_TEAM_STATE[t]?.midLevelWithinTaxpayer);
+  const out = new Set<string>();
+  let cs = BASE_CONTRACTS;
+  const look = () => {
+    for (const t of teams) if (apronTeamSalary({ leagueYear: YEAR, teams: TEAMS, contracts: cs }, t, C) > C.firstApron + 1) out.add(t);
+  };
+  look();
+  for (const m of moves) {
+    cs = applyMove(cs, m);
+    look();
+  }
+  if (moves.length) overFirstApronCache.set(moves, out);
+  else overFirstApronBase = out;
+  return out;
+}
+
 export function currentSalary(c: Contract): number {
   return salaryForYear(c, YEAR);
 }
@@ -4092,6 +4122,14 @@ export interface WaiveComputation {
   /** The most he could give back in a buyout: what he is owed and hasn't
    * earned yet. */
   unearned: number;
+  /** What players usually give back: what a minimum contract with the next
+   * team would pay him from the day he clears waivers, so he comes out even.
+   * "Many players who are bought out give up roughly the amount of money
+   * they'll make on new prorated minimum-salary contracts" (Hoops Rumors,
+   * Feb 17, 2024), and the reported figures are that to the dollar: Kyle
+   * Lowry's $1,138,964 in Feb 2024 is 62/174 of the ten-year minimum, and
+   * Caldwell-Pope's $3,876,529 in Jul 2026 is all of it. */
+  usualGiveBack: number;
 }
 /** The last day this season can be ended for less than all of it. */
 const lastOpenDay = (y: ContractYear) => dayBefore(fullyGuaranteedFrom(y, CALENDAR));
@@ -4125,6 +4163,8 @@ export function computeWaive(c: Contract, sheet: Contract[] = [], giveBack = 0):
   const unearnedOf = (y: ContractYear) =>
     Math.max(0, y.salary - bonusIn(y.leagueYear) - (y.leagueYear === YEAR ? Math.round((((now?.salary ?? 0) - bonusIn(YEAR)) / of) * days) : 0));
   const unearned = owedYears.reduce((s, y) => s + unearnedOf(y), 0);
+  const minimum = C.minimumSalaries[Math.min(10, Math.max(0, Math.floor(experienceOf(c.playerId))))]!;
+  const usualGiveBack = Math.min(unearned, Math.round((minimum * seasonDaysLeft(isoPlusDays(SIM_DATE, WAIVER_DAYS), CALENDAR)) / regularSeasonDays(CALENDAR)));
   const cut = Math.max(0, Math.min(giveBack, unearned));
   const straightYears = cut > 0 ? owedYears.map((y) => ({ ...y, salary: y.salary - Math.round((cut * unearnedOf(y)) / unearned) })) : owedYears;
   const open = now && isOpenOn(c, now) ? { guaranteed, days, earned: owedNow > guaranteed, lastDay: lastOpenDay(now) } : undefined;
@@ -4136,7 +4176,7 @@ export function computeWaive(c: Contract, sheet: Contract[] = [], giveBack = 0):
       for (const y of d.years) otherWaived[y.leagueYear] = (otherWaived[y.leagueYear] ?? 0) + y.salary;
   const stretch = stretchOn(SIM_DATE, straightYears, remainingSeasons, CALENDAR, C, otherWaived);
   const stretchedYears = stretch ? [...straightYears.filter((y) => y.leagueYear < stretch.from), ...spreadYears(stretch)] : straightYears;
-  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, unearned, ...(open ? { open } : {}) };
+  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, unearned, usualGiveBack, ...(open ? { open } : {}) };
 }
 
 export interface FreeAgent {
@@ -4173,6 +4213,12 @@ export function isRowDSigning(fa: Pick<FreeAgent, "terminated">, today: string =
     isRegularSeason(fa.terminated.on, CALENDAR) &&
     fa.terminated.salary > C.nonTaxpayerMLE + 1
   );
+}
+
+/** The first day he can sign: today, or once two days on waivers are up. */
+export function signableFrom(fa: Pick<FreeAgent, "terminated">): string {
+  const clears = fa.terminated ? isoPlusDays(fa.terminated.on, WAIVER_DAYS) : SIM_DATE;
+  return clears > SIM_DATE ? clears : SIM_DATE;
 }
 
 /**
@@ -4315,6 +4361,9 @@ export type Move =
        * mid-level, so signing him caps the team at the first apron for the
        * season (Art. VII §2(e)(4), row D). */
       rowD?: boolean;
+      /** The day he signs, when it isn't the day of the move: he was let go
+       * and has two days on waivers first. A minimum is priced from it. */
+      on?: string;
     }
   | {
       kind: "sign_trade";
@@ -4461,10 +4510,11 @@ export function boardFirstYear(
   salary: number,
   years: number,
   mechanism?: MechanismId,
+  on: string = SIM_DATE,
 ): { booked: number; paid: number; days: number | null } {
   const deemed = years === 1 ? deemedMinSalary(playerId, salary, 1, mechanism ?? "unspecified") : salary;
   if (!IN_SEASON || mechanism !== "minimum") return { booked: deemed, paid: salary, days: null };
-  const days = seasonDaysLeft(SIM_DATE, CALENDAR);
+  const days = seasonDaysLeft(on, CALENDAR);
   const share = days / regularSeasonDays(CALENDAR);
   return { booked: Math.round(deemed * share), paid: Math.round(salary * share), days };
 }
@@ -4511,7 +4561,7 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
     // exception is charged, which used to hand it Bird's 8% as well.
     const matched = m.matchedSheetFrom != null || LEGACY_MATCHED_SHEET.test(m.restrictionText ?? "");
     let yrs = signingYears(m.salary, m.years ?? 1, matched ? undefined : m.mechanism, experienceOf(m.playerId));
-    const first = boardFirstYear(m.playerId, m.salary, yrs.length, m.mechanism);
+    const first = boardFirstYear(m.playerId, m.salary, yrs.length, m.mechanism, m.on);
     yrs = [{ ...yrs[0]!, salary: first.booked }, ...yrs.slice(1)];
     const paidDays = first.days ?? undefined;
     const freeze = signFreeze(m);
@@ -4941,6 +4991,11 @@ export function consumedFor(
   for (const [k, v] of Object.entries(session)) {
     const id = k as MechanismId;
     out[id] = (out[id] ?? 0) + (v ?? 0);
+  }
+  // Over the first apron since: what it spent was the taxpayer mid-level.
+  if (FEED_TEAM_STATE[team]?.midLevelWithinTaxpayer && taxpayerMidLevelUses(moves)[team]) {
+    out.tpmle = (out.tpmle ?? 0) + (out.ntmle ?? 0);
+    delete out.ntmle;
   }
   return out;
 }

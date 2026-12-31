@@ -278,7 +278,7 @@ export function validateFeedCorrections(x: unknown): Issue[] {
 
 const FEED_STATE_KEYS = [
   "operatedUnderCap", "roomMleUsed", "consumedNtmle", "consumedTpmle", "consumedBae", "inWorldHardCap",
-  "taxpayerMidLevel", "hardCapSource", "forcedRenounced", "pendingRelief", "confidence", "rationale",
+  "taxpayerMidLevel", "midLevelWithinTaxpayer", "hardCapSource", "forcedRenounced", "pendingRelief", "confidence", "rationale",
 ];
 
 export function validateFeedTeamState(x: unknown, ctx: SchemaCtx): Issue[] {
@@ -301,6 +301,13 @@ export function validateFeedTeamState(x: unknown, ctx: SchemaCtx): Issue[] {
     if (s.taxpayerMidLevel !== undefined && c.object(s.taxpayerMidLevel, `${p}.taxpayerMidLevel`, ["player", "signed"])) {
       c.str(s.taxpayerMidLevel.player, `${p}.taxpayerMidLevel.player`, { required: true });
       c.str(s.taxpayerMidLevel.signed, `${p}.taxpayerMidLevel.signed`, { required: true, re: ISO_DATE_RE });
+    }
+    // Art. VII §6(f)(5): the full mid-level, used small enough to turn into
+    // the taxpayer one if the team goes over the first apron. Never both.
+    if (s.midLevelWithinTaxpayer !== undefined && c.object(s.midLevelWithinTaxpayer, `${p}.midLevelWithinTaxpayer`, ["player", "signed"])) {
+      c.str(s.midLevelWithinTaxpayer.player, `${p}.midLevelWithinTaxpayer.player`, { required: true });
+      c.str(s.midLevelWithinTaxpayer.signed, `${p}.midLevelWithinTaxpayer.signed`, { required: true, re: ISO_DATE_RE });
+      if (!s.consumedNtmle || s.taxpayerMidLevel) c.fail(`${p}.midLevelWithinTaxpayer`, "goes with consumedNtmle, and not with taxpayerMidLevel");
     }
     c.str(s.inWorldHardCap, `${p}.inWorldHardCap`, { oneOf: HARD_CAP_LINES });
     c.str(s.hardCapSource, `${p}.hardCapSource`);

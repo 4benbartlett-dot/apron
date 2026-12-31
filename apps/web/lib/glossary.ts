@@ -122,7 +122,7 @@ export const GLOSSARY = {
 
   buyout: {
     title: "Buyout",
-    body: "A waiver the player agrees to pay for. He and the team amend his contract so that he gives back some of what he is still owed, and the team waives him right away. Only money he hasn't earned yet can go, and the cut is spread over the seasons left in proportion to what remains of each. The team keeps the rest as dead money, and can't sign him again until a year after the contract ends or the July 1 after its last season, whichever is later. In a plain waiver he gives up nothing.",
+    body: "A waiver the player agrees to pay for. He and the team amend his contract so that he gives back some of what he is still owed, and the team waives him right away. Many players give back about what a minimum contract with the next team will pay them, so they come out even. Only money he hasn't earned yet can go. The team keeps the rest as dead money, and can't sign him again until a year after he is let go or the July 1 after the contract's last season, whichever is later. In a plain waiver he gives up nothing.",
     cite: "2023 CBA · Art. II §3(p); Art. VII §7(d)(5)",
   },
   dead_money: {

@@ -551,6 +551,11 @@ export interface FeedTeamState {
    * From then on the team is out of restriction-table rows A–F for the season
    * (Art. VII §2(e)(2)(iii)(B)). */
   taxpayerMidLevel?: { player: string; signed: string };
+  /** The full mid-level, used on two seasons or fewer and no more than the
+   * taxpayer amount. The team may still go over the first apron, and if it
+   * does it is deemed to have used the taxpayer mid-level instead (Art. VII
+   * §6(f)(5)). Until then rows A–F are open to it. */
+  midLevelWithinTaxpayer?: { player: string; signed: string };
   consumedBae?: number;
   /** Hard cap already triggered in-world (NT-MLE/BAE/S&T → 1A, TP-MLE → 2A). */
   inWorldHardCap?: "first_apron" | "second_apron" | "none";

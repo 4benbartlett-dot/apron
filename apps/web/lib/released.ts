@@ -9,7 +9,10 @@
  *   §2(e)(4), row D. He made more than the mid-level, so a team over the first
  *     apron can't sign him, and one that does is capped there.
  *   §2(e)(2)(iii)(B). A team that has used its taxpayer mid-level can't make a
- *     row D signing at all. Houston, under the first apron, is out for that.
+ *     row D signing at all. Houston isn't one: Marcus Smart's contract is a
+ *     small part of its full mid-level, which only becomes the taxpayer one if
+ *     it goes over the first apron (§6(f)(5)). The board said otherwise for
+ *     part of Dec 30, 2026.
  *   §8(h), §7(d)(5)(ii), §7(d)(6)(iii)(B). The team that traded him to the
  *     team that let him go, bought him out, or stretched him can't have him
  *     back for a time.
@@ -102,6 +105,8 @@ export interface SigningBar {
   rule: "taxpayer-mid-level-bar" | "waived-player-signing" | "no-return";
   cite: string;
   text: string;
+  /** The same in a few words, for a list of thirty teams. */
+  short: string;
   /** Row D's payroll test. A smaller salary, or a lower payroll, clears it;
    * nothing a team does this season clears the others. */
   payroll?: true;
@@ -128,19 +133,21 @@ export function signingBars(
         rule: "taxpayer-mid-level-bar",
         cite: "Art. VII §2(e)(2)(iii)(B)",
         text: `${paid}. The ${teamNickname(team)} signed ${used.player ?? "a player"} with the taxpayer mid-level this season, and a team that has used it can't sign a player like that, whatever its payroll.`,
+        short: `Used its taxpayer mid-level${used.player ? ` on ${used.player}` : ""}`,
       });
     } else if (apronAfter > C.firstApron + 1) {
       bars.push({
         rule: "waived-player-signing",
         cite: "Art. VII §2(e)(4), row D",
         text: `${paid}. Only a team that stays under the first apron can sign him, and this would put the ${teamNickname(team)} at ${fmtM(apronAfter)}, over the ${fmtM(C.firstApron)} line.`,
+        short: "Would finish over the first apron",
         payroll: true,
       });
     }
   }
 
   const until = noReturnUntil(fa, team, moves);
-  if (until && until.date > today) bars.push({ rule: "no-return", cite: until.cite, text: until.text });
+  if (until && until.date > today) bars.push({ rule: "no-return", cite: until.cite, text: until.text, short: until.short });
   return bars;
 }
 
@@ -149,7 +156,7 @@ function noReturnUntil(
   fa: Pick<FreeAgent, "playerId" | "playerName" | "priorTeam">,
   team: string,
   moves: readonly Move[],
-): { date: string; cite: string; text: string } | null {
+): { date: string; cite: string; text: string; short: string } | null {
   const k = normName(fa.playerName);
   const name = `The ${teamNickname(team)}`;
   const onBoard = boardReleases(moves).find((r) => r.playerId === fa.playerId);
@@ -157,7 +164,7 @@ function noReturnUntil(
   // own: Sacramento's with DeRozan, whom Denver had signed by then.
   const contractWith = (t: string) =>
     (onBoard?.team === t ? onBoard.contract : undefined) ?? contractWhenReleased(k, t) ?? getLeagueData().contracts.find((c) => c.playerId === fa.playerId);
-  const found: { date: string; cite: string; text: string }[] = [];
+  const found: { date: string; cite: string; text: string; short: string }[] = [];
 
   const own = releasesOf(k).find((r) => r.team === team);
   const boughtOutOn = own?.buyout ? own.date : onBoard?.team === team && onBoard.boughtOut ? SIM_DATE : null;
@@ -169,6 +176,7 @@ function noReturnUntil(
       date,
       cite: "Art. VII §7(d)(5)(ii)",
       text: `${name} bought ${fa.playerName} out on ${shortDate(boughtOutOn)}, so they can't sign him again until ${shortDate(date)}.`,
+      short: `Bought him out: not until ${shortDate(date)}`,
     });
   }
   if (own?.stretched || (onBoard?.team === team && onBoard.stretched)) {
@@ -177,6 +185,7 @@ function noReturnUntil(
       date,
       cite: "Art. VII §7(d)(6)(iii)(B)",
       text: `${name} stretched ${fa.playerName}'s salary when they waived him, so they can't sign him again until ${shortDate(date)}, after the last season of that contract.`,
+      short: `Stretched his salary: not until ${shortDate(date)}`,
     });
   }
 
@@ -191,6 +200,7 @@ function noReturnUntil(
       date,
       cite: "Art. VII §8(h)",
       text: `${name} traded ${fa.playerName} to the ${teamNickname(fa.priorTeam)}, who waived him. They can't sign him until ${shortDate(date)}.`,
+      short: `Traded him to the ${teamNickname(fa.priorTeam)}: not until ${shortDate(date)}`,
     });
   }
   return found.sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;

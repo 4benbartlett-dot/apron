@@ -363,7 +363,7 @@ export default function GuidePage() {
             <strong>Sign</strong> — free agents show the best legal
             mechanism and your true max offer. <strong>Extend</strong> — the{" "}
             <span className={chip}>EXT</span> tag opens a sheet capped by the 140% rule.{" "}
-            <strong>Waive</strong> — the <span className={chip}>WV</span> tag shows what stays on the books, to the day.{" "}
+            <strong>Waive or buy out</strong> — the <span className={chip}>WAIVE</span> tag does both. It shows what stays on the books, to the day, and after a buyout which teams can sign him.{" "}
             <strong>Renounce</strong> — clear a hold to open room, at the cost of{" "}
             <Term k="bird" underline className="text-[var(--text)]">Bird rights</Term>.
             Stuck? The <span className={chip}>Trade finder</span> builds ranked

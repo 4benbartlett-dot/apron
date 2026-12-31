@@ -17,6 +17,7 @@ import {
   normName,
   rosterOf,
   sessionHardCapLevels,
+  consumedFor,
   taxpayerMidLevelUses,
   type Move,
 } from "@/lib/league";
@@ -31,10 +32,10 @@ import pages from "../../../packages/data/src/external-roster-check.json";
 
 // Dec 29, 2026: Golden State agreed to send Draymond Green to Washington, and
 // everyone asked who could sign him if the Wizards bought him out. Houston was
-// named. Houston is $8.6 million under the first apron and still can't: it used
-// its taxpayer mid-level on Marcus Smart in July (Art. VII §2(e)(2)(iii)(B)).
-// Until then the board offered the Rockets the full mid-level, the bi-annual
-// and expanded matching, all of which the same sentence takes away.
+// named. That day the board ruled Houston out, reading Marcus Smart's contract
+// as the taxpayer mid-level, as it was reported on Jul 1. It isn't: it was filed
+// on Jul 10, with the Rockets back under the first apron, and Art. VII §6(f)(5)
+// says what it is until they go over.
 
 const live = (name: string) => BASE_CONTRACTS.find((c) => normName(c.playerName) === normName(name) && !c.deadMoney)!;
 const apronOf = (t: string) => apronTeamSalary(leagueData(BASE_CONTRACTS), t, C);
@@ -44,7 +45,9 @@ describe("a team that has used its taxpayer mid-level", () => {
   const uses = taxpayerMidLevelUses();
 
   it("is on file with the player and the day, as the feed has him", () => {
-    expect(Object.keys(uses).sort()).toEqual(["GSW", "HOU", "MIN", "PHX"]);
+    expect(Object.keys(uses).sort()).toEqual(["GSW", "MIN", "PHX"]);
+    // Each finished over the first apron, as §6(f)(1) requires.
+    for (const team of Object.keys(uses)) expect(apronOf(team), team).toBeGreaterThan(C.firstApron);
     for (const [team, u] of Object.entries(uses)) {
       const row = TRANSACTIONS.find((t) => t.type !== "Trade" && normName(t.player) === normName(u.player!) && feedIso(t.date) === u.on);
       expect(row?.detail, `${team}: ${u.player} on ${u.on}`).toMatch(new RegExp(`\\(${team}\\)`));
@@ -58,18 +61,17 @@ describe("a team that has used its taxpayer mid-level", () => {
       expect(bar?.rule, team).toBe("taxpayer-mid-level-bar");
       expect(bar?.payroll, team).toBeUndefined();
     }
-    expect(apronOf("HOU")).toBeLessThan(C.firstApron);
     // The engine's own row D check says the same.
     const v = validateRegularSeasonWaiverSigning(
-      { teamApronSalaryBeforeSigning: apronOf("HOU"), signingSalary: 1_400_000, terminatedContractSalary: 27_678_571, terminatedDuringRegularSeason: true, usedTaxpayerMidLevel: true },
+      { teamApronSalaryBeforeSigning: C.firstApron - 9_000_000, signingSalary: 1_400_000, terminatedContractSalary: 27_678_571, terminatedDuringRegularSeason: true, usedTaxpayerMidLevel: true },
       C,
     );
     expect(v.legal).toBe(false);
   });
 
   it("can sign one who made less, or who was let go before the season", () => {
-    expect(signingBars({ ...bigRelease(), terminated: { on: SIM_DATE, salary: C.nonTaxpayerMLE } }, "HOU", 0)).toEqual([]);
-    expect(signingBars(bigRelease("2026-09-20"), "HOU", 0)).toEqual([]);
+    expect(signingBars({ ...bigRelease(), terminated: { on: SIM_DATE, salary: C.nonTaxpayerMLE } }, "GSW", 0)).toEqual([]);
+    expect(signingBars(bigRelease("2026-09-20"), "GSW", 0)).toEqual([]);
   });
 
   it("has no full mid-level and no bi-annual", () => {
@@ -84,7 +86,8 @@ describe("a team that has used its taxpayer mid-level", () => {
     const judge = (out: string, back: string, team: string, date: string | undefined = SIM_DATE) => {
       const a = live(out), b = live(back);
       return validateTrade(
-        leagueData(BASE_CONTRACTS),
+        // As if Houston, well under the apron, had used it.
+        { ...leagueData(BASE_CONTRACTS), taxpayerMidLevel: { HOU: { on: "2026-07-10", player: "Someone" } } },
         { teams: [a.teamId, b.teamId], players: [{ playerId: a.playerId, from: a.teamId, to: b.teamId }, { playerId: b.playerId, from: b.teamId, to: a.teamId }], date },
         C,
       );
@@ -113,6 +116,35 @@ describe("a team that has used its taxpayer mid-level", () => {
     expect(taxpayerMidLevelUses([sign]).ORL?.on).toBe(SIM_DATE);
     expect(leagueData([min], []).taxpayerMidLevel?.ORL).toBeUndefined();
     expect(leagueData([min], [sign]).taxpayerMidLevel?.ORL).toBeDefined();
+  });
+});
+
+// Art. VII §6(f)(5): "the Team will be deemed to have used the Taxpayer
+// Mid-Level Salary Exception instead of the Non-Taxpayer Mid-Level Salary
+// Exception for all purposes under this Article VII".
+describe("a small contract signed with the full mid-level", () => {
+  const big = BASE_CONTRACTS.filter((c) => c.teamId === "NYK" && !c.deadMoney).sort((a, b) => currentSalary(b) - currentSalary(a))[0]!;
+  const take: Move = { kind: "trade", label: "t", players: [{ playerId: big.playerId, to: "HOU" }] };
+  const back: Move = { kind: "trade", label: "t", players: [{ playerId: big.playerId, to: "NYK" }] };
+
+  it("bars nothing while the team stays under the first apron, and leaves it the rest", () => {
+    expect(FEED_TEAM_STATE.HOU!.midLevelWithinTaxpayer?.player).toBe("Marcus Smart");
+    expect(apronOf("HOU")).toBeLessThan(C.firstApron);
+    expect(taxpayerMidLevelUses().HOU).toBeUndefined();
+    expect(signingBars(bigRelease(), "HOU", C.firstApron - 1)).toEqual([]);
+    const of = (moves: Move[]) => spendingPower(C.salaryCap + 20_000_000, C, { apronSalary: C.salaryCap + 20_000_000, ...exceptionClock(moves, "HOU") }).mechanisms.map((m) => m.id);
+    expect(of([])).toEqual(expect.arrayContaining(["ntmle", "bae"]));
+    // It counts toward the taxpayer amount, and is all of it.
+    expect(of([])).not.toContain("tpmle");
+  });
+
+  it("becomes the taxpayer mid-level once the team goes over, and stays that way", () => {
+    for (const moves of [[take], [take, back]]) {
+      expect(taxpayerMidLevelUses(moves).HOU?.player, `${moves.length} moves`).toBe("Marcus Smart");
+      expect(signingBars(bigRelease(), "HOU", 0, moves)[0]?.rule).toBe("taxpayer-mid-level-bar");
+      expect(consumedFor(moves, "HOU")).toMatchObject({ tpmle: 6_064_000 });
+      expect(consumedFor(moves, "HOU").ntmle).toBeUndefined();
+    }
   });
 });
 

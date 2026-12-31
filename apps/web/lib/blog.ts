@@ -628,6 +628,10 @@ function buyoutPost(): BlogPost {
   const used = m.usedTaxpayer.map((t) => `${teamNickname(t.team)} (${t.player})`).join(", ");
   // Under the line and still barred: the teams the payroll test would pass.
   const caught = m.usedTaxpayer.filter((t) => t.room >= m.minimumCharge);
+  // The teams Shams Charania named on ESPN's "Get Up", Dec 30, 2026, as
+  // "among the leaders to potentially sign Draymond Green" (NBC Sports Bay Area).
+  const suitors = ["HOU", "BOS", "SAS", "PHI", "LAL"].map((t) => m.can.find((x) => x.team === t)).filter((t) => t !== undefined).sort((a, b) => b.offer - a.offer);
+  const rockets = m.can.find((t) => t.team === "HOU");
   const derozan = freeAgentsOf(BASE_CONTRACTS).find((f) => f.playerName === "DeMar DeRozan" && f.terminated);
   const derozanBars = derozan ? TEAM_IDS.flatMap((t) => signingBars(derozan, t, 0)) : [];
   return {
@@ -635,7 +639,7 @@ function buyoutPost(): BlogPost {
     title: "Which teams can sign a player bought out of a big contract?",
     metaTitle: `NBA Buyout Rules ${YEAR}: Which Teams Can Sign Whom`,
     metaDescription: `A player released in season from a contract above ${mle} can't sign with a team over the first apron, or one that used its taxpayer mid-level. All 30 teams today, and Draymond Green's case.`,
-    dek: "The mid-level line, the first apron, and why the Rockets couldn't sign Draymond Green.",
+    dek: "The mid-level line, the first apron, and which of Draymond Green's suitors could pay him more than the minimum.",
     answer: `A player released during the season from a contract paying more than the ${mle} mid-level can sign only with a team that stays under the first apron, ${line}, and hasn't used its taxpayer mid-level this season. As of ${prettyDate(DATA_AS_OF)} that is ${m.can.length} of the 30 teams. Of the rest, ${m.over.length} are over the apron (${names(m.over)})${m.tight.length ? `, ${m.tight.length} are under it by less than a minimum contract (${names(m.tight)})` : ""}, and ${m.usedTaxpayer.length} used the taxpayer mid-level: ${used}.`,
     published: "2026-12-30",
     updated: DATA_AS_OF,
@@ -656,10 +660,37 @@ function buyoutPost(): BlogPost {
             (t) =>
               `That is what stops the ${teamNickname(t.team)}. Their payroll is ${fmtM(t.apron)} against the aprons, ${fmtM(t.room)} under the line. They signed ${t.player} with the taxpayer mid-level, so no player released from a contract above ${mle} can join them this season.`,
           ),
+          ...(caught.length ? [] : [`The ${m.usedTaxpayer.length} teams that have used it this season are over the first apron too. Getting under it wouldn't open this to them.`]),
           "The same sentence takes away the full mid-level, the bi-annual exception, a sign-and-trade for another team's free agent, and taking back more than 100% of outgoing salary plus $250,000 in a trade.",
         ],
         rows: m.usedTaxpayer.map((t) => ({ label: teamMeta(t.team).name, value: `${t.player} · ${fmtM(t.apron)}` })),
       },
+      ...(rockets
+        ? [
+            {
+              heading: "A small mid-level contract isn't always the taxpayer one",
+              body: [
+                "Houston signed Marcus Smart in July for two years at $6,064,000, the taxpayer amount to the dollar, and the deal was reported on July 1 as the taxpayer mid-level. But a team can use that exception only if it finishes over the first apron (Art. VII §6(f)(1)). When the contract was filed on July 10 the Rockets had already traded Dorian Finney-Smith and were under it. They used part of the full mid-level.",
+                'The agreement has a rule for that. If such a team later goes over the first apron, it "will be deemed to have used the Taxpayer Mid-Level Salary Exception instead" and loses the rest of the full one (Art. VII §6(f)(5)). Houston hasn\'t gone over, so it can still sign a player released from a big contract.',
+                "Correction: for part of December 30 this post, and the board, said the Rockets couldn't. That read Smart's contract as the taxpayer mid-level, and it was wrong.",
+              ],
+            },
+          ]
+        : []),
+      ...(green && suitors.length
+        ? [
+            {
+              heading: "What Green's suitors could pay him",
+              body: [
+                `ESPN's Shams Charania said on December 30 that five teams are among the leaders to sign him if he is bought out. ${suitors.length === 5 ? "All five can" : `${suitors.length} of them can`}, and they can't all pay the same.`,
+              ],
+              rows: suitors.map((t) => ({
+                label: teamMeta(t.team).name,
+                value: `${t.offer ? `up to ${fmtM(t.offer)} · ${t.via}` : "Minimum contract"}${t.rosterFull ? " · roster full" : ""}`,
+              })),
+            },
+          ]
+        : []),
       ...(green
         ? [
             {
@@ -671,8 +702,25 @@ function buyoutPost(): BlogPost {
                 "The Wizards couldn't sign him again either. A team that buys a player out waits a year, or until the July 1 after his contract would have ended, whichever is later (Art. VII §7(d)(5)(ii)).",
               ],
             },
+            {
+              heading: "What if a third team lets him go?",
+              body: [
+                "One of the two reasons goes away. The no-return rule names the team that traded him to the team that waived him, and nobody further back. If Washington sent Green on and his next team let him go, the rule would stop the Wizards and not the Warriors.",
+                "Minnesota got a player back that way last season. It traded Mike Conley to Chicago in February, Chicago sent him to Charlotte, Charlotte waived him, and the Timberwolves signed him two weeks after they traded him. The rule applied to the Bulls.",
+                "It wouldn't be enough for Golden State this season. This one stays, whatever its payroll:",
+                ...green.rerouted.warriors,
+              ],
+            },
           ]
         : []),
+      {
+        heading: "How much does a player give back?",
+        body: [
+          "Often what a minimum contract with his next team would pay him for the rest of the season, so signing one leaves him even. When Charlotte bought out Kyle Lowry in February 2024 he gave back $1,138,964 of a $29.7 million salary, which is the ten-year minimum for 62 of the season's 174 days. Philadelphia then paid him more than that, about $2.8 million. Kentavious Caldwell-Pope gave Memphis back $3,876,529 of $21.6 million in July 2026, and that is what Philadelphia then paid him.",
+          "A player with a bigger contract waiting can give back more. Klay Thompson gave Dallas about $9.8 million of $17.5 million in August 2026 and signed for two years and $11.5 million in Miami.",
+          `He can't give back what he has already been paid. The team keeps the rest on its books as dead money.`,
+        ],
+      },
       {
         heading: `Teams that can sign one (${m.can.length})`,
         body: [
@@ -695,16 +743,20 @@ function buyoutPost(): BlogPost {
       ...(green
         ? [
             { q: "Can Draymond Green go back to the Warriors after a buyout?", a: `No. ${green.warriors.join(" ")}` },
-            ...(m.usedTaxpayer.some((t) => t.team === "HOU")
+            ...(rockets
               ? [
                   {
                     q: "Can the Rockets sign Draymond Green?",
-                    a: `No. They are under the first apron, but they signed ${m.usedTaxpayer.find((t) => t.team === "HOU")!.player} with the taxpayer mid-level, and a team that has used it can't sign a player released this season from a contract above ${mle} (Art. VII §2(e)(2)(iii)(B)). They could still trade for him.`,
+                    a: `Yes, if he is bought out${rockets.offer ? `, for up to ${fmtM(rockets.offer)} this season` : ", for a minimum contract"}. They are under the first apron and have part of the full mid-level left. Signing him would cap them at that apron, ${line}, for the rest of the season.`,
                   },
                 ]
               : []),
           ]
         : []),
+      {
+        q: "How much money does a player give back in a buyout?",
+        a: "Often about what a minimum contract with his next team would pay him for the rest of the season. Kyle Lowry gave back $1,138,964 of $29.7 million in February 2024, exactly the minimum for the 62 days left. The two sides can agree on any amount up to what he hasn't earned yet.",
+      },
       {
         q: "Does giving money back in a buyout change which teams can sign him?",
         a: "No. The rule reads the contract as it stood before it was terminated.",

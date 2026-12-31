@@ -158,14 +158,13 @@ describe("feed-derived team state (the LAL report + league sweep)", () => {
       expect(s.hardCap, t).toBe(C.firstApron);
       expect(s.hardCapSource, t).toBeTruthy();
     }
-    // Taxpayer-MLE users are capped at the SECOND apron, not the first (HR on
-    // Smart: "resulting in a second-apron hard cap"; Gozlan on Kennard: TP-MLE
-    // unless PHX ducked the first apron, which it never did; Marks on Melton:
-    // "The tax ML is designated to De'Anthony Melton"). All three spent the
+    // Taxpayer-MLE users are capped at the SECOND apron, not the first (Gozlan
+    // on Kennard: TP-MLE unless PHX ducked the first apron, which it never did;
+    // Marks on Melton: "The tax ML is designated to De'Anthony Melton"). Both
+    // finished over the first apron, as Art. VII §6(f)(1) asks, and spent the
     // exception in full — GSW was carried at a partial $5,477,000 while Melton's
     // terms were still reported rather than signed.
     for (const [t, consumed] of [
-      ["HOU", C.taxpayerMLE],
       ["PHX", C.taxpayerMLE],
       ["GSW", C.taxpayerMLE],
     ] as const) {
@@ -174,6 +173,13 @@ describe("feed-derived team state (the LAL report + league sweep)", () => {
       expect(s.consumed.tpmle, t).toBe(consumed);
       expect(s.hardCapSource, t).toContain("Taxpayer MLE");
     }
+    // Houston ducked it: Finney-Smith left on Jul 6 and Smart's contract was
+    // filed on Jul 10, with the Rockets at about $198.1M. That is $6,064,000 of
+    // the full mid-level, still capped at the second apron (§6(f)(5)).
+    const hou = feedStateOf("HOU");
+    expect(hou.hardCap).toBe(C.secondApron);
+    expect(hou.consumed).toEqual({ ntmle: C.taxpayerMLE });
+    expect(hou.hardCapSource).toContain("Marcus Smart");
   });
 
   // Jul 9 2026 audit: /team/IND showed $222.1M committed (a second-apron badge)
@@ -398,7 +404,7 @@ describe("feed-derived team state (the LAL report + league sweep)", () => {
       expect(bookedSalary("IND")).toBeLessThan(C.firstApron);
     });
 
-    it("PHX + HOU: taxpayer-MLE deals booked at exactly the exception (y1 $6,064,000)", () => {
+    it("PHX + HOU: deals at the taxpayer amount booked at exactly the exception (y1 $6,064,000)", () => {
       for (const [name, team] of [["Luke Kennard", "PHX"], ["Marcus Smart", "HOU"]] as const) {
         const c = BASE_CONTRACTS.find((x) => x.playerName === name)!;
         expect(c.teamId, name).toBe(team);

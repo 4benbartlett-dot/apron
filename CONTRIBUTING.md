@@ -34,7 +34,7 @@ needs a new state, add it to the type; do not add a boolean beside it.
 | League year | `LeaguePhase` | `packages/cba-engine/src/constants/calendar.ts` | offseason → camp → pre_dec15 → dec15_to_deadline → post_deadline → postseason | No. A function of the date. |
 | Trade timing | `TradeTiming` | same file, `tradeTimingOn` | offseason, pre_dec15, dec15_to_deadline, post_deadline | No. Derived from a trade's `date`. |
 | Session source | `SessionSource` | `apps/web/lib/store.ts` | unhydrated → own or shared; shared → forked; shared or forked → own | The moves are (`MOVES_KEY`, `MOVES_BACKUP_KEY`). |
-| Board overlay | `Overlay` | `apps/web/components/OffseasonSim.tsx` | none, shortcuts, share, finder, recap, sign, extend, waive | No. |
+| Board overlay | `Overlay` | `apps/web/components/OffseasonSim.tsx` | none, shortcuts, share, finder, recap, sign, extend, waive, released | No. |
 | Trade day | `TradeDay` | `apps/web/lib/trade-share.ts` | today, deadline | In a share link (`d` in the `?t=` token). |
 | A session move | `Move` (by `kind`) | `apps/web/lib/league.ts` | trade, sign, sign_trade, renounce, extend, waive | Yes: localStorage and `?gm=` links. |
 | Home headline | `HomeSeason` | `apps/web/lib/phase.ts` | offseason, trade_season, stretch_run, draft | No. Derived from `LeaguePhase`. |
@@ -115,7 +115,19 @@ Rules that follow from them:
   protected and unearned (Art. VII §7(d)(5)(i)), never off a trade bonus already
   paid. The team can't sign him again until the later of a year from that day
   and the July 1 after the contract's last season (§7(d)(5)(ii)); after a plain
-  waiver it can.
+  waiver it can. The sheet opens on `usualGiveBack`, what a minimum with his
+  next team would pay him from the day he clears waivers. That is the reported
+  norm, and to the dollar what Kyle Lowry (Feb 2024) and Caldwell-Pope (Jul
+  2026) gave back. With more than one season owed there is no norm, and the
+  sheet doesn't claim one.
+- **After a buyout the board says who can sign him** (`ReleasedDrawer`, the
+  overlay's `released`). `signingMarket` (`apps/web/lib/buyout.ts`) is the one
+  list of thirty teams, for the board's sheet and for the buyout post. He signs
+  from the day he clears waivers (`signableFrom`), and a sign move keeps that
+  day (`on`), because a minimum is paid by the day.
+- **§8(h) names one team**: the one that traded him to the team that let him go,
+  and nobody further back. Mike Conley went from Minnesota to Chicago to
+  Charlotte in February 2026, was waived, and signed with Minnesota again.
 - **The trade finder looks as far as the board will let you go.** It tries one
   sum first, then up to three more players from the seller's whole roster, then
   the exceptions the board would use. It holds both teams to a standing hard
@@ -152,10 +164,22 @@ Rules that follow from them:
   it and since when (`taxpayerMidLevelUses`), from `taxpayerMidLevel` in
   `feed-team-state.json` and the session's own signings, so pass the moves.
   When a team uses one, file `consumedTpmle` and `taxpayerMidLevel` together;
-  the schema asks for both. Four teams had by Dec 30, 2026, and Houston was
-  under the first apron: of the 2,371 one-for-one trades that read legal for
-  the four, it blocked 677, 643 of them Houston's, and made none legal. Row C
-  is not enforced on the board; sign-and-trades are over until July.
+  the schema asks for both. Three teams had by Dec 30, 2026: Golden State,
+  Minnesota and Phoenix. Row C is not enforced on the board; sign-and-trades
+  are over until July.
+- **A contract at the taxpayer amount can be the full mid-level.** A team uses
+  the taxpayer one only if it finishes over the first apron (Art. VII
+  §6(f)(1)). Under it, two seasons or fewer at no more than that amount is part
+  of the full mid-level, and turns into the taxpayer one only if the team goes
+  over later (§6(f)(5)). File those as `consumedNtmle` with
+  `midLevelWithinTaxpayer`, with the second apron as the hard cap;
+  `taxpayerMidLevelUses` watches the session for the team going over. Check the
+  payroll on the day the contract was filed, not the day it was reported.
+  Marcus Smart's was reported on Jul 1, 2026 as the taxpayer mid-level and
+  filed on Jul 10, after Houston had traded Finney-Smith. For part of Dec 30
+  the board read it as the taxpayer one: it said the Rockets couldn't sign
+  Draymond Green after a buyout and blocked 643 of their one-for-one trades.
+  All of that was wrong.
 - **The taxpayer mid-level needs the team to finish over the first apron**
   (Art. VII §6(f)(1)), so a team capped there has none. `mechanismReach`
   (`league.ts`) is what a team could pay with any one mechanism; every list of
@@ -215,6 +239,9 @@ Each is a place to be careful, and a candidate for the same treatment:
   second apron** by what it takes back for him (row J). The board's
   sign-and-trade caps the sender only by row E. It can't come up in season:
   sign-and-trades are over until July.
+- **A small mid-level signing made on the board caps the team at the first
+  apron.** Under §6(f)(5) it could still go over and be treated as the taxpayer
+  one. Only a contract in the feed (`midLevelWithinTaxpayer`) works that way.
 - **The row-E trigger is derived three ways** (engine, session replay, docket).
 - **A signing is not re-judged by `auditLedger`** beyond the hard cap and the
   roster limit: which exception paid for it is the drawer's choice, and the

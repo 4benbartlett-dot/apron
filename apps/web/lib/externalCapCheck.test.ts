@@ -418,7 +418,6 @@ const HARD_CAP_EXPLAINED: Record<string, string> = {
 type PageExc = { type: string; original: number; available: number };
 const usedOf = (ex: PageExc[], re: RegExp) => ex.filter((e) => re.test(e.type)).reduce((s, e) => s + (e.original - e.available), 0);
 const EXCEPTION_EXPLAINED: Record<string, string> = {
-  HOU: "Spotrac files Marcus Smart's $6,064,000 under the non-taxpayer mid-level; it is the taxpayer mid-level to the dollar, and Houston's second-apron hard cap (which both sides show) is the taxpayer one's.",
   GSW: "Golden State's taxpayer mid-level use (both sides show the second-apron cap it triggers) has no row on Spotrac's table.",
   MIN: "Kuminga's $6,064,000 is the taxpayer mid-level (ESPN, Hoops Rumors); Spotrac's table shows it unused while showing the second-apron cap it triggered.",
   LAL: "Spotrac's room exception is $9,369,000; the CBA figure for 2026-27 is $9,366,000, which is what Sexton's first year equals.",

@@ -19,6 +19,7 @@ type Rec = Record<string, unknown>;
 
 const isObj = (x: unknown): x is Rec => typeof x === "object" && x !== null && !Array.isArray(x);
 const isStr = (x: unknown): x is string => typeof x === "string" && x.length > 0 && x.length <= 200;
+const isDay = (x: unknown): x is string => isStr(x) && /^\d{4}-\d\d-\d\d$/.test(x);
 const isTeam = (x: unknown): x is string => typeof x === "string" && TEAMS.has(x);
 const isMoney = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 500_000_000;
 const isYears = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x >= 1 && x <= 6;
@@ -71,7 +72,8 @@ function isMove(m: unknown): m is Move {
       return (
         isStr(m.playerId) && isStr(m.playerName) && isTeam(m.teamId) && isMoney(m.salary) &&
         opt(m.years, isYears) && optStr(m.mechanism) && optBool(m.restricted) && optStr(m.restrictionText) &&
-        opt(m.matchedSheetFrom, isTeam) && optBool(m.rowD)
+        opt(m.matchedSheetFrom, isTeam) && optBool(m.rowD) &&
+        opt(m.on, isDay)
       );
     case "sign_trade":
       return (

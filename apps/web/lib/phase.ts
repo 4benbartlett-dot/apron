@@ -81,7 +81,7 @@ export function homeHeadline(asOf: string = DATA_AS_OF): { lead: string; emph: s
           days === 0
             ? "The trade deadline is today, at 3 p.m. ET."
             : `${days} day${days === 1 ? "" : "s"} to the ${md(CAL.tradeDeadline)} trade deadline. Switch the board to the deadline to see who's tradeable by then.`,
-        intro: "Put teams on the board, then trade, sign, and waive. Each move builds on the last from today's rosters, cites the rule when one blocks it, and reruns the playoff odds.",
+        intro: "Put teams on the board, then trade, sign, waive or buy out. Each move builds on the last from today's rosters, cites the rule when one blocks it, and reruns the playoff odds.",
       };
     }
     case "stretch_run":

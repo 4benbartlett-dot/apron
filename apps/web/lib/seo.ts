@@ -638,7 +638,7 @@ export function teamSeo(id: string): TeamSeo {
           ? `Not the full one. The ${nickname} signed ${usedTaxpayer.player ?? "a player"} with the taxpayer MLE on ${shortDate(usedTaxpayer.on)}, and a team that has used it can't use the full MLE or the bi-annual that season (Art. VII §2(e)(2)(iii)(B)).`
         : mle
           ? capLine(mle) >= C.minimumSalaries[0]!
-            ? `Yes — ${fmtM(capLine(mle))} of the non-taxpayer MLE fits under their ceiling${capped ? ` (hard-capped by ${feed.hardCapSource})` : ", though using it hard-caps them at the first apron"}.`
+            ? `Yes — ${fmtM(capLine(mle))} of the non-taxpayer MLE fits under their ceiling${feed.hardCap <= C.firstApron ? ` (hard-capped by ${feed.hardCapSource})` : ", though using it hard-caps them at the first apron"}.`
             : `On paper. The ${fmtFull(capLine(mle))} they have left of it${capped ? ` under their hard cap (${fmtM(feed.hardCap)}, from ${feed.hardCapSource ?? "their July moves"})` : ""} is less than a minimum contract.`
           : `Not the full one — at ${fmtM(committed)} in salary they're limited to ${overFirst ? "the taxpayer MLE at most" : "whatever portion survives their apron position"}.`,
     },
