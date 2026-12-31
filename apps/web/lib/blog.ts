@@ -1,4 +1,4 @@
-import { shortDate, type ApronTier } from "@apron/cba-engine";
+import { shortDate, teamSalary, type ApronTier } from "@apron/cba-engine";
 import { CAP_PROJECTION, DATA_AS_OF, scaledToCap } from "@apron/data";
 import {
   BASE_CONTRACTS,
@@ -8,6 +8,7 @@ import {
   YEAR,
   byNickname,
   feedStateOf,
+  leagueData,
   teamMeta,
   teamNickname,
   tpeLedger,
@@ -632,6 +633,13 @@ function buyoutPost(): BlogPost {
   // "among the leaders to potentially sign Draymond Green" (NBC Sports Bay Area).
   const suitors = ["HOU", "BOS", "SAS", "PHI", "LAL"].map((t) => m.can.find((x) => x.team === t)).filter((t) => t !== undefined).sort((a, b) => b.offer - a.offer);
   const rockets = m.can.find((t) => t.team === "HOU");
+  // Before any credit for a suspension, which comes off the tax and not the
+  // payroll: Houston has one of $62,731. So nothing here is to the dollar.
+  const taxRoom = (team: string) => C.luxuryTaxLine - teamSalary(leagueData(BASE_CONTRACTS), team, YEAR);
+  const underTax = suitors.filter((t) => taxRoom(t.team) > 0);
+  const nearTax = (n: number) => (n < 100_000 ? "less than $100,000" : `about ${fmtM(n)}`);
+  const minimumFits = underTax.filter((t) => taxRoom(t.team) >= m.minimumCharge);
+  const minimumCrosses = underTax.filter((t) => taxRoom(t.team) < m.minimumCharge);
   const derozan = freeAgentsOf(BASE_CONTRACTS).find((f) => f.playerName === "DeMar DeRozan" && f.terminated);
   const derozanBars = derozan ? TEAM_IDS.flatMap((t) => signingBars(derozan, t, 0)) : [];
   return {
@@ -683,10 +691,15 @@ function buyoutPost(): BlogPost {
               heading: "What Green's suitors could pay him",
               body: [
                 `ESPN's Shams Charania said on December 30 that five teams are among the leaders to sign him if he is bought out. ${suitors.length === 5 ? "All five can" : `${suitors.length} of them can`}, and they can't all pay the same.`,
+                ...(underTax.length
+                  ? [
+                      `The luxury tax is a separate line, ${fmtM(C.luxuryTaxLine)}. It is a cost and not a bar. A minimum contract for him would add ${fmtM(m.minimumCharge)} to a payroll.${minimumFits.length ? ` ${minimumFits.map((t) => `the ${teamNickname(t.team)} would have ${nearTax(taxRoom(t.team) - m.minimumCharge)} left under it`).join(" and ").replace(/^t/, "T")}${minimumFits.some((t) => t.offer) ? ". Using the full bi-annual would put either one over" : ""}.` : ""}${minimumCrosses.length ? ` ${minimumCrosses.map((t) => `The ${teamNickname(t.team)} are ${nearTax(taxRoom(t.team))} under it today, so any signing takes them over`).join(". ")}.` : ""}`,
+                    ]
+                  : []),
               ],
               rows: suitors.map((t) => ({
                 label: teamMeta(t.team).name,
-                value: `${t.offer ? `up to ${fmtM(t.offer)} · ${t.via}` : "Minimum contract"}${t.rosterFull ? " · roster full" : ""}`,
+                value: `${t.offer ? `up to ${fmtM(t.offer)} · ${t.via}` : "Minimum contract"} · ${taxRoom(t.team) >= 0 && taxRoom(t.team) < 100_000 ? "less than $0.1M" : fmtM(Math.abs(taxRoom(t.team)))} ${taxRoom(t.team) >= 0 ? "under" : "over"} the tax${t.rosterFull ? " · roster full" : ""}`,
               })),
             },
           ]
