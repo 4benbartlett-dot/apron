@@ -57,10 +57,11 @@
     "halibty01": {
       "name": "Tyrese Haliburton",
       "injury": "Leg",
-      "back": "2027-01-22",
-      "filed": "2026-12-29",
-      "source": "The Athletic via Hoops Rumors, Dec 29, 2026",
-      "why": "Re-aggravated his left hamstring strain. Re-evaluated around Jan 8, and reported likely to be out well past it: two weeks on from that day."
+      "back": "2027-02-10",
+      "filed": "2026-12-30",
+      "source": "The Athletic via Hoops Rumors, Dec 29, 2026; ClutchPoints (Brett Siegel) via Yahoo Sports, Dec 30, 2026",
+      "why": "Re-aggravated his left hamstring strain. Re-evaluated around Jan 8 and likely to be out well past it (The Athletic); a source of Siegel's does not expect him before the All-Star break, which starts Feb 19. The second is one unnamed source, so this is the last week before the break and not after it.",
+      "url": "https://sports.yahoo.com/nba/articles/pacers-rumors-tyrese-haliburton-may-001921223.html"
     },
     "porzikr01": {
       "name": "Kristaps Porziņģis",
@@ -83,11 +84,11 @@
     "butleji01": {
       "name": "Jimmy Butler",
       "injury": "Knee",
-      "back": "2027-02-10",
+      "back": "2027-01-22",
       "filed": "2026-12-30",
-      "source": "Warriors, Dec 30, 2026, via Yahoo Sports",
-      "url": "https://sports.yahoo.com/nba/articles/steve-kerr-shares-jimmy-butler-100000911.html",
-      "why": "Tore his right ACL in January. The team is confident he is back before the trade deadline, which is Feb 11: the day before it."
+      "source": "The Ringer (Logan Murdock) via Heavy, Dec 30, 2026; ESPN (Brian Windhorst) via Heavy, Dec 29, 2026",
+      "url": "https://heavy.com/sports/nba/golden-state-warriors/warriors-update-jimmy-butler-return-date/",
+      "why": "Tore his right ACL on Jan 19. The Warriors expect him in mid-to-late January (Murdock); Windhorst says around the middle of it, Sam Amick late in it, and twelve months is Jan 19. Between those. This was Feb 10 for part of Dec 30, from a report that the team was confident he would be back before the trade deadline: that is the latest day, not the likely one."
     },
     "moodymo01": {
       "name": "Moses Moody",
@@ -125,11 +126,11 @@
     "banchpa01": {
       "name": "Paolo Banchero",
       "injury": "Ankle",
-      "back": "2027-01-03",
-      "filed": "2026-12-20",
-      "source": "Heavy, Dec 20, 2026; Orlando Sentinel (Jason Beede) via Hoops Rumors, Dec 23, 2026",
-      "url": "https://sports.yahoo.com/nba/articles/magic-star-paolo-banchero-drops-204504857.html",
-      "why": "High ankle sprain in the second game of the season. Nearing a return, and on Dec 20 wanted a week or two of live work first; the upper end."
+      "back": "2027-01-09",
+      "filed": "2026-12-28",
+      "source": "Orlando Magic Daily, Dec 28, 2026; Orlando Sentinel (Jason Beede) via Hoops Rumors, Dec 23, 2026",
+      "url": "https://orlandomagicdaily.com/orlando-magic-injury-update-how-close-paolo-banchero-return-12282026",
+      "why": "High ankle sprain in the second game of the season. In parts of practice by Dec 26 and still building up, with no timetable from the team; he wanted a week or two of live work first. Two weeks from that day."
     },
     "wagnefr01": {
       "name": "Franz Wagner",
@@ -143,11 +144,11 @@
     "knuepko01": {
       "name": "Kon Knueppel",
       "injury": "Hamstring",
-      "back": "2026-12-20",
-      "filed": "2026-12-14",
-      "source": "Jake Fischer (The Stein Line) via Hoops Rumors, Dec 12, 2026",
-      "url": "https://www.hoopsrumors.com/2026/12/fischers-latest-pelicans-sabonis-reid-knueppel-sharpe.html",
-      "why": "A return as early as the following week was possible. That week went by and he is still out with no timetable."
+      "back": "2027-01-05",
+      "filed": "2026-12-29",
+      "source": "Hornets, Dec 29, 2026; ClutchPoints (Brett Siegel) via Yahoo Sports",
+      "url": "https://sports.yahoo.com/nba/articles/kon-knueppel-return-injury-horizon-232104154.html",
+      "why": "In contact and group work with the team, and nearing a return, with no date given: a week on from that day."
     },
     "tysonja01": {
       "name": "Jaylon Tyson",
@@ -173,6 +174,15 @@
       "filed": "2026-12-29",
       "source": "Grizzlies, Dec 29, 2026, via Hoops Rumors",
       "why": "High-grade hamstring injury in a G League game on Dec 9, and surgery to come. The team gives a timeline once it is done."
+    },
+    "holmgch01": {
+      "name": "Chet Holmgren",
+      "injury": "Knee",
+      "back": "2027-01-08",
+      "filed": "2026-12-29",
+      "source": "Thunder, Oct 30, 2026; The Oklahoman (Justin Martinez), Dec 25, 2026; Heavy, Dec 29, 2026",
+      "url": "https://sports.yahoo.com/nba/articles/chet-holmgren-injury-okc-thunder-003644313.html",
+      "why": "A small patellar tendon tear, no surgery, back in eight to ten weeks from Oct 30: Dec 25 to Jan 8. He practiced on Dec 8 and is expected early in January. The end of the team's own window."
     }
   }
 }

@@ -103,11 +103,12 @@
       "onset": "Sun, Nov 8, 2026",
       "desc": "Out (Hamstring) - Knueppel is now practicing with the Hornets after progressing from individual activities, as per Nick Carboni of WCNC Charlotte.",
       "type": "Hamstring",
-      "gamesOut": 9,
+      "gamesOut": 3,
       "gamesLeft": 50,
-      "status": "out (weeks)",
-      "basis": "date passed",
-      "back": "2027-01-16"
+      "status": "day-to-day",
+      "basis": "reported",
+      "until": "2027-01-05",
+      "back": "2027-01-05"
     },
     "whiteco01": {
       "name": "Coby White",
@@ -339,12 +340,12 @@
       "onset": "Tue, Jan 20, 2026",
       "desc": "Out (Knee) - The Warriors said on Friday (Oct. 16) that Butler could return sometime between January and February as he continues recovering from a torn right ACL, per Anthony Slater of ESPN.",
       "type": "Torn ACL",
-      "gamesOut": 21,
+      "gamesOut": 11,
       "gamesLeft": 49,
       "status": "out (weeks)",
       "basis": "reported",
-      "until": "2027-02-10",
-      "back": "2027-02-10"
+      "until": "2027-01-22",
+      "back": "2027-01-22"
     },
     "curryst01": {
       "name": "Stephen Curry",
@@ -403,12 +404,12 @@
       "onset": "Thu, Dec 17, 2026",
       "desc": "Out (Leg) - Haliburton will miss extended time after re-aggravating his left hamstring strain, per Shams Charania of ESPN.",
       "type": "Leg",
-      "gamesOut": 12,
+      "gamesOut": 20,
       "gamesLeft": 49,
       "status": "out (weeks)",
       "basis": "reported",
-      "until": "2027-01-22",
-      "back": "2027-01-22"
+      "until": "2027-02-10",
+      "back": "2027-02-10"
     },
     "jacksqu01": {
       "name": "Quenton Jackson",
@@ -744,12 +745,12 @@
       "onset": "Thu, Oct 29, 2026",
       "desc": "Out (Knee) - The Thunder said that Holmgren underwent a biological treatment on Friday (Oct. 30) to address a small patellar tendon tear and will miss at least 8-10 weeks, per Nick Crain of Slam.",
       "type": "Knee",
-      "gamesOut": 7,
+      "gamesOut": 5,
       "gamesLeft": 49,
       "status": "out (weeks)",
-      "basis": "stated timeline",
-      "until": "2027-01-07",
-      "back": "2027-01-15"
+      "basis": "reported",
+      "until": "2027-01-08",
+      "back": "2027-01-10"
     },
     "mitchaj01": {
       "name": "Ajay Mitchell",
@@ -823,12 +824,12 @@
       "onset": "Sat, Oct 24, 2026",
       "desc": "Out (Ankle) - Banchero has been ruled out for Monday's (Dec. 21) contest against the Kings as he continues to deal with an ankle injury. His return timeline remains uncertain.",
       "type": "Ankle",
-      "gamesOut": 2,
+      "gamesOut": 6,
       "gamesLeft": 50,
-      "status": "day-to-day",
+      "status": "out (weeks)",
       "basis": "reported",
-      "until": "2027-01-03",
-      "back": "2027-01-03"
+      "until": "2027-01-09",
+      "back": "2027-01-10"
     },
     "bitadgo01": {
       "name": "Goga Bitadze",
