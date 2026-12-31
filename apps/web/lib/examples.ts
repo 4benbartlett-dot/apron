@@ -1,5 +1,6 @@
 import { salaryForYear, validateTrade } from "@apron/cba-engine";
-import { BASE_CONTRACTS, C, SIM_DATE, TRADE_DEADLINE, YEAR, freeAgentsOf, holdsByTeam, leagueData, teamMeta } from "./league";
+import { BASE_CONTRACTS, C, SIM_DATE, TRADE_DEADLINE, YEAR, freeAgentsOf, holdsByTeam, leagueData, taxpayerMidLevelUses, teamMeta } from "./league";
+import { provisionForCheck } from "./provisions";
 import { encodeTradeParam, summarizeTrade } from "./trade-share";
 
 /*
@@ -105,11 +106,12 @@ export function ruleExamples(): Map<string, RuleExample> {
 
   // Blocked by `ruleId` alone, and the board would say so in the same words.
   let budget = 6000;
-  const only = (ruleId: string, legs: Leg[], label: string): RuleExample | null => {
+  const only = (ruleId: string, legs: Leg[], label: string, provisionId?: string): RuleExample | null => {
     if (budget-- <= 0) return null;
     const pair = [...new Set(legs.flatMap((l) => [l.from, l.to]))];
     const v = validateTrade(data, { teams: pair, players: legs, capHolds, date: SIM_DATE }, C);
     if (v.legal || !v.violations.length || v.violations.some((x) => x.ruleId !== ruleId)) return null;
+    if (provisionId && provisionForCheck(v.violations[0]!)?.id !== provisionId) return null;
     const token = encodeTradeParam(pair, legs);
     const s = summarizeTrade(token);
     if (!s || s.legal || s.reason !== v.violations[0]!.reason) return null;
@@ -144,6 +146,23 @@ export function ruleExamples(): Map<string, RuleExample> {
           if (ex) {
             ruleCache.set("hard-cap", ex);
             break capped;
+          }
+        }
+      }
+    }
+  }
+
+  // The taxpayer mid-level: a trade another team under the apron could make.
+  barred: for (const x of Object.keys(taxpayerMidLevelUses()).sort()) {
+    for (const a of byTeam.get(x) ?? []) {
+      for (const y of teams) {
+        if (y === x) continue;
+        for (const b of byTeam.get(y)!) {
+          if (salary(b) < salary(a) * 1.05 || salary(b) > salary(a) * 1.2) continue;
+          const ex = only("salary_matching", [{ playerId: a.playerId, from: x, to: y }, { playerId: b.playerId, from: y, to: x }], `${who(a)} for ${who(b)}`, "taxpayer-mid-level-bar");
+          if (ex) {
+            ruleCache.set("taxpayer-mid-level-bar", ex);
+            break barred;
           }
         }
       }

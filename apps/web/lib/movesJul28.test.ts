@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   validateTrade,
   validateSigning,
+  apronTeamSalary,
   classifyTier,
   teamSalary as engTeamSalary,
   type Contract,
@@ -327,7 +328,10 @@ describe("the wave's reported apron consequences hold on our sheet", () => {
   // position until then. Signed salary is still over the first apron, and the
   // same holds no longer reach the second.
   it("DEN matched Spencer Jones' offer sheet into the second apron, and traded out of it on Dec 16", () => {
-    const s = sal("DEN");
+    // On apron salary, which is what the aprons are measured on. Signed salary
+    // alone fell under the first apron on Dec 28, when DeRozan's buyout took
+    // $845,340 off; Cameron Johnson's $3.9 million of unlikely bonuses counts.
+    const s = apronTeamSalary(leagueData(BASE_CONTRACTS), "DEN", C);
     const holds = freeAgentsOf(BASE_CONTRACTS)
       .filter((f) => f.priorTeam === "DEN")
       .reduce((a, f) => a + f.hold, 0);

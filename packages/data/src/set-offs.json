@@ -32,20 +32,14 @@
       "terminatedIn": "2026-27",
       "yearsOfServiceAtTermination": 6,
       "why": "Milwaukee waived him Oct 19, 2026 with $5,390,700 guaranteed and no buyout (Hoops Rumors, Nov 25: \"His guaranteed $5.4MM salary remained on Milwaukee's cap after he cleared waivers\"). Orlando signed him Nov 25 for $2,431,769 this season. Less the 2026-27 one-year minimum of $2,185,116, halved: $123,327. The Orlando deal is not guaranteed until Jan 10; if he is waived first he earns less and this entry has to be redone."
-    },
-    {
-      "player": "DeMar DeRozan",
-      "firstTeam": "SAC",
-      "subsequentTeam": "DEN",
-      "season": "2026-27",
-      "earned": 3876529,
-      "terminatedIn": "2026-27",
-      "yearsOfServiceAtTermination": 17,
-      "stretchedOver": 3,
-      "why": "Sacramento waived him Jul 6, 2026 with $10 million of $25.74 million guaranteed, no buyout, and stretched it over three seasons at $3,333,333. Denver signed him Sep 8 to a one-year minimum, which pays his own scale, $3,876,529 (the feed's \"1 year $3.88 million\"), though it counts $2,449,421 on Denver's cap. Less $2,185,116, halved: $845,707, or $281,902 off each stretched season."
     }
   ],
   "notApplied": [
+    {
+      "player": "DeMar DeRozan",
+      "firstTeam": "SAC",
+      "why": "Sacramento waived him Jul 6, 2026 with $10 million guaranteed and no buyout, so it has the right. But Denver paid him $1,604,081 before his Dec 28 buyout, less than the $2,185,116 one-year minimum that Step 2 takes off (Art. XXVII §1(a)), so nothing is left to set off. Until then the entry had his whole $3,876,529 and $845,707 coming off. If he signs somewhere else this season, that pay is added to Denver's and this has to be worked out again."
+    },
     {
       "player": "Bradley Beal",
       "firstTeam": "PHX",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { TRANSACTIONS, LEAGUE_RULINGS } from "@apron/data";
+import { PENDING_TRADES, TRANSACTIONS, LEAGUE_RULINGS } from "@apron/data";
 import { feedIso } from "@/lib/feedDate";
 import { useMoves, PICK_YEARS } from "@/lib/store";
 import { BASE_CONTRACTS, TEAM_IDS, applyMove, teamMeta, type Move } from "@/lib/league";
@@ -206,6 +206,24 @@ export default function TransactionsPage() {
             ))}
         </div>
       </div>
+
+      {PENDING_TRADES.map((p) => (
+        <section key={p.id} className="panel mb-4 px-4 py-3" style={{ borderLeft: "3px solid var(--accent-ink)" }}>
+          <h2 className="text-sm font-bold">
+            Agreed {feedDate(p.agreed)}, not official: {p.teams.map((t) => teamMeta(t).name).join(" and ")}
+          </h2>
+          <ul className="mt-1 space-y-0.5 text-sm text-[var(--text)]/85">
+            {p.rows.map((r) => (
+              <li key={r.player}>
+                <span className="font-semibold">{r.player}</span>: {r.detail}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1.5 text-sm text-[var(--muted)]">
+            {p.status} Until the league approves it, the payrolls and rosters here are as they were.
+          </p>
+        </section>
+      ))}
 
       {mine.length > 0 && (
         <div className="panel mb-4 divide-y divide-[var(--border)]/50" style={{ borderLeft: "3px solid var(--accent)" }}>

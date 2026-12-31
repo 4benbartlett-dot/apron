@@ -2,11 +2,67 @@
   "source": "Spotrac (via Firecrawl)",
   "transactions": [
     {
+      "player": "Trendon Watford",
+      "pos": "PF",
+      "date": "Dec 30, 2026",
+      "type": "Other",
+      "detail": "New Orleans Pelicans (NOP) fully guaranteed $2.85 million for 2026-27"
+    },
+    {
+      "player": "Goga Bitadze",
+      "pos": "C",
+      "date": "Dec 29, 2026",
+      "type": "Other",
+      "detail": "Orlando Magic (ORL) granted $3,804,348 Disabled Player Exception due to season-ending pectoral injury"
+    },
+    {
+      "player": "Moses Moody",
+      "pos": "SG",
+      "date": "Dec 29, 2026",
+      "type": "Trade",
+      "detail": "Traded to Washington (WAS) from Golden State (GSW) with Draymond Green, Kristaps Porzingis and a 2032 1st round pick for Anthony Davis"
+    },
+    {
+      "player": "Kristaps Porzingis",
+      "pos": "C",
+      "date": "Dec 29, 2026",
+      "type": "Trade",
+      "detail": "Traded to Washington (WAS) from Golden State (GSW) with Draymond Green, Moses Moody and a 2032 1st round pick for Anthony Davis"
+    },
+    {
+      "player": "Draymond Green",
+      "pos": "PF",
+      "date": "Dec 29, 2026",
+      "type": "Trade",
+      "detail": "Traded to Washington (WAS) from Golden State (GSW) with Kristaps Porzingis, Moses Moody and a 2032 1st round pick for Anthony Davis"
+    },
+    {
+      "player": "Anthony Davis",
+      "pos": "PF",
+      "date": "Dec 29, 2026",
+      "type": "Trade",
+      "detail": "Traded to Golden State (GSW) from Washington (WAS) for Draymond Green, Kristaps Porzingis, Moses Moody and a 2032 1st round pick"
+    },
+    {
+      "player": "DeMar DeRozan",
+      "pos": "SF",
+      "date": "Dec 28, 2026",
+      "type": "Release",
+      "detail": "Waived by Denver Nuggets (DEN) via Buyout - leaves behind $1.604081 million in dead cap"
+    },
+    {
       "player": "Kobe Bufkin",
       "pos": "PG",
       "date": "Dec 26, 2026",
       "type": "Release",
       "detail": "Waived by Utah Jazz (UTA)"
+    },
+    {
+      "player": "Chucky Hepburn",
+      "pos": "G",
+      "date": "Dec 26, 2026",
+      "type": "Signing",
+      "detail": "Signed a Two-Way contract with Utah Jazz (UTA)"
     },
     {
       "player": "Gary Trent Jr.",

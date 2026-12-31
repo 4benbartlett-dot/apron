@@ -11,6 +11,7 @@ import {
   apronTeamSalary,
 } from "@apron/cba-engine";
 import {
+  PENDING_TRADES,
   TRANSACTIONS,
   LEAGUE_RULINGS,
   PICK_RIGHTS,
@@ -21,6 +22,7 @@ import {
   getLeagueData,
   SPOTRAC_CAP_HITS_2026,
   transactionIso,
+  type PendingTrade,
   type Transaction,
   type LeagueRuling,
   type RulingPenalty,
@@ -30,6 +32,7 @@ import { maxSalaryTier, veteranExtensionMax, poisonPillValues } from "@apron/cba
 import {
   BASE_CONTRACTS,
   C,
+  applyMove,
   YEAR,
   currentSalary,
   leagueData,
@@ -93,6 +96,9 @@ export interface NewsMove {
   subhead: string;
   teams: string[];
   legal: boolean;
+  /** Present while a trade is agreed and the league has not approved it: what
+   * it is waiting on. Nobody in it has moved on the sheet. */
+  agreed?: { status: string; sources: { outlet: string; url: string }[] };
   /** Present on trades: the same docket the board and share card render. */
   docket?: DocketTeam[];
   /** Present on signings. */
@@ -320,7 +326,14 @@ export function buildTradeCard(rows: readonly Transaction[], iso: string): NewsM
   return buildTrade(rows, iso);
 }
 
-function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null {
+/** The card for a trade that is agreed and not official. It is judged on
+ * today's sheet, which still has everyone on his old team. */
+export function buildPendingCard(p: PendingTrade): NewsMove | null {
+  const card = buildTrade(p.rows, p.agreed, true);
+  return card && { ...card, id: `agreed-${p.id}`, agreed: { status: p.status, sources: p.sources } };
+}
+
+function buildTrade(rows: readonly Transaction[], iso: string, agreedOnly = false): NewsMove | null {
   // Each row's own prefix names the player and both ends of his leg; the
   // clause ledger (multi-team rows only) carries the picks and cash.
   // Every row repeats the same ledger, so the union has to be deduped or a
@@ -358,8 +371,8 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
 
   const teams = [...new Set([...movesByPlayer.values()].flatMap((mv) => [mv.from, mv.to]))].sort();
   if (!teams.length) return null;
-  let pre = rewind(BASE_CONTRACTS, dayBefore(iso), teams);
-  const post = rewind(BASE_CONTRACTS, iso, teams);
+  let pre = agreedOnly ? BASE_CONTRACTS : rewind(BASE_CONTRACTS, dayBefore(iso), teams);
+  let post = agreedOnly ? BASE_CONTRACTS : rewind(BASE_CONTRACTS, iso, teams);
 
   // Resolve each player on the sheet AS OF the deal, not today's. A player
   // waived a day later is a dead-money charge on today's sheet with no live
@@ -376,6 +389,7 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
     players.push({ playerId: c.playerId, from: mv.from, to: mv.to });
   }
   if (!players.length) return null;
+  if (agreedOnly) post = applyMove(pre, { kind: "trade", label: "", players: players.map((p) => ({ playerId: p.playerId, to: p.to })) });
 
   // A sign-and-trade is signed FIRST and traded in the same breath, so the
   // sheet it should be measured against has him already under contract on the
@@ -499,8 +513,8 @@ function buildTrade(rows: readonly Transaction[], iso: string): NewsMove | null 
   const salaryAfter = (id: string) =>
     post.find((c) => c.playerId === id)?.years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
   const best = [...players].sort((a, b) => salaryAfter(b.playerId) - salaryAfter(a.playerId))[0]!;
-  const headline = `${teamMeta(best.to).name} land ${nameAfter(best.playerId)}${
-    teams.length > 2 ? ` in a ${teams.length}-team deal` : ` from ${teamMeta(best.from).name}`
+  const headline = `${teamMeta(best.to).name} ${agreedOnly ? "agree to trade for" : "land"} ${nameAfter(best.playerId)}${
+    agreedOnly ? "" : teams.length > 2 ? ` in a ${teams.length}-team deal` : ` from ${teamMeta(best.from).name}`
   }`;
   const others = players.filter((p) => p.playerId !== best.playerId).length;
   const picks = legs.filter((l) => l.kind === "pick").length;
@@ -1129,6 +1143,8 @@ export function latestNewsDay(): NewsDay | null {
 }
 
 function compute(): NewsDay | null {
+  // A trade that is agreed leads until it is official or off.
+  const agreed = PENDING_TRADES.map((p) => attempt(() => buildPendingCard(p), `agreed trade ${p.id}`)).filter((m): m is NewsMove => !!m);
   const dated = TRANSACTIONS.map((t) => ({ t, iso: isoDate(t.date) })).filter((x) => x.iso && significant(x.t));
   // League rulings are news days too — never stamped ahead of the roster data.
   const rulings = LEAGUE_RULINGS.filter((r) => r.date <= DATA_AS_OF);
@@ -1193,11 +1209,13 @@ function compute(): NewsDay | null {
   moves.sort((a, b) =>
     a.date === b.date ? lede(b) - lede(a) || swing(b) - swing(a) : b.date.localeCompare(a.date),
   );
+  moves.unshift(...agreed);
   // The strip and the board show the day's news, not the day's ledger. July
   // 6 had twenty-odd deals and a page that led with all of them buried the
   // team picker; the rest are one tap away on /transactions.
   const MAX_CARDS = 4;
-  return { date: iso, dateLabel: label(iso), moves: moves.slice(0, MAX_CARDS), more: Math.max(0, moves.length - MAX_CARDS) };
+  const newest = moves[0]!.date > iso ? moves[0]!.date : iso;
+  return { date: newest, dateLabel: label(newest), moves: moves.slice(0, MAX_CARDS), more: Math.max(0, moves.length - MAX_CARDS) };
 }
 
 /**

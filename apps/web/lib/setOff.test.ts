@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { AMENDED_CONTRACTS, DATA_AS_OF, SET_OFFS, SET_OFFS_NOT_APPLIED } from "@apron/data";
-import { salaryForYear } from "@apron/cba-engine";
-import { BASE_CONTRACTS, CALENDAR, SET_OFF_LEDGER, YEAR, deadMoneyOf, normName } from "@/lib/league";
+import { salaryForYear, setOff } from "@apron/cba-engine";
+import { BASE_CONTRACTS, C, CALENDAR, SET_OFF_LEDGER, YEAR, deadMoneyOf, normName } from "@/lib/league";
 import pages from "../../../packages/data/src/external-roster-check.json";
 
 // Milwaukee waived Damian Lillard in July 2025 and stretched $112.6 million
@@ -39,7 +39,7 @@ describe("right of set-off on the sheet", () => {
   it("holds this season's set-offs until the regular season is over", () => {
     const pending = SET_OFF_LEDGER.filter((l) => l.season === YEAR);
     expect(pending.map((l) => `${l.player} ${l.firstTeam} ${l.amount}`).sort()).toEqual(
-      ["Damian Lillard MIL 5675153", "DeMar DeRozan SAC 845707", "Kevin Porter Jr. MIL 123327"].sort(),
+      ["Damian Lillard MIL 5675153", "Kevin Porter Jr. MIL 123327"].sort(),
     );
     const over = DATA_AS_OF > CALENDAR.regularSeasonEnd;
     for (const l of pending) expect(l.applied, l.player).toBe(over);
@@ -53,10 +53,20 @@ describe("right of set-off on the sheet", () => {
     // Marks: Lillard's charge ends at "$20.2MM through '29/30".
     const lillard = 22_516_603 - line("Damian Lillard", "2025-26").perYear - line("Damian Lillard", "2026-27").perYear;
     expect(lillard).toBe(20_176_021);
-    // DeRozan: a third of $845,707 off each of Sacramento's three seasons.
-    expect(line("DeMar DeRozan", YEAR).perYear).toBe(281_902);
     // Porter's is not stretched: all of it comes off this season's charge.
     expect(line("Kevin Porter Jr.", YEAR).perYear).toBe(line("Kevin Porter Jr.", YEAR).amount);
+  });
+
+  it("DeRozan earned less in Denver than the minimum Step 2 takes off, so Sacramento sets off nothing", () => {
+    // Denver paid him 72 days before the Dec 28 buyout. While he was there the
+    // ledger held $845,707 for Sacramento, worked out from his whole season.
+    const paid = salaryForYear(dead("DEN", "DeMar DeRozan")!, YEAR);
+    expect(paid).toBe(1_604_081);
+    expect(setOff({ earned: paid, yearsOfServiceAtTermination: 17, stretchedOver: 3 }, C)).toMatchObject({ amount: 0, perYear: 0 });
+    expect(SET_OFFS_NOT_APPLIED.some((e) => e.player === "DeMar DeRozan" && e.firstTeam === "SAC")).toBe(true);
+    // If he signs somewhere else this season, that pay is added to Denver's.
+    const elsewhere = BASE_CONTRACTS.find((c) => !c.deadMoney && c.playerName === "DeMar DeRozan");
+    expect(elsewhere, "DeRozan has signed: add his new pay to Denver's and redo the set-off").toBeUndefined();
   });
 
   it("a held set-off still has the contract it was computed from", () => {

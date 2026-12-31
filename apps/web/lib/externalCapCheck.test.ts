@@ -110,6 +110,10 @@ const EXPLAINED: Record<string, { maxGap: number; why: string }> = {
   // a set-off off Lillard's stretched charge for the salary Portland paid him
   // and the sheet had not. It is Art. XXVII arithmetic and the sheet does it
   // now, from set-offs.json; the two agree to the dollar. setOff.test.ts.)
+  DEN: {
+    maxGap: 45_000,
+    why: "DeMar DeRozan's buyout, Dec 28. He gave up what he was still owed, so Denver keeps what he had earned. Spotrac has $1,559,523, which is 70 of 174 days of $3,876,529: it stops on the day he was waived. The contract ends when he clears waivers two days later, and Hoops Rumors prints $1,604,081, 72 days (Dec 29). The sheet uses 72.",
+  },
   UTA: {
     maxGap: 270_000,
     why: "Tony Bradley's dead money. Utah waived him on Nov 30 and both sides pay him 44 days, opening night through Dec 2. Spotrac's Jazz page charges 44 days of his eight-year base, $3,506,659: $886,741. But its own page carried him at $2,449,421 while he was on the roster, because a one-year minimum for a veteran counts at the two-year figure (Art. VII §3(f)), and the days he was paid count at the same figure: $619,394. Spotrac's transaction row gives a third number, $1,674,074 saved of $2,449,421, which leaves $775,347. $267,347 apart; left as their figure, not adopted.",

@@ -237,6 +237,8 @@ export async function fileSigning(f: FiledSigning): Promise<ActionResult<{ row: 
       const s = (fs.teams[f.team] ??= {});
       const key = ({ ntmle: "consumedNtmle", tpmle: "consumedTpmle", bae: "consumedBae", room_mle: "roomMleUsed" } as const)[f.consume.mechanism];
       s[key] = (s[key] ?? 0) + Math.round(f.consume.amount);
+      // Who and when, for the bar on rows A–F that follows (Art. VII §2(e)(2)(iii)(B)).
+      if (f.consume.mechanism === "tpmle") s.taxpayerMidLevel ??= { player: f.player.name, signed: f.date };
       const line = f.consume.mechanism === "tpmle" ? "second_apron" : f.consume.mechanism === "room_mle" ? undefined : "first_apron";
       if (line && s.inWorldHardCap !== "first_apron") {
         s.inWorldHardCap = line;

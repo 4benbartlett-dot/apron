@@ -1,0 +1,18 @@
+{
+  "note": "Trades the teams have agreed to and the league has not approved. Spotrac's feed files a trade as done on the day it is reported. While a trade is listed here its rows are held out of TRANSACTIONS, so nobody moves, and the site shows it as agreed. `checked` is the last day someone looked for word that it is official. When it is: take the entry out, and if the date differs from Spotrac's add a `newDate` for each row to feed-corrections.json, as Kawhi Leonard's has.",
+  "trades": [
+    {
+      "id": "2026-12-29-GSW-WAS",
+      "agreed": "2026-12-29",
+      "checked": "2026-12-30",
+      "teams": ["GSW", "WAS"],
+      "players": ["Anthony Davis", "Draymond Green", "Kristaps Porzingis", "Moses Moody"],
+      "status": "Washington gets three players for one and has fifteen under contract, so it has to waive two first. The teams may also add a third team that would take Draymond Green. His contract has a 15% trade bonus, which the figures here leave out.",
+      "why": "Hoops Rumors, Dec 30: \"The trade that will send Green to the Wizards isn't yet official\" (9:20 am) and Davis is \"in a pending trade\" (6:01 pm). Spotrac's team pages, pulled Dec 30, still have all four players on their old teams, and Washington's fifteen would be seventeen.",
+      "sources": [
+        { "outlet": "Hoops Rumors", "url": "https://www.hoopsrumors.com/2026/12/wizards-to-trade-anthony-davis-to-warriors.html" },
+        { "outlet": "Hoops Rumors", "url": "https://www.hoopsrumors.com/2026/12/draymond-green-notes-sixers-celtics-pelicans-warriors.html" }
+      ]
+    }
+  ]
+}

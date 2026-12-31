@@ -23,6 +23,7 @@ import { eggReady, heatCultureEgg, lightTheBeam, moveTouches, strikeEgg, introEg
 import { forfeituresOf, rulingDateLabel } from "@apron/data";
 import { monitoringOn } from "@/lib/teamPage";
 import { suggestSignings, faImpact, SIGN_POSITIONS } from "@/lib/signingFit";
+import { signingBars } from "@/lib/released";
 import { ImpactPill, PosBadge } from "@/components/PlayerTags";
 import { Term } from "@/components/Term";
 import { findTradePackages, findOffersForPlayer, type TradePackage } from "@/lib/tradeFinder";
@@ -32,7 +33,7 @@ import { blockTexts, stepienBlock, EXTRA_BLOCK_PROVISION, type ExtraBlock } from
 import { useLeague, dispatchMove, toggleRenounce, decodeMovesParam, useSessionSource, restoreOwnSession } from "@/lib/store";
 import { BOARD_KEY } from "@/lib/storageKeys";
 import { provision, provisionForCheck, type Provision } from "@/lib/provisions";
-import { leagueData, SIM_DATE, TRADE_DEADLINE, tradeTiming, YEAR, IN_SEASON, ROSTER_LIMIT, rosterLimitOn, boardFirstYear, SEASON_LENGTH } from "@/lib/league";
+import { leagueData, mechanismReach, SIM_DATE, TRADE_DEADLINE, tradeTiming, YEAR, IN_SEASON, ROSTER_LIMIT, rosterLimitOn, boardFirstYear, SEASON_LENGTH } from "@/lib/league";
 import { arrivalSalary, tradeableOn, shortDate, matchableIncoming } from "@apron/cba-engine";
 import { homeHeadline } from "@/lib/phase";
 
@@ -666,8 +667,8 @@ export default function OffseasonSim() {
     [lg.contracts, stContract],
   );
   const boardData = useMemo(
-    () => (stContract ? leagueData(boardContracts) : lg.data),
-    [boardContracts, stContract, lg.data],
+    () => (stContract ? leagueData(boardContracts, lg.moves) : lg.data),
+    [boardContracts, stContract, lg.data, lg.moves],
   );
 
   const { trade, verdict, byTeam } = useMemo(() => {
@@ -1710,12 +1711,7 @@ function TeamColumn({
   // Hard caps are tested on apron salary — signed money plus the CBA's
   // add-backs — which the cap sheet carries.
   const apronNow = lg.capSheet(teamId).apronSalary;
-  const line = (m: { maxSalary: number; hardCap: "first_apron" | "second_apron" | null }) =>
-    Math.min(
-      m.maxSalary,
-      Number.isFinite(liveHardCap) ? Math.max(0, liveHardCap - apronNow) : Infinity,
-      Math.max(0, hardCapLine(m.hardCap) - apronNow),
-    );
+  const line = (m: Parameters<typeof mechanismReach>[0]) => mechanismReach(m, apronNow, liveHardCap);
 
   return (
     <div className="panel overflow-hidden">
@@ -1802,7 +1798,7 @@ function TeamColumn({
 
       {/* spending tools */}
       <div className="flex flex-wrap gap-1 px-4 pt-2.5">
-        {power.mechanisms.map((m) => {
+        {power.mechanisms.filter((m) => m.id !== "tpmle" || line(m) > 0).map((m) => {
           const used = exceptionUsed[m.id] ?? 0;
           // m.maxSalary is ALREADY net of this session's exception use (spendingPower
           // subtracts `consumed`, which includes these signings). Don't subtract
@@ -2098,15 +2094,17 @@ function SignDrawer({ team, initialId, initialSt, lg, onClose, onStageSt }: { te
     // And so does a full roster: with fifteen standard contracts in season
     // nobody is signable until someone is waived, whatever the money says.
     const rosterFull = lg.roster(team).length >= rosterLimitOn();
+    const apron = lg.capSheet(team).apronSalary;
     return fas.map((fa) => {
       const isOwn = isOwnKept(fa, team);
       const v = validateSigning(signBaseFor(fa), fa.lastSalary, C, { isOwnFreeAgent: isOwn, yearsOfService: fa.yearsOfService, priorSalary: fa.lastSalary, birdStatus: isOwn ? fa.birdStatus : undefined, apronSalary: committed, roomTeam: feedStateOf(team).roomTeam, ...exceptionClock(lg.moves, team) });
-      // Row D: released this season from more than the mid-level, so only a
-      // team that stays under the first apron can sign him.
-      const rowDBlocked = isRowDSigning(fa) && committed + fa.lastSalary > C.firstApron + 1;
-      const legal = v.legal && committed + fa.lastSalary <= hc + 1 && !rosterFull && !rowDBlocked;
-      const maxOffer = Math.min(v.maxOffer, Math.max(0, hc - committed));
-      return { fa, v, legal, maxOffer, isOwn, pos: positionOf(fa.playerId), impact: faImpact(fa, byId), age: ageOf(fa.playerId) };
+      // Released this season from more than the mid-level, or let go by this
+      // team or one it traded him to: the bars that aren't about the money.
+      const bars = signingBars(fa, team, apron + fa.lastSalary, lg.moves);
+      const legal = v.legal && committed + fa.lastSalary <= hc + 1 && !rosterFull && !bars.length;
+      const maxOffer = Math.min(v.maxOffer, Math.max(0, hc - committed), isRowDSigning(fa) ? Math.max(0, C.firstApron - apron) : Infinity);
+      const barred = bars.some((b) => !b.payroll) || (isRowDSigning(fa) && maxOffer < C.minimumSalaries[0]!);
+      return { fa, v, legal, barred, maxOffer, isOwn, pos: positionOf(fa.playerId), impact: faImpact(fa, byId), age: ageOf(fa.playerId) };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fas, team, committed, holds, byId, lg.moves]);
@@ -2129,9 +2127,9 @@ function SignDrawer({ team, initialId, initialSt, lg, onClose, onStageSt }: { te
     });
 
   const FaRow = (r: (typeof rows)[number], reason?: string) => {
-    const { fa, v, legal, maxOffer, isOwn, pos, age } = r;
+    const { fa, v, legal, barred, maxOffer, isOwn, pos, age } = r;
     const color = mechColor(legal && v.mechanism ? v.mechanism.id : null);
-    const label = legal ? v.mechanism!.label : `max ${fmtM(maxOffer)}`;
+    const label = legal ? v.mechanism!.label : barred ? "can't sign" : `max ${fmtM(maxOffer)}`;
     return (
       <button key={fa.playerId + (reason ? "-s" : "")} onClick={() => setSelected(fa)} className="mb-1 flex w-full items-center justify-between gap-2 rounded-md bg-[var(--panel-2)] px-2.5 py-2 text-left text-sm hover:brightness-125" title="Set the salary and term">
         <span className="flex min-w-0 items-center gap-1.5">
@@ -2366,11 +2364,16 @@ function SignEditor({
   const rosterLimit = rosterLimitOn();
   const rosterFull = rosterCount >= rosterLimit;
   // Row D: he was released this season from a contract paying more than the
-  // mid-level. A team over the first apron can't sign him, and a team that
-  // does is capped there for the rest of the season.
+  // mid-level. A team over the first apron can't sign him, nor can one that
+  // has used its taxpayer mid-level, and a team that does is capped at the
+  // first apron for the rest of the season. `signingBars` also holds the teams
+  // that traded him away, bought him out or stretched him.
   const rowD = isRowDSigning(fa);
-  const rowDBlocked = rowD && apronAfter > C.firstApron + 1;
-  const legalSign = v.legal && !exceedsHardCap && !rosterFull && !rowDBlocked;
+  const bars = signingBars(fa, team, apronAfter, lg.moves);
+  const legalSign = v.legal && !exceedsHardCap && !rosterFull && !bars.length;
+  // The panel says "Legal" for a way to pay him. A bar on the player isn't
+  // about the pay, so it has to turn the panel too.
+  const payable = v.legal && !bars.length;
 
   // Sign-and-trade — staged onto the BOARD. The drawer only sets the
   // re-sign terms; the deal itself (destination, return package, picks,
@@ -2558,9 +2561,9 @@ function SignEditor({
       </div>
 
       {/* Live legality readout */}
-      <div className="mb-4 rounded-md border p-3 text-xs" style={{ borderColor: v.legal ? "var(--tier-below_cap)" : "var(--tier-second_apron)", background: `color-mix(in srgb, ${v.legal ? "var(--tier-below_cap)" : "var(--tier-second_apron)"} 8%, transparent)` }}>
+      <div className="mb-4 rounded-md border p-3 text-xs" style={{ borderColor: payable ? "var(--tier-below_cap)" : "var(--tier-second_apron)", background: `color-mix(in srgb, ${payable ? "var(--tier-below_cap)" : "var(--tier-second_apron)"} 8%, transparent)` }}>
         <div className="mb-1 flex items-center justify-between">
-          {v.legal ? (
+          {payable ? (
             <Term k={v.mechanism!.id} underline>
               <span className="font-semibold" style={{ color: "var(--tier-below_cap)" }}>
                 Legal — {v.mechanism!.label}
@@ -2569,12 +2572,12 @@ function SignEditor({
           ) : (
             <span className="font-semibold" style={{ color: "var(--tier-second_apron)" }}>Blocked</span>
           )}
-          {v.legal && Math.floor(ceiling) - 50_000 > floor && Math.round(salary) >= Math.floor(ceiling) - 50_000 && (
+          {payable && Math.floor(ceiling) - 50_000 > floor && Math.round(salary) >= Math.floor(ceiling) - 50_000 && (
             <Term k="max_salary" extra={`${fa.playerName}'s ceiling here is ${fmtM(ceiling)}.`}>
               <span className="rounded-full border border-[var(--accent)] px-2 py-0.5 text-[9px] font-bold text-[var(--accent-ink)]">THE MAX</span>
             </Term>
           )}
-          {v.legal && v.hardCap && (
+          {payable && v.hardCap && (
             <Term k="hard_cap" extra={`this signing hard-caps ${teamMeta(team).name} at the ${v.hardCap === "first_apron" ? "first" : "second"} apron for the season.`}>
               <span className="rounded-full px-2 py-0.5 text-[9px] font-bold" style={{ color: mColor, border: `1px solid ${mColor}` }}>
                 hard-caps at {v.hardCap === "first_apron" ? "1st apron" : "2nd apron"}
@@ -2582,7 +2585,15 @@ function SignEditor({
             </Term>
           )}
         </div>
-        <div className="text-[var(--muted)]">{v.reason}</div>
+        {bars.map((b) => (
+          <div key={b.cite} className="mb-1 font-semibold leading-snug text-[var(--tier-second_apron)]">
+            {b.text}{" "}
+            <Link href={`/rules#${b.rule}`} className="text-[var(--accent-ink)] hover:underline">
+              {b.cite} →
+            </Link>
+          </div>
+        ))}
+        {(payable || !v.legal) && <div className="text-[var(--muted)]">{v.reason}</div>}
         <div className="mt-1 text-[var(--muted)]">
           Team after: <span className="tabular text-[var(--text)]">{fmtM(afterCharge)}</span> ·{" "}
           <Term k={afterTier} underline>{afterTier.replace("_", " ")}</Term>
@@ -2593,7 +2604,7 @@ function SignEditor({
             </>
           )}
         </div>
-        {v.legal && (() => {
+        {payable && (() => {
           const id = v.mechanism!.id;
           const text =
             v.hardCap === "first_apron"
@@ -2645,13 +2656,11 @@ function SignEditor({
             {teamMeta(team).name} is hard-capped at the {hardCapOrdinal(hardCap)} apron ({fmtM(hardCap)}) {hardCapDetailFor(team, lg.hardCapOf(team))?.source === "real" ? `all season by a real move this offseason${hardCapDetailFor(team, lg.hardCapOf(team))?.label ? ` (${hardCapDetailFor(team, lg.hardCapOf(team))!.label})` : ""}` : "from a move you made this offseason"} — this would put their apron salary at {fmtM(apronAfter)}.
           </div>
         )}
-        {rowD && fa.terminated && (
-          <div className={`mt-1 ${rowDBlocked ? "font-semibold text-[var(--tier-second_apron)]" : "text-[var(--tier-taxpayer)]"}`}>
+        {rowD && fa.terminated && !bars.some((b) => b.rule !== "no-return") && (
+          <div className="mt-1 text-[var(--tier-taxpayer)]">
             {teamMeta(fa.priorTeam).name} released {fa.playerName} on {shortDate(fa.terminated.on)} from a contract paying{" "}
-            {fmtM(fa.terminated.salary)} this season, more than the {fmtM(C.nonTaxpayerMLE)} mid-level.{" "}
-            {rowDBlocked
-              ? `Only a team that stays under the first apron can sign him, and this would put ${teamMeta(team).name} at ${fmtM(apronAfter)}, over the ${fmtM(C.firstApron)} line.`
-              : `Signing him caps ${teamMeta(team).name} at the first apron, ${fmtM(C.firstApron)}, for the rest of the season.`}{" "}
+            {fmtM(fa.terminated.salary)} this season, more than the {fmtM(C.nonTaxpayerMLE)} mid-level. Signing him caps{" "}
+            {teamMeta(team).name} at the first apron, {fmtM(C.firstApron)}, for the rest of the season.{" "}
             <Link href="/rules#waived-player-signing" className="font-semibold text-[var(--accent-ink)] hover:underline">
               Art. VII §2(e)(4), row D →
             </Link>

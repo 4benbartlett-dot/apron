@@ -130,6 +130,15 @@ export const PROVISIONS: Provision[] = [
     text: "may not, for the remainder of such Salary Cap Year, have an Apron Team Salary that exceeds the Applicable Apron Level that corresponds with such transaction in the table",
   },
   {
+    id: "taxpayer-mid-level-bar",
+    cite: "Art. VII §2(e)(2)(iii)(B)",
+    name: "What using the taxpayer mid-level closes off",
+    group: "Aprons and hard caps",
+    plain:
+      "A team that signs a player with the taxpayer mid-level is capped at the second apron, and it gives up every move the first apron controls for the rest of the season, even if its payroll is under that line: the full mid-level, the bi-annual, a sign-and-trade for another team's free agent, taking back more than about what it sends in a trade, and signing a player released from a contract above the mid-level.",
+    text: "a Team may not engage in any transaction set forth in rows A through F of the Transaction Restrictions Table if it has previously signed a Player Contract pursuant to the Taxpayer Mid-Level Salary Exception during such Salary Cap Year",
+  },
+  {
     id: "second-apron-aggregation",
     cite: "Art. VII §2(e)(4), row H",
     name: "No combining salaries over the second apron",
@@ -253,8 +262,17 @@ export const PROVISIONS: Provision[] = [
     name: "Signing a player another team just released",
     group: "Signings",
     plain:
-      "A player released during the season from a contract paying more than the mid-level amount can sign only with a team under the first apron, and signing him caps that team there for the season.",
+      "A player released during the season from a contract paying more than the mid-level amount can sign only with a team under the first apron, and signing him caps that team there for the season. A team that has used its taxpayer mid-level can't sign him at all, even from under the apron.",
     text: "Team signs a Contract during the Regular Season with a player who was previously under a Contract that: (i) was terminated during such Regular Season",
+  },
+  {
+    id: "no-return",
+    cite: "Art. VII §8(h); §7(d)(5)(ii); §7(d)(6)(iii)(B)",
+    name: "A player can't come straight back",
+    group: "Signings",
+    plain:
+      "If a team trades a player and his new team waives him, the first team can't sign him for a year, or until the July 1 after his contract would have ended if that comes first. A team that buys a player out waits a year or until that July 1, whichever is later. A team that stretches a player's salary waits until that July 1.",
+    text: "If a Team trades a player and the assignee Team subsequently places the player on waivers, the assignor Team shall not be permitted to sign the player to a new Contract (or claim the player off of waivers) before the earlier of: (i) one (1) year following the date all conditions to the trade were satisfied; or (ii) the July 1 following the last Season of the player’s Player Contract",
   },
   {
     id: "bi-annual-every-other-year",
@@ -337,6 +355,9 @@ export function provisionForCheck(check: { ruleId: string; citation?: string }):
     const hit = FREEZE_BY_CITE.find(([re]) => re.test(check.citation ?? ""));
     return hit ? provision(hit[1]) : undefined;
   }
+  // A team that has used its taxpayer mid-level is stopped by that, whichever
+  // of rows A–F it tried.
+  if (/§2\(e\)\(2\)\(iii\)\(B\)/.test(check.citation ?? "")) return provision("taxpayer-mid-level-bar");
   if (check.ruleId === "salary_matching" && /§6\(j\)\(1\)\(v\)/.test(check.citation ?? "")) return provision("cap-room");
   const id = BY_RULE[check.ruleId];
   return id ? provision(id) : undefined;

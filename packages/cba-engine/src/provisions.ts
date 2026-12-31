@@ -250,12 +250,16 @@ export interface RegularSeasonWaiverSigningOffer {
   /** Salary in the salary-cap year before the prior contract was terminated. */
   terminatedContractSalary: number;
   terminatedDuringRegularSeason: boolean;
+  /** The team has signed a player with its taxpayer mid-level this year. Row D
+   * is then closed to it at any payroll (§2(e)(2)(iii)(B)). */
+  usedTaxpayerMidLevel?: boolean;
 }
 
 /**
  * Transaction Restrictions Table row D: signing, during the regular season, a
  * player whose prior contract was terminated that same regular season and whose
- * prior salary exceeded the Non-Taxpayer MLE is a first-apron transaction.
+ * prior salary exceeded the Non-Taxpayer MLE is a first-apron transaction. A
+ * team that has used its Taxpayer MLE can't make one at all.
  */
 export function validateRegularSeasonWaiverSigning(
   offer: RegularSeasonWaiverSigningOffer,
@@ -272,6 +276,15 @@ export function validateRegularSeasonWaiverSigning(
       resultingSalary,
       reason:
         "Row D is not triggered: the prior contract was not a regular-season termination above the Non-Taxpayer MLE.",
+    };
+  }
+  if (offer.usedTaxpayerMidLevel) {
+    return {
+      legal: false,
+      hardCap: "first_apron",
+      resultingSalary,
+      reason:
+        "A team that has signed a player with the Taxpayer MLE may not make a row D signing that year, whatever its payroll (Art. VII §2(e)(2)(iii)(B)).",
     };
   }
   if (resultingSalary > c.firstApron + 1) {

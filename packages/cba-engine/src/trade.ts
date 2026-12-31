@@ -136,6 +136,8 @@ const CITE = {
     "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
   unknownPlayer: "Apron engine — referenced player has no contract in the dataset.",
   rowF: "2023 CBA · Art. VII §2(e) transaction restrictions, row F.",
+  taxpayerMidLevel:
+    "2023 CBA Art. VII §2(e)(2)(iii)(B) — a team that has signed a player with the Taxpayer Mid-Level Salary Exception may not engage in any transaction in rows A through F of the Transaction Restrictions Table that Salary Cap Year.",
   rowJ: "2023 CBA · Art. VII §2(e)(4), row J — using a traded-player exception that arose from a sign-and-trade hard-caps a team at the second apron and is barred if post-trade Apron Team Salary would exceed it.",
   subsequentYearTest:
     "2023 CBA Art. VII §2(e)(2)(ii)(A), §2(e)(3) — after the last day of the Regular Season, a row E–J transaction may not leave the team's Apron Team Salary for the Subsequent Salary Cap Year (options exercised, no ETOs) over the applicable apron, taken at the current year's amount.",
@@ -454,14 +456,21 @@ export function validateTrade(
     const capTier = classifyTier(signedPre, c);
     const matchTier: ApronTier = capTier === "below_cap" ? "below_cap" : preTier;
 
+    // Once a team has signed someone with its taxpayer mid-level, rows A–F are
+    // closed to it for the year, even if it is under both aprons. Houston is:
+    // $200 million on Dec 30, 2026, and Marcus Smart signed with it in July.
+    const midLevel = data.taxpayerMidLevel?.[teamId];
+    const barred = !!midLevel && (!trade.date || trade.date >= midLevel.on);
+    const whyBarred = `${teamId} used its taxpayer mid-level exception${midLevel?.player ? ` on ${midLevel.player}` : ""} this season`;
+
     const allowance = post > c.firstApron + EPSILON ? 0 : c.tradeMatch.addOn;
-    let match = maxIncomingSalary(outgoingSalary, matchTier, capRoom, c, { addOn: allowance, leaving: outgoingCapSalary });
+    let match = maxIncomingSalary(outgoingSalary, matchTier, capRoom, c, { addOn: allowance, leaving: outgoingCapSalary, noExpanded: barred });
     // A below-cap team may absorb into Room or match like an over-cap team.
     // Only the Room path sees the §8(g) poison-pill value; if that path no
     // longer fits, the team can still match at the actual salaries.
     let incomingSalary = incomingActual;
     if (match.rule === "cap_room_absorption" && incomingRoom > incomingActual) {
-      const viaMatching = maxIncomingSalary(outgoingSalary, "over_cap", capRoom, c, { addOn: allowance });
+      const viaMatching = maxIncomingSalary(outgoingSalary, "over_cap", capRoom, c, { addOn: allowance, noExpanded: barred });
       if (incomingRoom <= match.maxIncoming + EPSILON || incomingActual > viaMatching.maxIncoming + EPSILON) {
         incomingSalary = incomingRoom;
       } else {
@@ -561,12 +570,14 @@ export function validateTrade(
         const apronOk = post <= c.firstApron + EPSILON;
         checks.push({
           ruleId: "exception_first_apron",
-          ok: apronOk,
+          ok: apronOk && !barred,
           teamId,
-          reason: apronOk
+          reason: barred
+            ? `${teamId} cannot acquire a player with its ${spec.name}: ${whyBarred}, which closes the ${spec.name} to it at any payroll.`
+            : apronOk
             ? `${teamId} acquires a player with its ${spec.name} and stays under the first apron (${fmt(post)} ≤ ${fmt(c.firstApron)}) — hard-capped there for the year.`
             : `${teamId} cannot acquire a player with its ${spec.name}: it would finish at ${fmt(post)}, over the first apron (${fmt(c.firstApron)}) — restriction-table row ${spec.row}.`,
-          citation: ROW_CITE[spec.row],
+          citation: barred ? CITE.taxpayerMidLevel : ROW_CITE[spec.row],
         });
       }
     }
@@ -606,21 +617,23 @@ export function validateTrade(
     // card and the hard-cap replay passed a date and no timing, and would
     // have judged a January trade by the offseason rule.
     const timing = trade.timing ?? tradeTimingOn(trade.date, c.calendar);
-    let split: SidePiece[] | null = null;
-    if (
-      (!oneSumFits || !frozenFits) &&
-      !trade.oneSum &&
-      byTpe &&
-      outgoingPlayerIds.length >= 2 &&
-      toMatch.length >= 1 &&
-      post <= c.firstApron + EPSILON
-    ) {
-      split = splitSide(
+    const inParts = (noExpanded: boolean): SidePiece[] | null => {
+      if (
+        (oneSumFits && frozenFits) ||
+        trade.oneSum ||
+        !byTpe ||
+        outgoingPlayerIds.length < 2 ||
+        toMatch.length < 1 ||
+        post > c.firstApron + EPSILON
+      )
+        return null;
+      return splitSide(
         outgoingPlayerSalaries.map((salary, i) => ({ salary, alone: frozen[i] })),
         toMatchSalaries,
         c,
         {
           addOn: allowance,
+          noExpanded,
           // §6(j)(4)(ii), on each aggregation: outside Dec. 15 to the
           // deadline, three or more for fewer can include one minimum player.
           allow: (p) =>
@@ -630,7 +643,8 @@ export function validateTrade(
             p.out.filter((i) => outgoingMinimumFlags[i]).length <= 1,
         },
       );
-    }
+    };
+    const split = inParts(barred);
     const nameOf = (id: string) => findContract(data, id)?.playerName ?? id;
     const pieces: MatchedPiece[] | undefined = split?.map((p) => ({
       out: p.out.map((i) => outgoingPlayerIds[i]!),
@@ -655,7 +669,8 @@ export function validateTrade(
       outgoingCapSalary,
       incomingCapSalary,
       maxIncomingAllowed: maxIncoming,
-      matchingRule: pieces ? "expanded_split" : match.rule,
+      matchingRule: pieces ? (barred ? "standard_split" : "expanded_split") : match.rule,
+      ...(barred ? { noExpanded: true as const } : {}),
       ...(pieces ? { pieces } : {}),
       ...(notGuaranteed.length ? { notGuaranteed } : {}),
       ...(tpeAbsorbed > 0 ? { tpeAbsorbed } : {}),
@@ -684,12 +699,14 @@ export function validateTrade(
         const rowFOk = post <= c.firstApron + EPSILON;
         checks.push({
           ruleId: "tpe_first_apron",
-          ok: rowFOk,
+          ok: rowFOk && !barred,
           teamId,
-          reason: rowFOk
+          reason: barred
+            ? `${teamId} cannot use a traded-player exception left from last season: ${whyBarred}, which closes those to it at any payroll.`
+            : rowFOk
             ? `${teamId} uses a pre-existing traded-player exception and stays under the first apron (${fmt(post)} ≤ ${fmt(c.firstApron)}) — hard-capped there for the year.`
             : `${teamId} cannot use a pre-existing traded-player exception: it would finish at ${fmt(post)}, over the first apron (${fmt(c.firstApron)}) — restriction-table row F.`,
-          citation: CITE.rowF,
+          citation: barred ? CITE.taxpayerMidLevel : CITE.rowF,
         });
       }
       // Row J: an exception "in respect of a Player Contract signed and traded
@@ -720,6 +737,15 @@ export function validateTrade(
         ? " Matching its players separately doesn't work either."
         : "";
     const isApronTeam = preTier === "first_apron" || preTier === "second_apron";
+    // Would the expanded exception have covered it? Then that is the rule the
+    // trade fails, and not the sum.
+    const barStopsIt =
+      barred &&
+      !matchOk &&
+      !isApronTeam &&
+      post <= c.firstApron + EPSILON &&
+      (matchable <= maxIncomingSalary(outgoingSalary, matchTier, capRoom, c, { addOn: allowance, leaving: outgoingCapSalary }).maxIncoming + EPSILON ||
+        !!inParts(false));
     const allowanceNote =
       allowance === 0 ? "; the $250k allowance is removed because post-trade apron salary exceeds the first apron" : "";
     checks.push({
@@ -738,8 +764,10 @@ export function validateTrade(
             outgoingSalary,
           )} sent out (${match.ruleLabel}${allowanceNote}), but is acquiring ${fmt(
             matchable,
-          )}${tpeAbsorbed > 0 ? " outside its TPE" : exceptionAbsorbed > 0 ? " outside its exception" : ""} — over by ${fmt(matchable - match.maxIncoming)}.${triedParts}${sentShort ? ` ${sentShort}: ${whyShort}.` : ""}`,
-      citation: isApronTeam ? CITE.apronMatching : CITE.matching,
+          )}${tpeAbsorbed > 0 ? " outside its TPE" : exceptionAbsorbed > 0 ? " outside its exception" : ""} — over by ${fmt(matchable - match.maxIncoming)}.${triedParts}${
+            barStopsIt ? ` Expanded matching would allow it, and that is closed to ${teamId} at any payroll: ${whyBarred}.` : ""
+          }${sentShort ? ` ${sentShort}: ${whyShort}.` : ""}`,
+      citation: barStopsIt ? CITE.taxpayerMidLevel : isApronTeam ? CITE.apronMatching : CITE.matching,
     });
 
     // --- Rule 2: expanded matching hard-caps at the first apron ---
@@ -750,7 +778,9 @@ export function validateTrade(
     const tookBackMore = matchable > outgoingSalary + EPSILON || usesExpandedPiece({ pieces });
     const subApron =
       preTier === "below_cap" || preTier === "over_cap" || preTier === "taxpayer" || !!pieces;
-    if (subApron && tookBackMore) {
+    // A barred team never gets here with the expanded exception: up to
+    // $250,000 more than it sent is the Standard one, which is not in row E.
+    if (subApron && tookBackMore && !barred) {
       const hardCapOk = post <= c.firstApron + EPSILON;
       const expandedMatching = !!pieces || match.rule !== "cap_room_absorption";
       if (expandedMatching) rows.add("E");

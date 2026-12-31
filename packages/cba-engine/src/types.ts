@@ -149,6 +149,22 @@ export interface LeagueData {
   leagueYear: string;
   teams: Team[];
   contracts: Contract[];
+  /** Teams that have signed a player with the Taxpayer Mid-Level Salary
+   * Exception this Salary Cap Year. From that day until the year ends they may
+   * not make a transaction in rows A through F of the Transaction Restrictions
+   * Table, whatever their payroll (Art. VII §2(e)(2)(iii)(B)): no bi-annual or
+   * non-taxpayer mid-level, no player by sign-and-trade, no player released
+   * this season from more than the mid-level, no expanded matching, and no
+   * traded-player exception left from last season. */
+  taxpayerMidLevel?: Record<string, TaxpayerMidLevelUse>;
+}
+
+/** One team's signing with the taxpayer mid-level. */
+export interface TaxpayerMidLevelUse {
+  /** The day he signed (ISO). A trade dated before it is not barred. */
+  on: string;
+  /** Who was signed with it, for the ruling to name. */
+  player?: string;
 }
 
 /**
@@ -424,6 +440,9 @@ export interface TeamTradeSummary {
    * matching), and which exception. */
   exceptionAbsorbed?: number;
   exceptionUsed?: AssignmentException;
+  /** The team used its taxpayer mid-level, so it was held to 100% plus
+   * $250,000 and can't use the expanded exception (§2(e)(2)(iii)(B)). */
+  noExpanded?: true;
   /** Players sent out who counted for less than their salary, because some of
    * it isn't guaranteed yet (§6(j)(6)). `outgoingSalary` is less than the
    * salaries on the sheet add up to by the difference. `fullFrom` is the day

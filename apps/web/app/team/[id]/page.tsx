@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { shortDate, spendingPower, tradeableOn } from "@apron/cba-engine";
 import { DRAFT_PICKS, PICK_RIGHTS, biAnnualBarFor, type OwnFirstObligation } from "@apron/data";
-import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS, SIM_DATE, YEAR } from "@/lib/league";
+import { C, TEAM_IDS, teamMeta, teamProjection, feedStateOf, consumedFor, exceptionClock, hardCapOrdinal, deadMoneyOf, PICK_YEARS, SIM_DATE, YEAR, mechanismReach, taxpayerMidLevelUses } from "@/lib/league";
 import { useLeague } from "@/lib/store";
 import { fmtM, fmtFull, hardCapCause } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
@@ -58,27 +58,22 @@ export default function TeamWarRoom() {
   // apron once Quickley's, Barrett's and Poeltl's unlikely money is counted,
   // not $7.8M.
   const apron = sheet.apronSalary;
-  const line = (n: number, hc: "first_apron" | "second_apron" | null) => {
-    const caps = [n];
-    if (Number.isFinite(liveHardCap)) caps.push(Math.max(0, liveHardCap - apron));
-    if (hc === "first_apron") caps.push(Math.max(0, C.firstApron - apron));
-    else if (hc === "second_apron") caps.push(Math.max(0, C.secondApron - apron));
-    return Math.min(...caps);
-  };
+  const reach = (m: Parameters<typeof mechanismReach>[0]) => mechanismReach(m, apron, liveHardCap);
 
   // "What can this team do" summary — reflects what the real July already used,
   // and says WHY the team is limited.
+  const usedTaxpayer = taxpayerMidLevelUses(lg.moves)[id];
   const canDo: string[] = [];
   if (spaceAfterHolds > 1_000_000)
     canDo.push(`~${fmtM(spaceAfterHolds)} in cap space, depending on which of its own free agents it keeps.`);
-  const topExc = power.mechanisms.find((m) => m.id !== "minimum" && m.id !== "cap_room");
+  const topExc = power.mechanisms.filter((m) => m.id !== "minimum" && m.id !== "cap_room").sort((a, b) => reach(b) - reach(a))[0];
   // An exception a hard cap has squeezed to nothing is not an exception. A team
   // sitting on its own line still HOLDS its taxpayer mid-level, but offering a
   // free agent "up to $0.0M via the Taxpayer MLE" describes a signing nobody
   // can make. Below a rookie minimum there is no deal to be had, so say the
   // true thing instead.
   const topExcRoom = topExc
-    ? Math.min(topExc.maxSalary, line(topExc.maxSalary, topExc.hardCap))
+    ? reach(topExc)
     : 0;
   // A hard cap counts minimum contracts too. Cleveland sits $45,045 under
   // its line and Golden State $347,568 under theirs: "minimum deals only"
@@ -119,8 +114,14 @@ export default function TeamWarRoom() {
     canDo.push("Over the second apron: can't aggregate salaries, no mid-level, no cash out, and its future first-rounder can be frozen.");
   else if (sheet.isOverFirstApron)
     canDo.push("Over the first apron: capped at 100% salary matching in trades.");
+  else if (usedTaxpayer)
+    canDo.push("Below the first apron, but a trade can bring back only what it sends plus $250,000.");
   else if (!feed.roomTeam)
     canDo.push("Below the first apron: full expanded salary-matching is available.");
+  if (usedTaxpayer)
+    canDo.push(
+      `Used the taxpayer mid-level on ${usedTaxpayer.player ?? "a signing"}, so for the rest of the season it has no full mid-level or bi-annual, and can't sign a player released from a contract above ${fmtM(C.nonTaxpayerMLE)}, whatever its payroll (Art. VII §2(e)(2)(iii)(B)).`,
+    );
   const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   canDo.push(
     (() => {
@@ -173,10 +174,10 @@ export default function TeamWarRoom() {
           <Thermometer salary={committed} apronSalary={sheet.apronSalary} holds={holds} c={C} />
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {power.mechanisms.map((m) => (
+          {power.mechanisms.filter((m) => reach(m) > 0).map((m) => (
             <span key={m.id} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--panel-2)] px-2.5 py-1 text-xs font-semibold">
               {m.label}
-              <span className="tabular text-[var(--muted)]">{fmtM(Math.min(m.maxSalary, line(m.maxSalary, m.hardCap)))}</span>
+              <span className="tabular text-[var(--muted)]">{fmtM(reach(m))}</span>
             </span>
           ))}
         </div>

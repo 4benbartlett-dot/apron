@@ -20,6 +20,10 @@ export interface MatchOptions {
    * they count for in matching (§6(j)(6), base-year compensation). Room is
    * measured on Team Salary, so it opens up by all of it. */
   leaving?: number;
+  /** The team has used its taxpayer mid-level this year, so the Expanded
+   * Traded Player Exception is closed to it (§2(e)(2)(iii)(B), row E). What is
+   * left is the Standard one: 100% of what it sends, plus the allowance. */
+  noExpanded?: boolean;
   /** For a side matched in pieces: says no to a piece another rule forbids. */
   allow?: (piece: SidePiece) => boolean;
 }
@@ -38,6 +42,8 @@ export const MATCH_RULE_LABEL: Record<string, string> = {
   // room" broke the latter.
   cap_room_absorption: "cap-room absorption",
   expanded_split: "expanded matching, each part of its side on its own",
+  standard_100pct: "100% + $250k matching — the team used its taxpayer mid-level",
+  standard_split: "100% + $250k matching, each part of its side on its own",
 };
 
 /** Rule label with the year's exact escalated dollar figure filled in. */
@@ -90,9 +96,10 @@ export function maxIncomingSalary(
   const doubled = outgoing * 2 + addOn; //            (y)(A) 200% + $250k
   const flat = outgoing + escalatedFlatAddOn; //      (y)(B) 100% + $7.5M×growth
   const stretched = outgoing * 1.25 + addOn; //       (z)    125% + $250k
-  const expanded = Math.max(Math.min(doubled, flat), stretched);
-  const rule =
-    expanded === stretched && stretched > Math.min(doubled, flat)
+  const expanded = opts.noExpanded ? outgoing + addOn : Math.max(Math.min(doubled, flat), stretched);
+  const rule = opts.noExpanded
+    ? "standard_100pct"
+    : expanded === stretched && stretched > Math.min(doubled, flat)
       ? "expanded_tier3_125pct"
       : doubled <= flat
         ? "expanded_tier1_200pct"
@@ -141,7 +148,8 @@ const MAX_SPLIT = 7;
  * cannot be aggregated (§6(j)(4)(i)), so he is a group of one. Returns the
  * arrangement with the fewest groups, or null when none works. The caller
  * decides whether the expanded exception is open to the team at all
- * (§2(e)(2), row E: not if it finishes over the first apron).
+ * (§2(e)(2), row E: not if it finishes over the first apron). With
+ * `noExpanded` each group is a Standard exception instead.
  */
 export function splitSide(
   outgoing: { salary: number; alone?: boolean }[],

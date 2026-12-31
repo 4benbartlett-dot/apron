@@ -29,9 +29,11 @@ export function NewsCard({ move, compact = false }: { move: NewsMove; compact?: 
   // penalty is quoted, the ledger underneath it is computed. It takes the
   // accent, not a verdict colour.
   const ruling = move.kind === "ruling";
-  const color = ruling ? "var(--accent-ink)" : move.legal ? "var(--tier-below_cap)" : "var(--tier-second_apron)";
+  const color = ruling || move.agreed ? "var(--accent-ink)" : move.legal ? "var(--tier-below_cap)" : "var(--tier-second_apron)";
   const stamp = ruling
     ? "League ruling"
+    : move.agreed
+      ? "Agreed"
     : move.legal
       ? move.kind === "trade" ? "Legal trade" : move.kind === "extension" ? "Legal extension" : "Legal signing"
       : move.kind === "trade" ? "Blocked" : move.kind === "extension" ? "Over the line" : "Doesn't fit yet";
@@ -49,7 +51,7 @@ export function NewsCard({ move, compact = false }: { move: NewsMove; compact?: 
           </svg>
           <span className="text-[12.5px] font-bold tracking-tight">Real moves</span>
         </div>
-        <span className="label tabular">Filed {move.dateLabel}</span>
+        <span className="label tabular">{move.agreed ? "Reported" : "Filed"} {move.dateLabel}</span>
       </div>
 
       {/* verdict header */}
@@ -72,6 +74,19 @@ export function NewsCard({ move, compact = false }: { move: NewsMove; compact?: 
           {stamp}
         </span>
       </div>
+
+      {move.agreed && (
+        <p className="mx-4 mt-3 rounded-md border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2 text-[12.5px] leading-snug sm:mx-5">
+          <span className="font-semibold">Not official yet, so nobody has moved on the site.</span> {move.agreed.status}{" "}
+          {move.legal ? "The numbers below work on today's payrolls." : "On today's payrolls it doesn't work as reported."}{" "}
+          {move.agreed.sources.map((s, i) => (
+            <a key={s.url} href={s.url} className="text-[var(--accent-ink)] hover:underline" rel="noopener">
+              {i > 0 ? ", " : ""}
+              {s.outlet}
+            </a>
+          ))}
+        </p>
+      )}
 
       {/* the deal */}
       <div className="px-4 pt-3.5 sm:px-5">

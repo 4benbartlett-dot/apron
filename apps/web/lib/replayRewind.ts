@@ -1,6 +1,6 @@
 import type { Contract } from "@apron/cba-engine";
 import { TRANSACTIONS, getLeagueData } from "@apron/data";
-import { ADOPTED_FILINGS, CALENDAR, YEAR, aggregateFromFor, normName } from "@/lib/league";
+import { ADOPTED_FILINGS, CALENDAR, YEAR, aggregateFromFor, contractWhenReleased, normName } from "@/lib/league";
 
 // ---------------------------------------------------------------------------
 // REWIND — put a team's sheet back the way it looked on a given day.
@@ -63,7 +63,7 @@ export function rewind(contracts: Contract[], iso: string, teams: string[]): Con
   // stretched on Aug 30; a rewind to Aug 25 left his $2,055,000 dead on
   // Minnesota's books while he was still a Jazzman, and read the Kuminga
   // signing as $2.0M over a hard cap that, on our sheet, it cleared. The
-  // restored row carries the base sheet's seasons and the dead row's team —
+  // restored row carries the seasons he had when cut and the dead row's team —
   // the team he was on when cut — so the trade unwind below can walk him back.
   const releasedAfter = new Set<string>();
   for (const t of TRANSACTIONS) {
@@ -79,7 +79,7 @@ export function rewind(contracts: Contract[], iso: string, teams: string[]): Con
     // Re-signed elsewhere since (the DeRozan shape): his live row unwinds on
     // its own; the old team's charge simply did not exist yet.
     if (liveNames.has(k)) return [];
-    const b = baseRow.get(k);
+    const b = contractWhenReleased(k, c.teamId) ?? baseRow.get(k);
     if (!b) return [];
     return [{ ...b, years: b.years.map((y) => ({ ...y })), teamId: c.teamId }];
   });

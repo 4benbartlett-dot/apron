@@ -1,6 +1,6 @@
 {
   "source": "Spotrac team cap tables (via Firecrawl)",
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-30",
   "note": "Player-level evidence for the team totals in external-cap-check.json, per team: the active table (cap hit, base, likely and unlikely incentives, guarantee, contract type), dead money, cap holds, and the page's own totals — `summary.apronTotal` is the apron tracker's figure and equals active + dead + unlikely + the 0/1-YOS minimum addback. Nothing in the app reads this; externalCapCheck.test.ts diffs against it. A name here we do not carry is a lead, not a verdict — Spotrac lags filings, their hold column keeps players who left the league years ago, and their 2026-27 column includes rows (non-guaranteed camp deals) we deliberately model differently.",
   "byTeam": {
     "ATL": {
@@ -2006,18 +2006,6 @@
           "nonGuaranteed": false
         },
         {
-          "name": "DeMar DeRozan",
-          "pos": "SF",
-          "type": "FA",
-          "cap": 2449421,
-          "base": 3876529,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 3876529,
-          "nonGuaranteed": false
-        },
-        {
           "name": "Trevon Brazile",
           "pos": "PF",
           "type": "RK-2ND",
@@ -2045,6 +2033,11 @@
       "twoWay": [],
       "pending": [],
       "dead": [
+        {
+          "name": "DeMar DeRozan",
+          "flag": "WAIVED",
+          "cap": 1559523
+        },
         {
           "name": "Jonas Valanciunas",
           "flag": "WAIVED",
@@ -2153,11 +2146,11 @@
       ],
       "summary": {
         "hardCap": null,
-        "activeRoster": 208526004,
-        "deadMoney": 666667,
+        "activeRoster": 206076583,
+        "deadMoney": 2226190,
         "capHold": 16881642,
-        "capTotal": 226074313,
-        "apronTotal": 214221829
+        "capTotal": 225184415,
+        "apronTotal": 213331931
       }
     },
     "DET": {
@@ -2591,7 +2584,20 @@
         }
       ],
       "twoWay": [],
-      "pending": [],
+      "pending": [
+        {
+          "name": "Anthony Davis",
+          "pos": "PF",
+          "type": "VET-EXT",
+          "cap": 58456566,
+          "base": 58456566,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 58456566,
+          "nonGuaranteed": false
+        }
+      ],
       "dead": [],
       "holds": [
         {
@@ -4465,7 +4471,7 @@
       }
     },
     "NYK": {
-      "detail": "caps",
+      "detail": "full",
       "active": [
         {
           "name": "Karl-Anthony Towns",
@@ -4588,16 +4594,16 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Jordan Clarkson",
-          "pos": "SG",
+          "name": "James Wiseman",
+          "pos": "C",
           "type": "FA",
           "cap": 2449421,
-          "base": 3876529,
+          "base": 3066143,
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 3876529,
-          "nonGuaranteed": false
+          "guaranteed": 0,
+          "nonGuaranteed": true
         },
         {
           "name": "Andre Drummond",
@@ -4612,16 +4618,16 @@
           "nonGuaranteed": false
         },
         {
-          "name": "James Wiseman",
-          "pos": "C",
+          "name": "Jordan Clarkson",
+          "pos": "SG",
           "type": "FA",
           "cap": 2449421,
-          "base": 3066143,
+          "base": 3876529,
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 0,
-          "nonGuaranteed": true
+          "guaranteed": 3876529,
+          "nonGuaranteed": false
         },
         {
           "name": "Tyler Kolek",
@@ -5171,6 +5177,14 @@
           "expires": "2027-02-04",
           "original": 7000000,
           "available": 7000000
+        },
+        {
+          "type": "Disabled Player",
+          "reason": "Goga Bitadze",
+          "usedOn": "",
+          "expires": "2027-03-10",
+          "original": 3804348,
+          "available": 3804348
         }
       ],
       "summary": {
@@ -6566,7 +6580,7 @@
       }
     },
     "TOR": {
-      "detail": "full",
+      "detail": "caps",
       "active": [
         {
           "name": "Kawhi Leonard",
@@ -6689,18 +6703,6 @@
           "nonGuaranteed": false
         },
         {
-          "name": "Jamal Shead",
-          "pos": "PG",
-          "type": "RK-2ND",
-          "cap": 2296271,
-          "base": 2296271,
-          "likely": 0,
-          "unlikely": 0,
-          "tradeBonus": 0,
-          "guaranteed": 2296271,
-          "nonGuaranteed": false
-        },
-        {
           "name": "Jamison Battle",
           "pos": "SF",
           "type": "ROS",
@@ -6711,6 +6713,18 @@
           "tradeBonus": 0,
           "guaranteed": 0,
           "nonGuaranteed": true
+        },
+        {
+          "name": "Jamal Shead",
+          "pos": "PG",
+          "type": "RK-2ND",
+          "cap": 2296271,
+          "base": 2296271,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 2296271,
+          "nonGuaranteed": false
         },
         {
           "name": "Alijah Martin",
@@ -6750,12 +6764,12 @@
           "rights": "Bird"
         },
         {
-          "name": "Garrett Temple",
+          "name": "Will Barton",
           "pos": "SG",
-          "type": "FA",
+          "type": "ROS",
           "cap": 2449421,
           "qo": 0,
-          "rights": "Bird"
+          "rights": "Non-Bird"
         },
         {
           "name": "A.J. Lawson",
@@ -6766,12 +6780,12 @@
           "rights": "Non-Bird"
         },
         {
-          "name": "Will Barton",
+          "name": "Garrett Temple",
           "pos": "SG",
-          "type": "ROS",
+          "type": "FA",
           "cap": 2449421,
           "qo": 0,
-          "rights": "Non-Bird"
+          "rights": "Bird"
         }
       ],
       "exceptions": [
@@ -7214,7 +7228,7 @@
           "likely": 0,
           "unlikely": 0,
           "tradeBonus": 0,
-          "guaranteed": 500000,
+          "guaranteed": 2845883,
           "nonGuaranteed": false
         },
         {
@@ -7517,7 +7531,44 @@
         }
       ],
       "twoWay": [],
-      "pending": [],
+      "pending": [
+        {
+          "name": "Draymond Green",
+          "pos": "PF",
+          "type": "FA",
+          "cap": 27678571,
+          "base": 27678571,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 27678571,
+          "nonGuaranteed": false
+        },
+        {
+          "name": "Kristaps Porzingis",
+          "pos": "C",
+          "type": "VET-EXT",
+          "cap": 20000000,
+          "base": 20000000,
+          "likely": 0,
+          "unlikely": 0,
+          "tradeBonus": 0,
+          "guaranteed": 20000000,
+          "nonGuaranteed": false
+        },
+        {
+          "name": "Moses Moody",
+          "pos": "SG",
+          "type": "RK-EXT",
+          "cap": 12500000,
+          "base": 12500000,
+          "likely": 0,
+          "unlikely": 500000,
+          "tradeBonus": 0,
+          "guaranteed": 12500000,
+          "nonGuaranteed": false
+        }
+      ],
       "dead": [],
       "holds": [
         {
@@ -7636,7 +7687,7 @@
       }
     },
     "LAC": {
-      "detail": "caps",
+      "detail": "full",
       "active": [
         {
           "name": "Darius Garland",
@@ -7831,12 +7882,12 @@
           "rights": "Early Bird"
         },
         {
-          "name": "Rodney Hood",
-          "pos": "SF",
-          "type": "FA",
+          "name": "TyTy Washington Jr.",
+          "pos": "PG",
+          "type": "2W",
           "cap": 2449421,
           "qo": 0,
-          "rights": "Non-Bird"
+          "rights": "Two-Way"
         },
         {
           "name": "Patty Mills",
@@ -7847,12 +7898,12 @@
           "rights": "Non-Bird"
         },
         {
-          "name": "TyTy Washington Jr.",
-          "pos": "PG",
-          "type": "2W",
+          "name": "Rodney Hood",
+          "pos": "SF",
+          "type": "FA",
           "cap": 2449421,
           "qo": 0,
-          "rights": "Two-Way"
+          "rights": "Non-Bird"
         },
         {
           "name": "Xavier Moon",

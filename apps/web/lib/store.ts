@@ -22,12 +22,12 @@ import {
   applyMove,
   leagueData,
   rosterOf,
-  freeAgentsOf,
   holdsByTeam,
   type Move,
 } from "./league";
 import { track } from "./analytics";
 import { sanitizeMoves } from "./moveGuard";
+import { allFreeAgents } from "./released";
 import { MOVES_KEY, MOVES_BACKUP_KEY } from "./storageKeys";
 import { lockedFirstEncumbrance, sessionHardCaps, feedStateOf, PICK_YEARS } from "./league";
 
@@ -329,14 +329,15 @@ export function useLeague() {
   const contracts = useWorkingContracts();
   const moveList = useMoves();
   return useMemo(() => {
-    const data = leagueData(contracts);
+    const data = leagueData(contracts, moveList);
     const renouncedIds = new Set(
       moveList.filter((m) => m.kind === "renounce").map((m) => m.playerId),
     );
     // Feed-forced renounces: room a team demonstrably spent in the real July
     // required these holds gone — they arrive pre-renounced (Bird rights too)
     // and, unlike session renounces, can't be restored.
-    const fas = freeAgentsOf(contracts).map((f) => {
+    // Anyone waived on the board is a free agent for the other teams.
+    const fas = allFreeAgents(contracts, moveList).map((f) => {
       const inWorld = feedStateOf(f.priorTeam).forcedRenounced.has(f.playerName.toLowerCase());
       return renouncedIds.has(f.playerId) || inWorld
         ? { ...f, renounced: true, renouncedInWorld: inWorld }

@@ -1,4 +1,4 @@
-import { spendingPower, classifyTier, apronTeamSalary, type ApronTier } from "@apron/cba-engine";
+import { spendingPower, classifyTier, apronTeamSalary, shortDate, type ApronTier } from "@apron/cba-engine";
 import { TRADE_EXCEPTIONS, DRAFT_PICKS } from "@apron/data";
 import {
   BASE_CONTRACTS,
@@ -12,9 +12,10 @@ import {
   consumedFor,
   tpeLedger,
   freeAgentsOf,
-  holdsByTeam, leagueData, exceptionClock, hardCapLine, hardCapOrdinal,
-  rosterOf, YEAR, PICK_YEARS,
+  holdsByTeam, leagueData, exceptionClock, mechanismReach, hardCapOrdinal,
+  rosterOf, YEAR, PICK_YEARS, taxpayerMidLevelUses,
 } from "@/lib/league";
+import { buyoutMarket } from "@/lib/buyout";
 import { GLOSSARY, type TermKey } from "@/lib/glossary";
 import { fmtM, fmtFull, listed } from "@/lib/format";
 
@@ -311,8 +312,19 @@ export const SEO_TERMS: SeoTerm[] = [
         ],
       },
       usedItThisJuly((src) => /NT-MLE/i.test(src), "non-taxpayer MLE"),
+      {
+        heading: "What the taxpayer mid-level costs",
+        body: [
+          `Signing a player with the taxpayer MLE caps the team at the second apron, ${fmtM(C.secondApron)}, and closes off every move the first apron controls for the rest of the season, even for a team under that line (Art. VII §2(e)(2)(iii)(B)): the full MLE, the bi-annual, a sign-and-trade for another team's free agent, taking back more than 100% plus $250,000 in a trade, and signing a player released this season from a contract above ${fmtM(C.nonTaxpayerMLE)}.`,
+        ],
+        rows: Object.entries(taxpayerMidLevelUses()).map(([t, u]) => ({ label: teamMeta(t).name, value: `${u.player ?? "used"} · ${shortDate(u.on)}` })),
+      },
     ],
     faq: [
+      {
+        q: "Can a team that used the taxpayer MLE sign a bought-out player?",
+        a: `Only one whose old contract paid ${fmtM(C.nonTaxpayerMLE)} or less this season. A player released during the season from a bigger contract is closed to it, whatever its payroll.`,
+      },
       {
         q: "Does using the MLE hard-cap a team?",
         a: `Using more than the taxpayer-MLE portion of the non-taxpayer MLE hard-caps the team at the first apron (${fmtM(C.firstApron)}) for the rest of the season.`,
@@ -561,6 +573,19 @@ export interface TeamSeo {
   faq: { q: string; a: string }[];
 }
 
+/** Row D for one team, in a sentence or two (Art. VII §2(e)(4)). */
+function buyoutAnswer(id: string, nickname: string): string {
+  const m = buyoutMarket();
+  const big = `released this season from a contract above ${fmtM(C.nonTaxpayerMLE)}`;
+  const used = m.usedTaxpayer.find((t) => t.team === id);
+  if (used) return `Not one ${big}. The ${nickname} signed ${used.player} with the taxpayer MLE, which rules that out for the season whatever their payroll. A player whose old contract paid less is open to them.`;
+  const shut = [...m.over, ...m.tight].find((t) => t.team === id);
+  if (shut)
+    return `Not one ${big}. Only a team that stays under the first apron can, and the ${nickname} are ${shut.room < 0 ? `${fmtM(-shut.room)} over it` : `${fmtM(shut.room)} under it, less than a minimum contract costs`}.`;
+  const t = m.can.find((x) => x.team === id)!;
+  return `Yes, ${t.offer ? `for up to ${fmtM(t.offer)} this season` : "on a minimum contract"}${t.rosterFull ? ", once they open a roster spot" : ""}. If he was ${big}, signing him caps the ${nickname} at the first apron, ${fmtM(C.firstApron)}, for the rest of the season.`;
+}
+
 export function teamSeo(id: string): TeamSeo {
   const name = teamMeta(id).name;
   const nickname = teamNickname(id);
@@ -585,15 +610,7 @@ export function teamSeo(id: string): TeamSeo {
   // apron the mechanism itself would freeze — the exact clamp the board and
   // the sign drawer apply, so no SEO page can advertise money the engine
   // would refuse (e.g. "NT-MLE up to $15.0M" for a team $10M under its cap).
-  const capLine = (m: { maxSalary: number; hardCap: "first_apron" | "second_apron" | null }) =>
-    Math.max(
-      0,
-      Math.min(
-        m.maxSalary,
-        Number.isFinite(feed.hardCap) ? feed.hardCap - apron : Infinity,
-        hardCapLine(m.hardCap) - apron,
-      ),
-    );
+  const capLine = (m: Parameters<typeof mechanismReach>[0]) => mechanismReach(m, apron, feed.hardCap);
   const tier = classifyTier(apron, C);
   const tpes = (tpeLedger([])[id] ?? []).map((s) => ({ label: s.label, amount: s.amount }));
   const topContracts = BASE_CONTRACTS.filter((c) => c.teamId === id && !c.deadMoney)
@@ -607,6 +624,7 @@ export function teamSeo(id: string): TeamSeo {
   const extraFirsts = picks.incoming.filter((p) => isFirst(p.headline)).length;
 
   const mle = power.mechanisms.find((m) => m.id === "ntmle");
+  const usedTaxpayer = taxpayerMidLevelUses()[id];
   const overFirst = committed > C.firstApron;
   const overSecond = committed > C.secondApron;
   const capped = Number.isFinite(feed.hardCap);
@@ -616,23 +634,29 @@ export function teamSeo(id: string): TeamSeo {
       q: `Can the ${nickname} use the mid-level exception?`,
       a: feed.roomTeam
         ? `No — the ${nickname} operated as a cap-room team this July, which forfeits the non-taxpayer MLE and bi-annual exception for the season.${power.mechanisms.some((m) => m.id === "room_mle") ? " They keep the smaller Room MLE." : " Their Room MLE is already spent, leaving minimum contracts only."}`
+        : usedTaxpayer
+          ? `Not the full one. The ${nickname} signed ${usedTaxpayer.player ?? "a player"} with the taxpayer MLE on ${shortDate(usedTaxpayer.on)}, and a team that has used it can't use the full MLE or the bi-annual that season (Art. VII §2(e)(2)(iii)(B)).`
         : mle
-          ? capLine(mle) > 0
+          ? capLine(mle) >= C.minimumSalaries[0]!
             ? `Yes — ${fmtM(capLine(mle))} of the non-taxpayer MLE fits under their ceiling${capped ? ` (hard-capped by ${feed.hardCapSource})` : ", though using it hard-caps them at the first apron"}.`
-            : `On paper — but their hard cap (${fmtM(feed.hardCap)}, from ${feed.hardCapSource ?? "their July moves"}) leaves no room to actually spend it.`
+            : `On paper. The ${fmtFull(capLine(mle))} they have left of it${capped ? ` under their hard cap (${fmtM(feed.hardCap)}, from ${feed.hardCapSource ?? "their July moves"})` : ""} is less than a minimum contract.`
           : `Not the full one — at ${fmtM(committed)} in salary they're limited to ${overFirst ? "the taxpayer MLE at most" : "whatever portion survives their apron position"}.`,
     },
     {
       q: `Can the ${nickname} aggregate salaries in a trade?`,
       a: overSecond
         ? `No — they're over the second apron (${fmtM(C.secondApron)}), which bars aggregation entirely.`
-        : `Yes — they're below the second apron, so they can combine outgoing contracts to match a bigger incoming salary${overFirst ? ", though being over the first apron limits matching to dollar-for-dollar" : ""}.`,
+        : `Yes — they're below the second apron, so they can combine outgoing contracts to match a bigger incoming salary${overFirst ? ", though being over the first apron limits matching to dollar-for-dollar" : usedTaxpayer ? ", though having used the taxpayer MLE they can take back only what they send plus $250,000" : ""}.`,
     },
     {
       q: `Are the ${nickname} hard-capped?`,
       a: capped
         ? `Yes — at the ${hardCapOrdinal(feed.hardCap)} apron (${fmtM(feed.hardCap)}) for the rest of the season, triggered by ${feed.hardCapSource ?? "their July moves"}. Later moves are checked against that line.`
         : `Not yet — but using the full MLE, the BAE, expanded matching, a sign-and-trade acquisition, or signing a waived player whose prior contract topped the mid-level would freeze the first apron (${fmtM(C.firstApron)}) as their ceiling; the taxpayer mid-level, combining salaries in a trade, or sending cash can freeze the second apron.`,
+    },
+    {
+      q: `Can the ${nickname} sign a player bought out of a big contract?`,
+      a: buyoutAnswer(id, nickname),
     },
     {
       q: `Can the ${nickname} trade a first-round pick?`,
@@ -652,7 +676,7 @@ export function teamSeo(id: string): TeamSeo {
     hardCap: feed.hardCap,
     hardCapSource: feed.hardCapSource,
     roomTeam: feed.roomTeam,
-    mechanisms: power.mechanisms.map((m) => ({ label: m.label, maxSalary: capLine(m) })),
+    mechanisms: power.mechanisms.map((m) => ({ label: m.label, maxSalary: capLine(m) })).filter((m) => m.maxSalary > 0),
     tpes,
     topContracts,
     holds,

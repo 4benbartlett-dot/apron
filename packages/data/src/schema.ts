@@ -278,7 +278,7 @@ export function validateFeedCorrections(x: unknown): Issue[] {
 
 const FEED_STATE_KEYS = [
   "operatedUnderCap", "roomMleUsed", "consumedNtmle", "consumedTpmle", "consumedBae", "inWorldHardCap",
-  "hardCapSource", "forcedRenounced", "pendingRelief", "confidence", "rationale",
+  "taxpayerMidLevel", "hardCapSource", "forcedRenounced", "pendingRelief", "confidence", "rationale",
 ];
 
 export function validateFeedTeamState(x: unknown, ctx: SchemaCtx): Issue[] {
@@ -296,6 +296,12 @@ export function validateFeedTeamState(x: unknown, ctx: SchemaCtx): Issue[] {
     if (!c.object(s, p, FEED_STATE_KEYS)) continue;
     c.bool(s.operatedUnderCap, `${p}.operatedUnderCap`);
     for (const k of ["roomMleUsed", "consumedNtmle", "consumedTpmle", "consumedBae"]) c.num(s[k], `${p}.${k}`, { int: true, min: 0, max: 20_000_000 });
+    // The bar that follows from using it needs the player and the day.
+    if (s.consumedTpmle && !s.taxpayerMidLevel) c.fail(`${p}.taxpayerMidLevel`, "a used taxpayer mid-level names who it signed and when");
+    if (s.taxpayerMidLevel !== undefined && c.object(s.taxpayerMidLevel, `${p}.taxpayerMidLevel`, ["player", "signed"])) {
+      c.str(s.taxpayerMidLevel.player, `${p}.taxpayerMidLevel.player`, { required: true });
+      c.str(s.taxpayerMidLevel.signed, `${p}.taxpayerMidLevel.signed`, { required: true, re: ISO_DATE_RE });
+    }
     c.str(s.inWorldHardCap, `${p}.inWorldHardCap`, { oneOf: HARD_CAP_LINES });
     c.str(s.hardCapSource, `${p}.hardCapSource`);
     if (s.inWorldHardCap && s.inWorldHardCap !== "none" && !isStr(s.hardCapSource))
@@ -310,6 +316,32 @@ export function validateFeedTeamState(x: unknown, ctx: SchemaCtx): Issue[] {
     c.str(s.confidence, `${p}.confidence`);
     c.str(s.rationale, `${p}.rationale`);
   }
+  return c.issues;
+}
+
+/** Trades agreed and not yet approved, held out of the feed. */
+export function validatePendingTrades(x: unknown, ctx: SchemaCtx): Issue[] {
+  const c = new Checker();
+  if (!c.object(x, "$", ["note", "trades"])) return c.issues;
+  c.str(x.note, "$.note");
+  if (c.array(x.trades, "$.trades"))
+    x.trades.forEach((t, i) => {
+      const p = `$.trades[${i}]`;
+      if (!c.object(t, p, ["id", "agreed", "checked", "teams", "players", "status", "why", "sources"])) return;
+      c.str(t.id, `${p}.id`, { required: true });
+      c.str(t.agreed, `${p}.agreed`, { required: true, re: ISO_DATE_RE });
+      c.str(t.checked, `${p}.checked`, { required: true, re: ISO_DATE_RE });
+      c.str(t.status, `${p}.status`, { required: true });
+      c.str(t.why, `${p}.why`, { required: true });
+      if (c.array(t.teams, `${p}.teams`)) t.teams.forEach((k, j) => c.team(k, `${p}.teams[${j}]`, ctx));
+      c.strings(t.players, `${p}.players`);
+      if (c.array(t.sources, `${p}.sources`))
+        t.sources.forEach((s, j) => {
+          if (!c.object(s, `${p}.sources[${j}]`, ["outlet", "url"])) return;
+          c.str(s.outlet, `${p}.sources[${j}].outlet`, { required: true });
+          c.str(s.url, `${p}.sources[${j}].url`, { required: true });
+        });
+    });
   return c.issues;
 }
 
@@ -607,6 +639,7 @@ export type SchemaId =
   | "transactions"
   | "feedCorrections"
   | "feedTeamState"
+  | "pendingTrades"
   | "rosterCorrections"
   | "pickRights"
   | "leagueRulings"
@@ -632,6 +665,7 @@ export const DATA_SCHEMAS: Record<SchemaId, DataSchema> = {
   transactions: { id: "transactions", file: "transactions.json", title: "Transaction feed", validate: (x) => validateTransactionsFeed(x) },
   feedCorrections: { id: "feedCorrections", file: "feed-corrections.json", title: "Feed corrections", validate: (x) => validateFeedCorrections(x) },
   feedTeamState: { id: "feedTeamState", file: "feed-team-state.json", title: "Team offseason state", validate: validateFeedTeamState },
+  pendingTrades: { id: "pendingTrades", file: "pending-trades.json", title: "Agreed trades", validate: validatePendingTrades },
   rosterCorrections: { id: "rosterCorrections", file: "roster-corrections-2026.json", title: "Roster corrections", validate: validateRosterCorrections },
   pickRights: { id: "pickRights", file: "pick-rights-2026.json", title: "Pick rights", validate: validatePickRights },
   leagueRulings: { id: "leagueRulings", file: "league-rulings.json", title: "League rulings", validate: validateLeagueRulings },

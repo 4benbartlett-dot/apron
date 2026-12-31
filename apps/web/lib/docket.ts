@@ -266,7 +266,7 @@ export function tradeConsequences(
     // Cap-room absorption (§6(j)(1)(v)) triggers no cap; the expanded formula
     // (row E) does — same test the session ledger uses.
     const absorption = Math.max(0, C.salaryCap - t.preTradeSalary - holdsOf(t.teamId)) + t.outgoingCapSalary + 250_000;
-    if (usesExpandedPiece(t) || (belowAprons && matchable > t.outgoingSalary + 1 && matchable > absorption + 1)) {
+    if (usesExpandedPiece(t) || (belowAprons && !t.noExpanded && matchable > t.outgoingSalary + 1 && matchable > absorption + 1)) {
       cappedNew.add(t.teamId);
       // In parts, a team can take back less than it sends overall and still
       // have used the expanded exception for one of them.

@@ -3,6 +3,7 @@ import raw from "./contracts-2025-26.json";
 import rookiesRaw from "./rookies-2026.json";
 import transactionsRaw from "./transactions.json";
 import manualMovesRaw from "./manual-moves.json";
+import pendingTradesRaw from "./pending-trades.json";
 import setOffsRaw from "./set-offs.json";
 import guaranteesRaw from "./guarantees.json";
 import dailyPuzzlesRaw from "./daily-puzzles.json";
@@ -452,10 +453,40 @@ export function transactionIso(date: string): string {
 // with any earlier feed row could never be moved by a later manual one. The
 // sort is stable, so on the same day a feed row still beats a manual one: the
 // feed carrying a move the curated file anticipated supersedes it.
-export const TRANSACTIONS: Transaction[] = [
+const ALL_ROWS: Transaction[] = [
   ...(transactionsRaw as { transactions: Transaction[] }).transactions,
   ...(manualMovesRaw as { transactions: Transaction[] }).transactions,
 ].sort((a, b) => transactionIso(b.date).localeCompare(transactionIso(a.date)));
+
+/** A trade the teams have agreed to and the league has not approved
+ * (pending-trades.json), with the feed's rows for it. */
+export interface PendingTrade {
+  id: string;
+  /** The day it was reported, which is the day Spotrac files it under. */
+  agreed: string;
+  /** The last day someone looked for word that it is official. */
+  checked: string;
+  teams: string[];
+  players: string[];
+  /** What it is waiting on, in a sentence for the page. */
+  status: string;
+  why: string;
+  sources: { outlet: string; url: string }[];
+  rows: Transaction[];
+}
+const isRowOf = (p: Omit<PendingTrade, "rows">, t: Transaction) =>
+  t.type === "Trade" && transactionIso(t.date) === p.agreed && p.players.includes(t.player);
+
+export const PENDING_TRADES: PendingTrade[] = (pendingTradesRaw as { trades: Omit<PendingTrade, "rows">[] }).trades.map((p) => ({
+  ...p,
+  rows: ALL_ROWS.filter((t) => isRowOf(p, t)),
+}));
+
+/** What has happened. A trade that is only agreed is not in it, so it moves
+ * nobody: on Dec 29, 2026 the feed had Anthony Davis in Golden State while
+ * Washington, with fifteen players, had yet to clear a place for the three
+ * coming back. */
+export const TRANSACTIONS: Transaction[] = ALL_ROWS.filter((t) => !PENDING_TRADES.some((p) => isRowOf(p, t)));
 
 export interface DeadlineRow {
   date: string;
@@ -514,6 +545,10 @@ export interface FeedTeamState {
   roomMleUsed?: number;
   consumedNtmle?: number;
   consumedTpmle?: number;
+  /** Who the taxpayer mid-level signed, and the day of the feed's signing row.
+   * From then on the team is out of restriction-table rows A–F for the season
+   * (Art. VII §2(e)(2)(iii)(B)). */
+  taxpayerMidLevel?: { player: string; signed: string };
   consumedBae?: number;
   /** Hard cap already triggered in-world (NT-MLE/BAE/S&T → 1A, TP-MLE → 2A). */
   inWorldHardCap?: "first_apron" | "second_apron" | "none";

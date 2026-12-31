@@ -69,6 +69,10 @@ export function auditLedger(moves: Move[], base: Contract[] = BASE_CONTRACTS, to
     if (m.kind === "renounce") {
       renounced.add(m.playerId);
     } else if (m.kind === "sign") {
+      // A player waived on the board can be signed; take the waive back out and
+      // he is still under contract, and the signing would only move him.
+      const c = live.get(m.playerId);
+      if (c) issues.push({ index, text: `${c.playerName} is under contract with ${teamMeta(c.teamId).name} at this point, so he can't be signed.` });
       touched.add(m.teamId);
     } else if (m.kind === "sign_trade") {
       touched.add(m.toTeam);
@@ -104,7 +108,7 @@ export function auditLedger(moves: Move[], base: Contract[] = BASE_CONTRACTS, to
         // broken only if it is blocked on both.
         const days = m.day === "deadline" ? [TRADE_DEADLINE] : [today, TRADE_DEADLINE];
         const verdicts = days.map((date) =>
-          validateTrade(leagueData(cs), { teams, players: moving, capHolds, tpeUse: m.tpeUse, exceptionUse: m.exceptionUse, cash: m.cash, date }, C),
+          validateTrade(leagueData(cs, moves.slice(0, index)), { teams, players: moving, capHolds, tpeUse: m.tpeUse, exceptionUse: m.exceptionUse, cash: m.cash, date }, C),
         );
         if (verdicts.every((v) => !v.legal)) {
           issues.push({ index, text: verdicts[0]!.violations[0]?.reason ?? "The engine no longer clears this trade." });

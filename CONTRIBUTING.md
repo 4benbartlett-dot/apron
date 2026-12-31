@@ -124,6 +124,29 @@ Rules that follow from them:
   `spendingPower` call. When a team uses its bi-annual, add a row there as
   well as `consumedBae`; `biAnnual.test.ts` fails until both say so. Next
   season's bar then follows from the list.
+- **A team that has used its taxpayer mid-level gives up rows A through F**
+  (Art. VII §2(e)(2)(iii)(B)): the full mid-level, the bi-annual, a
+  sign-and-trade for another team's free agent, a player released in season
+  from above the mid-level, expanded matching, and last season's trade
+  exceptions, at any payroll. `leagueData(contracts, moves)` carries who used
+  it and since when (`taxpayerMidLevelUses`), from `taxpayerMidLevel` in
+  `feed-team-state.json` and the session's own signings, so pass the moves.
+  When a team uses one, file `consumedTpmle` and `taxpayerMidLevel` together;
+  the schema asks for both. Four teams had by Dec 30, 2026, and Houston was
+  under the first apron: of the 2,371 one-for-one trades that read legal for
+  the four, it blocked 677, 643 of them Houston's, and made none legal. Row C
+  is not enforced on the board; sign-and-trades are over until July.
+- **The taxpayer mid-level needs the team to finish over the first apron**
+  (Art. VII §6(f)(1)), so a team capped there has none. `mechanismReach`
+  (`league.ts`) is what a team could pay with any one mechanism; every list of
+  a team's tools asks it.
+- **Why a team can't sign a released player is one list**, `signingBars`
+  (`apps/web/lib/released.ts`): row D's payroll test, the taxpayer mid-level,
+  and the team that traded him to the one that waived him (§8(h)), bought him
+  out (§7(d)(5)(ii)) or stretched him (§7(d)(6)(iii)(B)). The signing list, the
+  signing sheet, the buyout post and the team pages all read it. A player
+  waived on the board is a free agent for the others (`allFreeAgents`). The
+  feed starts in June, so §8(h) can't see a trade made before that.
 - **The free-agent list is a function of the day.** `freeAgentsOf(contracts,
   today)` adds a player released in season once he clears waivers, and
   `isRowDSigning` says when signing him caps a team at the first apron.
@@ -188,6 +211,19 @@ Each is a place to be careful, and a candidate for the same treatment:
   beside it (`feed-corrections.json`, `tpe-corrections.json`,
   `manual-moves.json`), or the structured pick ledger
   (`pick-rights-2026.json`). Every correction carries its evidence in a `why`.
+- **A trade that is agreed and not official is in `pending-trades.json`.**
+  Spotrac files a trade as done on the day it is reported. While it is listed
+  there its rows are held out of `TRANSACTIONS`, nobody moves, and the home
+  page and `/transactions` show it as agreed. Look for word that it is
+  official at each refresh and move `checked`; `buyoutRules.test.ts` fails when
+  that is more than two days behind the data, or when Spotrac's team pages show
+  the players moved. When it is official, delete the entry, and correct the
+  date with `newDate` in `feed-corrections.json` if Spotrac's is the day it was
+  reported. Golden State's for Anthony Davis, Dec 29, 2026, is the first.
+- **A release belongs to a player and a team.** `releasesOf` and `releaseBy`
+  (`league.ts`) keep what each team's row says: stretched, bought out, what it
+  leaves behind. DeRozan was let go twice in 2026-27, and read by name alone
+  Denver's buyout took Sacramento's terms.
 - **A waived player who signs again needs two things checked.** His old
   team's charge has to survive the signing: a player who signs is no longer
   read as released, so the waiver row must state the dead cap ("leaves behind

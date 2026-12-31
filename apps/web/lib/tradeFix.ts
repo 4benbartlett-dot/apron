@@ -70,7 +70,7 @@ function extraOutgoingNeeded(
   for (let extra = 100_000; extra <= 80_000_000; extra += 100_000) {
     const out = t.outgoingSalary + extra;
     const post = t.preTradeSalary - (t.outgoingCapSalary + extra) + t.incomingSalary;
-    const m = maxIncomingSalary(out, tier, room, c);
+    const m = maxIncomingSalary(out, tier, room, c, { noExpanded: t.noExpanded });
     if (t.incomingSalary > m.maxIncoming + 1) continue;
     if (isSubApron(tier) && t.incomingSalary > out + 1 && post > c.firstApron + 1) continue;
     // Aggregation reality check: extra outgoing means 2+ outgoing pieces. If
@@ -99,6 +99,9 @@ function shedToEscape(t: TeamTradeSummary, c: LeagueConstants, holds = 0): { she
     classifyTier(preAfterShed, c),
     c.salaryCap - preAfterShed - holds,
     c,
+    // Getting under the line doesn't bring the bands back to a team that used
+    // its taxpayer mid-level.
+    { noExpanded: t.noExpanded },
   );
   if (t.incomingSalary > m.maxIncoming + 1) return null;
   return { shed, label: m.ruleLabel };
@@ -152,6 +155,10 @@ export function explainBlocked(
         subject.push(
           `${name} count as a first-apron team for this trade: ${fmtM(t.preTradeSalary)} in salary, ${fmtM(t.preTradeSalary - c.firstApron)} above the ${fmtM(c.firstApron)} line. Over either apron, matching is a strict 100% — the expanded bands only exist below the first apron.`,
         );
+      } else if (v.ruleId === "salary_matching" && t.noExpanded) {
+        subject.push(
+          `${name} are ${TIER_WORD[tier]} (${fmtM(t.preTradeSalary)}), but they used their taxpayer mid-level exception this season. That closes expanded matching to them at any payroll, so for ${fmtM(t.outgoingSalary)} out the ceiling is ${fmtM(t.maxIncomingAllowed)}.`,
+        );
       } else if (v.ruleId === "salary_matching") {
         subject.push(
           `${name} are ${TIER_WORD[tier]} (${fmtM(t.preTradeSalary)}), so the expanded matching bands apply — for ${fmtM(t.outgoingSalary)} out, the ceiling is ${fmtM(t.maxIncomingAllowed)}.`,
@@ -169,7 +176,7 @@ export function explainBlocked(
       // is (§6(j)(6)). If that is the whole gap, the answer is the calendar.
       const fullFrom = t.notGuaranteed?.map((p) => p.fullFrom ?? "").sort();
       if (fullFrom?.[0]) {
-        const full = maxIncomingSalary(t.outgoingCapSalary, classifyTier(t.preTradeSalary, c), c.salaryCap - t.preTradeSalary - holdsOf(tid), c);
+        const full = maxIncomingSalary(t.outgoingCapSalary, classifyTier(t.preTradeSalary, c), c.salaryCap - t.preTradeSalary - holdsOf(tid), c, { noExpanded: t.noExpanded });
         if (t.incomingSalary <= full.maxIncoming + 1)
           push(tid, `Make it on or after ${shortDate(fullFrom.at(-1)!)}: from then the full ${fmtM(t.outgoingCapSalary)} going out counts, and this leg clears.`);
       }

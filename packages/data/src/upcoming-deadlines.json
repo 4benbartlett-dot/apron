@@ -1,15 +1,6 @@
 {
   "rows": [
     {
-      "date": "12/30/2026",
-      "player": "Trendon Watford",
-      "team": "NOP",
-      "kind": "GUARANTEED",
-      "season": "2026-27",
-      "amount": 2845883,
-      "note": "Guaranteed"
-    },
-    {
       "date": "1/6/2027",
       "player": "Giannis Antetokounmpo",
       "team": "MIA",

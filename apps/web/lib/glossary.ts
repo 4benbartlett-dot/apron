@@ -73,8 +73,8 @@ export const GLOSSARY = {
   },
   tpmle: {
     title: "Taxpayer Mid-Level Exception",
-    body: "The smaller MLE for teams over the first apron (up to 2 years). Using it hard-caps the team at the second apron for the season. Teams over the second apron get no MLE at all.",
-    cite: "2023 CBA · Art. VII §6(f)",
+    body: "The smaller MLE for teams over the first apron (up to 2 years). Using it hard-caps the team at the second apron for the season. It also gives up every move the first apron controls, even under that line: the full MLE, the bi-annual, expanded matching in trades, and signing a player released from a contract above the full MLE. Teams over the second apron get no MLE at all.",
+    cite: "2023 CBA · Art. VII §6(f), §2(e)(2)(iii)(B)",
   },
   room_mle: {
     title: "Room Mid-Level Exception",

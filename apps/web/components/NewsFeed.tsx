@@ -43,8 +43,8 @@ function NewsRow({ move }: { move: NewsMove }) {
   // A ruling has no verdict to hand down — the league already did. It reads
   // in the accent, not in the green or red the engine's own stamps use.
   const ruling = move.kind === "ruling";
-  const color = ruling ? "var(--accent-ink)" : move.legal ? "var(--tier-below_cap)" : "var(--tier-second_apron)";
-  const verdict = ruling ? "Final" : move.legal ? "Legal" : move.kind === "trade" ? "Blocked" : move.kind === "extension" ? "Over the line" : "Doesn't fit";
+  const color = ruling || move.agreed ? "var(--accent-ink)" : move.legal ? "var(--tier-below_cap)" : "var(--tier-second_apron)";
+  const verdict = ruling ? "Final" : move.agreed ? "Agreed, not official" : move.legal ? "Legal" : move.kind === "trade" ? "Blocked" : move.kind === "extension" ? "Over the line" : "Doesn't fit";
   const lead = move.winShifts[0];
   const delta = lead ? lead.afterWins - lead.beforeWins : 0;
 

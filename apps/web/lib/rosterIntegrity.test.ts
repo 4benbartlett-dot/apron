@@ -120,10 +120,20 @@ describe("waive charges match real guarantees", () => {
     // 2027-28 and 2028-29 (Hoops Rumors, Aug 28), which takes them under the
     // tax line. Spotrac rewrote its Jul 6 waive row to "via Stretch
     // Provision"; that row supplies the stretch, the curated one the amount.
-    const rows = BASE_CONTRACTS.filter((c) => c.playerName === "DeMar DeRozan" && c.deadMoney);
+    const rows = BASE_CONTRACTS.filter((c) => c.playerName === "DeMar DeRozan" && c.deadMoney && c.teamId === "SAC");
     expect(rows).toHaveLength(1);
-    expect(rows[0]!.teamId).toBe("SAC");
     expect(rows[0]!.years.map((y) => y.salary)).toEqual([3_333_333, 3_333_333, 3_333_333]);
+  });
+
+  it("a player released twice in a year leaves each team its own charge", () => {
+    // Denver let DeRozan go on Dec 28 and he gave up the rest of his pay, so
+    // it keeps 72 of 174 days of the $3,876,529 his minimum paid (Hoops
+    // Rumors, Dec 29). Read by name alone, that waive took Sacramento's terms:
+    // a third of $10 million on Denver, and nothing on Sacramento.
+    const rows = BASE_CONTRACTS.filter((c) => c.playerName === "DeMar DeRozan");
+    expect(rows.every((c) => c.deadMoney)).toBe(true);
+    expect(rows.map((c) => `${c.teamId} ${currentSalary(c)}`).sort()).toEqual(["DEN 1604081", "SAC 3333333"]);
+    expect(Math.round((3_876_529 * 72) / 174)).toBe(1_604_081);
   });
 
   it("Valanciunas' $2M DEN guarantee is stretched to $667K a season", () => {

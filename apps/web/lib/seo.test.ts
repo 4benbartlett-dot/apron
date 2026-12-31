@@ -54,7 +54,7 @@ describe("SEO team pages", () => {
       const t = teamSeo(id);
       expect(t.committed, id).toBeGreaterThan(100_000_000);
       expect(t.topContracts.length, id).toBeGreaterThan(3);
-      expect(t.faq.length, id).toBe(4);
+      expect(t.faq.length, id).toBe(5);
       for (const f of t.faq) expect(f.a.length, `${id}: ${f.q}`).toBeGreaterThan(20);
       // If the feed says hard-capped, the page must name the source move.
       if (Number.isFinite(t.hardCap)) expect(t.hardCapSource, id).toBeTruthy();

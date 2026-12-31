@@ -41,6 +41,7 @@ import {
   type ContractYear,
   type LeagueConstants,
   type LeagueData,
+  type TaxpayerMidLevelUse,
   type LeaguePhase,
   type MechanismId,
   type Team,
@@ -999,6 +1000,18 @@ const ACTIVE_LATER = new Set(
     return waived == null || feedIso(t.date) >= waived;
   }).map((t) => normName(t.player)),
 );
+/** Has a contract claimed him on or after this day? */
+const SIGNED_SINCE = (k: string, day: string): boolean => (LAST_CLAIM.get(k) ?? "") >= day;
+const LAST_CLAIM = (() => {
+  const out = new Map<string, string>();
+  for (const t of TRANSACTIONS) {
+    if (!claimsWaivedPlayer(t)) continue;
+    const k = normName(t.player);
+    const d = feedIso(t.date);
+    if (d && d > (out.get(k) ?? "")) out.set(k, d);
+  }
+  return out;
+})();
 const RELEASED = new Set(
   TRANSACTIONS.filter(
     (t) => (t.type === "Release" || /contract was terminated/i.test(t.detail)) && !ACTIVE_LATER.has(normName(t.player)),
@@ -1009,30 +1022,66 @@ const RELEASED = new Set(
 // elects the stretch (DeRozan's Jul 6 row gained it in late August), so the
 // flag is read from the prose rather than curated per player. The guaranteed
 // amount still comes from RELEASE_TERMS where the prose does not state it.
-const STRETCHED = new Set(
-  TRANSACTIONS.filter(
-    (t) => (t.type === "Release" || /contract was terminated/i.test(t.detail)) && /via Stretch Provision/i.test(t.detail),
-  ).map((t) => normName(t.player)),
-);
+//
+// Kept by team as well as by player. DeMar DeRozan was waived twice this
+// league year: by Sacramento in July, $10 million guaranteed and stretched,
+// and by Denver on Dec 28 in a buyout. Read by name alone, the second waive
+// took the first one's terms, put a third of $10 million on Denver's books and
+// dropped Sacramento's charge.
+interface ReleaseFacts {
+  team: string;
+  /** The newest day that team let him go. */
+  date: string;
+  stretched: boolean;
+  /** What its row says it leaves behind. */
+  stated?: number;
+  /** He gave back money to be let go ("via Buyout"). */
+  buyout: boolean;
+}
+const RELEASES_OF = (() => {
+  const out = new Map<string, ReleaseFacts[]>();
+  for (const t of TRANSACTIONS) {
+    if (t.type !== "Release" && !/contract was terminated/i.test(t.detail)) continue;
+    const m = t.detail.match(/(?:Waived|Released) by [^(]*\(([A-Za-z]{2,4})\)/i);
+    const team = m ? stdTeam(m[1]!) : "";
+    const k = normName(t.player);
+    const list = out.get(k) ?? [];
+    let r = list.find((x) => x.team === team);
+    if (!r) list.push((r = { team, date: feedIso(t.date), stretched: false, buyout: false }));
+    r.stretched ||= /via Stretch Provision/i.test(t.detail);
+    r.buyout ||= /via Buyout/i.test(t.detail);
+    const amount = t.detail.match(/leaves behind \$([\d.]+)\s*million in dead cap/i);
+    if (amount && r.stated == null) r.stated = Math.round(Number(amount[1]) * 1_000_000);
+    out.set(k, list);
+  }
+  return out;
+})();
+export const releasesOf = (k: string): readonly ReleaseFacts[] => RELEASES_OF.get(k) ?? [];
+/** How `team` let this player go. When only one team has, that one, whatever
+ * code the sheet has for it. */
+function releaseBy(k: string, team: string): ReleaseFacts | undefined {
+  const list = RELEASES_OF.get(k) ?? [];
+  return list.find((r) => r.team === team) ?? (list.length === 1 ? list[0] : undefined);
+}
 // Real guarantee terms for waives the feed prose doesn't carry (web-verified;
 // salaryForYear is guarantee-blind, so without these a plain waive charges the
 // full listed salary — DeRozan's $25.74M when only $10M is guaranteed).
-const RELEASE_TERMS: Record<string, { guaranteed: number; stretched?: boolean }> = {
+const RELEASE_TERMS: Record<string, { team: string; guaranteed: number }> = {
   // ESPN/Bobby Marks: $10M of $25.74M guaranteed. STRETCHED at the Aug 31
   // deadline (Hoops Rumors, Aug 28: $3.33M in each of the next three seasons,
   // which takes Sacramento under the tax line); the feed row now says so.
-  "demar derozan": { guaranteed: 10_000_000 },
+  "demar derozan": { team: "SAC", guaranteed: 10_000_000 },
   // Star Tribune: non-guaranteed $2.41M — pre-staged for the expected MIN waive.
-  "mouhamadou gueye": { guaranteed: 0 },
+  "mouhamadou gueye": { team: "CHA", guaranteed: 0 },
   // Jul 8 2026 waive by DEN — only $2M of his $10.4M was guaranteed. STRETCHED
   // at the deadline (Hoops Rumors, Aug 27: $667K a year for three seasons, a
   // $1.33M cut to 2026-27 team salary); the feed row now says so.
-  "jonas valanciunas": { guaranteed: 2_000_000 },
+  "jonas valanciunas": { team: "DEN", guaranteed: 2_000_000 },
   // Hoops Rumors Jul 8 2026: IND exercised his option Jun 29 but the $2.8M
   // stayed NON-guaranteed, and the Jul 8 waive means "none of Potter's salary
   // will remain on Indiana's books" — zero dead money. (Charging the full
   // $2.8M put IND over its own Oubre NT-MLE first-apron hard cap.)
-  "micah potter": { guaranteed: 0 },
+  "micah potter": { team: "IND", guaranteed: 0 },
 };
 
 /**
@@ -1089,18 +1138,11 @@ const spreadYears = (s: Pick<Stretch, "from" | "years" | "perYear">): ContractYe
   }));
 
 /** The guaranteed remainder a waive's own prose states — "Waived by X (X) -
- * leaves behind $8 million in dead cap" — newest row per player. The curated
- * RELEASE_TERMS above still win where both exist; this is what lets a waive
- * filed with its guarantee (the admin desk writes them this way) book the
- * right dead money without a code change. */
-const STATED_RELEASE = new Map<string, number>();
-for (const t of TRANSACTIONS) {
-  if (t.type !== "Release" && !/contract was terminated/i.test(t.detail)) continue;
-  const m = t.detail.match(/leaves behind \$([\d.]+)\s*million in dead cap/i);
-  if (!m) continue;
-  const k = normName(t.player);
-  if (!STATED_RELEASE.has(k)) STATED_RELEASE.set(k, Math.round(Number(m[1]) * 1_000_000));
-}
+ * leaves behind $8 million in dead cap". The curated RELEASE_TERMS above still
+ * win where both exist; this is what lets a waive filed with its guarantee
+ * (the admin desk writes them this way) book the right dead money without a
+ * code change. */
+const statedRelease = (k: string, team: string): number | undefined => releaseBy(k, team)?.stated;
 
 /**
  * What each released player's contract paid this season before it was
@@ -1113,16 +1155,26 @@ const TERMINATED = new Map<string, { playerId: string; playerName: string; team:
 const noteTermination = (c: Contract, team: string, salary: number) =>
   TERMINATED.set(normName(c.playerName), { playerId: c.playerId, playerName: c.playerName, team, salary });
 
+/** Each released player's contract as it stood when he was let go, by player
+ * and team. A replay of a day before the release puts this back. The base
+ * sheet's row is last season's team and salary: it put DeRozan's $25,740,000
+ * from Sacramento on Denver for the Dec 16 Gordon trade. */
+const WHEN_RELEASED = new Map<string, Contract>();
+export const contractWhenReleased = (k: string, team: string): Contract | undefined => WHEN_RELEASED.get(`${k}|${team}`);
+
 function applyReleases(contracts: Contract[]): Contract[] {
   return contracts.map((c) => {
     const k = normName(c.playerName);
     if (c.deadMoney || !RELEASED.has(k) || salaryForYear(c, YEAR) === 0) return c;
     noteTermination(c, c.teamId, salaryForYear(c, YEAR));
+    WHEN_RELEASED.set(`${k}|${c.teamId}`, cloneContract(c));
     const dead = cloneContract(c);
     dead.deadMoney = true;
-    const stated = STATED_RELEASE.get(k);
-    const terms = RELEASE_TERMS[k] ?? (stated != null ? { guaranteed: stated } : undefined);
-    const stretched = !!terms?.stretched || STRETCHED.has(k);
+    const how = releaseBy(k, c.teamId);
+    const stated = how?.stated;
+    const curated = RELEASE_TERMS[k]?.team === c.teamId ? RELEASE_TERMS[k] : undefined;
+    const terms = curated ?? (stated != null ? { guaranteed: stated } : undefined);
+    const stretched = !!how?.stretched;
     // What each season owed him the day he was let go: all of it, or the part
     // that was guaranteed, or for this season what he had earned if that was
     // more. A team option goes with the contract and owes nothing. A
@@ -1130,7 +1182,7 @@ function applyReleases(contracts: Contract[]): Contract[] {
     // Malachi Smith, Davison and Dalen Terry each had a team option exercised
     // on Jun 29 and were cut inside six weeks, and no public page carries a
     // cent of them.
-    const released = LAST_RELEASE.get(k) ?? "";
+    const released = how?.date || (LAST_RELEASE.get(k) ?? "");
     const onSheet = dead.years.filter((y) => y.leagueYear >= YEAR);
     const remaining = onSheet
       .filter((y) => y.guarantee !== "team_option")
@@ -1169,25 +1221,26 @@ function applyReleases(contracts: Contract[]): Contract[] {
 // A waive whose prose states the dead cap ("leaves behind $8 million in dead
 // cap") for a player who LATER re-signed: ACTIVE_LATER keeps his row alive for
 // the new deal, so the old contract's charge needs its own row — the Jonathan
-// Isaac case ($8M on ORL next to his new minimum).
+// Isaac case ($8M on ORL next to his new minimum). It keeps that row when the
+// new deal ends too: DeRozan's $3,333,333 stays on Sacramento after Denver
+// lets him go.
 const STATED_DEAD_CAP: Contract[] = (() => {
   const out: Contract[] = [];
   const seen = new Set<string>();
   for (const t of TRANSACTIONS) {
     if (t.type !== "Release" && !/contract was terminated/i.test(t.detail)) continue;
     const k = normName(t.player);
-    if (seen.has(k) || !ACTIVE_LATER.has(k)) continue;
     const amtM = t.detail.match(/leaves behind \$([\d.]+)\s*million in dead cap/i);
     const teamM = t.detail.match(/(?:Waived|Released) by [^(]*\(([A-Za-z]{2,4})\)/i);
     if (!amtM || !teamM) continue;
     const team = stdTeam(teamM[1]!);
-    if (!VALID_TEAMS.has(team)) continue;
-    seen.add(k);
+    if (!VALID_TEAMS.has(team) || seen.has(`${k}|${team}`) || !SIGNED_SINCE(k, feedIso(t.date))) continue;
+    seen.add(`${k}|${team}`);
     const amount = Math.round(Number(amtM[1]) * 1_000_000);
     // A stated one-season charge the team then stretched (DeRozan's $10M on
     // Sacramento, now $3,333,333 over three) — the stretch flag lives on the
     // feed's own row for the waive, the amount on the curated one.
-    const years = STRETCHED.has(k)
+    const years = releaseBy(k, team)?.stretched
       ? stretchedYears(amount, 1)
       : [{ leagueYear: YEAR, salary: amount, guarantee: "full" as const }];
     out.push({
@@ -1226,7 +1279,7 @@ const deduped = dedupe(activeRaw);
 const SEASON_DAYS = regularSeasonDays(CALENDAR);
 /** The same count, for copy that names it. */
 export const SEASON_LENGTH = SEASON_DAYS;
-const isoPlusDays = (iso: string, n: number) => {
+export const isoPlusDays = (iso: string, n: number) => {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
@@ -1415,7 +1468,7 @@ function inSeasonDeal(c: Contract): Contract {
       // waive row that states its own dead cap wins.
       const served = Math.min(paidDays, Math.round(daysBetween(ros.date, cut)) + 1 + WAIVER_DAYS);
       const owed =
-        STATED_RELEASE.get(k) ?? (ros.years === 1 ? waivedOneYearMinimum(ownMin, Math.round(daily * paidDays), served) : Math.round(daily * served));
+        statedRelease(k, ros.team) ?? (ros.years === 1 ? waivedOneYearMinimum(ownMin, Math.round(daily * paidDays), served) : Math.round(daily * served));
       noteTermination(c, ros.team, Math.round(daily * paidDays));
       return {
         ...cloneContract(c),
@@ -1458,7 +1511,7 @@ function inSeasonDeal(c: Contract): Contract {
     const start = conv.date > CALENDAR.openingNight ? conv.date : CALENDAR.openingNight;
     const deemed = deemedMinSalary(c.playerId, ownMin, 1);
     const served = Math.min(seasonDaysFrom(start), Math.round(daysBetween(start, cut)) + 1 + WAIVER_DAYS);
-    const owed = STATED_RELEASE.get(k) ?? waivedOneYearMinimum(ownMin, deemed, served);
+    const owed = statedRelease(k, conv.team) ?? waivedOneYearMinimum(ownMin, deemed, served);
     noteTermination(c, conv.team, deemed);
     return {
       ...cloneContract(c),
@@ -2048,7 +2101,7 @@ function stampYearsOfService(contracts: Contract[]): Contract[] {
 /* ------------------------------ WHEN HE CAN BE TRADED ------------------------------ */
 
 /** `iso` plus `n` calendar months, the CBA's "three (3) months following". */
-function isoPlusMonths(iso: string, n: number): string {
+export function isoPlusMonths(iso: string, n: number): string {
   const [y, m, d] = iso.split("-").map(Number);
   const t = new Date(Date.UTC(y!, m! - 1 + n, 1));
   const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
@@ -2374,8 +2427,26 @@ export const SIGNINGS_APPLIED = [...afterSignings.signed, ...afterSignedFA.signe
 
 /* ---------------- pure, contracts-parameterized helpers ---------------- */
 
-export function leagueData(contracts: Contract[]): LeagueData {
-  return { leagueYear: YEAR, teams: TEAMS, contracts };
+/** The league as every ruling reads it. `moves` is the session on the board,
+ * for what it changes besides contracts: a team that signs a player with its
+ * taxpayer mid-level is under the same bar as one that did in July. */
+export function leagueData(contracts: Contract[], moves: readonly Move[] = []): LeagueData {
+  return { leagueYear: YEAR, teams: TEAMS, contracts, taxpayerMidLevel: taxpayerMidLevelUses(moves) };
+}
+
+/** Teams that have used the taxpayer mid-level this season, with who and when:
+ * the feed's, and any the session on the board adds. Art. VII
+ * §2(e)(2)(iii)(B) then closes rows A through F of the restrictions table to
+ * them, whatever their payroll. */
+export function taxpayerMidLevelUses(moves: readonly Move[] = []): Record<string, TaxpayerMidLevelUse> {
+  const out: Record<string, TaxpayerMidLevelUse> = {};
+  for (const [team, s] of Object.entries(FEED_TEAM_STATE)) {
+    if (s.taxpayerMidLevel) out[team] = { on: s.taxpayerMidLevel.signed, player: s.taxpayerMidLevel.player };
+  }
+  for (const m of moves) {
+    if (m.kind === "sign" && m.mechanism === "tpmle") out[m.teamId] ??= { on: SIM_DATE, player: m.playerName };
+  }
+  return out;
 }
 export function currentSalary(c: Contract): number {
   return salaryForYear(c, YEAR);
@@ -4550,6 +4621,18 @@ export type HardCapLevel = "first_apron" | "second_apron";
 export function hardCapLine(level: HardCapLevel | "none" | null | undefined): number {
   return level === "first_apron" ? C.firstApron : level === "second_apron" ? C.secondApron : Infinity;
 }
+/**
+ * The most a team could pay a free agent with one mechanism today: what is
+ * left of it, under the hard cap it would trigger and any the team already
+ * has. The taxpayer mid-level needs the team to finish over the first apron
+ * (Art. VII §6(f)(1)), so a team that can't get there has none of it. Until
+ * Dec 30, 2026 Utah's page offered $6.1 million of it to a team capped at the
+ * first apron.
+ */
+export function mechanismReach(m: { id: string; maxSalary: number; hardCap: HardCapLevel | null }, apron: number, hardCap = Infinity): number {
+  const most = Math.max(0, Math.min(m.maxSalary, hardCap - apron, hardCapLine(m.hardCap) - apron));
+  return m.id === "tpmle" && apron + most <= C.firstApron + 1 ? 0 : most;
+}
 /** Which apron a hard-cap line is, or null for none. */
 export function hardCapLevelOf(line: number): HardCapLevel | null {
   return line === C.firstApron ? "first_apron" : line === C.secondApron ? "second_apron" : null;
@@ -4584,7 +4667,7 @@ export function sessionHardCapLevels(
   };
   let cs = base;
   const renounced = new Set<string>();
-  for (const m of moves) {
+  for (const [i, m] of moves.entries()) {
     if (m.kind === "renounce") {
       renounced.add(m.playerId);
     } else if (m.kind === "sign") {
@@ -4613,7 +4696,7 @@ export function sessionHardCapLevels(
           ]),
         );
         const v = validateTrade(
-          leagueData(cs),
+          leagueData(cs, moves.slice(0, i)),
           { teams, players, capHolds: holds, tpeUse: m.tpeUse, exceptionUse: m.exceptionUse, cash: m.cash, date: today },
           C,
         );
@@ -4650,7 +4733,9 @@ export function sessionHardCapLevels(
             capAt(t.teamId, "first_apron", rowsEJ);
             continue;
           }
-          if (!sub || matchable <= t.outgoingSalary + 1) continue;
+          // The $250,000 a standard exception allows is not row E either; a
+          // team the taxpayer mid-level bars has nothing else.
+          if (!sub || t.noExpanded || matchable <= t.outgoingSalary + 1) continue;
           // Absorbing into genuine cap room (§6(j)(1)(v)) triggers no cap; the
           // expanded formula (row E) does. Assume the team takes the cap-free
           // route whenever room covers the whole incoming.
@@ -5004,11 +5089,10 @@ export function assignmentSlots(data: LeagueData, team: string, moves: Move[], h
     ...clock,
     date,
   });
-  const usedTaxpayer = (clock.consumed.tpmle ?? 0) > 0;
   const order: AssignmentException[] = ["room_mle", "ntmle", "bae"];
   return order.flatMap((exception) => {
     const m = power.mechanisms.find((x) => x.id === exception);
-    if (!m || (usedTaxpayer && exception !== "room_mle")) return [];
+    if (!m) return [];
     return [{ exception, available: m.maxSalary }];
   });
 }

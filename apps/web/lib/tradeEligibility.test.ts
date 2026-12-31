@@ -69,6 +69,7 @@ describe("when each frozen player can be traded", () => {
     "James Wiseman": "signed Sep. 16; three months is Dec. 16, by Hoops Rumors' own rule for signings after Sep. 15",
     "Anthony Gill": "signed Sep. 16; three months is Dec. 16, as above",
     "Pete Nance": "waived Oct. 17 and re-signed to a two-way Oct. 20; the list still has his old deal",
+    "DeMar DeRozan": "waived by Denver Dec. 28; the list still has him",
     "Haywood Highsmith": "waived Oct. 17 (Yardbarker, FantasyNerds); the list still has him",
   };
   it("matches Hoops Rumors' Dec. 15 list, name for name, except where named", () => {

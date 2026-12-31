@@ -150,6 +150,11 @@ export function spendingPower(
       citation: CITES.room_mle,
     });
   }
+  // §2(e)(2)(iii)(B): a team that has signed a player with its taxpayer
+  // mid-level can't use the non-taxpayer one or the bi-annual that year (rows
+  // B and A), however far under the apron it has got since. Houston signed
+  // Marcus Smart with it in July and was $9 million under in December.
+  const usedTaxpayer = spent("tpmle") > 0;
   if (!roomTeam && capRoom <= 0) {
     // capRoom <= 0 means the team is over the cap once holds are counted. A
     // below_cap APRON tier here is a team whose SIGNED salary is under the cap
@@ -157,14 +162,14 @@ export function spendingPower(
     // it keeps the full Non-Taxpayer MLE + BAE (not just the minimum).
     if (tier === "below_cap" || tier === "over_cap" || tier === "taxpayer") {
       // Over the cap but under the first apron.
-      push({
+      if (!usedTaxpayer) push({
         id: "ntmle",
         label: "Non-Tax MLE",
         maxSalary: c.nonTaxpayerMLE,
         hardCap: "first_apron",
         citation: CITES.ntmle,
       });
-      if (!opts.usedBiAnnualLastYear) {
+      if (!opts.usedBiAnnualLastYear && !usedTaxpayer) {
         push({
           id: "bae",
           label: "Bi-Annual",
