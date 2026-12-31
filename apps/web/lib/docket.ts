@@ -14,6 +14,8 @@ import { fmtM, hardCapCause } from "@/lib/format";
 export interface DocketLine {
   label: string;
   amount?: number;
+  /** The part of `amount` that is a trade bonus this trade pays him. */
+  bonus?: number;
   pick?: boolean;
   playerId?: string;
 }
@@ -64,7 +66,11 @@ export function buildDocket(
       const side = (dir: "to" | "from"): DocketLine[] => [
         ...players
           .filter((p) => p[dir] === t.teamId)
-          .map((p) => ({ label: nameOf(p.playerId), amount: salaryOf(p.playerId, dir), playerId: p.playerId })),
+          .map((p) => {
+            const amount = salaryOf(p.playerId, dir);
+            const bonus = dir === "to" ? amount - salaryOf(p.playerId, "from") : 0;
+            return { label: nameOf(p.playerId), amount, playerId: p.playerId, ...(bonus > 0 ? { bonus } : {}) };
+          }),
         ...Object.entries(picks)
           .filter(([, m]) => m[dir] === t.teamId)
           .map(([id]) => ({ label: pickShareLabel(id), pick: true })),

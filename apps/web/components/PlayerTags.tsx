@@ -44,9 +44,8 @@ export function ImpactPill({ c }: { c?: Contract }) {
   const v = impactScoreOf(c);
   const col = impactColor(v);
   const comp = impactComponents(c);
-  // Describe THIS SEASON'S read (35% of the blend) with its provenance, then
-  // the history read (65%), age and accolades — so the whole tooltip explains
-  // the displayed number rather than the lower raw input.
+  // Where he started the season and from what, then what this season has moved
+  // it, age and accolades, so the whole tooltip explains the displayed number.
   const seasonProv =
     comp.source === "hybrid"
       ? `box + on-court impact${comp.rapmp != null ? `, 3-yr RAPM ${sign(comp.rapmp)}/100` : ""}${comp.bpm != null ? `, box BPM ${sign(comp.bpm, 0)}` : ""}`
@@ -54,7 +53,8 @@ export function ImpactPill({ c }: { c?: Contract }) {
         ? `box-based${comp.bpm != null ? ` (BPM ${sign(comp.bpm, 0)})` : ""}, below the minutes cutoff — approximate`
         : "a limited-data projection";
   const blend =
-    ` Blend of a 2025-26 impact read of ${Math.round(comp.seasonAv)} (${seasonProv}) and a track record of ${Math.round(comp.historyAv)} (three seasons moved to his age now, plus this one so far)` +
+    ` Started the season at ${Math.round(comp.startAv)}: three seasons moved to his age now (${Math.round(comp.historyAv)}) and a 2025-26 impact read (${Math.round(comp.seasonAv)}, ${seasonProv}).` +
+    `${comp.now ? ` This season, ${sign(comp.now.bpm)} BPM in ${comp.now.mp.toLocaleString("en-US")} minutes, is ${Math.round(100 * comp.now.share)}% of the number` : " He has not played this season"}` +
     `${comp.ageMult < 1 ? `, aged ×${comp.ageMult.toFixed(2)}` : ""}` +
     `${comp.accoladeBonus > 0.05 ? `, +${comp.accoladeBonus.toFixed(1)} for All-NBA/All-Defensive/ring credit` : ""}.`;
   return (

@@ -68,8 +68,11 @@ describe("a signing exception takes a contract by trade", () => {
     const k = deal("bonus", "LAL", 5_000_000, 1, { tradeKickerPct: 0.1 });
     k.years[0]!.excludedPerformanceBonus = 400_000;
     expect(assignmentCharge(k, C)).toBe(5_500_000 + 400_000);
-    const v = validateTrade(setup(k), send("bonus", { CHI: { exception: "room_mle", playerIds: ["bonus"], available: 5_800_000 } }), C);
+    const v = validateTrade(setup(k), send("bonus", { CHI: { exception: "room_mle", playerIds: ["bonus"], available: 5_700_000 } }), C);
+    // On Dec 17, 116 of his 174 days are still to be earned, and the bonus is
+    // 10% of that: $333,333, not $500,000.
     expect(failed(v)).toEqual(["exception_absorption"]);
+    expect(assignmentCharge(k, C, "2026-12-17")).toBe(5_000_000 + 333_333 + 400_000);
   });
 
   it("holds each exception to its remaining term: two seasons, four, three", () => {

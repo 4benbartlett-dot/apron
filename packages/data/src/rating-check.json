@@ -1,0 +1,101 @@
+{
+  "source": "Player ratings on six days of 2026-27 against what followed (apps/web/lib/ratingCheckBuild.test.ts)",
+  "through": "2026-12-30",
+  "from": [
+    "2026-10-19",
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16",
+    "2026-11-23",
+    "2026-11-30"
+  ],
+  "awardCredit": 0.25,
+  "note": "Averages over the start days. player: BPM a rating was off by, over the minutes since, weighted by them. team: points a game its players' ratings missed its margin by. awardWinners: how much better (+) or worse (-) than their ratings the players with the most award credit did, in BPM.",
+  "player": {
+    "before": 2.52,
+    "after": 2.41,
+    "noAwards": 2.41,
+    "allAwards": 2.51
+  },
+  "team": {
+    "before": 4.5,
+    "after": 3.87,
+    "noAwards": 3.69,
+    "allAwards": 4.53
+  },
+  "awardWinners": {
+    "players": 21,
+    "before": -2.35,
+    "after": -0.33,
+    "noAwards": 0.44,
+    "allAwards": -2.39
+  },
+  "byDay": [
+    {
+      "day": "2026-10-19",
+      "team": {
+        "before": 3.7,
+        "after": 3.21
+      },
+      "player": {
+        "before": 2.25,
+        "after": 2.18
+      }
+    },
+    {
+      "day": "2026-11-02",
+      "team": {
+        "before": 3.84,
+        "after": 3.16
+      },
+      "player": {
+        "before": 2.3,
+        "after": 2.23
+      }
+    },
+    {
+      "day": "2026-11-09",
+      "team": {
+        "before": 4.23,
+        "after": 3.68
+      },
+      "player": {
+        "before": 2.48,
+        "after": 2.39
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "team": {
+        "before": 4.62,
+        "after": 3.93
+      },
+      "player": {
+        "before": 2.56,
+        "after": 2.43
+      }
+    },
+    {
+      "day": "2026-11-23",
+      "team": {
+        "before": 5.17,
+        "after": 4.46
+      },
+      "player": {
+        "before": 2.75,
+        "after": 2.6
+      }
+    },
+    {
+      "day": "2026-11-30",
+      "team": {
+        "before": 5.41,
+        "after": 4.76
+      },
+      "player": {
+        "before": 2.81,
+        "after": 2.65
+      }
+    }
+  ]
+}

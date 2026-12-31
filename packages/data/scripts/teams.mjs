@@ -26,6 +26,10 @@ BY_SLUG["los-angeles-clippers"] = "LAC";
 /** "Denver Nuggets" → "DEN". Undefined for a name that is not a team's. */
 export const teamByName = (name) => BY_SLUG[slugOf(name)];
 
+/** "DEN" → "Denver Nuggets", as Basketball-Reference writes it. */
+export const teamName = (code) =>
+  code === "LAC" ? "Los Angeles Clippers" : SLUGS[code].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+
 /** "DEN", "WSH" → the code used here. Undefined for a string that is not a team's code. */
 export function teamByCode(code) {
   const c = CODE_FIX[code] ?? code;

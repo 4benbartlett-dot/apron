@@ -112,6 +112,29 @@ export function injuryType(desc) {
 /** Days more, for a player out `sofar` days whose report gives no timeline. */
 export const typicalMore = (cal, sofar) => cal.noTimeline.find((b) => sofar <= b.to).more;
 
+/** A season's days to a game. */
+export const DAYS_PER_GAME = 174 / 82;
+
+/** Games more for a player out hurt, by how many he has missed, from what
+ * happened to everyone last season (injury-absences.json). */
+export const gamesMore = (absences, { missed, major }) =>
+  missed <= 0 ? 1 : Math.max(1, absences[major ? "major" : "minor"].find((b) => missed <= b.to).more);
+
+const dayOf = (s) => new Date(`${s}T00:00:00`);
+
+/**
+ * An estimate from daysLeft as games on his team's own schedule: how many of
+ * `left` (the dates it has yet to play, in order) he misses, and the game he
+ * is back for. Listed out is at least the next game.
+ */
+export function gamesOnSchedule(est, left, today, listedOut) {
+  if (est.days === Infinity) return { games: left.length };
+  const back = today.getTime() + est.days * DAY;
+  const n = est.games ?? left.filter((d) => dayOf(d).getTime() < back).length;
+  const games = Math.min(left.length, Math.max(listedOut ? 1 : 0, n));
+  return games && games < left.length ? { games, back: left[games] } : { games };
+}
+
 /**
  * Days from `today` until he plays, and what that rests on.
  *
@@ -119,13 +142,20 @@ export const typicalMore = (cal, sofar) => cal.noTimeline.find((b) => sofar <= b
  *   until     the date an earlier report gave, when this one gives none: "OUT
  *             for Wednesday's game" does not take back "six weeks"
  *   since     the day he was first listed with this injury
+ *   official  games missed and kind of injury, from the NBA's own report
  */
-export function daysLeft({ desc, updated, since = updated, today, cal, filed, until }) {
+export function daysLeft({ desc, updated, since = updated, today, cal, filed, until, official, absences }) {
   const left = (end) => (end - today) / DAY;
   const said = saidOn(desc, updated);
   const stated = statedDays(desc, said);
   // A timeline printed after the return was filed is the newer word.
   if (filed && !(stated != null && said > filed.filed)) {
+    // An operation with no date for a return: what a tear, a break or an
+    // operation cost everyone who had one last season.
+    if (filed.operation) {
+      const games = gamesMore(absences, { missed: official?.missed ?? 1, major: true });
+      return { days: games * DAYS_PER_GAME, games, basis: "reported" };
+    }
     if (filed.back === Infinity) return { days: Infinity, basis: "reported" };
     const days = left(filed.back);
     if (days > 0) return { days, basis: "reported", until: filed.back };
@@ -140,6 +170,14 @@ export function daysLeft({ desc, updated, since = updated, today, cal, filed, un
     return { days: Math.max(cal.statedFloor, left(end)), basis: left(end) > 0 ? "stated timeline" : "date passed", until: end };
   }
   if (until && left(until) > cal.statedFloor) return { days: left(until), basis: "earlier timeline", until };
+  // No date, and the league's report has him down with something short of a
+  // tear, a break or an operation: how many games he has missed says more than
+  // the sentence does. Until Dec 30, 2026 "surgery" or "stress" anywhere in it
+  // cost him months, and players who had not missed a game were 8 games wrong.
+  if (official && absences && isOut(desc) && !official.major) {
+    const games = gamesMore(absences, official);
+    return { days: games * DAYS_PER_GAME, games, basis: "games missed so far" };
+  }
   const months = recoveryMonths(desc);
   if (months > 0) {
     // A PARTIAL tear is not the rupture the window was set for: a quarter of it.

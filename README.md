@@ -95,7 +95,7 @@ pnpm --filter @apron/web typecheck
 
 To refresh the data, the scripts in `packages/data/scripts/` rebuild the JSON
 snapshots from public sources (some need `FIRECRAWL_API_KEY` set for a rendering
-proxy), then you commit the updated JSON. In season, one command runs them in
+proxy, and the injury report needs `pdftotext` from poppler), then you commit the updated JSON. In season, one command runs them in
 order (transactions, the schedule and scores, player stats, injuries), then
 rebaselines the team projections and runs the suites:
 

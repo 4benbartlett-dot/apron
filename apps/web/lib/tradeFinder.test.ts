@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { findTradePackages } from "@/lib/tradeFinder";
 import type { Contract, LeagueData } from "@apron/cba-engine";
+import { BASE_CONTRACTS, SIM_DATE, applyMove, hardCapDetailFor, judgeWithExceptions, leagueData, normName, sessionHardCaps, type Move } from "@/lib/league";
 
 const c = (playerId: string, teamId: string, salary: number): Contract => ({
   playerId,
@@ -42,5 +43,44 @@ describe("findTradePackages", () => {
   });
   it("never proposes a package to the seller's own team", () => {
     expect(findTradePackages(data, "BBB", "target")).toEqual([]);
+  });
+});
+
+// The question that found it, Dec 30, 2026: with the agreed Anthony Davis trade
+// made on the board, the finder said Golden State had no legal trade for Andrew
+// Wiggins, and the board ruled one legal.
+describe("a trade that needs more of the seller's players", () => {
+  const p = (name: string) => BASE_CONTRACTS.find((x) => !x.deadMoney && normName(x.playerName) === normName(name))!;
+  const davis = p("Anthony Davis");
+  const moves: Move[] =
+    davis.teamId === "GSW"
+      ? []
+      : [{ kind: "trade", label: "t", players: [...["Draymond Green", "Kristaps Porziņģis", "Moses Moody"].map((n) => ({ playerId: p(n).playerId, to: davis.teamId })), { playerId: davis.playerId, to: "GSW" }] }];
+  const contracts = moves.reduce(applyMove, BASE_CONTRACTS);
+  const data = leagueData(contracts, moves);
+  const caps = sessionHardCaps(moves);
+  const rules = { moves, hardCapOf: (t: string) => Math.min(caps[t] ?? Infinity, hardCapDetailFor(t, Infinity)?.line ?? Infinity) };
+  const wiggins = p("Andrew Wiggins");
+
+  it("finds Golden State a way to Wiggins, and every one stands up on the board", () => {
+    if (wiggins.teamId !== "MIA" || p("Jimmy Butler").teamId !== "GSW") return; // a real trade since
+    const found = findTradePackages(data, "GSW", wiggins.playerId, 3, 10, {}, SIM_DATE, rules);
+    expect(found.length).toBeGreaterThan(0);
+    for (const f of found) {
+      const v = judgeWithExceptions(
+        data,
+        {
+          teams: ["GSW", "MIA"],
+          players: [
+            ...f.players.map((x) => ({ playerId: x.playerId, from: "GSW", to: "MIA" })),
+            ...[wiggins, ...f.sweeteners].map((x) => ({ playerId: x.playerId, from: "MIA", to: "GSW" })),
+          ],
+          date: SIM_DATE,
+        },
+        moves,
+      ).verdict;
+      expect(v.legal).toBe(true);
+      for (const t of v.teams) expect(t.postTradeSalary).toBeLessThanOrEqual(rules.hardCapOf(t.teamId) + 1);
+    }
   });
 });

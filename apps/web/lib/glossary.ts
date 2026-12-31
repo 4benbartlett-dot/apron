@@ -120,6 +120,11 @@ export const GLOSSARY = {
     cite: "2023 CBA · Art. VII \u00a72(b)",
   },
 
+  buyout: {
+    title: "Buyout",
+    body: "A waiver the player agrees to pay for. He and the team amend his contract so that he gives back some of what he is still owed, and the team waives him right away. Only money he hasn't earned yet can go, and the cut is spread over the seasons left in proportion to what remains of each. The team keeps the rest as dead money, and can't sign him again until a year after the contract ends or the July 1 after its last season, whichever is later. In a plain waiver he gives up nothing.",
+    cite: "2023 CBA · Art. II §3(p); Art. VII §7(d)(5)",
+  },
   dead_money: {
     title: "Dead money",
     body: "Salary still owed to a player the team waived. It stays on the cap sheet — counting against the cap, tax, and aprons — even though he's gone; the stretch provision can spread it over twice the remaining years plus one. You can't trade a cap charge, and he isn't your free agent.",
@@ -141,6 +146,11 @@ export const GLOSSARY = {
     title: "Hard cap",
     body: "Certain moves — using the full MLE or BAE, taking back extra salary under expanded matching, acquiring a player by sign-and-trade, signing a waived player whose prior contract topped the mid-level, combining salaries in a trade to drop through the second apron, or sending cash in a trade — freeze a ceiling (first or second apron) the team may not cross for the rest of the season, for any reason. The ceiling is tested against apron salary, not cap holds. Your hard cap sticks across moves: a trade today can kill a signing next week, and vice versa.",
     cite: "2023 CBA · Art. VII §2(e)",
+  },
+  trade_bonus: {
+    title: "Trade bonus",
+    body: "Money some contracts pay a player if he is traded, often called a trade kicker: up to 15% of what he has left to earn, not counting option years, so in season it shrinks by the day. It is spread over the guaranteed seasons left, and this season's share goes on the salary of the team getting him. It can't take him over his maximum salary, it is paid once, and he can waive it to make a trade work.",
+    cite: "2023 CBA · Art. XXIV §2(a); Art. VII §3(b); Art. II §7(f)",
   },
   no_trade: {
     title: "Trade restriction",

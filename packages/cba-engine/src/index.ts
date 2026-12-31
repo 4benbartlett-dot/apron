@@ -33,6 +33,7 @@ export {
   type SigningVerdict,
   type SigningOpts,
 } from "./signing";
+export { tradeBonusOn, tradeBonusThisSeason, type TradeBonus } from "./tradebonus";
 export { capHold } from "./holds";
 export { maxSalaryTier, playerMaxSalary, reSignMax } from "./maxsalary";
 export {

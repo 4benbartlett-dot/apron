@@ -1,5 +1,6 @@
 "use client";
 
+import { Term } from "@/components/Term";
 import { useState } from "react";
 import { ASSIGNMENT_EXCEPTIONS, matchRuleLabel, classifyTier, type ApronTier, type TeamTradeSummary } from "@apron/cba-engine";
 import { C, EXCEPTION_LABEL, teamMeta, feedStateOf, isRowFCapped } from "@/lib/league";
@@ -135,6 +136,11 @@ export function TradeDocket({
                           <span className="flex min-w-0 items-baseline gap-1">
                             {l.playerId && <PosBadge playerId={l.playerId} className="self-center" />}
                             <span className="truncate">{l.label}</span>
+                            {l.bonus ? (
+                              <Term k="trade_bonus">
+                                <span className="tabular shrink-0 text-[10px] text-[var(--muted)]">incl. {fmtM(l.bonus)} bonus</span>
+                              </Term>
+                            ) : null}
                           </span>
                           <span className="tabular shrink-0 text-[var(--muted)]">{fmtM(l.amount ?? 0)}</span>
                         </div>

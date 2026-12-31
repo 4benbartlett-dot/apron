@@ -6,6 +6,7 @@ import manualMovesRaw from "./manual-moves.json";
 import pendingTradesRaw from "./pending-trades.json";
 import setOffsRaw from "./set-offs.json";
 import guaranteesRaw from "./guarantees.json";
+import tradeBonusesRaw from "./trade-bonuses.json";
 import dailyPuzzlesRaw from "./daily-puzzles.json";
 import retiredRaw from "./retired-2026.json";
 import waivedRaw from "./waived-2025-26.json";
@@ -339,13 +340,14 @@ export const PLAYER_DIMENSIONS_2026: Record<string, PlayerDims> =
  * says where that came from (a stated timeline, the injury type, …); `onset`
  * is the earliest date seen for an ongoing injury, since bref's date is the
  * latest update. */
-/** `gamesOut` is what he misses from the day of the pull, `back` the day that
- * comes to, and `basis` what it rests on (scripts/injury-timeline.mjs). */
-export interface PlayerInjury { name: string; team: string; date: string; onset?: string; until?: string; desc: string; type: string; status: string; gamesOut: number; basis?: string; back?: string; }
+/** `gamesOut` is what he misses of the `gamesLeft` his team has on the day of
+ * the pull, `back` the game he returns for, and `basis` what it rests on
+ * (scripts/injury-timeline.mjs). */
+export interface PlayerInjury { name: string; team: string; date: string; onset?: string; until?: string; desc: string; type: string; status: string; gamesOut: number; gamesLeft?: number; basis?: string; back?: string; }
 export const PLAYER_INJURIES_2026: Record<string, PlayerInjury> =
   (playerInjuriesRaw as { byId: Record<string, PlayerInjury> }).byId;
 /** Games a healthy player has left from the day of the pull (82 before
- * opening night): the denominator for each row's `gamesOut`. */
+ * opening night), one number for the league. A row has its own team's. */
 export const PLAYER_INJURIES_GAMES_LEFT: number =
   (playerInjuriesRaw as { gamesLeft?: number }).gamesLeft ?? 82;
 
@@ -693,6 +695,23 @@ export const GUARANTEES: GuaranteeEntry[] = (guaranteesRaw as { seasons: Guarant
 /** Players an outside page shows as not guaranteed who are, each with the reason. */
 export const GUARANTEES_NOT_APPLIED: { player: string; team: string; season: string; why: string }[] =
   (guaranteesRaw as { notApplied: { player: string; team: string; season: string; why: string }[] }).notApplied;
+
+/** A contract that pays the player a bonus if he is traded. */
+export interface TradeBonusEntry {
+  player: string;
+  /** Share of the pay still to be earned on the day of the trade. */
+  pct: number;
+  /** A dollar limit the contract sets. */
+  max?: number;
+  /** The share of the cap a Higher Max rookie extension started at. */
+  maxSalaryPct?: number;
+  /** How Hoops Rumors sets him apart: already at the maximum, or an
+   * extension that hasn't started. */
+  listed?: "at_max" | "extension";
+}
+export const TRADE_BONUSES = (tradeBonusesRaw as { bonuses: TradeBonusEntry[] }).bonuses;
+/** Bonuses a trade this season has paid, or the player gave up. */
+export const TRADE_BONUSES_SETTLED = (tradeBonusesRaw as { settled: { player: string; why: string }[] }).settled;
 
 /* ------------------------------ The Daily ------------------------------ */
 

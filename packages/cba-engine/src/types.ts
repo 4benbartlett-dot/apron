@@ -76,8 +76,20 @@ export interface Contract {
    * season. A waive of a non-guaranteed contract needs it to count the days
    * the player has been paid for. */
   paidDays?: number;
-  /** Trade kicker as a fraction of remaining base salary, 0..0.15. */
+  /** Trade bonus as a fraction of what is left to be earned, 0..0.15. */
   tradeKickerPct?: number;
+  /** The most the bonus can be, in dollars, where the contract sets one:
+   * Podziemski's is 15% or $1 million, whichever is less. */
+  tradeKickerMax?: number;
+  /** The bonus the trade being replayed is known to have paid this season. */
+  tradeBonusPaid?: number;
+  /** The part of each season's salary that is a trade bonus already paid. The
+   * cap counts it; it isn't pay he still has to earn. */
+  bonusInSalary?: Record<string, number>;
+  /** The share of the cap his contract started at, when it is more than his
+   * years of service allow: 0.3 for Edwards, a Higher Max rookie extension.
+   * It raises the ceiling on a trade bonus (Art. II §7(f)(i)). */
+  maxSalaryPct?: number;
   noTradeClause?: boolean;
   birdStatus?: BirdStatus;
   /** The exception/mechanism used to sign the deal (informational for now). */

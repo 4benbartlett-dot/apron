@@ -1,4 +1,4 @@
-import { getLeagueData, AMENDED_CONTRACTS, GUARANTEES, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
+import { getLeagueData, AMENDED_CONTRACTS, GUARANTEES, TRADE_BONUSES, TRADE_BONUSES_SETTLED, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
 import { WAIVED_FREE_AGENTS, SUPPRESS_DEAD_CAP, RESOLVED_OFFER_SHEETS, PENDING_SIGNINGS } from "@apron/data";
 import {
   SEASON_2026_27,
@@ -24,6 +24,8 @@ import {
   shortDate,
   ASSIGNMENT_EXCEPTIONS,
   assignmentCharge,
+  arrivalSalary,
+  tradeBonusOn,
   matchableIncoming,
   usesExpandedPiece,
   remainingSeasons,
@@ -1965,7 +1967,12 @@ function applyFiledSalaries(contracts: Contract[]): Contract[] {
         ...c,
         // Paid, and "in no event shall a trade bonus in a Contract be payable
         // more than once" (Art. XXIV §2(a)(vi)): his next trade adds nothing.
-        ...(proration ? { tradeKickerPct: undefined } : {}),
+        ...(proration
+          ? {
+              tradeKickerPct: undefined,
+              bonusInSalary: Object.fromEntries(c.years.map((y) => [y.leagueYear, y.leagueYear === YEAR ? add : y.leagueYear > YEAR ? Math.round(add * guaranteedShare(y)) : 0])),
+            }
+          : {}),
         years: c.years.map((y) =>
           y.leagueYear === YEAR ? { ...y, salary: v.cap } : y.leagueYear > YEAR && add ? { ...y, salary: y.salary + Math.round(add * guaranteedShare(y)) } : y,
         ),
@@ -2406,8 +2413,26 @@ function applyAmendedContracts(contracts: Contract[]): Contract[] {
   }, contracts);
 }
 
+/** Who has a trade bonus, from one sourced list (trade-bonuses.json). It has
+ * the last word: a bonus a trade has paid is off the contract for good (Art.
+ * XXIV §2(a)(vi)), and so is one the player gave up. */
+function markTradeBonuses(contracts: Contract[]): Contract[] {
+  const has = new Map(TRADE_BONUSES.map((b) => [normName(b.player), b]));
+  const settled = new Set([
+    ...TRADE_BONUSES_SETTLED.map((s) => normName(s.player)),
+    ...ADOPTED_FILINGS.filter((a) => a.tradeBonus).map((a) => normName(a.player)),
+  ]);
+  return contracts.map((c) => {
+    if (c.deadMoney) return c;
+    const k = normName(c.playerName);
+    const b = settled.has(k) ? undefined : has.get(k);
+    if (!b && !(settled.has(k) && c.tradeKickerPct)) return c;
+    return { ...c, tradeKickerPct: b?.pct, ...(b?.max ? { tradeKickerMax: b.max } : {}), ...(b?.maxSalaryPct ? { maxSalaryPct: b.maxSalaryPct } : {}) };
+  });
+}
+
 /** Base working roster set: trades + signings applied, rookies added. */
-export const BASE_CONTRACTS: Contract[] = applyAmendedContracts(stampTradeEligibility(stampYearsOfService(applySetOffs(
+export const BASE_CONTRACTS: Contract[] = markTradeBonuses(applyAmendedContracts(stampTradeEligibility(stampYearsOfService(applySetOffs(
   applyFiledFutureSalaries(applyFiledSalaries(
     applyIncentives(
       markGuarantees(
@@ -2421,7 +2446,7 @@ export const BASE_CONTRACTS: Contract[] = applyAmendedContracts(stampTradeEligib
       ),
     )),
   )),
-)));
+))));
 export const TRADES_APPLIED = [...afterTrades.moved, ...rookiesAfterTrades.moved];
 export const SIGNINGS_APPLIED = [...afterSignings.signed, ...afterSignedFA.signed];
 
@@ -2547,32 +2572,39 @@ export interface ImpactComponents {
   /** Impact points/100 for the DISPLAYED value (adjustedPts), not the raw read. */
   impactPts: number;
   /** ± band around the displayed value, in Apron-Value units: this season's
-   *  sampling error widened by half the gap to the 3-yr history read — two
+   *  sampling error widened by half the gap to the three-season read — two
    *  estimates disagreeing is itself uncertainty the old band never carried. */
   uncertainty: number;
-  /** This season's raw read (35% of the blend) and ITS OWN tier — always
-   *  labeled "this season", never presented as the headline's tier. */
+  /** The 2025-26 impact read (35% of where he starts the season) and ITS OWN
+   *  tier, never presented as the headline's tier. */
   seasonAv: number;
   seasonTier: string;
   source: string;
   confidence: string;
   rapmp?: number;
   bpm?: number;
-  /** The 3-yr recency-weighted-BPM history read (65% of the blend). */
+  /** Three seasons of BPM moved to his age now (65% of where he starts). */
   historyAv: number;
+  /** Where he started this season: the two reads above, together. */
+  startAv: number;
+  /** This season so far, and the share of the rating it has earned. */
+  now?: { bpm: number; mp: number; share: number };
   /** Age multiplier on the blended base (1 = no discount). */
   ageMult: number;
-  /** Flat accolade credit added after aging (0-18 Apron-Value points). */
+  /** Accolade credit added after aging (0-4.5 Apron-Value points). */
   accoladeBonus: number;
 }
 
 /** Provenance for the Apron Value tooltip — describes the DISPLAYED (adjusted)
- * number's own makeup: this season's read (35%), the 3-yr BPM history read
- * (65%), the age multiplier, and the accolade bonus. So the tooltip's headline,
- * ± band and impact-pts match the pill, instead of the lower raw input. */
+ * number's own makeup: where he started the season (the 2025-26 impact read and
+ * three seasons of BPM), what this season has moved it, the age multiplier and
+ * the accolade credit. So the tooltip's headline, ± band and impact-pts match
+ * the pill, instead of the lower raw input. */
 export function impactComponents(c: Contract): ImpactComponents {
   const e = impactEntry(c);
-  const historyAv = 50 + BPM_TO_AV * multiYearBpm(c.playerId);
+  const historyAv = 50 + BPM_TO_AV * preseasonBpm(c.playerId);
+  const start = startingBpm(c);
+  const now = seasonSoFar(c.playerId, start);
   return {
     apronValue: adjustedAv(c),
     impactPts: adjustedPts(c),
@@ -2585,8 +2617,10 @@ export function impactComponents(c: Contract): ImpactComponents {
     rapmp: e.rapmp,
     bpm: e.bpm,
     historyAv,
+    startAv: 50 + BPM_TO_AV * start,
+    ...(now ? { now } : {}),
     ageMult: ageMult(ageOf(c.playerId)),
-    accoladeBonus: accoladeBonus(c.playerId),
+    accoladeBonus: AWARD_CREDIT * accoladeBonus(c.playerId),
   };
 }
 
@@ -2777,7 +2811,7 @@ function projectedGames(playerId: string): number {
   const stated = STATED_ABSENCE.get(playerId);
   const wireIsNewer = !!stated && (!inj?.date || new Date(inj.date) < stated.date);
   if (inSeason && inj?.basis && !wireIsNewer) {
-    const left = Math.max(1, PLAYER_INJURIES_GAMES_LEFT);
+    const left = Math.max(1, inj.gamesLeft ?? PLAYER_INJURIES_GAMES_LEFT);
     return Math.max(0, Math.round(HEALTHY_GAMES * (1 - Math.min(1, inj.gamesOut / left))));
   }
   // A duration the wire STATED beats one inferred from the injury type.
@@ -3651,15 +3685,15 @@ export function seasonOutlook(
 // A player's value is built from his recent BODY OF WORK, not one aged or
 // injury-shortened season: a minutes-and-recency-weighted three-year impact
 // (2023-24 → 2025-26), blended with the current RAPM-anchored metric, then
-// credited for FACTUAL accolades (All-NBA, All-Defensive, MVP/DPOY, rings) —
-// which is how a 20-game Anthony Davis stays a star and a Draymond's defense
-// finally registers. A gentle age decline keeps a 42-year-old honest.
+// given a little credit for FACTUAL accolades (All-NBA, All-Defensive, MVP/DPOY,
+// rings; see AWARD_CREDIT for how little and why). A gentle age decline keeps a
+// 42-year-old honest.
 
 const BPM_TO_AV = 3.6; // av ≈ 50 + 3.6·BPM (Jokić ~+13 → ~97, replacement −2 → ~43)
 
 /**
- * His BPM for the games left: the preseason read below, moved by 2026-27 to
- * date at the weight five past seasons say it deserves. The prior is worth
+ * His BPM for the games left: where he started the season (startingBpm), moved
+ * by 2026-27 to date at the weight five past seasons say it deserves. The prior is worth
  * about a thousand minutes of this season's play
  * (scripts/calibrate-early-season.mjs: 8 to 39 games into 2021-22 → 2025-26,
  * against the rest of each season; it beat the prior alone in all five
@@ -3675,13 +3709,32 @@ const BPM_TO_AV = 3.6; // av ≈ 50 + 3.6·BPM (Jokić ~+13 → ~97, replacement
  * the record the simulator then adds again. See seasonRatings.
  */
 let _inSeason = true;
-function multiYearBpm(playerId: string): number {
-  const prior = preseasonBpm(playerId);
+function multiYearBpm(c: Contract): number {
+  const start = startingBpm(c);
+  const now = seasonSoFar(c.playerId, start);
+  return now ? start * (1 - now.share) + now.bpm * now.share : start;
+}
+
+/** This season to date, and the share of his rating it has earned. */
+function seasonSoFar(playerId: string, start: number): { bpm: number; mp: number; share: number } | undefined {
   const now = _inSeason ? PLAYER_STATS_2027[playerId] : undefined;
-  if (!now?.mp || now.bpm == null || !Number.isFinite(now.bpm)) return prior;
-  const season = fitClamp(now.bpm, -12, 15);
-  const M = priorMinutesAt(playerId, season - prior);
-  return (prior * M + season * now.mp) / (M + now.mp);
+  if (!now?.mp || now.bpm == null || !Number.isFinite(now.bpm)) return undefined;
+  const bpm = fitClamp(now.bpm, -12, 15);
+  return { bpm, mp: now.mp, share: now.mp / (priorMinutesAt(playerId, bpm - start) + now.mp) };
+}
+
+/**
+ * Where he starts the season, in BPM: 65% three seasons moved to his age now,
+ * 35% the 2025-26 impact read (box score and on-court results together).
+ *
+ * Both are about last season and before, so this season counts against both.
+ * Until Dec 30, 2026 the impact read was added after this season had been
+ * blended in, under the label "this season", and a third of every rating
+ * stood still from October on.
+ */
+const IMPACT_READ_SHARE = 0.35;
+function startingBpm(c: Contract): number {
+  return (1 - IMPACT_READ_SHARE) * preseasonBpm(c.playerId) + (IMPACT_READ_SHARE * (impactEntry(c).av - 50)) / BPM_TO_AV;
 }
 
 /** A rookie here is what he was in the back-test: on a rookie projection,
@@ -3807,6 +3860,21 @@ function preseasonBpm(playerId: string): number {
   return cur?.bpm ?? PROJECTED_PLAYERS_2026[playerId]?.bpm ?? 0;
 }
 
+/**
+ * How much of the accolade bonus below a rating gets.
+ *
+ * All of it, until Dec 30, 2026: up to 18 points, five points of BPM. Scored on
+ * what followed six days between opening night and Nov 30, the 21 players with
+ * the most of it were 2.35 points of BPM worse than their ratings. The teams'
+ * results say the same with no box score in them: the players' ratings, weighted
+ * by the minutes they went on to play, missed a team's point margin by 4.5 a
+ * game with all of the bonus and by 3.7 with none. With none the award winners
+ * come out a little low, so they keep a quarter. Where the share leaves them
+ * even runs from 0.16 to 0.45 with the day; the teams would have it at zero
+ * (rating-check.json, ratingCheck.test.ts).
+ */
+export const AWARD_CREDIT = 0.25;
+
 /** Factual-accolade bonus on the Apron-Value scale. RECENT All-NBA / All-
  * Defensive (last three seasons) are weighted highest — proof a player is STILL
  * elite — with the career résumé (All-NBA, MVP/DPOY, All-Defensive, rings) added
@@ -3830,14 +3898,15 @@ export function ageMult(age: number): number {
 
 /** The player's ADJUSTED Apron Value (0-100) — his recent body of work
  * (multi-year BPM, which already shrinks thin seasons and carries aging)
- * leaning over the current RAPM metric, credited for factual accolades, lightly
- * aged. Shown everywhere and the basis for his talent weight in the rotation. */
+ * with this season's play in it, lightly aged, with a little credit for factual
+ * accolades. Shown everywhere and the basis for his talent weight in the rotation. */
 export function adjustedAv(c: Contract): number {
-  const cur = impactEntry(c).av;
-  const historyAv = 50 + BPM_TO_AV * multiYearBpm(c.playerId);
-  const base = (0.35 * cur + 0.65 * historyAv) * ageMult(ageOf(c.playerId));
-  const value = base + accoladeBonus(c.playerId);
-  return Math.round(fitClamp(value, 0, 100) * 10) / 10;
+  return apronValueAt(c, AWARD_CREDIT);
+}
+/** The same with another share of the accolade bonus, for the test that scores it. */
+export function apronValueAt(c: Contract, awards: number): number {
+  const base = (50 + BPM_TO_AV * multiYearBpm(c)) * ageMult(ageOf(c.playerId));
+  return Math.round(fitClamp(base + awards * accoladeBonus(c.playerId), 0, 100) * 10) / 10;
 }
 
 /** Talent in impact points/100 from the adjusted value (same 50-centered scale
@@ -4020,6 +4089,9 @@ export interface WaiveComputation {
    * is owed, rather than the part that was guaranteed. `lastDay` is the last
    * day he can be waived for less than the whole season. */
   open?: { guaranteed: number; days: number; earned: boolean; lastDay: string };
+  /** The most he could give back in a buyout: what he is owed and hasn't
+   * earned yet. */
+  unearned: number;
 }
 /** The last day this season can be ended for less than all of it. */
 const lastOpenDay = (y: ContractYear) => dayBefore(fullyGuaranteedFrom(y, CALENDAR));
@@ -4027,18 +4099,34 @@ const lastOpenDay = (y: ContractYear) => dayBefore(fullyGuaranteedFrom(y, CALEND
 export const isOpenOn = (c: Contract, y: ContractYear, day: string = SIM_DATE): boolean =>
   !c.deadMoney && !isOption(y) && y.salary > 0 && y.guarantee !== "full" && securedSalary(c, y, day, CALENDAR) < y.salary;
 
-export function computeWaive(c: Contract, sheet: Contract[] = []): WaiveComputation {
+/**
+ * What a waive leaves on the team's books. With `giveBack` it is a buyout: he
+ * and the team amend the contract to cut what he is owed once he clears
+ * waivers (Art. II §3(p)), and the cut is "allocated pro rata over the
+ * then-current and each remaining Salary Cap Year on the basis of the
+ * remaining unearned protected Base Compensation" (Art. VII §7(d)(5)(i)). He
+ * keeps what he has earned.
+ */
+export function computeWaive(c: Contract, sheet: Contract[] = [], giveBack = 0): WaiveComputation {
   const fwd = c.years.filter((y) => y.leagueYear >= YEAR && y.guarantee !== "team_option");
   // Each season for what it owes him: see `securedSalary`. He is paid for the
   // two days he spends on waivers.
-  const straightYears: ContractYear[] = fwd.flatMap((y) => {
+  const owedYears: ContractYear[] = fwd.flatMap((y) => {
     const owed = y.salary > 0 ? securedSalary(c, y, SIM_DATE, CALENDAR, WAIVER_DAYS) : 0;
     return owed > 0 ? [{ leagueYear: y.leagueYear, salary: owed, guarantee: "full" as const }] : [];
   });
   const now = fwd.find((y) => y.leagueYear === YEAR);
   const guaranteed = now?.guaranteed ?? 0;
   const { days } = daysEarned(c, SIM_DATE, CALENDAR, WAIVER_DAYS);
-  const owedNow = straightYears.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+  const owedNow = owedYears.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
+  const { of } = daysEarned(c, SIM_DATE, CALENDAR, WAIVER_DAYS);
+  // Base Compensation only: a trade bonus has been paid.
+  const bonusIn = (year: string) => c.bonusInSalary?.[year] ?? 0;
+  const unearnedOf = (y: ContractYear) =>
+    Math.max(0, y.salary - bonusIn(y.leagueYear) - (y.leagueYear === YEAR ? Math.round((((now?.salary ?? 0) - bonusIn(YEAR)) / of) * days) : 0));
+  const unearned = owedYears.reduce((s, y) => s + unearnedOf(y), 0);
+  const cut = Math.max(0, Math.min(giveBack, unearned));
+  const straightYears = cut > 0 ? owedYears.map((y) => ({ ...y, salary: y.salary - Math.round((cut * unearnedOf(y)) / unearned) })) : owedYears;
   const open = now && isOpenOn(c, now) ? { guaranteed, days, earned: owedNow > guaranteed, lastDay: lastOpenDay(now) } : undefined;
   const guaranteedTotal = straightYears.reduce((s, y) => s + y.salary, 0);
   const remainingSeasons = fwd.length || 1;
@@ -4048,7 +4136,7 @@ export function computeWaive(c: Contract, sheet: Contract[] = []): WaiveComputat
       for (const y of d.years) otherWaived[y.leagueYear] = (otherWaived[y.leagueYear] ?? 0) + y.salary;
   const stretch = stretchOn(SIM_DATE, straightYears, remainingSeasons, CALENDAR, C, otherWaived);
   const stretchedYears = stretch ? [...straightYears.filter((y) => y.leagueYear < stretch.from), ...spreadYears(stretch)] : straightYears;
-  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, ...(open ? { open } : {}) };
+  return { guaranteedTotal, remainingSeasons, straightYears, stretch, stretchedYears, unearned, ...(open ? { open } : {}) };
 }
 
 export interface FreeAgent {
@@ -4278,7 +4366,14 @@ export type Move =
        * extension, which then starts in that season (Art. VII §7(a)(2)(iii)). */
       overOption?: boolean;
     }
-  | { kind: "waive"; label: string; playerId: string; stretch?: boolean };
+  | {
+      kind: "waive";
+      label: string;
+      playerId: string;
+      stretch?: boolean;
+      /** A buyout: the dollars he gives back to be let go. */
+      buyout?: number;
+    };
 
 
 /** Build the season rows for a new deal: first-year `salary` plus standard
@@ -4374,16 +4469,34 @@ export function boardFirstYear(
   return { booked: Math.round(deemed * share), paid: Math.round(salary * share), days };
 }
 
+/** His contract once a trade has paid its bonus: on the salary of each season
+ * it is spread over, and gone, since it is paid once. */
+function withBonusPaid(c: Contract, date: string): Contract {
+  const b = c.deadMoney ? null : tradeBonusOn(c, C, date);
+  if (!b) return c;
+  return {
+    ...c,
+    tradeKickerPct: undefined,
+    tradeKickerMax: undefined,
+    bonusInSalary: b.seasons,
+    years: c.years.map((y) => {
+      const add = b.seasons[y.leagueYear] ?? 0;
+      return add ? { ...y, salary: y.salary + add, ...(y.guaranteed != null ? { guaranteed: y.guaranteed + add } : {}) } : y;
+    }),
+  };
+}
+
 /** Apply one GM move to a contracts list, returning a new list (immutable). */
 export function applyMove(contracts: Contract[], m: Move): Contract[] {
   if (m.kind === "trade") {
     const dest = new Map(m.players.map((p) => [p.playerId, p.to]));
+    const date = m.day === "deadline" ? CALENDAR.tradeDeadline : SIM_DATE;
     // Acquired players can't be aggregated for two months. Base-year comp does
     // NOT follow a player to a team that didn't re-sign him, so clear it.
     return contracts.map((c) =>
       dest.has(c.playerId)
         ? {
-            ...c,
+            ...withBonusPaid(c, date),
             teamId: dest.get(c.playerId)!,
             ...acquiredByTrade(),
             bycPriorSalary: undefined,
@@ -4564,7 +4677,7 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
   if (idx < 0) return contracts;
   const c = contracts[idx]!;
   const copy = [...contracts];
-  const { guaranteedTotal, straightYears, stretchedYears: spread } = computeWaive(c, contracts);
+  const { guaranteedTotal, straightYears, stretchedYears: spread } = computeWaive(c, contracts, m.buyout);
   if (guaranteedTotal <= 0) {
     copy.splice(idx, 1);
     return copy;
@@ -4578,6 +4691,7 @@ export function applyMove(contracts: Contract[], m: Move): Contract[] {
     ...NO_FREEZE,
     bycPriorSalary: undefined,
     tradeKickerPct: undefined,
+    tradeKickerMax: undefined,
     noTradeClause: undefined,
     poisonPillExtensionSalaries: undefined,
     years: m.stretch ? spread : straightYears,
@@ -5109,6 +5223,7 @@ export function fitExceptionPlan(
   verdictTeams: { teamId: string; incomingSalary: number; tpeAbsorbed?: number; maxIncomingAllowed: number; postTradeSalary: number }[],
   incoming: (team: string) => Contract[],
   slotsOf: (team: string) => ExceptionSlot[],
+  date?: string,
 ): Record<string, ExceptionPlan> | undefined {
   const plan: Record<string, ExceptionPlan> = {};
   for (const t of verdictTeams) {
@@ -5120,7 +5235,7 @@ export function fitExceptionPlan(
       if (spec.row && t.postTradeSalary > C.firstApron + 1) continue;
       const fits = arriving
         .filter((k) => remainingSeasons(k, YEAR) <= spec.maxRemainingSeasons)
-        .map((k) => ({ id: k.playerId, charge: assignmentCharge(k, C), matching: tradeSalaryForYear(k, YEAR) }));
+        .map((k) => ({ id: k.playerId, charge: assignmentCharge(k, C, date), matching: arrivalSalary(k, C, date) }));
       let best: { ids: string[]; charged: number } | null = null;
       for (let mask = 1; mask < 1 << fits.length; mask++) {
         const picked = fits.filter((_, i) => mask & (1 << i));
@@ -5216,6 +5331,7 @@ export function judgeWithExceptions(data: LeagueData, proposed: Trade, moves: Mo
   const date = trade.date ?? SIM_DATE;
   const exceptionPlan = fitExceptionPlan(verdict.teams, arriving, (team) =>
     assignmentSlots(data, team, moves, trade.capHolds?.[team] ?? 0, date),
+    trade.date,
   );
   if (exceptionPlan) {
     const withIt = { ...trade, exceptionUse: exceptionPlan };

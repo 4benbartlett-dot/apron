@@ -452,6 +452,40 @@ export function validateGuarantees(x: unknown, ctx: SchemaCtx): Issue[] {
   return c.issues;
 }
 
+/* ------------------------------ trade bonuses ----------------------------- */
+
+export function validateTradeBonuses(x: unknown): Issue[] {
+  const c = new Checker();
+  if (!c.object(x, "$", ["note", "source", "checked", "bonuses", "settled"])) return c.issues;
+  c.str(x.note, "$.note", { required: true });
+  c.str(x.source, "$.source", { required: true });
+  c.str(x.checked, "$.checked", { required: true, re: ISO_DATE_RE });
+  const seen = new Set<string>();
+  const name = (r: Record<string, unknown>, p: string) => {
+    c.str(r.player, `${p}.player`, { required: true });
+    if (seen.has(String(r.player))) c.fail(p, `${String(r.player)} is listed twice`);
+    seen.add(String(r.player));
+  };
+  if (c.array(x.bonuses, "$.bonuses"))
+    x.bonuses.forEach((r, i) => {
+      const p = `$.bonuses[${i}]`;
+      if (!c.object(r, p, ["player", "pct", "max", "maxSalaryPct", "listed"])) return;
+      name(r, p);
+      c.num(r.pct, `${p}.pct`, { required: true, min: 0, max: 0.15 });
+      c.num(r.max, `${p}.max`, { int: true, min: 0 });
+      c.num(r.maxSalaryPct, `${p}.maxSalaryPct`, { min: 0.25, max: 0.35 });
+      if (r.listed !== undefined && r.listed !== "at_max" && r.listed !== "extension") c.fail(`${p}.listed`, "must be at_max or extension");
+    });
+  if (c.array(x.settled, "$.settled"))
+    x.settled.forEach((r, i) => {
+      const p = `$.settled[${i}]`;
+      if (!c.object(r, p, ["player", "why"])) return;
+      name(r, p);
+      c.str(r.why, `${p}.why`, { required: true });
+    });
+  return c.issues;
+}
+
 /* -------------------------------- rulings -------------------------------- */
 
 export function validateLeagueRulings(x: unknown, ctx: SchemaCtx): Issue[] {
@@ -646,6 +680,7 @@ export type SchemaId =
   | "faOverrides"
   | "retired"
   | "guarantees"
+  | "tradeBonuses"
   | "spotracCapHits"
   | "spotracCapHits2027"
   | "meta";
@@ -670,6 +705,7 @@ export const DATA_SCHEMAS: Record<SchemaId, DataSchema> = {
   pickRights: { id: "pickRights", file: "pick-rights-2026.json", title: "Pick rights", validate: validatePickRights },
   leagueRulings: { id: "leagueRulings", file: "league-rulings.json", title: "League rulings", validate: validateLeagueRulings },
   faOverrides: { id: "faOverrides", file: "fa-overrides.json", title: "Free-agent overrides", validate: (x) => validateFaOverrides(x) },
+  tradeBonuses: { id: "tradeBonuses", file: "trade-bonuses.json", title: "Trade bonuses", validate: validateTradeBonuses },
   guarantees: { id: "guarantees", file: "guarantees.json", title: "Guarantees", validate: validateGuarantees },
   retired: { id: "retired", file: "retired-2026.json", title: "Retirements", validate: (x) => validateRetired(x) },
   spotracCapHits: { id: "spotracCapHits", file: "spotrac-cap-hits-2026.json", title: "Spotrac cap hits", validate: validateSpotracCapHits },

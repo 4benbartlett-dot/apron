@@ -53,6 +53,8 @@ export interface BoardRelease {
   /** His contract as it stood when he was waived. */
   contract: Contract;
   stretched: boolean;
+  /** He gave money back to be let go. */
+  boughtOut: boolean;
 }
 
 /** Players waived on the board and still unsigned at the end of the ledger. */
@@ -63,7 +65,7 @@ export function boardReleases(moves: readonly Move[], base: Contract[] = BASE_CO
   for (const m of moves) {
     if (m.kind === "waive") {
       const c = cs.find((x) => x.playerId === m.playerId && !x.deadMoney);
-      if (c) out.set(m.playerId, { playerId: m.playerId, team: c.teamId, contract: c, stretched: !!m.stretch });
+      if (c) out.set(m.playerId, { playerId: m.playerId, team: c.teamId, contract: c, stretched: !!m.stretch, boughtOut: !!m.buyout });
     } else if (m.kind === "sign") out.delete(m.playerId);
     cs = applyMove(cs, m);
   }
@@ -158,14 +160,15 @@ function noReturnUntil(
   const found: { date: string; cite: string; text: string }[] = [];
 
   const own = releasesOf(k).find((r) => r.team === team);
-  if (own?.buyout) {
-    const year = isoPlusMonths(isoPlusDays(own.date, WAIVER_DAYS), 12);
+  const boughtOutOn = own?.buyout ? own.date : onBoard?.team === team && onBoard.boughtOut ? SIM_DATE : null;
+  if (boughtOutOn) {
+    const year = isoPlusMonths(isoPlusDays(boughtOutOn, WAIVER_DAYS), 12);
     const july = julyAfter(contractWith(team));
     const date = year > july ? year : july;
     found.push({
       date,
       cite: "Art. VII §7(d)(5)(ii)",
-      text: `${name} bought ${fa.playerName} out on ${shortDate(own.date)}, so they can't sign him again until ${shortDate(date)}.`,
+      text: `${name} bought ${fa.playerName} out on ${shortDate(boughtOutOn)}, so they can't sign him again until ${shortDate(date)}.`,
     });
   }
   if (own?.stretched || (onBoard?.team === team && onBoard.stretched)) {

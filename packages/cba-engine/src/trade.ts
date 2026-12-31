@@ -21,6 +21,7 @@ import { maxIncomingSalary, splitSide, type SidePiece } from "./matching";
 import { poisonPillValues } from "./provisions";
 import { isLeagueCalendar, postSeasonWindow, tradeTimingOn } from "./constants/calendar";
 import { fullyGuaranteedFrom, outgoingTradeSalary } from "./guarantees";
+import { tradeBonusThisSeason } from "./tradebonus";
 
 /** Dollar tolerance for floating-point / rounding wobble in comparisons. */
 const EPSILON = 1;
@@ -93,14 +94,10 @@ function subsetSumming(salaries: number[], total: number): Set<number> | null {
   return null;
 }
 
-/** A salary with the player's trade bonus in it, capped at the maximum. */
-const withTradeBonus = (contract: Contract, salary: number, c: LeagueConstants): number =>
-  contract.tradeKickerPct ? Math.min(c.maxSalary["10+"], salary * (1 + contract.tradeKickerPct)) : salary;
-
 /** What a player counts for the team acquiring him: his salary, and the
- * trade bonus the trade itself pays. */
-export function arrivalSalary(contract: Contract, c: LeagueConstants): number {
-  return withTradeBonus(contract, tradeSalaryForYear(contract, c.leagueYear), c);
+ * trade bonus the trade itself pays, which depends on the day. */
+export function arrivalSalary(contract: Contract, c: LeagueConstants, date?: string): number {
+  return tradeSalaryForYear(contract, c.leagueYear) + tradeBonusThisSeason(contract, c, date);
 }
 
 /** Did any part of this side take back more than a Standard or Aggregated
@@ -209,13 +206,10 @@ export function remainingSeasons(contract: Contract, leagueYear: string): number
  * "post-assignment Salaries and Unlikely Bonuses" for the current Salary Cap
  * Year (§6(d)(1), §6(e)(1), §6(g)(1)). Post-assignment: a trade bonus is in.
  */
-export function assignmentCharge(contract: Contract, c: LeagueConstants): number {
+export function assignmentCharge(contract: Contract, c: LeagueConstants, date?: string): number {
   const row = contract.years.find((y) => y.leagueYear === c.leagueYear);
   if (!row) return 0;
-  const salary = contract.tradeKickerPct
-    ? Math.min(c.maxSalary["10+"], row.salary * (1 + contract.tradeKickerPct))
-    : row.salary;
-  return salary + (row.excludedPerformanceBonus ?? 0);
+  return row.salary + tradeBonusThisSeason(contract, c, date) + (row.excludedPerformanceBonus ?? 0);
 }
 
 /** Incoming salary that still has to be matched: what no traded-player
@@ -335,10 +329,10 @@ function legsFor(
       outgoingMinimumFlags.push(isMinimumTradedPlayer(contract, capSalary, c));
     }
     if (m.to === teamId) {
-      // Trade kicker: a trade bonus is added to the salary the ACQUIRING team
-      // takes on for matching, capped at the player's maximum.
-      const incomingCap = withTradeBonus(contract, capSalary, c);
-      const baseIncomingTrade = arrivalSalary(contract, c);
+      // A trade bonus is the ACQUIRING team's: it is in the salary that team
+      // takes on, for matching and on its books.
+      const incomingCap = capSalary + tradeBonusThisSeason(contract, c, trade.date);
+      const baseIncomingTrade = arrivalSalary(contract, c, trade.date);
       // Art. VII §8(g): the poison-pill average applies "only for purposes of
       // determining whether the acquiring Team has Room". A team matching
       // salaries over the cap takes him at what he is paid. validateTrade
@@ -537,7 +531,7 @@ export function validateTrade(
       }
       exceptionAbsorbed = Math.min(exceptionAbsorbed, incomingSalary - tpeAbsorbed);
       const names = taken.map((k) => k.playerName).join(" and ");
-      const charge = taken.reduce((sum, k) => sum + assignmentCharge(k, c), 0);
+      const charge = taken.reduce((sum, k) => sum + assignmentCharge(k, c, trade.date), 0);
       // Each of these exceptions expires "at the start of the Team's last
       // game of the Regular Season" (§6(d)(5), §6(e)(6), §6(g)(5)).
       if (window) problems.push(`the ${spec.name} expired with the Regular Season`);

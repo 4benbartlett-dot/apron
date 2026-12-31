@@ -1,5 +1,5 @@
 {
-  "note": "Reported returns the injury report leaves out, gets wrong or has not caught up with. `back` is the day he is expected to play, \"season\" when he is out for it, or \"none\" when he is out indefinitely and nothing points to a return this season. An entry applies while he is listed with that injury and the listing began on or before `filed`; a report printed after `filed` with its own timeline replaces it.",
+  "note": "Reported returns the injury report leaves out, gets wrong or has not caught up with. `back` is the day he is expected to play, \"season\" when he is out for it, \"none\" when he is out indefinitely and nothing points to a return this season, or \"operation\" when he is having one and no date has been given: he then misses what players who had one missed last season (injury-absences.json). An entry applies while he is listed with that injury and the listing began on or before `filed`; a report printed after `filed` with its own timeline replaces it.",
   "byId": {
     "wiggiaa01": {
       "name": "Aaron Wiggins",
@@ -57,10 +57,10 @@
     "halibty01": {
       "name": "Tyrese Haliburton",
       "injury": "Leg",
-      "back": "2027-01-09",
-      "filed": "2026-12-18",
-      "source": "Pacers, Dec 18, 2026; ESPN and CBS list Jan 9",
-      "why": "Re-aggravated his left hamstring strain. Re-evaluated in about three weeks."
+      "back": "2027-01-22",
+      "filed": "2026-12-29",
+      "source": "The Athletic via Hoops Rumors, Dec 29, 2026",
+      "why": "Re-aggravated his left hamstring strain. Re-evaluated around Jan 8, and reported likely to be out well past it: two weeks on from that day."
     },
     "porzikr01": {
       "name": "Kristaps Porziņģis",
@@ -83,11 +83,11 @@
     "butleji01": {
       "name": "Jimmy Butler",
       "injury": "Knee",
-      "back": "2027-02-18",
-      "filed": "2026-12-18",
-      "source": "Hoops Rumors, Dec 18, 2026",
-      "url": "https://www.hoopsrumors.com/2026/12/pacific-notes-booker-clippers-green-butler.html",
-      "why": "Tore his right ACL in January. Likely still a month or two from returning; the upper end. The team's next update is in January."
+      "back": "2027-02-10",
+      "filed": "2026-12-30",
+      "source": "Warriors, Dec 30, 2026, via Yahoo Sports",
+      "url": "https://sports.yahoo.com/nba/articles/steve-kerr-shares-jimmy-butler-100000911.html",
+      "why": "Tore his right ACL in January. The team is confident he is back before the trade deadline, which is Feb 11: the day before it."
     },
     "moodymo01": {
       "name": "Moses Moody",
@@ -117,11 +117,10 @@
     "livelde01": {
       "name": "Dereck Lively II",
       "injury": "Foot",
-      "back": "2027-01-15",
-      "filed": "2026-12-21",
-      "source": "Mavericks, Dec 21, 2026; Marc Stein via SI, Dec 21, 2026",
-      "url": "https://www.si.com/nba/mavericks/onsi/dallas-mavericks-dereck-lively-ii-takes-another-step-forward-injury-recovery-",
-      "why": "Cleared for full-contact practice for the first time in 13 months. The team hoped for a return in January: the middle of it."
+      "back": "2027-01-08",
+      "filed": "2026-12-29",
+      "source": "Dallas Sports Journal via Hoops Rumors, Dec 29, 2026",
+      "why": "Practicing with the G League team after foot surgery, with one or two sessions left there before he rejoins Dallas. January was the hope; the end of its first week."
     },
     "banchpa01": {
       "name": "Paolo Banchero",
@@ -158,6 +157,22 @@
       "source": "Cavaliers, Dec 23, 2026, via Hoops Rumors",
       "url": "https://www.hoopsrumors.com/2026/12/cavs-jaylon-tyson-right-ankle-to-miss-at-least-7-10-days.html",
       "why": "At least the next 7 to 10 days; the upper end."
+    },
+    "vincega01": {
+      "name": "Gabe Vincent",
+      "injury": "Knee",
+      "back": "2027-01-27",
+      "filed": "2026-12-30",
+      "source": "Kings, Dec 30, 2026, via Hoops Rumors",
+      "why": "Grade 2 sprain of the MCL in his right knee. Re-evaluated in two to four weeks; the upper end."
+    },
+    "lopezka01": {
+      "name": "Karim López",
+      "injury": "Hamstring",
+      "back": "operation",
+      "filed": "2026-12-29",
+      "source": "Grizzlies, Dec 29, 2026, via Hoops Rumors",
+      "why": "High-grade hamstring injury in a G League game on Dec 9, and surgery to come. The team gives a timeline once it is done."
     }
   }
 }

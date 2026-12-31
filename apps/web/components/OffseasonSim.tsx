@@ -33,8 +33,8 @@ import { blockTexts, stepienBlock, EXTRA_BLOCK_PROVISION, type ExtraBlock } from
 import { useLeague, dispatchMove, toggleRenounce, decodeMovesParam, useSessionSource, restoreOwnSession } from "@/lib/store";
 import { BOARD_KEY } from "@/lib/storageKeys";
 import { provision, provisionForCheck, type Provision } from "@/lib/provisions";
-import { leagueData, mechanismReach, SIM_DATE, TRADE_DEADLINE, tradeTiming, YEAR, IN_SEASON, ROSTER_LIMIT, rosterLimitOn, boardFirstYear, SEASON_LENGTH } from "@/lib/league";
-import { arrivalSalary, tradeableOn, shortDate, matchableIncoming } from "@apron/cba-engine";
+import { leagueData, mechanismReach, isoPlusDays, isoPlusMonths, SIM_DATE, TRADE_DEADLINE, tradeTiming, YEAR, IN_SEASON, ROSTER_LIMIT, rosterLimitOn, boardFirstYear, SEASON_LENGTH } from "@/lib/league";
+import { arrivalSalary, tradeBonusThisSeason, tradeableOn, shortDate, matchableIncoming } from "@apron/cba-engine";
 import { homeHeadline } from "@/lib/phase";
 
 const headline = homeHeadline();
@@ -691,6 +691,24 @@ export default function OffseasonSim() {
     return { trade: tr, verdict: v, byTeam: new Map(v.teams.map((t) => [t.teamId, t])) };
   }, [board, sel, lg, boardData, stStage, tradeDate]);
 
+  // A player can waive his trade bonus to let a trade through. If the bonuses
+  // are all that stops this one, say whose.
+  const bonusHolders = useMemo(() => {
+    if (verdict.legal) return [];
+    const paid = trade.players.filter((p) => {
+      const c = boardData.contracts.find((x) => x.playerId === p.playerId && !x.deadMoney);
+      return c && tradeBonusThisSeason(c, C, tradeDate) > 0;
+    });
+    if (!paid.length) return [];
+    const ids = new Set(paid.map((p) => p.playerId));
+    const without = {
+      ...boardData,
+      contracts: boardData.contracts.map((c) => (ids.has(c.playerId) ? { ...c, tradeKickerPct: undefined } : c)),
+    };
+    const { tpeUse: _t, exceptionUse: _e, ...plain } = trade;
+    return judgeWithExceptions(without, plain, lg.moves).verdict.legal ? paid.map((p) => lg.playerName(p.playerId)) : [];
+  }, [verdict, trade, boardData, lg, tradeDate]);
+
   const hasTrade = trade.players.length > 0 || Object.keys(pickSel).length > 0 || swapSel.length > 0;
 
   // The share card only exists while a trade is staged. Without this, "share"
@@ -743,7 +761,7 @@ export default function OffseasonSim() {
    * so a side's lines add up to its total. */
   const salaryOf = (id: string, side: "to" | "from" = "from") => {
     const c = boardContracts.find((x) => x.playerId === id);
-    return c ? (side === "to" ? arrivalSalary(c, C) : currentSalary(c)) : 0;
+    return c ? (side === "to" ? arrivalSalary(c, C, tradeDate) : currentSalary(c)) : 0;
   };
   const docketTeams = useMemo(
     () =>
@@ -914,8 +932,8 @@ export default function OffseasonSim() {
     () =>
       docketLegal
         ? null
-        : explainBlocked(verdict, extraBlocks, C, lg.teamHolds, (t) => tpeLedger(lg.moves)[t] ?? []).fixes[0] ?? null,
-    [docketLegal, verdict, extraBlocks, lg],
+        : explainBlocked(verdict, extraBlocks, C, lg.teamHolds, (t) => tpeLedger(lg.moves)[t] ?? [], bonusHolders).fixes[0] ?? null,
+    [docketLegal, verdict, extraBlocks, lg, bonusHolders],
   );
 
   const executeTrade = () => {
@@ -1100,7 +1118,7 @@ export default function OffseasonSim() {
           while you scroll rosters; on mobile the TradeTray overlay takes over */}
       {hasTrade && (
         <div ref={verdictRef} className="md:sticky md:top-[56px] md:z-10 md:bg-[var(--bg)] md:pb-2" style={{ scrollMarginTop: 60 }}>
-          <TradeVerdict verdict={verdict} extraViolations={extraBlocks} valueByTeam={valueByTeam} tpeUse={trade.tpeUse} onExecute={executeTrade} onShare={() => setOverlay({ kind: "share" })} lg={lg} rule={blockedRule} executeLabel={stStage && trade.players.some((p) => p.playerId === stStage.playerId) ? "Execute sign & trade" : undefined} />
+          <TradeVerdict verdict={verdict} extraViolations={extraBlocks} bonusHolders={bonusHolders} valueByTeam={valueByTeam} tpeUse={trade.tpeUse} onExecute={executeTrade} onShare={() => setOverlay({ kind: "share" })} lg={lg} rule={blockedRule} executeLabel={stStage && trade.players.some((p) => p.playerId === stStage.playerId) ? "Execute sign & trade" : undefined} />
           <div className="mt-2">
             <TradeDocket teams={docketTeams} />
           </div>
@@ -1434,6 +1452,7 @@ function PickSwapBuilder({
 function TradeVerdict({
   verdict,
   extraViolations = [],
+  bonusHolders = [],
   valueByTeam = {},
   tpeUse,
   onExecute,
@@ -1447,6 +1466,8 @@ function TradeVerdict({
   rule?: { provision?: Provision; citation?: string } | null;
   verdict: ReturnType<typeof validateTrade>;
   extraViolations?: ExtraBlock[];
+  /** Players whose trade bonuses are all that stops the trade. */
+  bonusHolders?: readonly string[];
   valueByTeam?: Record<string, { in: number; out: number }>;
   tpeUse?: Trade["tpeUse"];
   onExecute: () => void;
@@ -1488,8 +1509,8 @@ function TradeVerdict({
       : null;
   const [showFix, setShowFix] = useState(false);
   const explainer = useMemo(
-    () => (legal ? null : explainBlocked(verdict, extraViolations, C, lg.teamHolds, (t) => tpeLedger(lg.moves)[t] ?? [])),
-    [legal, verdict, extraViolations, lg],
+    () => (legal ? null : explainBlocked(verdict, extraViolations, C, lg.teamHolds, (t) => tpeLedger(lg.moves)[t] ?? [], bonusHolders)),
+    [legal, verdict, extraViolations, lg, bonusHolders],
   );
   const triggers = useMemo(
     () => (legal ? tradeConsequences(verdict.teams, tpeUse, lg.teamHolds, verdict.checks) : []),
@@ -1918,7 +1939,7 @@ function TeamColumn({
                   </button>
                 )}
                 {!out && currentSalary(c) > 0 && !(stagedSt && c.playerId === stagedSt.playerId) && (
-                  <button onClick={() => onWaive(c.playerId, c.playerName)} title="Waive this player (creates dead money)" className="rounded-[3px] border border-[var(--border)] px-1 py-px text-[8.5px] font-bold tracking-[0.05em] text-[var(--muted)] hover:border-[var(--tier-second_apron)] hover:text-[var(--tier-second_apron)]">
+                  <button onClick={() => onWaive(c.playerId, c.playerName)} title="Waive or buy out this player" className="rounded-[3px] border border-[var(--border)] px-1 py-px text-[8.5px] font-bold tracking-[0.05em] text-[var(--muted)] hover:border-[var(--tier-second_apron)] hover:text-[var(--tier-second_apron)]">
                     WV
                   </button>
                 )}
@@ -2103,8 +2124,12 @@ function SignDrawer({ team, initialId, initialSt, lg, onClose, onStageSt }: { te
       const bars = signingBars(fa, team, apron + fa.lastSalary, lg.moves);
       const legal = v.legal && committed + fa.lastSalary <= hc + 1 && !rosterFull && !bars.length;
       const maxOffer = Math.min(v.maxOffer, Math.max(0, hc - committed), isRowDSigning(fa) ? Math.max(0, C.firstApron - apron) : Infinity);
-      const barred = bars.some((b) => !b.payroll) || (isRowDSigning(fa) && maxOffer < C.minimumSalaries[0]!);
-      return { fa, v, legal, barred, maxOffer, isOwn, pos: positionOf(fa.playerId), impact: faImpact(fa, byId), age: ageOf(fa.playerId) };
+      // What the smallest deal he can sign today would count: a minimum, by
+      // the days left.
+      const least = C.minimumSalaries[Math.min(10, Math.max(0, Math.floor(fa.yearsOfService)))]!;
+      const barred = bars.some((b) => !b.payroll) || (isRowDSigning(fa) && maxOffer < boardFirstYear(fa.playerId, least, 1, "minimum").booked);
+      const minimumOnly = isRowDSigning(fa) && !barred && maxOffer < least;
+      return { fa, v, legal, barred, minimumOnly, maxOffer, isOwn, pos: positionOf(fa.playerId), impact: faImpact(fa, byId), age: ageOf(fa.playerId) };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fas, team, committed, holds, byId, lg.moves]);
@@ -2127,9 +2152,9 @@ function SignDrawer({ team, initialId, initialSt, lg, onClose, onStageSt }: { te
     });
 
   const FaRow = (r: (typeof rows)[number], reason?: string) => {
-    const { fa, v, legal, barred, maxOffer, isOwn, pos, age } = r;
+    const { fa, v, legal, barred, minimumOnly, maxOffer, isOwn, pos, age } = r;
     const color = mechColor(legal && v.mechanism ? v.mechanism.id : null);
-    const label = legal ? v.mechanism!.label : barred ? "can't sign" : `max ${fmtM(maxOffer)}`;
+    const label = legal ? v.mechanism!.label : barred ? "can't sign" : minimumOnly ? "minimum only" : `max ${fmtM(maxOffer)}`;
     return (
       <button key={fa.playerId + (reason ? "-s" : "")} onClick={() => setSelected(fa)} className="mb-1 flex w-full items-center justify-between gap-2 rounded-md bg-[var(--panel-2)] px-2.5 py-2 text-left text-sm hover:brightness-125" title="Set the salary and term">
         <span className="flex min-w-0 items-center gap-1.5">
@@ -2272,7 +2297,16 @@ function SignEditor({
     roomTeam: feedStateOf(team).roomTeam,
     ...exceptionClock(lg.moves, team),
   };
-  const ceilingRaw = validateSigning(base, fa.lastSalary, C, opts).maxOffer;
+  // A player released from above the mid-level can be paid only what keeps the
+  // team under the first apron, which rules the taxpayer mid-level out: the
+  // 76ers' sheet for Draymond Green opened on it, and read Blocked, when they
+  // could have signed him for the minimum.
+  const reachCap = Math.min(lg.hardCapOf(team), isRowDSigning(fa) ? C.firstApron : Infinity);
+  const reach = (m: Parameters<typeof mechanismReach>[0]) => mechanismReach(m, apronBase, reachCap);
+  const ceilingRaw = Math.min(
+    validateSigning(base, fa.lastSalary, C, opts).maxOffer,
+    isRowDSigning(fa) ? Math.max(0, ...spendingPower(base, C, opts).mechanisms.filter((m) => m.id !== "minimum").map(reach)) : Infinity,
+  );
   const minYos = Math.min(Math.max(Math.floor(fa.yearsOfService), 0), 10);
   const floor = C.minimumSalaries[minYos] ?? C.minimumSalaries[10] ?? 1_000_000;
   // Exact bounds — the minimum/max aren't round numbers, so rounding them would
@@ -2292,8 +2326,8 @@ function SignEditor({
   const presets = (() => {
     const out: { label: string; amt: number }[] = [{ label: "Min", amt: floor }];
     for (const m of spendingPower(base, C, opts).mechanisms) {
-      if (m.id === "minimum") continue;
-      const amt = Math.max(floor, Math.min(m.maxSalary, ceiling, hardCapLine(m.hardCap) - apronBase));
+      if (m.id === "minimum" || (m.id === "tpmle" && reach(m) <= 0)) continue;
+      const amt = Math.max(floor, Math.min(ceiling, reach(m)));
       out.push({ label: MECH_SHORT[m.id] ?? m.label, amt });
     }
     out.push({ label: "Max", amt: ceiling });
@@ -2613,7 +2647,7 @@ function SignEditor({
                 ? `Heads up: using the Taxpayer MLE hard-caps ${teamMeta(team).name} at the second apron (${fmtM(C.secondApron)}) for the rest of the season.`
                 : id === "cap_room"
                   ? `Heads up: spending cap room makes ${teamMeta(team).name} a room team — it forfeits the Non-Tax MLE and Bi-Annual Exception for the year (only the Room MLE remains).`
-                  : id === "room_mle" || id === "minimum"
+                  : (id === "room_mle" || id === "minimum") && !rowD // signing him is what caps the team; that note is below
                     ? `No apron consequence — the ${v.mechanism!.label} is one of the few tools that triggers no hard cap.`
                     : null;
           return text ? (
@@ -2628,7 +2662,7 @@ function SignEditor({
         })()}
         {isDeemedMin && (
           <div className="mt-1 text-[var(--tier-below_cap)]">
-            One-year vet minimum: he&rsquo;s paid {fmtM(salary)}, but with 3+ years of
+            One-year vet minimum: he&rsquo;s paid {first.days != null ? `at a rate of ${fmtM(salary)} a season` : fmtM(salary)}, but with 3+ years of
             service he counts only <span className="tabular">{fmtM(deemedSalary)}</span> against the cap, tax,
             and aprons — the league reimburses the difference (Art. VII §3(f)).
           </div>
@@ -2998,10 +3032,18 @@ function WaiveDrawer({
   lg: LG;
   onClose: () => void;
 }) {
-  const [stretch, setStretch] = useState(false);
+  const [mode, setMode] = useState<"waive" | "buyout" | "stretch">("waive");
+  const stretch = mode === "stretch";
+  const buyout = mode === "buyout";
   const contract = lg.contracts.find((c) => c.playerId === playerId);
-  const w = contract ? computeWaive(contract, lg.contracts) : null;
-  if (!contract || !w) return null;
+  const full = contract ? computeWaive(contract, lg.contracts) : null;
+  // Most buyouts give back about what the player can earn on his next deal, so
+  // that is where this starts: a minimum contract for the days left.
+  const nextDeal = contract ? boardFirstYear(playerId, C.minimumSalaries[Math.min(10, contract.yearsOfService ?? 10)]!, 1, "minimum").paid : 0;
+  const [giveBack, setGiveBack] = useState<number>(Math.min(nextDeal, full?.unearned ?? 0));
+  if (!contract || !full) return null;
+  const gives = Math.max(0, Math.min(giveBack, full.unearned));
+  const w = buyout ? computeWaive(contract, lg.contracts, gives) : full;
 
   const current = currentSalary(contract);
   const noDead = w.guaranteedTotal <= 0;
@@ -3013,16 +3055,24 @@ function WaiveDrawer({
   const scheduleTotal = schedule.reduce((s, y) => s + y.salary, 0);
   const stretchIllegal = !!spread && !spread.legal;
 
+  // A team that buys a player out can't have him back until the later of a
+  // year from the day the contract ends and the July 1 after its last season.
+  const lastSeason = contract.years.filter((y) => y.salary > 0).at(-1)!.leagueYear;
+  const backOn = [isoPlusMonths(isoPlusDays(SIM_DATE, 2), 12), `${Number(lastSeason.slice(0, 4)) + 1}-07-01`].sort().at(-1)!;
+
   const doWaive = () => {
     dispatchMove({
       kind: "waive",
-      label: noDead
+      label: buyout
+        ? `Buyout: ${playerName} — gives back ${fmtM(gives)}, ${fmtM(w.guaranteedTotal)} dead`
+        : noDead
         ? `Waive: ${playerName} — non-guaranteed, no dead money`
         : spread
           ? `Waive: ${playerName} · stretched — ${fmtM(spread.perYear)}/yr × ${spread.years}y`
           : `Waive: ${playerName} — ${fmtM(w.guaranteedTotal)} dead`,
       playerId,
       stretch: !!spread,
+      ...(buyout && gives > 0 ? { buyout: Math.round(gives) } : {}),
     });
     onClose();
   };
@@ -3032,7 +3082,7 @@ function WaiveDrawer({
       <div className="flex items-center justify-between border-b border-[var(--border)] p-4">
         <div className="flex items-center gap-2">
           <TeamLogo id={team} size={24} />
-          <div className="text-sm font-semibold">Waive player — {teamMeta(team).name}</div>
+          <div className="text-sm font-semibold">Let a player go — {teamMeta(team).name}</div>
         </div>
         <button onClick={onClose} className="text-[var(--muted)] hover:text-[var(--text)]">✕</button>
       </div>
@@ -3040,7 +3090,7 @@ function WaiveDrawer({
         <div className="mb-1 text-base font-semibold">{playerName}</div>
         <div className="mb-4 text-xs text-[var(--muted)]">
           current {fmtM(current)} · {w.remainingSeasons}yr left ·{" "}
-          {w.open ? `owed ${fmtFull(w.guaranteedTotal)} if waived today` : `guaranteed ${fmtM(w.guaranteedTotal)}`}
+          {full.open ? `owed ${fmtFull(full.guaranteedTotal)} if waived today` : `guaranteed ${fmtM(full.guaranteedTotal)}`}
         </div>
         {((w.open && !noDead) || laterOpen.length > 0) && (
           <div className="mb-4 space-y-1.5 rounded-md border border-[var(--border)] bg-[var(--panel-2)] p-3 text-[12.5px] leading-snug text-[var(--muted)]">
@@ -3069,21 +3119,76 @@ function WaiveDrawer({
           <>
             <div className="mb-3 flex gap-1">
               <button
-                onClick={() => setStretch(false)}
-                className={`flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${!stretch ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
+                onClick={() => setMode("waive")}
+                className={`flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${mode === "waive" ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
               >
                 Waive
               </button>
               <button
-                onClick={() => setStretch(true)}
+                onClick={() => setMode("buyout")}
+                disabled={full.unearned <= 0}
+                className={`disabled:cursor-not-allowed disabled:opacity-40 flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${buyout ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
+              >
+                Buy out
+              </button>
+              <button
+                onClick={() => setMode("stretch")}
                 disabled={!w.stretch}
                 className={`disabled:cursor-not-allowed disabled:opacity-40 flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold ${stretch ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-[var(--border)] text-[var(--muted)] hover:brightness-150"}`}
               >
                 Waive &amp; stretch
               </button>
             </div>
+            {buyout && (
+              <div className="mb-3">
+                <label className="mb-1 flex items-baseline justify-between text-xs text-[var(--muted)]">
+                  <span>He gives back</span>
+                  <span className="tabular text-[10px]">up to {fmtFull(full.unearned)}, what he hasn&apos;t earned yet</span>
+                </label>
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="text-[var(--muted)]">$</span>
+                  <input
+                    type="number"
+                    aria-label="Amount he gives back"
+                    value={Math.round(gives)}
+                    step={100_000}
+                    min={0}
+                    max={full.unearned}
+                    onChange={(e) => setGiveBack(Number(e.target.value) || 0)}
+                    className="tabular w-full rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 py-1.5 text-sm"
+                  />
+                </div>
+                <input
+                  type="range"
+                  aria-label="Amount he gives back"
+                  min={0}
+                  max={full.unearned}
+                  step={10_000}
+                  value={gives}
+                  onChange={(e) => setGiveBack(Number(e.target.value))}
+                  className="mb-1 w-full accent-[var(--accent)]"
+                />
+                <div className="flex flex-wrap gap-1">
+                  {[
+                    { label: "A minimum deal", amt: Math.min(nextDeal, full.unearned) },
+                    { label: "Half", amt: full.unearned / 2 },
+                    { label: "All of it", amt: full.unearned },
+                  ].map((p) => (
+                    <button
+                      key={p.label}
+                      onClick={() => setGiveBack(p.amt)}
+                      className={`rounded border px-2 py-0.5 text-[10px] hover:brightness-150 ${Math.abs(gives - p.amt) < 5_000 ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--border)] text-[var(--muted)]"}`}
+                    >
+                      {p.label} {fmtM(p.amt)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="mb-2 text-[11px] leading-snug text-[var(--muted)]">
-              {spread
+              {buyout
+                ? `He and the team agree to cut what he is still owed, and he is waived (Art. II §3(p)). ${w.straightYears.length > 1 ? "The cut comes off each season in proportion to what is left of it. " : ""}${teamMeta(team).name} can't sign him again until ${shortDate(backOn)} (Art. VII §7(d)(5)).`
+                : spread
                 ? `Art. VII §7(d)(6): ${spread.from > YEAR_STR ? "this season's salary stays, and " : ""}the ${fmtM(spread.amount)} ${spread.from > YEAR_STR ? "after it" : "guaranteed"} spreads evenly over ${spread.years} seasons (2 × ${spread.seasons} + 1).`
                 : `The ${fmtM(w.guaranteedTotal)} ${w.open ? "he is owed" : "guaranteed"} stays on the books as it was scheduled.${w.stretch ? "" : " Since September 1 a stretch can only spread the seasons after this one, and nothing is owed for those."}`}
               {option &&
@@ -3133,7 +3238,9 @@ function WaiveDrawer({
           className="rounded-md px-3 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
           style={{ background: "var(--tier-second_apron)" }}
         >
-          {noDead
+          {buyout
+            ? `Buy out · ${fmtM(w.guaranteedTotal)} dead`
+            : noDead
             ? `Waive ${playerName}`
             : spread
               ? `Waive & stretch · ${fmtM(spread.perYear)}/yr`
@@ -3193,12 +3300,12 @@ function TradeFinderDrawer({
 
   const target = targetId ? lg.contracts.find((c) => c.playerId === targetId) : null;
   const forwardPackages = useMemo(
-    () => (mode === "forward" && targetId ? findTradePackages(lg.data, acquirer, targetId, 3, 10, capHolds, tradeDate) : []),
+    () => (mode === "forward" && targetId ? findTradePackages(lg.data, acquirer, targetId, 3, 10, capHolds, tradeDate, lg) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [mode, lg, acquirer, targetId, capHolds, tradeDate],
   );
   const reverseOffers = useMemo(
-    () => (mode === "reverse" && targetId ? findOffersForPlayer(lg.data, targetId, 3, capHolds, tradeDate) : []),
+    () => (mode === "reverse" && targetId ? findOffersForPlayer(lg.data, targetId, 3, capHolds, tradeDate, lg) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [mode, lg, targetId, capHolds, tradeDate],
   );
@@ -3300,7 +3407,7 @@ function TradeFinderDrawer({
               <div className="p-3 text-xs text-[var(--muted)]">
                 {reverseOffers.length
                   ? `${reverseOffers.length} legal offer${reverseOffers.length > 1 ? "s" : ""} for ${target.playerName}, best value first — every one is executable:`
-                  : `No legal offer for ${target.playerName} right now (he may be too expensive to match, or restricted).`}
+                  : `No team has a legal offer for ${target.playerName} right now with up to three players a side beside him. He may be too expensive to match, or restricted.`}
               </div>
               <div className="flex-1 space-y-2 overflow-y-auto px-3 pb-4">
                 {reverseOffers.map((o, i) => packageCard(o, i, true))}
@@ -3311,7 +3418,7 @@ function TradeFinderDrawer({
               <div className="p-3 text-xs text-[var(--muted)]">
                 {forwardPackages.length
                   ? `${forwardPackages.length} legal package${forwardPackages.length > 1 ? "s" : ""} from ${teamMeta(acquirer).name} (salary fit, then least value given):`
-                  : `No legal ${teamMeta(acquirer).name} package matches ${target.playerName}.`}
+                  : `Nothing legal found for ${target.playerName} with up to three players from ${teamMeta(acquirer).name} and up to three more from ${teamMeta(target.teamId).name}. A bigger trade, or one with a third team, may still work on the board.`}
               </div>
               <div className="flex-1 space-y-2 overflow-y-auto px-3 pb-4">
                 {forwardPackages.map((pkg, i) => packageCard(pkg, i, false))}

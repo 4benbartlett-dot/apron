@@ -1,0 +1,88 @@
+{
+  "source": "The NBA's official injury reports, one evening and one late report a day",
+  "fittedOn": {
+    "season": "2025-26",
+    "from": "2025-10-21",
+    "through": "2026-04-12",
+    "players": 557
+  },
+  "minor": [
+    {
+      "to": 1,
+      "more": 1,
+      "players": 407
+    },
+    {
+      "to": 3,
+      "more": 2,
+      "players": 338
+    },
+    {
+      "to": 7,
+      "more": 4,
+      "players": 255
+    },
+    {
+      "to": 15,
+      "more": 4,
+      "players": 151
+    },
+    {
+      "to": 30,
+      "more": 7,
+      "players": 58
+    },
+    {
+      "to": 999,
+      "more": 20,
+      "players": 20
+    }
+  ],
+  "major": [
+    {
+      "to": 1,
+      "more": 20,
+      "players": 62
+    },
+    {
+      "to": 3,
+      "more": 24,
+      "players": 63
+    },
+    {
+      "to": 7,
+      "more": 23,
+      "players": 73
+    },
+    {
+      "to": 15,
+      "more": 35,
+      "players": 62
+    },
+    {
+      "to": 30,
+      "more": 34,
+      "players": 52
+    },
+    {
+      "to": 999,
+      "more": 27,
+      "players": 28
+    }
+  ],
+  "heldOut": {
+    "season": "2026-27",
+    "through": "2026-12-29",
+    "pulls": 19,
+    "rows": 1753,
+    "unit": "games a player's absence was wrong by, over every day he was on the injury list and not out for the season",
+    "asPublished": 4.57,
+    "before": 3.35,
+    "after": 2.87,
+    "noDate": {
+      "rows": 743,
+      "before": 4.53,
+      "after": 3.39
+    }
+  }
+}

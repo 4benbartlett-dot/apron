@@ -1,0 +1,204 @@
+{
+  "note": "Players whose contracts pay a bonus if they are traded, from Hoops Rumors' list for 2026-27 (read Dec 30, 2026). `pct` is a share of the pay still to be earned on the day of the trade, options left out (Art. XXIV §2(a)); `max` is a dollar limit the contract sets. `listed`: `at_max` is a player Hoops Rumors says would lose the bonus this season because he already earns the maximum, which the arithmetic gives too; `extension` is one whose bonus came with an extension that starts in 2027-28 or later. Hoops Rumors sets those apart. The agreement pays such a bonus `the first time that the Contract is traded following the signing of the Extension` (Art. XXIV §2(a)(iv)), so a trade this season pays it. `maxSalaryPct` is the share of the cap a Higher Max rookie extension started at.",
+  "source": "https://www.hoopsrumors.com/2026/08/nba-players-with-trade-kickers-in-2026-27.html",
+  "checked": "2026-12-30",
+  "bonuses": [
+    {
+      "player": "Nickeil Alexander-Walker",
+      "pct": 0.075
+    },
+    {
+      "player": "OG Anunoby",
+      "pct": 0.15
+    },
+    {
+      "player": "Bradley Beal",
+      "pct": 0.15
+    },
+    {
+      "player": "Devin Booker",
+      "pct": 0.1
+    },
+    {
+      "player": "Mikal Bridges",
+      "pct": 0.0569
+    },
+    {
+      "player": "Jalen Brunson",
+      "pct": 0.15
+    },
+    {
+      "player": "Clint Capela",
+      "pct": 0.05
+    },
+    {
+      "player": "Tari Eason",
+      "pct": 0.1
+    },
+    {
+      "player": "Anthony Edwards",
+      "pct": 0.15,
+      "maxSalaryPct": 0.3
+    },
+    {
+      "player": "Shai Gilgeous-Alexander",
+      "pct": 0.15
+    },
+    {
+      "player": "Rudy Gobert",
+      "pct": 0.075
+    },
+    {
+      "player": "Draymond Green",
+      "pct": 0.15
+    },
+    {
+      "player": "Tyrese Haliburton",
+      "pct": 0.15,
+      "maxSalaryPct": 0.3
+    },
+    {
+      "player": "James Harden",
+      "pct": 0.15
+    },
+    {
+      "player": "Isaiah Hartenstein",
+      "pct": 0.15
+    },
+    {
+      "player": "Al Horford",
+      "pct": 0.15
+    },
+    {
+      "player": "Kyrie Irving",
+      "pct": 0.15
+    },
+    {
+      "player": "LeBron James",
+      "pct": 0.15
+    },
+    {
+      "player": "Ty Jerome",
+      "pct": 0.15
+    },
+    {
+      "player": "Walker Kessler",
+      "pct": 0.15
+    },
+    {
+      "player": "Naji Marshall",
+      "pct": 0.05
+    },
+    {
+      "player": "CJ McCollum",
+      "pct": 0.075
+    },
+    {
+      "player": "Jordan Miller",
+      "pct": 0.03
+    },
+    {
+      "player": "Klay Thompson",
+      "pct": 0.15
+    },
+    {
+      "player": "Myles Turner",
+      "pct": 0.15
+    },
+    {
+      "player": "Peyton Watson",
+      "pct": 0.075
+    },
+    {
+      "player": "Derrick White",
+      "pct": 0.15
+    },
+    {
+      "player": "Scottie Barnes",
+      "pct": 0.15,
+      "listed": "at_max"
+    },
+    {
+      "player": "Stephen Curry",
+      "pct": 0.15,
+      "listed": "at_max"
+    },
+    {
+      "player": "Nikola Jokić",
+      "pct": 0.15,
+      "listed": "at_max"
+    },
+    {
+      "player": "Evan Mobley",
+      "pct": 0.15,
+      "maxSalaryPct": 0.3,
+      "listed": "at_max"
+    },
+    {
+      "player": "Jayson Tatum",
+      "pct": 0.15,
+      "listed": "at_max"
+    },
+    {
+      "player": "Trae Young",
+      "pct": 0.075,
+      "listed": "at_max"
+    },
+    {
+      "player": "Saddiq Bey",
+      "pct": 0.15,
+      "max": 1000000,
+      "listed": "extension"
+    },
+    {
+      "player": "Donovan Mitchell",
+      "pct": 0.15,
+      "listed": "extension"
+    },
+    {
+      "player": "Aaron Nesmith",
+      "pct": 0.075,
+      "listed": "extension"
+    },
+    {
+      "player": "Brandin Podziemski",
+      "pct": 0.15,
+      "max": 1000000,
+      "listed": "extension"
+    },
+    {
+      "player": "Jakob Poeltl",
+      "pct": 0.05,
+      "listed": "extension"
+    },
+    {
+      "player": "Amen Thompson",
+      "pct": 0.1,
+      "listed": "extension"
+    },
+    {
+      "player": "Cason Wallace",
+      "pct": 0.05,
+      "listed": "extension"
+    },
+    {
+      "player": "Victor Wembanyama",
+      "pct": 0.15,
+      "listed": "extension"
+    }
+  ],
+  "settled": [
+    {
+      "player": "Aaron Gordon",
+      "why": "3%. Paid by the Dec 16, 2026 trade to the Clippers: $840,581 a season."
+    },
+    {
+      "player": "Derrick Jones Jr.",
+      "why": "5%. Paid by the Dec 16, 2026 trade to Denver: $349,206."
+    },
+    {
+      "player": "Kawhi Leonard",
+      "why": "15%. He waived it in the trade to Toronto."
+    }
+  ]
+}

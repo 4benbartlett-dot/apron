@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { DATA_AS_OF, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT } from "@apron/data";
-import { daysLeft, injuryType, isOut, recoveryMonths, saidOn, statedDays } from "../../../packages/data/scripts/injury-timeline.mjs";
+import { DATA_AS_OF, PLAYER_INJURIES_2026 } from "@apron/data";
+import { daysLeft, gamesMore, gamesOnSchedule, injuryType, isOut, recoveryMonths, saidOn, statedDays } from "../../../packages/data/scripts/injury-timeline.mjs";
 import CAL from "../../../packages/data/src/injury-calibration.json";
+import ABSENCES from "../../../packages/data/src/injury-absences.json";
+import { absences, isMajor, nameKey, parseInjuryReport } from "../../../packages/data/scripts/parse-injury-report.mjs";
 import RETURNS from "../../../packages/data/src/injury-returns.json";
 
 // ---------------------------------------------------------------------------
@@ -109,7 +111,7 @@ describe("the injuries on file", () => {
   });
 
   it("out for the season is every game left", () => {
-    for (const [, r] of rows) if (/^Out For Season/.test(r.desc)) expect(r.gamesOut, r.name).toBe(PLAYER_INJURIES_GAMES_LEFT);
+    for (const [, r] of rows) if (/^Out For Season/.test(r.desc)) expect(r.gamesOut, r.name).toBe(r.gamesLeft);
   });
 
   it("every other absence comes with the day it ends", () => {
@@ -121,7 +123,7 @@ describe("the injuries on file", () => {
       expect(r.source.length, id).toBeGreaterThan(5);
       expect(r.why.length, id).toBeGreaterThan(20);
       expect(r.filed, id).toMatch(/^202\d-\d\d-\d\d$/);
-      expect(r.back, id).toMatch(/^(202\d-\d\d-\d\d|season|none)$/);
+      expect(r.back, id).toMatch(/^(202\d-\d\d-\d\d|season|none|operation)$/);
       const row = PLAYER_INJURIES_2026[id];
       if (row) expect(row.name, id).toBe(r.name);
     }
@@ -133,5 +135,120 @@ describe("the injuries on file", () => {
     expect(CAL.heldOut.saidHealthyAfter).toBe(0);
     // The longer he has been out with no word, the longer he has left.
     for (let k = 1; k < CAL.noTimeline.length; k++) expect(CAL.noTimeline[k]!.more).toBeGreaterThanOrEqual(CAL.noTimeline[k - 1]!.more);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// THE NBA'S OWN INJURY REPORT.
+//
+// It names everyone out of each game and with what, so it says how many games
+// a player has missed, and it had seven players on Dec 30, 2026 that the
+// Basketball-Reference list left out, LeBron James and Joel Embiid among them.
+// ---------------------------------------------------------------------------
+describe("the league's report", () => {
+  // Words where the PDF puts them: a reason on two lines sits above and below
+  // its row, and a team is printed once.
+  const X = { date: 24, time: 80, match: 140, team: 205, player: 330, status: 470, reason: 560 };
+  const page = (...cells: [keyof typeof X, number, string][]) =>
+    `<page width="842" height="595">${cells
+      .flatMap(([c, y, t]) => t.split(" ").map((w, i) => `<word xMin="${X[c] + i * 0.5}" yMin="${y - 4}" xMax="${X[c] + 40}" yMax="${y + 4}">${w}</word>`))
+      .join("")}</page>`;
+  const HEAD: [keyof typeof X, number, string][] = [["date", 60, "Game Date"], ["match", 60, "Matchup"], ["team", 60, "Team"], ["player", 60, "Player Name"], ["status", 60, "Current Status"], ["reason", 60, "Reason"]];
+
+  const report = parseInjuryReport(
+    page(
+      ["team", 30, "Injury Report: 12/29/26 05:30 PM"],
+      ...HEAD,
+      ["date", 90, "12/29/2026"], ["match", 90, "SAC@PHI"], ["team", 90, "Sacramento Kings"], ["player", 90, "Murray, Keegan"], ["status", 90, "Out"],
+      ["reason", 85, "Injury/Illness - Left Ankle"], ["reason", 95, "Injury Management"],
+      ["player", 115, "Simmons, Ben"], ["status", 115, "Out"], ["reason", 115, "Injury/Illness - Left Achilles Repair"],
+      ["team", 140, "Philadelphia 76ers"], ["reason", 140, "NOT YET SUBMITTED"],
+    ),
+  );
+
+  it("reads a reason on two lines, and a team printed once", () => {
+    expect(report.rows).toEqual([
+      { date: "2026-12-29", team: "SAC", name: "Murray, Keegan", status: "Out", reason: "Injury/Illness - Left Ankle Injury Management" },
+      { date: "2026-12-29", team: "SAC", name: "Simmons, Ben", status: "Out", reason: "Injury/Illness - Left Achilles Repair" },
+    ]);
+    expect(report.games).toEqual([{ date: "2026-12-29", away: "SAC", home: "PHI" }]);
+  });
+
+  it("a team that has not filed is not a healthy one", () => {
+    expect(report.unfiled).toEqual([{ date: "2026-12-29", team: "PHI" }]);
+  });
+
+  it("refuses a page it can't read", () => {
+    expect(() => parseInjuryReport(page(["team", 30, "Injury Report"], ...HEAD))).toThrow(/did not read/);
+  });
+
+  it("one name for a player, however it is printed", () => {
+    expect(nameKey("Porziņģis, Kristaps")).toBe(nameKey("Kristaps Porzingis"));
+    expect(nameKey("Lively II, Dereck")).toBe(nameKey("Dereck Lively II"));
+  });
+
+  it("managing a knee is not an operation on it", () => {
+    expect(isMajor("Injury/Illness - Left Knee Injury Management")).toBe(false);
+    expect(isMajor("Injury/Illness - Left Meniscus Surgery")).toBe(true);
+    // The end of the row above, carried over a page break.
+    expect(isMajor("Repair Injury/Illness - Left Ankle Sprain")).toBe(false);
+  });
+
+  it("an absence is every game in a row he was out hurt", () => {
+    const day = (d: string, ...rows: [string, string, string][]) => ({
+      day: d, games: [{ date: d, away: "SAC", home: "PHI" }],
+      rows: rows.map(([name, status, reason]) => ({ date: d, team: "SAC", name, status, reason })),
+    });
+    const other: [string, string, string] = ["Simmons, Ben", "Out", "Injury/Illness - Left Achilles Repair"];
+    const hurt: [string, string, string] = ["Murray, Keegan", "Out", "Injury/Illness - Left Ankle Sprain"];
+    const { keeganmurray } = absences([
+      day("2026-12-01", other, hurt),
+      day("2026-12-03", other), // left off for a day, between two games missed with the same ankle
+      day("2026-12-05", other, hurt),
+      day("2026-12-07", other, ["Murray, Keegan", "Available", "Injury/Illness - Left Ankle Sprain"]),
+      day("2026-12-09"), // nobody filed: not known, so not counted
+      day("2026-12-11", other, ["Murray, Keegan", "Out", "Rest"]),
+    ]);
+    expect(keeganmurray!.games.map((g) => g.out)).toEqual([true, true, true, false, false]);
+  });
+
+  it("with no date, games missed so far say how many more", () => {
+    const desc = "Out (Knee) - Beal has yet to make his season debut and no timeline has been given for his return.";
+    const x = { desc, updated: new Date("Dec 11, 2026"), today: new Date("2026-12-30T00:00:00"), cal: CAL, absences: ABSENCES };
+    expect(daysLeft({ ...x, official: { missed: 32, major: false } })).toMatchObject({ games: gamesMore(ABSENCES, { missed: 32, major: false }), basis: "games missed so far" });
+    // One night off is a night off.
+    expect(daysLeft({ ...x, official: { missed: 1, major: false } }).games).toBe(1);
+    // A tear or an operation keeps its months.
+    expect(daysLeft({ ...x, official: { missed: 32, major: true } }).basis).toBe("no timeline");
+  });
+
+  it("an operation with no date is what one cost everyone last season", () => {
+    const desc = "Day To Day (Hamstring) - Lopez did not play on Tuesday's (Dec. 29) game against the Magic.";
+    const filed = { back: Infinity, filed: new Date("2026-12-29T00:00:00"), operation: true };
+    const est = daysLeft({ desc, updated: new Date("Dec 30, 2026"), today: new Date("2026-12-30T00:00:00"), cal: CAL, absences: ABSENCES, official: { missed: 10, major: false }, filed });
+    expect(est).toMatchObject({ games: gamesMore(ABSENCES, { missed: 10, major: true }), basis: "reported" });
+  });
+
+  it("games are counted on his own team's schedule", () => {
+    const today = new Date("2026-12-30T00:00:00");
+    const left = ["2026-12-30", "2027-01-02", "2027-01-03", "2027-01-20"];
+    expect(gamesOnSchedule({ days: 4 }, left, today, true)).toEqual({ games: 2, back: "2027-01-03" });
+    expect(gamesOnSchedule({ days: 0 }, left, today, true)).toEqual({ games: 1, back: "2027-01-02" });
+    expect(gamesOnSchedule({ days: 0 }, left, today, false)).toEqual({ games: 0 });
+    expect(gamesOnSchedule({ days: Infinity }, left, today, true)).toEqual({ games: 4 });
+  });
+
+  it("was fitted on last season and beats the old rules on this one", () => {
+    expect(ABSENCES.fittedOn.through < "2026-10-20").toBe(true);
+    expect(ABSENCES.heldOut.after).toBeLessThan(ABSENCES.heldOut.before);
+    expect(ABSENCES.heldOut.noDate.after).toBeLessThan(ABSENCES.heldOut.noDate.before);
+  });
+
+  it("every row counts its own team's games, and names the team in full", () => {
+    for (const r of Object.values(PLAYER_INJURIES_2026)) {
+      expect(r.gamesLeft, r.name).toBeGreaterThan(0);
+      expect(r.gamesOut, r.name).toBeLessThanOrEqual(r.gamesLeft!);
+      expect(r.team, r.name).toMatch(/ /);
+    }
   });
 });

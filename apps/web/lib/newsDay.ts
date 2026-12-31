@@ -46,8 +46,10 @@ import {
   projectedCap,
   experienceOf,
   TEAM_IDS, PICK_YEARS,
+  SIM_DATE,
 } from "@/lib/league";
 import { rewind, isoDate } from "@/lib/replayRewind";
+import { encodeTradeParam } from "@/lib/trade-share";
 import { hardCapCause } from "@/lib/format";
 import { dayBefore, daysBetween } from "@/lib/feedDate";
 import {
@@ -99,6 +101,8 @@ export interface NewsMove {
   /** Present while a trade is agreed and the league has not approved it: what
    * it is waiting on. Nobody in it has moved on the sheet. */
   agreed?: { status: string; sources: { outlet: string; url: string }[] };
+  /** An agreed trade as a board link's token, so it can be played through. */
+  boardToken?: string;
   /** Present on trades: the same docket the board and share card render. */
   docket?: DocketTeam[];
   /** Present on signings. */
@@ -419,7 +423,8 @@ function buildTrade(rows: readonly Transaction[], iso: string, agreedOnly = fals
   // Judged on the day it was made. Without the date, every contract carrying
   // a freeze reads as frozen whatever day it is, so from Dec. 15 on a real
   // trade of a player signed last summer would have been stamped Blocked.
-  const trade = { teams, players, date: iso, ...(cash.length ? { cash } : {}) };
+  // One that is only agreed is judged today, as the board would.
+  const trade = { teams, players, date: agreedOnly ? SIM_DATE : iso, ...(cash.length ? { cash } : {}) };
   let v = validateTrade(leagueData(pre), { ...trade, oneSum: true }, C);
   let appliedTpe: Record<string, TpeUse> | undefined;
 
@@ -472,7 +477,7 @@ function buildTrade(rows: readonly Transaction[], iso: string, agreedOnly = fals
 
   const salaryOf = (id: string, side: "to" | "from") => {
     const c = pre.find((x) => x.playerId === id);
-    return c ? (side === "to" ? arrivalSalary(c, C) : currentSalary(c)) : 0;
+    return c ? (side === "to" ? arrivalSalary(c, C, trade.date) : currentSalary(c)) : 0;
   };
 
   const docket = buildDocket(players, {}, v.teams, nameOf, salaryOf, appliedTpe);
@@ -516,6 +521,13 @@ function buildTrade(rows: readonly Transaction[], iso: string, agreedOnly = fals
   const headline = `${teamMeta(best.to).name} ${agreedOnly ? "agree to trade for" : "land"} ${nameAfter(best.playerId)}${
     agreedOnly ? "" : teams.length > 2 ? ` in a ${teams.length}-team deal` : ` from ${teamMeta(best.from).name}`
   }`;
+  // The board's own picks: a pick is that team's unless the feed says "via".
+  const ownPicks = legs
+    .filter((l) => l.kind === "pick" && !/swap|via|\[/i.test(l.asset))
+    .flatMap((l) => {
+      const m = l.asset.match(/(20\d\d)\s+(1st|2nd)/);
+      return m ? [{ id: `${l.from}|${m[1]}|${m[2] === "1st" ? 1 : 2}`, from: l.from, to: l.to }] : [];
+    });
   const others = players.filter((p) => p.playerId !== best.playerId).length;
   const picks = legs.filter((l) => l.kind === "pick").length;
 
@@ -540,6 +552,8 @@ function buildTrade(rows: readonly Transaction[], iso: string, agreedOnly = fals
     consequences,
     winShifts: winShifts(pre, post, teams),
     focusTeam: best.to,
+    // Only when the whole deal fits in the link.
+    ...(agreedOnly && !cash.length && ownPicks.length === picks ? { boardToken: encodeTradeParam(teams, players, ownPicks) } : {}),
   };
 }
 

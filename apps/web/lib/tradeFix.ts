@@ -123,6 +123,8 @@ export function explainBlocked(
    * the honest answer isn't "trim the incoming side" — it's that the exception
    * is real, visible on their cap sheet, and legally out of reach. */
   tpesOf: (team: string) => { amount: number; preExisting: boolean; firstApronCap?: boolean; label?: string }[] = () => [],
+  /** Players whose trade bonuses are all that stops it. */
+  bonusHolders: readonly string[] = [],
 ): BlockedExplainer {
   const subject: string[] = [];
   const fixes: string[] = [];
@@ -138,6 +140,12 @@ export function explainBlocked(
     perTeamCount.set(key, n + 1);
     fixes.push(text);
   };
+
+  if (bonusHolders.length)
+    push(
+      null,
+      `${bonusHolders.join(" and ")} can waive ${bonusHolders.length > 1 ? "their trade bonuses" : "his trade bonus"} as part of the trade (Art. XXIV §2(a)(iii)(B)(3)). Without ${bonusHolders.length > 1 ? "them" : "it"}, this works.`,
+    );
 
   for (const v of verdict.violations) {
     const t = v.teamId ? byTeam.get(v.teamId) : undefined;

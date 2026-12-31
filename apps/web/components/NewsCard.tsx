@@ -85,6 +85,15 @@ export function NewsCard({ move, compact = false }: { move: NewsMove; compact?: 
               {s.outlet}
             </a>
           ))}
+          {move.boardToken && (
+            <>
+              {" "}
+              <Link href={`/?t=${move.boardToken}`} className="font-semibold text-[var(--accent-ink)] underline decoration-[var(--border-strong)] underline-offset-2 hover:decoration-[var(--accent)]">
+                Put it on the board
+              </Link>{" "}
+              to play out what comes next.
+            </>
+          )}
         </p>
       )}
 

@@ -115,10 +115,8 @@ export function rewind(contracts: Contract[], iso: string, teams: string[]): Con
       const paid = ADOPTED_FILINGS.find((a) => a.tradeBonus && a.team === ends.to && normName(a.player) === k)?.tradeBonus;
       if (paid) {
         c.years = c.years.map((y) => (y.leagueYear >= YEAR && y.salary > paid ? { ...y, salary: y.salary - paid } : y));
-        // And it is still to be paid, at what this trade paid. Gordon's is 3%
-        // of the pay he had left on Dec 16, which is 2.6% of his salary.
-        const before = c.years.find((y) => y.leagueYear === YEAR)?.salary ?? 0;
-        if (before > 0) c.tradeKickerPct = paid / before;
+        // And it is still to be paid, at the figure this trade paid.
+        c.tradeBonusPaid = paid;
       }
       const before = TRANSACTIONS.find((x) => {
         const xd = isoDate(x.date);

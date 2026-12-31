@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { apronTeamSalary, spendingPower, validateRegularSeasonWaiverSigning, validateTrade } from "@apron/cba-engine";
+import { apronTeamSalary, spendingPower, tradeBonusOn, validateRegularSeasonWaiverSigning, validateTrade } from "@apron/cba-engine";
 import { DATA_AS_OF, FEED_TEAM_STATE, PENDING_TRADES, TRANSACTIONS } from "@apron/data";
 import {
   BASE_CONTRACTS,
@@ -122,8 +122,8 @@ describe("a player waived on the board", () => {
   const waive: Move = { kind: "waive", label: "w", playerId: green.playerId };
   const fa = () => freeAgentsWaivedOnBoard([trade, waive]).find((f) => f.playerId === green.playerId)!;
 
-  it("is a free agent for the other teams, at what his contract paid", () => {
-    expect(fa()).toMatchObject({ priorTeam: "WAS", hold: 0, terminated: { salary: currentSalary(green) } });
+  it("is a free agent for the other teams, at what his contract paid, the trade bonus included", () => {
+    expect(fa()).toMatchObject({ priorTeam: "WAS", hold: 0, terminated: { salary: currentSalary(green) + tradeBonusOn(green, C, SIM_DATE)!.thisSeason } });
     const cs = [trade, waive].reduce(applyMove, BASE_CONTRACTS);
     expect(allFreeAgents(cs, [trade, waive]).filter((f) => f.playerId === green.playerId)).toHaveLength(1);
     expect(allFreeAgents(BASE_CONTRACTS, [])).toEqual(freeAgentsOf(BASE_CONTRACTS));

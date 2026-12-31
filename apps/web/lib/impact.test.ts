@@ -13,9 +13,11 @@ describe("Apron Value scale (hardened model)", () => {
     const jokic = impactScoreOf(named("Nikola Jokić"));
     const sga = impactScoreOf(named("Shai Gilgeous-Alexander"));
     const curry = impactScoreOf(named("Stephen Curry"));
-    expect(jokic).toBeGreaterThan(94);
+    // 100 until Dec 30, 2026, when a rating kept a quarter of its award credit
+    // and not all of it (ratingCheck.test.ts).
+    expect(jokic).toBeGreaterThan(88);
     expect(jokic).toBeLessThanOrEqual(100);
-    expect(sga).toBeGreaterThan(88);
+    expect(sga).toBeGreaterThan(82);
     expect(sga).toBeLessThanOrEqual(jokic); // two MVP-caliber stars can both cap at 100
     expect(curry).toBeGreaterThan(50);
     expect(curry).toBeLessThan(sga); // Curry (~79) is a clear star, below the very top
@@ -60,18 +62,17 @@ describe("Apron Value scale (hardened model)", () => {
 });
 
 describe("team strength (hardened, current-roster)", () => {
-  it("all 30 teams have a strength snapshot, OKC on top", () => {
-    let top = "";
-    let best = -1;
-    for (const t of ["OKC", "BOS", "DEN", "SAS", "WAS"]) {
-      const s = teamStrengthOf(t);
-      expect(s).toBeDefined();
-      if (s && s.av > best) { best = s.av; top = t; }
-    }
-    expect(top).toBe("OKC");
+  it("the snapshot has the contenders on top, and OKC among them", () => {
+    // Oklahoma City was first until Dec 30, 2026, when this season began to count
+    // against the whole of a rating. San Antonio is now, as in the results: +9.7
+    // a hundred possessions to Oklahoma City's +2.4.
+    const ranked = TEAM_IDS.slice().sort((a, b) => teamStrengthOf(b)!.projNrtg - teamStrengthOf(a)!.projNrtg);
+    expect(ranked.slice(0, 5)).toContain("OKC");
+    expect(ranked.slice(0, 5)).toContain("SAS");
+    expect(ranked.indexOf("WAS")).toBeGreaterThan(19);
     // 8.8 until Dec 23, 2026, when Cason Wallace (labrum surgery, out into the
     // spring) stopped counting as healthy; 7.3 with him and Jalen Williams out.
-    expect(teamStrengthOf("OKC")!.projNrtg).toBeGreaterThan(6);
+    expect(teamStrengthOf("OKC")!.projNrtg).toBeGreaterThan(5);
   });
 });
 
@@ -98,7 +99,7 @@ describe("team projections (net rating + wins, delta from moves)", () => {
     expect(okc.deltaNrtg).toBe(0);
     expect(okc.projWins).toBe(okc.baseWins);
     expect(okc.projNrtg).toBe(okc.baseNrtg);
-    expect(okc.baseWins).toBeGreaterThan(55); // OKC is a contender in the model
+    expect(okc.baseWins).toBeGreaterThan(48); // OKC is a contender in the model
   });
 
   const moveTo = (playerName: string, to: string) => {
@@ -253,18 +254,18 @@ describe("player bio (real ages + availability, Basketball-Reference)", () => {
 describe("pedigree-floored value (aging stars stay impactful)", () => {
   const named2 = (n: string) => BASE_CONTRACTS.find((c) => c.playerName === n && !c.deadMoney)!;
 
-  it("recovers an injury-shortened star from his body of work + accolades", () => {
+  it("recovers an injury-shortened star from his body of work", () => {
     // Anthony Davis (a 20-game 2025-26) reads near replacement raw, but his
-    // strong 2023-25 BPM and All-NBA/All-Defensive honors keep him a star.
+    // strong 2023-25 BPM and this season's play keep him a star.
     const ad = named2("Anthony Davis");
     expect(IMPACT_2026.byId[ad.playerId]!.av).toBeLessThan(60); // raw is depressed
-    // Multi-year + accolades restore him. (Above 70 preseason; his 200-minute
-    // 2026-27 start at −1.1 BPM now carries a sixth of the history term.)
-    expect(adjustedAv(ad)).toBeGreaterThan(66);
+    expect(adjustedAv(ad)).toBeGreaterThan(60);
   });
 
-  it("keeps aging stars impactful (LeBron, Curry, Draymond all clearly positive)", () => {
-    for (const n of ["LeBron James", "Stephen Curry", "Draymond Green"]) {
+  it("keeps aging stars impactful (LeBron and Curry clearly positive)", () => {
+    // Draymond Green was in this list on award credit alone: 13 points of it, at
+    // 36, with a BPM of −2.1 in 621 minutes. He is about replacement level now.
+    for (const n of ["LeBron James", "Stephen Curry"]) {
       expect(impactMeterOf(named2(n))).toBeGreaterThan(2); // real positive impact
     }
   });
@@ -428,7 +429,7 @@ describe("real injury facts (not injury-prone tags)", () => {
     const share = (name: string) => {
       const c = BASE_CONTRACTS.find((x) => x.playerName === name && !x.deadMoney)!;
       const out = PLAYER_INJURIES_2026[c.playerId]?.gamesOut ?? 0;
-      return 1 - Math.min(1, out / Math.max(1, PLAYER_INJURIES_GAMES_LEFT));
+      return 1 - Math.min(1, out / Math.max(1, PLAYER_INJURIES_2026[c.playerId]?.gamesLeft ?? PLAYER_INJURIES_GAMES_LEFT));
     };
     expect(minutesOf("Jimmy Butler")).toBeLessThan(82 * 34 * share("Jimmy Butler"));
     expect(minutesOf("Moses Moody")).toBeLessThan(82 * 28 * share("Moses Moody"));

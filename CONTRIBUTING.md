@@ -102,6 +102,26 @@ Rules that follow from them:
   a caller that has something cheaper to try first; it is never a ruling. On
   Dec 21, 2026, over 24,000 random trades, it made 326 legal that had read
   Blocked and none the other way.
+- **A trade bonus is worked out for the day of the trade** (`tradeBonusOn` in the
+  engine, Art. XXIV §2(a)). It is a share of the base compensation he has still
+  to earn, option years left out, spread over the guaranteed seasons and
+  stopped at his own maximum. Who has one is `trade-bonuses.json`, 41 of them.
+  A bonus in an extension counts from the day the extension is signed
+  (§2(a)(iv)); Hoops Rumors' list sets those apart as not in effect until the
+  extension starts. A trade books it once and marks the contract
+  (`tradeBonusPaid`, `bonusInSalary`).
+- **A buyout is a waive with an amount.** The waive move's `buyout` is what the
+  player gives back, taken off each season in proportion to what is still
+  protected and unearned (Art. VII §7(d)(5)(i)), never off a trade bonus already
+  paid. The team can't sign him again until the later of a year from that day
+  and the July 1 after the contract's last season (§7(d)(5)(ii)); after a plain
+  waiver it can.
+- **The trade finder looks as far as the board will let you go.** It tries one
+  sum first, then up to three more players from the seller's whole roster, then
+  the exceptions the board would use. It holds both teams to a standing hard
+  cap and checks only the two teams' contracts. Until Dec 30, 2026 it tried two
+  of the seller's eight cheapest players and said there was no legal trade for
+  Andrew Wiggins, which the board allowed.
 - **A trade can spend a signing exception.** `judgeWithExceptions`
   (`league.ts`) is what the board and `ruleOnBaseTrade` both call: one sum,
   then a standing traded-player exception, then the side in parts, then the
@@ -382,14 +402,30 @@ Each is a place to be careful, and a candidate for the same treatment:
   team pages (`externalCapCheck.test.ts`) and Hoops Rumors' hard-cap article
   (`feedState.test.ts`, re-read on Nov 14, 2026). When they disagree, the
   arithmetic of the move decides, and the loser is named in the test.
-- **How long a player is out comes from three places, in this order**
+- **How long a player is out comes from four places, in this order**
   (`scripts/injury-timeline.mjs`): a reported return filed in
-  `injury-returns.json`, the timeline in the injury report's own sentence, and
-  what has happened to players in his position (`injury-calibration.json`).
-  Each row of `player-injuries-2026.json` says which (`basis`) and the day it
-  comes to (`back`). Nobody listed out is ever read as available: until
+  `injury-returns.json`, the timeline in the injury report's own sentence, how
+  many games the NBA's official report shows he has missed
+  (`injury-absences.json`), and what has happened to players in his position
+  (`injury-calibration.json`). Each row of `player-injuries-2026.json` says
+  which (`basis`), the games out of his own team's games left, and the game he
+  is back for (`back`). Nobody listed out is ever read as available: until
   Dec 23, 2026 a player whose week or date had run out was, and eighteen were,
   Anthony Edwards and Cade Cunningham among them.
+  - **The official report is a PDF a day** (`injury-report-pdf.mjs` fetches,
+    `parse-injury-report.mjs` reads; it needs poppler's `pdftotext`). It names
+    everyone out of each game and with what, so it counts the games missed, and
+    it adds players the Basketball-Reference list leaves out: seven on Dec 30,
+    2026, LeBron James and Joel Embiid among them. A team that hasn't filed is
+    not a healthy one. Pulled PDFs are cached in `$TMPDIR/apron-injury-reports`.
+  - It decides only for a player with no date whose injury is short of a tear,
+    a break or an operation. `calibrate-absences.mjs` fits it on every absence
+    of 2025-26 and scores it on this season, on every day this repo pulled the
+    list: 2.87 games wrong a player, where the rules before it were 3.35 and
+    what the site had published was 4.57. For the players it decides, 3.39
+    against 4.53. For a date that has passed it was worse (8.4 against 5.7), so
+    those keep the 16 days.
+  - An operation with no timetable is filed with `"back": "operation"`.
   - When a player's row looks wrong, look at his report's wording first. If
     the reader missed something, fix it and add the sentence to
     `injuryTimeline.test.ts` as it was printed.
@@ -399,7 +435,7 @@ Each is a place to be careful, and a candidate for the same treatment:
     player with no timeline they are only his next game. An entry applies
     while he is listed with that injury; a newer report with its own timeline
     replaces it; the scraper lists the ones nobody needs any more.
-  - With no date, or a date that has passed or is close, the days are the
+  - For everyone else, and a date that has passed or is close, the days are the
     median of what this repo's own pulls show (`calibrate-injuries.mjs`, 18
     pulls and 210 players from Nov 2 to Dec 23, 2026). On players it was not
     fitted on, it is wrong by 3.12 games a player where the old rules were
@@ -522,6 +558,19 @@ test that reads the fit fails when the number and the evidence part ways.
   Basketball-Reference pages and written to `early-season-calibration.json`
   with each season scored by a fit on the other four. `earlySeason.test.ts`
   holds a re-run to that.
+- **Where a player starts the season** (`startingBpm`) is 65% that and 35% the
+  2025-26 impact read, and this season counts against both. Until Dec 30, 2026
+  the impact read was added afterwards and labelled "this season", so a third of
+  every rating never moved.
+- **Awards get a quarter of the credit they had** (`AWARD_CREDIT`). At full
+  credit, up to 18 points, the 21 players with the most were 2.35 BPM worse
+  than their ratings. With both changes the player error went from 2.52 to 2.41
+  BPM and the teams' from 4.50 to 3.87 points a game, better from all six start
+  days. No credit at all is better still for teams (3.69) and leaves the award
+  winners 0.44 low. A rookie started from his own projection, not his salary, was
+  no better, and was left. `BUILD_RATING_CHECK=1 npx vitest run
+  lib/ratingCheckBuild.test.ts` scores the ratings again and writes
+  `rating-check.json`; run it after any change to a rating.
 - **Past 32 a player is aged once.** `ageMult` already takes value from him,
   so the age line gives way by that much. Change one and the other has to
   follow.
