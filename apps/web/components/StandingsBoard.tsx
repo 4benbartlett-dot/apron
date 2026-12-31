@@ -162,7 +162,7 @@ export function StandingsBoard({ outlook, sims: SIMS }: { outlook: Record<string
           way through the play-in; <em>Range</em> is the 10th to 90th percentile of simulated win totals.
         </p>
         <p>
-          Every remaining game is played out from the two teams&rsquo; ratings plus home court, and each run also varies how good every team really is,
+          Every remaining game is played out from the two teams&rsquo; ratings plus home court, less 2.6 points for a team that played the night before, and each run also varies how good every team really is,
           which is why the ranges are wide this early. An injured player is out until the date he is expected back, so a team missing a starter is
           weaker tonight and at full strength in the playoffs. Ties are broken by coin flip. More on the method on the{" "}
           <Link href="/accuracy" className="font-semibold text-[var(--accent-ink)] hover:underline">accuracy page</Link>.

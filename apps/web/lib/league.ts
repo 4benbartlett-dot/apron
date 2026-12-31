@@ -1,4 +1,4 @@
-import { getLeagueData, AMENDED_CONTRACTS, GUARANTEES, TRADE_BONUSES, TRADE_BONUSES_SETTLED, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
+import { getLeagueData, AMENDED_CONTRACTS, GUARANTEES, TRADE_BONUSES, TRADE_BONUSES_SETTLED, SET_OFFS, ROOKIES_2026, ROOKIE_PROJECTIONS_2026, TRANSACTIONS, EXPERIENCE, FREE_AGENT_INFO, SIGNINGS, RATINGS, EXTENSION_ELIGIBLE, RETIRED_2026, WAIVED_2025_26, FA_OVERRIDES, EXTRA_CONTRACTS, IMPACT_2026, POSITIONS_2026, SECONDARY_POSITIONS_2026, POSITION_SHARES_2026, PLAYER_BIO_2026, PLAYER_DIMENSIONS_2026, type PlayerDims, PLAYER_INJURIES_2026, PLAYER_INJURIES_GAMES_LEFT, type PlayerInjury, PLAYER_PEDIGREE_2026, PLAYER_RECENT_ACCOLADES, PLAYER_HISTORY, PLAYER_STATS_2026, TEAM_STRENGTH_2026, TEAM_CALIBRATION, type TeamStrength, firstEncumbranceOf, FEED_TEAM_STATE, TRADE_EXCEPTIONS, TRADEABLE_DRAFT_YEARS, PROJECTED_PLAYERS_2026, RETURNING_FA_CONTRACTS, DATA_AS_OF, biAnnualBarFor, SPOTRAC_CAP_HITS_2026, SPOTRAC_CAP_HITS_2027, SEASON_2027, GAME_MODEL, REST_MODEL, PLAYER_STATS_2027, EARLY_SEASON, type Transaction } from "@apron/data";
 import { WAIVED_FREE_AGENTS, SUPPRESS_DEAD_CAP, RESOLVED_OFFER_SHEETS, PENDING_SIGNINGS } from "@apron/data";
 import {
   SEASON_2026_27,
@@ -3682,6 +3682,32 @@ function datedSchedule(liveContracts: Contract[]): SimGame[] {
   return SEASON_2027.games.map((g, i) => (adj.has(i) ? { ...g, ...adj.get(i)! } : g));
 }
 
+/**
+ * The schedule with each game marked for who played the night before. It
+ * costs a team 2.6 points (REST_MODEL). The adjustment is against the usual
+ * night, because home court and the ratings were both measured with
+ * back-to-backs in them: a rested team is a little above it.
+ */
+export function restedSchedule(games: SimGame[], dates: { date: string }[] = SEASON_2027.games): SimGame[] {
+  const nights = new Map<string, Set<number>>(TEAM_IDS.map((t) => [t, new Set<number>()]));
+  const dayOf = (i: number) => Date.parse(`${dates[i]!.date}T00:00:00Z`) / 864e5;
+  games.forEach((g, i) => {
+    nights.get(g.home)?.add(dayOf(i));
+    nights.get(g.away)?.add(dayOf(i));
+  });
+  const cost = (team: string, i: number, usual: number) =>
+    REST_MODEL.backToBack * (usual - (nights.get(team)?.has(dayOf(i) - 1) ? 1 : 0));
+  return games.map((g, i) =>
+    g.homePts != null && g.awayPts != null
+      ? g
+      : {
+          ...g,
+          homeAdj: (g.homeAdj ?? 0) + cost(g.home, i, REST_MODEL.share.home),
+          awayAdj: (g.awayAdj ?? 0) + cost(g.away, i, REST_MODEL.share.road),
+        },
+  );
+}
+
 /** The prior's weight in games (≈16), for the page's explanation. */
 export const PRIOR_WEIGHT_GAMES = Math.round((GAME_MODEL.marginSd * GAME_MODEL.marginSd) / (PRIOR_SD * PRIOR_SD));
 
@@ -3700,7 +3726,7 @@ export function seasonOutlook(
   const teams = seasonRatings(liveContracts);
   return simulateSeason(
     byDate ? teams : teams.map((t) => ({ ...t, playoffAdj: 0 })),
-    byDate ? datedSchedule(liveContracts) : SEASON_2027.games,
+    restedSchedule(byDate ? datedSchedule(liveContracts) : SEASON_2027.games),
     { sims, hca: GAME_MODEL.hca, marginSd: GAME_MODEL.marginSd },
   );
 }

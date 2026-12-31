@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { GAME_MODEL, SEASON_2027 } from "@apron/data";
+import { GAME_MODEL, REST_MODEL, SEASON_2027 } from "@apron/data";
 import { normCdf, posteriorRating, simulateSeason, fillSchedule, type SimTeam, type SimGame } from "@/lib/seasonSim";
-import { BASE_CONTRACTS, TEAM_IDS, seasonOutlook, seasonRatings, PRIOR_WEIGHT_GAMES, teamMeta } from "@/lib/league";
+import { BASE_CONTRACTS, TEAM_IDS, restedSchedule, seasonOutlook, seasonRatings, PRIOR_WEIGHT_GAMES, teamMeta } from "@/lib/league";
 
 const OPTS = { hca: GAME_MODEL.hca, marginSd: GAME_MODEL.marginSd };
 
@@ -175,5 +175,54 @@ describe("a staged move reaches the odds", () => {
     expect(after.OKC!.title).toBeLessThan(before.OKC!.title);
     // Games already played don't change.
     expect(after.SAC!.w).toBe(before.SAC!.w);
+  });
+});
+
+// A team that played the night before is worse, and the simulator ignored it
+// until Dec 30, 2026. Five seasons say by how much.
+describe("the night after a game", () => {
+  it("costs between two and three and a half points in every season measured", () => {
+    expect(REST_MODEL.games).toBeGreaterThan(6000);
+    expect(REST_MODEL.bySeason).toHaveLength(5);
+    for (const s of REST_MODEL.bySeason) {
+      expect(s.points, s.season).toBeGreaterThan(2);
+      expect(s.points, s.season).toBeLessThan(3.5);
+    }
+    expect(REST_MODEL.backToBack).toBeGreaterThan(5 * REST_MODEL.standardError);
+  });
+
+  it("scores better on seasons it was not fitted to, most of all when one team is tired", () => {
+    const { none, oneNumber } = REST_MODEL.heldOut;
+    expect(oneNumber.all.brier).toBeLessThan(none.all.brier);
+    expect(oneNumber.oneTeamTired.brier).toBeLessThan(none.oneTeamTired.brier - 0.003);
+    expect(REST_MODEL.bySeason.filter((s) => s.brier < s.brierWithout).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("one number does as well as two, so home and road teams share it", () => {
+    expect(REST_MODEL.heldOut.oneNumber.all.brier).toBeLessThanOrEqual(REST_MODEL.heldOut.homeAndRoad.all.brier);
+  });
+
+  it("marks the second night and only the second night, whether or not the first has been played", () => {
+    const dates = ["2027-01-01", "2027-01-02", "2027-01-04", "2027-01-05"].map((date) => ({ date }));
+    const games: SimGame[] = [
+      { home: "BOS", away: "NYK", homePts: 100, awayPts: 90 },
+      { home: "BOS", away: "MIA" },
+      { home: "BOS", away: "CHI" },
+      { home: "ATL", away: "CHI" },
+    ];
+    const g = restedSchedule(games, dates);
+    const { backToBack: b, share } = REST_MODEL;
+    expect(g[0]).toEqual(games[0]);
+    expect(g[1]!.homeAdj! - g[2]!.homeAdj!).toBeCloseTo(-b, 9);
+    expect(g[1]!.awayAdj).toBeCloseTo(b * share.road, 9);
+    expect(g[3]!.awayAdj! - g[2]!.awayAdj!).toBeCloseTo(-b, 9);
+    expect(g[3]!.homeAdj).toBeCloseTo(b * share.home, 9);
+  });
+
+  it("takes about as many points from the games left as it gives back", () => {
+    const left = restedSchedule(SEASON_2027.games as SimGame[]).filter((g) => g.homePts == null);
+    if (left.length < 200) return;
+    const edge = left.reduce((n, g) => n + (g.homeAdj ?? 0) - (g.awayAdj ?? 0), 0) / left.length;
+    expect(Math.abs(edge)).toBeLessThan(0.3);
   });
 });

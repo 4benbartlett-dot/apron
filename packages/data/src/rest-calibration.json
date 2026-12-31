@@ -1,0 +1,91 @@
+{
+  "source": "Basketball-Reference, 6153 regular-season games, 2021-22 through 2025-26, schedule-adjusted net ratings",
+  "games": 6153,
+  "backToBack": 2.59,
+  "standardError": 0.34,
+  "hca": 1.81,
+  "hcaWithoutRest": 1.89,
+  "homeTeamTired": 2.59,
+  "roadTeamTired": 2.59,
+  "share": {
+    "home": 0.159,
+    "road": 0.188
+  },
+  "bySeason": [
+    {
+      "season": "2021-22",
+      "points": 2.59,
+      "brier": 0.21311,
+      "brierWithout": 0.21486
+    },
+    {
+      "season": "2022-23",
+      "points": 2.41,
+      "brier": 0.21812,
+      "brierWithout": 0.21926
+    },
+    {
+      "season": "2023-24",
+      "points": 2.68,
+      "brier": 0.19898,
+      "brierWithout": 0.20089
+    },
+    {
+      "season": "2024-25",
+      "points": 3.11,
+      "brier": 0.19931,
+      "brierWithout": 0.20109
+    },
+    {
+      "season": "2025-26",
+      "points": 2.07,
+      "brier": 0.19621,
+      "brierWithout": 0.19615
+    }
+  ],
+  "heldOut": {
+    "none": {
+      "all": {
+        "games": 6153,
+        "rmse": 13.56,
+        "brier": 0.20645,
+        "picked": 0.6737
+      },
+      "oneTeamTired": {
+        "games": 1539,
+        "rmse": 13.828,
+        "brier": 0.21003,
+        "picked": 0.6719
+      }
+    },
+    "oneNumber": {
+      "all": {
+        "games": 6153,
+        "rmse": 13.498,
+        "brier": 0.20514,
+        "picked": 0.6774
+      },
+      "oneTeamTired": {
+        "games": 1539,
+        "rmse": 13.583,
+        "brier": 0.20479,
+        "picked": 0.6842
+      }
+    },
+    "homeAndRoad": {
+      "all": {
+        "games": 6153,
+        "rmse": 13.502,
+        "brier": 0.2052,
+        "picked": 0.6767
+      },
+      "oneTeamTired": {
+        "games": 1539,
+        "rmse": 13.589,
+        "brier": 0.20494,
+        "picked": 0.6855
+      }
+    }
+  },
+  "note": "Held out: each season is scored by a fit to the other four. oneTeamTired is the games where exactly one side played the night before."
+}

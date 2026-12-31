@@ -38,6 +38,7 @@ import ratingsRaw from "./ratings.json";
 import rosterCorrectionsRaw from "./roster-corrections-2026.json";
 import season2027Raw from "./season-2027.json";
 import gameModelRaw from "./game-model-calibration.json";
+import restRaw from "./rest-calibration.json";
 import earlySeasonRaw from "./early-season-calibration.json";
 import playerStats2027Raw from "./player-stats-2027.json";
 
@@ -203,6 +204,11 @@ export const SEASON_2027 = season2027Raw as { source: string; asOf: string | nul
  * game's margin around its expectation. */
 export interface GameModelCalibration { season: string; games: number; hca: number; marginSd: number; brier: number; winsRmse: number; winsPerPointActual: number; winsPerPointModel: number; calibration: { n: number; predicted: number; actual: number }[]; caveat: string; }
 export const GAME_MODEL = gameModelRaw as GameModelCalibration;
+
+/** What playing the night before costs a team, in points, on five completed
+ * seasons (scripts/calibrate-rest.mjs), and how often each side does it. */
+export interface RestCalibration { games: number; backToBack: number; standardError: number; hca: number; hcaWithoutRest: number; share: { home: number; road: number }; bySeason: { season: string; points: number; brier: number; brierWithout: number }[]; heldOut: Record<"none" | "oneNumber" | "homeAndRoad", Record<"all" | "oneTeamTired", { games: number; rmse: number; brier: number; picked: number }>>; }
+export const REST_MODEL = restRaw as RestCalibration;
 
 /** Per-player 2026-27 statistical profile to date, same shape as
  * PLAYER_STATS_2026 (scripts/scrape-stats.mjs 2027). Small samples early. */

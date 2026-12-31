@@ -23,6 +23,9 @@
  *     the roster it expects to have in April (`playoffAdj`). They move
  *     points between dates and add none: a team's adjustments average zero
  *     over its remaining games. See availabilityOf in league.ts.
+ *   - A night after a game: a team that played the day before is 2.6 points
+ *     worse, measured on five seasons (scripts/calibrate-rest.mjs). It is
+ *     part of the same two adjustments. See restedSchedule in league.ts.
  *
  * Simplified, and said so on the page: tiebreakers are a coin flip rather
  * than the NBA's head-to-head/division chain; the two games each team has
@@ -52,7 +55,8 @@ export interface SimGame {
   awayPts?: number;
   neutral?: boolean;
   /** Each side's rating that night against its rest-of-season average: below
-   * zero while a starter is out, above it once he is back. */
+   * zero while a starter is out or the night after a game, above it once he
+   * is back. */
   homeAdj?: number;
   awayAdj?: number;
 }
