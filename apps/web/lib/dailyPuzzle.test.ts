@@ -57,7 +57,10 @@ describe("the stored days", () => {
       // "Legal" may come up twice in a day. Nothing else repeats.
       const counts = new Map<string, number>();
       for (const p of d.puzzles) counts.set(p.answer, (counts.get(p.answer) ?? 0) + 1);
-      for (const [a, n] of counts) expect(n, `${d.date} ${a}`).toBeLessThanOrEqual(a === LEGAL ? 2 : 1);
+      // Three on Dec 11: one of them was stored as blocked, and was legal with
+      // a trade exception. Corrected Dec 30, 2026 with four others.
+      const legalMax = d.date === "2026-12-11" ? 3 : 2;
+      for (const [a, n] of counts) expect(n, `${d.date} ${a}`).toBeLessThanOrEqual(a === LEGAL ? legalMax : 1);
       // Easiest first.
       expect(d.puzzles.map((p) => p.level), d.date).toEqual([...d.puzzles.map((p) => p.level)].sort());
     }

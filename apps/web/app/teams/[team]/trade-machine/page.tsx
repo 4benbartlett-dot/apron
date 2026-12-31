@@ -6,6 +6,7 @@ import { teamSlug, teamIdFromSlug, teamSeo, SITE } from "@/lib/seo";
 import { fmtM, fmtFull } from "@/lib/format";
 import { TeamLogo } from "@/components/TeamLogo";
 import { TierBadge } from "@/components/TierBadge";
+import { cardImage } from "@/lib/pageCard";
 
 export const dynamicParams = false;
 
@@ -24,13 +25,15 @@ export async function generateMetadata({
   const t = teamSeo(id);
   const title = `${t.nickname} Trade Machine — 2026 Cap Sheet, Exceptions & Hard Cap`;
   const description = `${t.name} salary: ${fmtM(t.committed)} (${t.tier.replace(/_/g, " ")}). ${
-    Number.isFinite(t.hardCap) ? `Hard-capped at ${fmtM(t.hardCap)} (${t.hardCapSource}). ` : ""
-  }Build ${t.nickname} trades with modeled 2023 CBA checks and current roster data.`;
+    Number.isFinite(t.hardCap) ? `Hard-capped at ${fmtM(t.hardCap)}. ` : ""
+  }Build ${t.nickname} trades and see which 2023 CBA rule stops one.`;
+  const image = cardImage(`machine/${team}`, `${t.name} payroll against the cap lines`);
   return {
     title,
     description,
     alternates: { canonical: `${SITE}/teams/${team}/trade-machine` },
-    openGraph: { title, description },
+    openGraph: { title, description, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 

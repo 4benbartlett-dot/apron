@@ -176,7 +176,7 @@
               ]
             }
           ],
-          "answer": "two-month-aggregation",
+          "answer": "legal",
           "options": [
             "two-month-aggregation",
             "re-sign-january-15",
@@ -185,14 +185,14 @@
             "extension-six-months",
             "legal"
           ],
-          "reason": "Nique Clifford (until Jan. 8, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
-          "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+          "reason": "",
+          "citation": "",
           "whyNot": {
             "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
             "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
             "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
             "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
-            "legal": "It is not legal. One rule stops it."
+            "two-month-aggregation": "Taylor Hendricks fits whole into one of Oklahoma City's trade exceptions, so no salary has to be added to Clifford's."
           },
           "level": 2,
           "token": "eyJ0IjpbIk9LQyIsIk1FTSJdLCJzIjp7ImNsaWZmbmkwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJNRU0ifSwic29yYmV0aDAxIjp7ImZyb20iOiJPS0MiLCJ0byI6Ik1FTSJ9LCJoZW5kcnRhMDEiOnsiZnJvbSI6Ik1FTSIsInRvIjoiT0tDIn19fQ"
@@ -703,7 +703,7 @@
               ]
             }
           ],
-          "answer": "salary-matching",
+          "answer": "legal",
           "options": [
             "stepien",
             "two-month-aggregation",
@@ -712,14 +712,14 @@
             "second-apron-aggregation",
             "legal"
           ],
-          "reason": "Portland can take back at most $5.25M for $2.50M sent out (expanded matching, 200% + $250k band), but is acquiring $5.72M — over by $0.47M.",
-          "citation": "2023 CBA Art. VII §6(j)(1)(i)-(iv) — Traded Player Exception salary matching.",
+          "reason": "",
+          "citation": "",
           "whyNot": {
             "stepien": "No first-round pick changes hands.",
             "two-month-aggregation": "Nobody in this trade was acquired by trade in the last two months.",
             "hard-cap": "Portland takes back more than it sends but stays under the first apron.",
             "second-apron-aggregation": "Neither team is over the second apron, before the trade or after it.",
-            "legal": "It is not legal. One rule stops it."
+            "salary-matching": "The salaries don't match, and don't have to: Portland can take Matas Buzelis with its mid-level exception."
           },
           "level": 1,
           "token": "eyJ0IjpbIlBPUiIsIkNISSJdLCJzIjp7ImNpc3Nvc2kwMSI6eyJmcm9tIjoiUE9SIiwidG8iOiJDSEkifSwiYnV6ZWxtYTAxIjp7ImZyb20iOiJDSEkiLCJ0byI6IlBPUiJ9fX0"
@@ -1083,7 +1083,7 @@
               ]
             }
           ],
-          "answer": "two-month-aggregation",
+          "answer": "legal",
           "options": [
             "matched-offer-sheet",
             "two-month-aggregation",
@@ -1092,14 +1092,14 @@
             "re-sign-january-15",
             "legal"
           ],
-          "reason": "Nique Clifford (until Jan. 8, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
-          "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+          "reason": "",
+          "citation": "",
           "whyNot": {
             "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
             "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
             "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
             "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
-            "legal": "It is not legal. One rule stops it."
+            "two-month-aggregation": "Tre Jones fits whole into one of Oklahoma City's trade exceptions, so no salary has to be added to Clifford's."
           },
           "level": 2,
           "token": "eyJ0IjpbIk9LQyIsIkNISSJdLCJzIjp7ImNsaWZmbmkwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJDSEkifSwic3RpcnRiZTAxIjp7ImZyb20iOiJPS0MiLCJ0byI6IkNISSJ9LCJqb25lc3RyMDEiOnsiZnJvbSI6IkNISSIsInRvIjoiT0tDIn19fQ"
@@ -2510,7 +2510,7 @@
               ]
             }
           ],
-          "answer": "two-month-aggregation",
+          "answer": "legal",
           "options": [
             "matched-offer-sheet",
             "free-agent-december-15",
@@ -2519,14 +2519,14 @@
             "re-sign-january-15",
             "legal"
           ],
-          "reason": "Nique Clifford (until Jan. 8, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
-          "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+          "reason": "",
+          "citation": "",
           "whyNot": {
             "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
             "free-agent-december-15": "Jaxson Hayes's wait under that rule ended Dec 15.",
             "draft-pick-30-days": "Nobody in this trade signed his first contract in the last thirty days.",
             "re-sign-january-15": "Nobody in this trade re-signed for a raise big enough to carry that wait.",
-            "legal": "It is not legal. One rule stops it."
+            "two-month-aggregation": "Jaxson Hayes fits whole into one of Oklahoma City's trade exceptions, so no salary has to be added to Clifford's."
           },
           "level": 2,
           "token": "eyJ0IjpbIk9LQyIsIlVUQSJdLCJzIjp7ImNsaWZmbmkwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJVVEEifSwibWl0Y2hhajAxIjp7ImZyb20iOiJPS0MiLCJ0byI6IlVUQSJ9LCJoYXllc2phMDIiOnsiZnJvbSI6IlVUQSIsInRvIjoiT0tDIn19fQ"
@@ -3803,7 +3803,7 @@
               ]
             }
           ],
-          "answer": "two-month-aggregation",
+          "answer": "legal",
           "options": [
             "matched-offer-sheet",
             "stepien",
@@ -3812,14 +3812,14 @@
             "two-month-aggregation",
             "legal"
           ],
-          "reason": "Nique Clifford (until Jan. 8, 2027) was acquired by trade within the last two months and can't be combined with other salaries yet — this trade would need that salary to match an incoming player.",
-          "citation": "2023 CBA Art. VII §6(j)(4)(i) — a player acquired by trade may not be aggregated with other salaries for two months after being acquired.",
+          "reason": "",
+          "citation": "",
           "whyNot": {
             "matched-offer-sheet": "Nobody in this trade had an offer sheet matched.",
             "stepien": "No first-round pick changes hands.",
             "extension-six-months": "Nobody in this trade signed an extension that freezes him.",
             "free-agent-december-15": "Nobody in this trade is still inside the wait that follows signing as a free agent.",
-            "legal": "It is not legal. One rule stops it."
+            "two-month-aggregation": "Donovan Clingan fits whole into one of Oklahoma City's trade exceptions, so no salary has to be added to Clifford's."
           },
           "level": 2,
           "token": "eyJ0IjpbIk9LQyIsIlBPUiJdLCJzIjp7ImNsaWZmbmkwMSI6eyJmcm9tIjoiT0tDIiwidG8iOiJQT1IifSwic3RpcnRiZTAxIjp7ImZyb20iOiJPS0MiLCJ0byI6IlBPUiJ9LCJjbGluZ2RvMDEiOnsiZnJvbSI6IlBPUiIsInRvIjoiT0tDIn19fQ"

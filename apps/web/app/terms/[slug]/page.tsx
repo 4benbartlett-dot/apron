@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SEO_TERMS, termBySlug, glossaryFor, SITE } from "@/lib/seo";
+import { cardImage } from "@/lib/pageCard";
 
 export const dynamicParams = false;
 
@@ -17,11 +18,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const term = termBySlug(slug);
   if (!term) return {};
+  const image = cardImage(`terms/${term.slug}`, term.question);
   return {
     title: term.metaTitle,
     description: term.metaDescription,
     alternates: { canonical: `${SITE}/terms/${term.slug}` },
-    openGraph: { title: term.metaTitle, description: term.metaDescription },
+    openGraph: { title: term.metaTitle, description: term.metaDescription, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 

@@ -453,6 +453,11 @@ Each is a place to be careful, and a candidate for the same treatment:
     against 4.53. For a date that has passed it was worse (8.4 against 5.7), so
     those keep the 16 days.
   - An operation with no timetable is filed with `"back": "operation"`.
+  - **A limit is not an estimate.** "Confident he is back before the deadline",
+    "at least two weeks" and "re-evaluated in three" each give one end of a
+    range. File the likely day between the reports, and say which they were.
+    Jimmy Butler was down for 21 more games for part of Dec 30, 2026 because
+    the deadline was filed as his day; the reporting was mid-to-late January.
   - When a player's row looks wrong, look at his report's wording first. If
     the reader missed something, fix it and add the sentence to
     `injuryTimeline.test.ts` as it was printed.
@@ -486,8 +491,11 @@ client component (`"use client"`) can't export metadata, so it inherits the
 homepage's: give it a `layout.tsx` with `generateMetadata` beside it, as
 `app/team/[id]` has. `pageMeta.test.ts` keeps the thirty team pages distinct.
 
-A title is under 70 characters, which is where Bing cuts it; the same test
-checks every one. Each page has one `<h1>`, and it has to be in the HTML the
+A title is under 70 characters, which is where Bing cuts it, and a
+description 160 at most; the same test checks every one. A page that sets
+`openGraph` replaces the site's, picture included, so it sets `images` too:
+`cardImage` (`apps/web/lib/pageCard.ts`) is the card for an article, a term
+or a team page. Each page has one `<h1>`, and it has to be in the HTML the
 server sends: the homepage's is built in `OffseasonSim` before the wait for
 the saved session, for that reason.
 
@@ -526,9 +534,9 @@ the one switch. While it is false the Daily is in no menu and not in the
 sitemap, `/daily` redirects to the board, and a refresh makes no new days;
 the tests that need new days are skipped. The page, the stored days and
 visitors' saved results are kept. To bring it back, set it to true and run
-the build below. Five stored answers are wrong and have to be corrected
-first: the Oklahoma City trades of Dec 8, 11, 15 and 19 were legal with a
-trade exception, and Portland's of Dec 10 with the mid-level. The board
+the build below. Five stored answers were wrong and were corrected on Dec 30,
+2026: the Oklahoma City trades of Dec 8, 11, 15 and 19 were legal with a
+trade exception, and Portland's of Dec 10 with the mid-level. The board had
 blocked all five until its rules on both were fixed.
 
 What follows is how it works when it is on.
@@ -589,6 +597,12 @@ test that reads the fit fails when the number and the evidence part ways.
   2025-26 impact read, and this season counts against both. Until Dec 30, 2026
   the impact read was added afterwards and labelled "this season", so a third of
   every rating never moved.
+- **The night after a game costs a team 2.6 points**
+  (`calibrate-rest.mjs`, `rest-calibration.json`: 6,153 games over five
+  seasons, better on four of the five when each is scored by a fit to the
+  others, and level on the fifth). `restedSchedule` marks each game left. It
+  moves no team by more than about half a win; Denver, with 12 left against 4
+  for the teams it plays, is the one it moves most.
 - **Awards get a quarter of the credit they had** (`AWARD_CREDIT`). At full
   credit, up to 18 points, the 21 players with the most were 2.35 BPM worse
   than their ratings. With both changes the player error went from 2.52 to 2.41

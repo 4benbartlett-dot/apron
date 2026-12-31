@@ -6,6 +6,7 @@ import { SEO_TERMS, SITE, teamSheetMeta, teamSlug } from "@/lib/seo";
 import { blogPosts } from "@/lib/blog";
 import sitemap from "@/app/sitemap";
 import { DAILY_ON } from "@/lib/dailyOn";
+import { cardImage, pageCard } from "@/lib/pageCard";
 
 // Bing Webmaster Tools, Nov 14, 2026: "There are too many pages with
 // identical titles" and "identical meta descriptions". The thirty team pages
@@ -26,7 +27,7 @@ describe("each team's cap-sheet page has its own title and description", () => {
       expect(m.title.length, m.title).toBeLessThanOrEqual(70);
       expect(m.description, m.id).toContain(teamMeta(m.id).name);
       expect(m.description.length, m.description).toBeGreaterThan(90);
-      expect(m.description.length, m.description).toBeLessThanOrEqual(220);
+      expect(m.description.length, m.description).toBeLessThanOrEqual(160);
       expect(m.canonical).toBe(`${SITE}/team/${m.id}`);
     }
   });
@@ -78,6 +79,42 @@ describe("a page title fits a search result", () => {
   it("and no two term or blog titles are the same", () => {
     const all = [...SEO_TERMS.map((t) => t.metaTitle), ...blogPosts().map((p) => p.metaTitle)];
     expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+// Dec 30, 2026: 65 of 95 pages had a description longer than a search result
+// shows, and 81 named no picture for a link to unfurl with.
+describe("a page's description and its picture", () => {
+  const app = join(__dirname, "..", "app");
+  const files = (readdirSync(app, { recursive: true }) as string[]).filter((f) => /(^|\/)(page|layout)\.tsx$/.test(f));
+
+  it("no description runs past what a search result shows", () => {
+    for (const t of SEO_TERMS) expect(t.metaDescription.length, t.metaDescription).toBeLessThanOrEqual(160);
+    for (const p of blogPosts()) expect(p.metaDescription.length, p.metaDescription).toBeLessThanOrEqual(160);
+    const written = files.flatMap((f) =>
+      [...readFileSync(join(app, f), "utf8").matchAll(/^ {2,4}description:\s+"([^"]+)",$/gm)].map((m) => ({ f, text: m[1]! })),
+    );
+    expect(written.length).toBeGreaterThan(5);
+    for (const w of written) expect(w.text.length, `${w.f}: ${w.text}`).toBeLessThanOrEqual(160);
+  });
+
+  it("every article, term and team page has a card, and one that isn't a page has none", () => {
+    for (const p of blogPosts()) expect(pageCard(`blog/${p.slug}`)?.title).toBe(p.title);
+    for (const t of SEO_TERMS) expect(pageCard(`terms/${t.slug}`)?.title).toBe(t.question);
+    for (const id of TEAM_IDS) {
+      expect(pageCard(`team/${id}`)?.title).toBe(teamMeta(id).name);
+      expect(pageCard(`machine/${teamSlug(id)}`)?.payroll).toBe(pageCard(`team/${id}`)?.payroll);
+    }
+    for (const x of ["", "blog/nope", "team/XYZ", "machine/nope", "admin/x"]) expect(pageCard(x), x).toBeNull();
+    expect(cardImage("team/BOS", "x").url).toMatch(/^\/api\/og\?page=team\/BOS&v=2/);
+  });
+
+  // `openGraph` on a page replaces the site's, picture and all.
+  it("a page that sets openGraph sets the picture with it", () => {
+    for (const f of files) {
+      const src = readFileSync(join(app, f), "utf8");
+      if (/openGraph:/.test(src)) expect(src, f).toMatch(/images:/);
+    }
   });
 });
 

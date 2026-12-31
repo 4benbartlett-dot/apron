@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "The rules, by article and section — Over the Apron",
   description:
-    "Every provision of the 2023 NBA collective bargaining agreement the trade board enforces: where it is, what it says in the agreement's own words, what it means in plain English, and a real trade it blocks today.",
+    "Every rule of the 2023 NBA CBA the trade board enforces: the article, its own words, plain English, and a real trade it blocks today.",
   alternates: { canonical: `${SITE}/rules` },
 };
 

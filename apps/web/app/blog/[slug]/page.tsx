@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, postBySlug, prettyDate, BLOG_AUTHOR } from "@/lib/blog";
+import { cardImage } from "@/lib/pageCard";
 import { SITE } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -18,6 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = postBySlug(slug);
   if (!post) return {};
+  const image = cardImage(`blog/${post.slug}`, post.title);
   return {
     title: post.metaTitle,
     description: post.metaDescription,
@@ -30,7 +32,10 @@ export async function generateMetadata({
       publishedTime: post.published,
       modifiedTime: post.updated,
       authors: [BLOG_AUTHOR],
+      url: `${SITE}/blog/${post.slug}`,
+      images: [image],
     },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 
@@ -52,7 +57,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         mainEntityOfPage: url,
         datePublished: post.published,
         dateModified: post.updated,
-        image: `${SITE}/api/og?v=3`,
+        image: `${SITE}${cardImage(`blog/${post.slug}`, post.title).url}`,
         author: { "@type": "Person", name: BLOG_AUTHOR, url: `${SITE}/about` },
         publisher: { "@type": "Organization", name: "Over the Apron", url: SITE, logo: `${SITE}/icon-512.png` },
       },

@@ -6,7 +6,7 @@ import { SITE } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "NBA Cap & Trade Rules Blog — Aprons, Hard Caps, TPEs | Over the Apron",
   description:
-    "Answers to the NBA salary-cap questions people actually ask: which teams are over the aprons, who's hard-capped, the biggest trade exceptions, and whether a trade works.",
+    "Answers to the NBA salary-cap questions people ask: who is over the aprons, who is hard-capped, and whether a trade works.",
   alternates: { canonical: `${SITE}/blog` },
 };
 

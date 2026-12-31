@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ),
   title: "Over the Apron — The NBA Salary Cap, Simplified",
   description:
-    "Build NBA trades and signings under the real 2023 CBA: apron limits, hard caps, trade freezes, Bird rights, and playoff odds, with the rule cited for every verdict.",
+    "Build NBA trades and signings under the real 2023 CBA: aprons, hard caps, trade freezes, Bird rights and playoff odds, with the rule cited for every verdict.",
   openGraph: {
     title: "Over the Apron — The NBA Salary Cap, Simplified",
     description:

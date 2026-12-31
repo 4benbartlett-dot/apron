@@ -100,7 +100,7 @@ function salaryCapPost(): BlogPost {
     slug: "nba-salary-cap-2026-27",
     title: `The ${YEAR} NBA salary cap, tax, and aprons: every number that matters`,
     metaTitle: `NBA Salary Cap ${YEAR}: ${fmtM(C.salaryCap)} Cap, Tax Line, Aprons & MLEs`,
-    metaDescription: `The ${YEAR} NBA salary cap is ${fmtFull(C.salaryCap)}. The luxury tax line, first and second aprons, mid-level exceptions, max salaries, and minimums — all the official figures in one place.`,
+    metaDescription: `The ${YEAR} NBA salary cap is ${fmtFull(C.salaryCap)}. The tax line, both aprons, the mid-levels, maximums and minimums, from the league memo.`,
     dek: "The cap, tax line, both aprons, every exception, the max tiers, and the minimum scale, from the official cap memo.",
     answer: `The NBA salary cap for ${YEAR} is ${fmtFull(C.salaryCap)}. The luxury tax line is ${fmtFull(C.luxuryTaxLine)}, the first apron is ${fmtFull(C.firstApron)}, and the second apron is ${fmtFull(C.secondApron)}. The non-taxpayer mid-level exception is ${fmtFull(C.nonTaxpayerMLE)}, and a first-year max contract runs from ${fmtFull(C.maxSalary["0-6"])} to ${fmtFull(C.maxSalary["10+"])} depending on years of service.`,
     published: PUBLISHED,
@@ -282,7 +282,7 @@ function apronTeamsPost(): BlogPost {
     slug: "nba-teams-over-the-apron-2026-27",
     title: `Which NBA teams are over the first and second apron in ${YEAR}?`,
     metaTitle: `NBA Teams Over the First & Second Apron (${YEAR}) — All 30 Payrolls`,
-    metaDescription: `Every NBA team's ${YEAR} apron salary, ranked: which teams are over the second apron (${fmtM(C.secondApron)}), the first apron (${fmtM(C.firstApron)}), and the tax line. Updated with current rosters.`,
+    metaDescription: `Every NBA team's ${YEAR} apron salary, ranked: who is over the second apron (${fmtM(C.secondApron)}), the first (${fmtM(C.firstApron)}) and the tax line today.`,
     dek: "All 30 payrolls against the tax line and both aprons, from current signed contracts.",
     answer: `As of ${prettyDate(DATA_AS_OF)}, ${second.length ? `${second.length} team${second.length === 1 ? " is" : "s are"}` : "no team is"} over the ${YEAR} second apron of ${fmtM(C.secondApron)}${second.length ? ` (${nicknames(second)})` : ""}, and ${first.length}${second.length ? " more" : ""} ${first.length === 1 ? "is" : "are"} over the first apron of ${fmtM(C.firstApron)}${first.length ? ` (${nicknames(first)})` : ""}. Another ${tax.length} ${tax.length === 1 ? "sits" : "sit"} above the luxury tax line but below the aprons.`,
     published: PUBLISHED,
@@ -346,7 +346,7 @@ function hardCapPost(): BlogPost {
     slug: "nba-teams-hard-capped-2026-27",
     title: `Which NBA teams are hard-capped in ${YEAR}, and what triggered it`,
     metaTitle: `Hard-Capped NBA Teams ${YEAR} — Every Team and the Move That Did It`,
-    metaDescription: `${capped.length} NBA teams are hard-capped for ${YEAR}. The full list, the move that triggered each hard cap, and what it means for trades and signings the rest of the season.`,
+    metaDescription: `${capped.length} NBA teams are hard-capped for ${YEAR}. The full list, the move that triggered each hard cap, and what it means for trades and signings.`,
     dek: "The full list, the move that triggered each one, and why it matters at the trade deadline.",
     answer: `As of ${prettyDate(DATA_AS_OF)}, ${capped.length} NBA teams are hard-capped for ${YEAR}: ${atFirst.length} at the first apron (${fmtM(C.firstApron)}) and ${atSecond.length} at the second apron (${fmtM(C.secondApron)}). A hard cap can't be crossed for any reason for the rest of the season, so every later trade and signing those teams make has to fit under it.`,
     published: PUBLISHED,
@@ -418,7 +418,7 @@ function tpePost(): BlogPost {
     slug: "biggest-nba-trade-exceptions",
     title: "The biggest traded-player exceptions in the NBA right now",
     metaTitle: `Biggest NBA Trade Exceptions (TPEs) ${YEAR} — Amounts & Expirations`,
-    metaDescription: `Every usable NBA traded-player exception, largest first: the team, the player it came from, the amount, and when it expires. ${tpes.length} live TPEs as of ${prettyDate(DATA_AS_OF)}.`,
+    metaDescription: `Every usable NBA traded-player exception, largest first: the team, the amount, where it came from and when it expires. ${tpes.length} live on ${prettyDate(DATA_AS_OF)}.`,
     dek: "Who has one, how big it is, when it expires, and what it can absorb.",
     answer: tpes.length
       ? `As of ${prettyDate(DATA_AS_OF)}, there are ${tpes.length} usable traded-player exceptions in the league. The largest is the ${teamNickname(tpes[0]!.team)}' ${fmtM(tpes[0]!.amount)} ${tpes[0]!.label}, which expires ${prettyDate(tpes[0]!.expires)}. A TPE lets an over-the-cap team take in a player's salary without sending matching salary back, up to the exception's amount.`
@@ -470,7 +470,7 @@ function tradeChecklistPost(): BlogPost {
     title: "How to tell if an NBA trade actually works under the 2023 CBA",
     metaTitle: "Does This NBA Trade Work? A 7-Step CBA Checklist for the Apron Era",
     metaDescription:
-      "Salary matching is only the first check. The seven rules that decide whether an NBA trade is legal in the apron era — aggregation, hard caps, sign-and-trades, the Stepien rule, and trade freezes.",
+      "Salary matching is only the first check. The seven rules that decide whether an NBA trade is legal, from hard caps and aggregation to the Stepien rule.",
     dek: "Salaries matching is step one of seven. Here are the other six.",
     answer: `An NBA trade is legal only if it clears seven checks for every team involved: salary matching for that team's apron tier, the second-apron ban on combining salaries and sending cash, any hard cap the team triggered earlier in the season, sign-and-trade rules, the Stepien rule on future first-round picks, trade-eligibility dates for recently signed players, and roster limits. A salary check alone covers only the first.`,
     published: PUBLISHED,
@@ -555,7 +555,7 @@ function aboutTheMachinePost(): BlogPost {
     title: "An NBA trade machine that checks the apron rules, not just the salaries",
     metaTitle: "NBA Trade Machine With Apron Rules, Hard Caps & CBA Citations",
     metaDescription:
-      "Over the Apron is a free NBA trade machine and offseason simulator built on the 2023 CBA. It checks apron restrictions, hard caps, sign-and-trades, and the Stepien rule, and cites the rule when a move is blocked.",
+      "A free NBA trade machine built on the 2023 CBA. It checks the aprons, hard caps and the Stepien rule, and cites the rule when a move is blocked.",
     dek: "What Over the Apron checks, how it's tested against real moves, and where it's still approximate.",
     answer:
       "Over the Apron (overtheapron.com) is a free NBA trade machine and offseason simulator built around the 2023 collective bargaining agreement. Beyond salary matching, it checks first- and second-apron restrictions, hard caps triggered by earlier moves, sign-and-trade rules, Bird rights, trade-eligibility dates, and the Stepien rule, and when a move is blocked it names the rule and cites the CBA provision.",
@@ -646,7 +646,7 @@ function buyoutPost(): BlogPost {
     slug: "nba-buyout-rules-who-can-sign",
     title: "Which teams can sign a player bought out of a big contract?",
     metaTitle: `NBA Buyout Rules ${YEAR}: Which Teams Can Sign Whom`,
-    metaDescription: `A player released in season from a contract above ${mle} can't sign with a team over the first apron, or one that used its taxpayer mid-level. All 30 teams today, and Draymond Green's case.`,
+    metaDescription: `A player let go in season from a contract above ${mle} can't sign with a team over the first apron. All 30 teams today, and Draymond Green's case.`,
     dek: "The mid-level line, the first apron, and which of Draymond Green's suitors could pay him more than the minimum.",
     answer: `A player released during the season from a contract paying more than the ${mle} mid-level can sign only with a team that stays under the first apron, ${line}, and hasn't used its taxpayer mid-level this season. As of ${prettyDate(DATA_AS_OF)} that is ${m.can.length} of the 30 teams. Of the rest, ${m.over.length} are over the apron (${names(m.over)})${m.tight.length ? `, ${m.tight.length} are under it by less than a minimum contract (${names(m.tight)})` : ""}, and ${m.usedTaxpayer.length} used the taxpayer mid-level: ${used}.`,
     published: "2026-12-30",

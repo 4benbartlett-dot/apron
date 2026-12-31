@@ -134,7 +134,7 @@ export const SEO_TERMS: SeoTerm[] = [
     key: "first_apron",
     question: "What is the first apron?",
     metaTitle: `First Apron Explained — ${fmtM(C.firstApron)} in 2026-27 | NBA CBA`,
-    metaDescription: `The NBA first apron for 2026-27 is ${fmtFull(C.firstApron)}. What it restricts, which moves hard-cap a team at it, and the teams currently capped there in the data.`,
+    metaDescription: `The NBA first apron for 2026-27 is ${fmtFull(C.firstApron)}. What it restricts, which moves cap a team there, and the teams capped there now.`,
     sections: [
       lines(),
       {
@@ -507,7 +507,7 @@ export const SEO_TERMS: SeoTerm[] = [
     key: "minimum",
     question: "How much is an NBA minimum contract?",
     metaTitle: "NBA Minimum Salaries 2026-27 — Scale by Years of Service",
-    metaDescription: `The ${YEAR} NBA minimum salary runs from ${fmtFull(C.minimumSalaries[0]!)} for a rookie to ${fmtFull(C.minimumSalaries[10]!)} for a veteran of 10 or more years. The full scale, year by year.`,
+    metaDescription: `The ${YEAR} NBA minimum salary runs from ${fmtFull(C.minimumSalaries[0]!)} for a rookie to ${fmtFull(C.minimumSalaries[10]!)} for 10 or more years. The full scale.`,
     lead: {
       text: `In ${YEAR} a rookie on the minimum makes ${fmtFull(C.minimumSalaries[0]!)}. A player with 10 or more years of service makes ${fmtFull(C.minimumSalaries[10]!)}.`,
       href: "/blog/nba-salary-cap-2026-27",
@@ -704,7 +704,7 @@ export function teamSheetMeta(id: string): { title: string; description: string;
   const capped = Number.isFinite(cap) ? `, hard-capped at the ${hardCapOrdinal(cap)} apron` : "";
   return {
     title: `${name} Cap Sheet ${YEAR}: Contracts and Draft Picks`,
-    description: `${name} ${YEAR} cap sheet: ${fmtM(committed)} in salary across ${contracts} contracts${capped}. Every contract, the depth chart, what the team can still spend, and its draft picks through ${PICK_YEARS[PICK_YEARS.length - 1]}.`,
+    description: `${name} ${YEAR} cap sheet: ${fmtM(committed)} for ${contracts} players${capped}. Contracts, depth chart, what it can spend, picks to ${PICK_YEARS[PICK_YEARS.length - 1]}.`,
     canonical: `${SITE}/team/${id}`,
   };
 }

@@ -3,6 +3,8 @@ import { summarizeTrade, filingNo, decodeTradeParam, verdictLine } from "@/lib/t
 import { DAILY_DAYS, type DailyDay, type DailyPuzzle } from "@apron/data";
 import { dayFor, leagueDay } from "@/lib/dailyShared";
 import { DAILY_ON } from "@/lib/dailyOn";
+import { pageCard, type PageCard } from "@/lib/pageCard";
+import { C } from "@/lib/league";
 
 const truncate = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
 /** Verdict color that reads on the dark seal strip. */
@@ -488,8 +490,72 @@ function DailyCard({ day }: { day: DailyDay }) {
   );
 }
 
+/** The team's apron salary on one line with the four that matter. */
+function PayrollBar({ payroll }: { payroll: number }) {
+  const W = 1088;
+  const lo = Math.min(C.salaryCap, payroll) - 12e6;
+  const hi = Math.max(C.secondApron, payroll) + 12e6;
+  const x = (n: number) => Math.round(((n - lo) / (hi - lo)) * W);
+  const lines = [
+    { at: C.salaryCap, name: "CAP", color: TIER.below_cap.color },
+    { at: C.luxuryTaxLine, name: "TAX", color: TIER.taxpayer.color },
+    { at: C.firstApron, name: "1ST APRON", color: TIER.first_apron.color },
+    { at: C.secondApron, name: "2ND APRON", color: TIER.second_apron.color },
+  ];
+  return (
+    <div style={{ display: "flex", position: "relative", width: W, height: 128 }}>
+      <div style={{ display: "flex", position: "absolute", left: 0, top: 46, width: W, height: 34, background: panel2, borderRadius: 6 }} />
+      <div style={{ display: "flex", position: "absolute", left: 0, top: 46, width: x(payroll), height: 34, background: ink, borderRadius: 6 }} />
+      {lines.map((l) => (
+        <div key={l.name} style={{ display: "flex", position: "absolute", left: x(l.at) - 2, top: 34, width: 4, height: 58, background: l.color }} />
+      ))}
+      {lines.map((l, i) => (
+        <div
+          key={l.name}
+          style={{ display: "flex", position: "absolute", left: Math.min(x(l.at) - 130, W - 260), width: 260, justifyContent: "center", top: i % 2 ? 2 : 100, fontSize: 20, fontFamily: mono, color: l.color, fontWeight: 600 }}
+        >
+          {`${l.name} ${money(l.at)}`}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** An article's, a term's or a team page's card: what the page is called and
+ * the line under it. */
+function TitleCard({ card }: { card: PageCard }) {
+  const n = card.title.length;
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: bg, color: ink, padding: "48px 56px", fontFamily: "sans-serif" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <Wordmark />
+        <div style={{ display: "flex", fontSize: 21, letterSpacing: 2, color: accentInk, fontFamily: mono, fontWeight: 600 }}>{card.kicker}</div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", marginBottom: "auto" }}>
+        <div style={{ display: "flex", fontSize: n > 64 ? 62 : n > 40 ? 70 : 80, fontWeight: 700, letterSpacing: -2, lineHeight: 1.06 }}>{card.title}</div>
+        <div style={{ display: "flex", fontSize: 30, color: muted, lineHeight: 1.35, marginTop: 24 }}>{truncate(card.line, 170)}</div>
+        {card.payroll != null && (
+          <div style={{ display: "flex", marginTop: 34 }}>
+            <PayrollBar payroll={card.payroll} />
+          </div>
+        )}
+      </div>
+      <div
+        style={{ display: "flex", width: 1088, height: 5, background: `repeating-linear-gradient(90deg, ${sienna} 0px, ${sienna} 22px, transparent 22px, transparent 38px)` }}
+      />
+      <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 18, fontSize: 20, color: muted, fontFamily: mono }}>
+        <div style={{ display: "flex" }}>THE NBA SALARY CAP, SIMPLIFIED</div>
+        <div style={{ display: "flex" }}>OVERTHEAPRON.COM</div>
+      </div>
+    </div>
+  );
+}
+
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  // A page's own card. One that doesn't exist gets the site's.
+  const page = pageCard(url.searchParams.get("page") ?? "");
+  if (page) return new ImageResponse(<TitleCard card={page} />, DIMS.feed);
   // The Daily: ?daily=YYYY-MM-DD draws that day's puzzle. A day that has not
   // come yet, or was never made, gets today's: the card must not show a
   // trade before its day.

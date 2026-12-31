@@ -7,7 +7,7 @@ import { SITE } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "NBA Option, Guarantee & Extension Deadlines 2026-27 | Over the Apron",
   description:
-    "Every upcoming player and team option, guarantee date, and qualifying-offer decision for 2026-27, plus who is extension-eligible — compiled from public reporting with the dollar figures attached.",
+    "Every NBA option, guarantee date and qualifying offer still to be decided in 2026-27, with the dollars and the day, and who can sign an extension.",
   alternates: { canonical: `${SITE}/deadlines` },
 };
 
